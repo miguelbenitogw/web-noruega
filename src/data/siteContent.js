@@ -253,7 +253,7 @@ const siteContent = {
   helsePhases: {
     label: 'Rekrutteringsprosessen',
     heading: 'Slik rekrutterer vi sykepleiere til Norge',
-    description: 'Prosessen vår er delt inn i tre tydelige faser, slik at kandidatene er godt forberedt før oppstart i jobb.',
+    description: 'Prosessen vår er delt inn i tydelige faser, fra språkopplæring til oppfølging i jobb, slik at både kandidat og arbeidsgiver får en trygg start.',
     phases: [
       {
         number: '01',
@@ -268,7 +268,7 @@ const siteContent = {
       {
         number: '02',
         title: 'Strukturert overgang til jobb',
-        description: '1–4 uker etter avsluttet opplæring gjennomføres intervju med arbeidsgiver. Vi koordinerer oppstart og avreisedato med begge parter.',
+        description: 'Mot slutten av opplæringen gjennomføres intervju med arbeidsgiver, og oppstart og avreisedato avtales med begge parter. Kandidatene reiser til Norge når kurset er fullført.',
         formats: null,
       },
       {
@@ -508,7 +508,7 @@ const siteContent = {
     features: [
       { title: 'Språk og faglig forberedelse før ansettelse', description: 'Kandidatene får opptil 650 undervisningstimer i norsk, helseterminologi og praktisk språkbruk i kliniske situasjoner.' },
       { title: 'Tre opplæringsmodeller', description: 'Fysisk i Alicante (5 måneder), kombinasjon fysisk og nett (7 måneder), eller full nettbasert opplæring (9 måneder).' },
-      { title: 'Strukturert overgang til arbeidsgiver', description: 'Intervju skjer 1–4 uker etter avsluttet opplæring. Vi koordinerer oppstart og avreisedato med begge parter.' },
+      { title: 'Strukturert overgang til arbeidsgiver', description: 'Intervjuene skjer mot slutten av opplæringen. Vi koordinerer oppstart og avreisedato med begge parter, og kandidatene reiser når kurset er fullført.' },
       { title: 'Ekstra oppfølging ved behov', description: 'Vi kan tilrettelegge individuell språktrening før og etter avreise for å redusere usikkerhet i oppstarten.' },
     ],
     groupsValue: '17–20',
