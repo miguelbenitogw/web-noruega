@@ -21,40 +21,16 @@ Begge modellene er lovlige, og begge har en plass. Men de løser ulike problemer
 
 Et bemanningsbyrå heter bemanningsforetak i loven. Det ansetter selv helsepersonell og leier dem ut. Det kalles innleie. Byrået er arbeidsgiver, også mens personen jobber i kommunen.
 
-Et rekrutteringsbyrå finner og forbereder kandidater. Kommunen ansetter den som passer. Da er kommunen arbeidsgiver fra første dag, og byrået er ute av arbeidsforholdet.
+Et rekrutteringsbyrå finner og forbereder kandidater. Kommunen ansetter den som passer. Da er kommunen arbeidsgiver fra første dag, og byrået er ikke part i arbeidsforholdet.
 
-## Sammenligning punkt for punkt
+## Ulike definisjoner, ulikt regelverk
 
-### Hvem er arbeidsgiver
-
-- Bemanningsbyrå: Byrået. Kommunen er innleier.
-- Rekruttering: Kommunen.
-
-### Hvor lenge
-
-- Bemanningsbyrå: Midlertidig. Innleie fra bemanningsforetak er bare lov [i samme utstrekning som midlertidig ansettelse](https://lovdata.no/dokument/NL/lov/2005-06-17-62/%C2%A714-12), for eksempel som vikar for en som er borte. For helsepersonell er innleie også lov [for å sikre forsvarlig drift](https://lovdata.no/dokument/SF/forskrift/2013-01-11-33) når arbeidet er av midlertidig karakter.
-- Rekruttering: Varig. Hovedregelen i arbeidsmiljøloven er at [arbeidstaker skal ansettes fast](https://lovdata.no/dokument/NL/lov/2005-06-17-62/%C2%A714-9).
-
-### Kostnad
-
-- Bemanningsbyrå: Kommunen betaler byrået for vaktene. Fafo anslår at en vikar fra byrå koster [omtrent 2,5 ganger så mye som en fast ansatt](https://www.fafo.no/images/pub/summaries/2023/20852-summary.pdf).
-- Rekruttering: Kommunen betaler lønn til sin egen ansatte, pluss det rekrutteringen koster.
-
-### Kontinuitet
-
-- Bemanningsbyrå: Personen kan bytte fra vakt til vakt. Fafo fant at når lederne har ansvar for svært mange personer og fraværet er høyt, [går det ut over kontinuiteten i tjenestene](https://www.fafo.no/images/pub/summaries/2023/20852-summary.pdf).
-- Rekruttering: Personen blir en del av den faste bemanningen.
-
-### Juridisk ansvar
-
-- Bemanningsbyrå: Byrået må være [godkjent av Arbeidstilsynet](https://lovdata.no/dokument/SF/forskrift/2008-06-04-541), og innleie er bare lov fra godkjente byråer. Byrået skal sikre den innleide [minst samme lønns- og arbeidsvilkår](https://lovdata.no/dokument/NL/lov/2005-06-17-62/%C2%A714-12) som ved ansettelse i kommunen. Kommunen har [solidaransvar](https://lovdata.no/dokument/NL/lov/2005-06-17-62/%C2%A714-12) for lønn og feriepenger som byrået ikke betaler. Ved innleie av helsepersonell for forsvarlig drift skal kommunen [drøfte behovet med de tillitsvalgte](https://lovdata.no/dokument/SF/forskrift/2013-01-11-33) før den bestemmer seg.
-- Rekruttering: Kommunen har vanlig arbeidsgiveransvar, som for alle andre ansatte.
+Rekruttering er også en tjeneste for å skaffe personell. Likevel må den ikke forveksles med et bemanningsbyrå, fordi definisjonene og det juridiske rammeverket er forskjellige. Innleie fra bemanningsforetak er regulert i [arbeidsmiljøloven § 14-12](https://lovdata.no/dokument/NL/lov/2005-06-17-62/%C2%A714-12) og i [forskriften om innleie](https://lovdata.no/dokument/SF/forskrift/2013-01-11-33), og byrået må være [godkjent av Arbeidstilsynet](https://lovdata.no/dokument/SF/forskrift/2008-06-04-541). Ved rekruttering gjelder de vanlige reglene for ansettelse, der hovedregelen er at [arbeidstaker skal ansettes fast](https://lovdata.no/dokument/NL/lov/2005-06-17-62/%C2%A714-9).
 
 ## To regler kommunen bør kjenne
 
-Den første: En arbeidstaker som har vært leid inn sammenhengende i mer enn tre år, har [rett til fast ansettelse hos innleier](https://lovdata.no/dokument/NL/lov/2005-06-17-62/%C2%A714-12).
-
-Den andre: Er innleien ulovlig, kan retten slå fast at den innleide har [et fast arbeidsforhold hos innleier](https://lovdata.no/dokument/NL/lov/2005-06-17-62/%C2%A714-12). Den innleide kan også kreve erstatning.
+1. En arbeidstaker som har vært leid inn sammenhengende i mer enn tre år, har [rett til fast ansettelse hos innleier](https://lovdata.no/dokument/NL/lov/2005-06-17-62/%C2%A714-12).
+2. Er innleien ulovlig, kan retten slå fast at den innleide har [et fast arbeidsforhold hos innleier](https://lovdata.no/dokument/NL/lov/2005-06-17-62/%C2%A714-12). Den innleide kan også kreve erstatning.
 
 ## Hva forskningen sier om innleie i helse og omsorg
 
@@ -66,7 +42,7 @@ Fafo har undersøkt vikarbruk i sykehus og kommunale helse- og omsorgstjenester 
 - All vikarbruk samlet, ikke bare byråvikarer, sto for rundt 20 prosent av lønnskostnadene i helse- og omsorgstjenestene i 2022.
 - Den viktigste årsaken er ledige stillinger og vansker med å rekruttere.
 
-Fafo er også tydelig på at vikarer og byråer har en viktig rolle. De hjelper kommunen å holde bemanningen oppe. Det er bedre enn at faste ansatte tar ekstravakter eller at vakter går underbemannet. Ledere og tillitsvalgte i undersøkelsen mente den ideelle fordelingen er 88 prosent faste ansatte, 11 prosent tilkallingsvikarer og 1 prosent byråvikarer.
+Fafo er også tydelig på at vikarer og byråer har en viktig rolle. De hjelper kommunen med å holde bemanningen oppe. Det er bedre enn at faste ansatte tar ekstravakter eller at vakter går underbemannet. Ledere og tillitsvalgte i undersøkelsen mente den ideelle fordelingen er 88 prosent faste ansatte, 11 prosent tilkallingsvikarer og 1 prosent byråvikarer.
 
 Der byrå brukes, anbefaler Fafo en rammeavtale med få byråer. Da blir vikarene kjent på arbeidsplassen.
 
@@ -84,7 +60,7 @@ Rekruttering passer når behovet er varig:
 - en avdeling som er avhengig av innleie hver måned
 - når kommunen vil bygge opp fast bemanning
 
-Mange kommuner trenger begge deler. Byrået dekker hullene i dag. Rekrutteringen tetter dem på sikt.
+Mange kommuner trenger begge deler: innleie for akutte behov, og rekruttering for å få faste ansatte i stillinger som står ledige over tid.
 
 ## Slik jobber Global Working
 
@@ -92,7 +68,7 @@ Global Working er ikke et bemanningsbyrå. Vi forbereder kandidatene gjennom str
 
 - Vi rekrutterer sykepleiere og helsefagarbeidere fra Sør-Europa til faste stillinger i norske kommuner og helseforetak.
 - Før oppstart får kandidatene opptil 650 timer norsk og helsenorsk på vår egen språkskole i Alicante.
-- Alle kandidatene må bestå B1-eksamen i norsk. Målet settes ut fra rollen, ofte opp mot B2.
+- Alle kandidatene må bestå B1-eksamen i norsk. De kommer med norsk på B1+-nivå og helsenorsk på B1- og B2-nivå.
 - Vi hjelper med autorisasjon hos Helsedirektoratet, dokumenter og papirarbeid, og følger opp kandidat og arbeidsgiver gjennom prøveperioden.
 - Arbeidsgiveren kan intervjue så mange kandidater den ønsker uten å forplikte seg til ansettelse.
 
@@ -116,7 +92,7 @@ Opplæringen tar 5 måneder fysisk i Alicante, 7 måneder kombinert eller 9 mån
 
 ### Hva koster det?
 
-Pris avhenger av behov og omfang. Vi går gjennom modell og priser i et uforpliktende kartleggingsmøte.
+Pris avhenger av behov og omfang. I de fleste tilfeller lønner det seg å betale for rekruttering hvis alternativet er å dekke en ledig stilling med vikarer over lang tid. Vi går gjennom modell og priser i et uforpliktende kartleggingsmøte.
 
 ## Kilder
 
