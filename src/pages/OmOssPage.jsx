@@ -30,7 +30,7 @@ function TeamMember({ member }) {
   // Alineada a la izquierda el corte cae sobre la pared, sin cortar caras.
   // La foto nueva (el equipo delante de la sede) se centra un poco a la
   // derecha: ahí está el grueso del grupo y el corte cae entre dos personas.
-  const isGroupPhoto = /team-hero|nc-equipo-sede/.test(portrait || '')
+  const isGroupPhoto = /team-hero|nc-equipo-sede|equipo-gw-2025/.test(portrait || '')
 
   return (
     <div>

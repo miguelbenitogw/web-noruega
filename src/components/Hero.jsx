@@ -114,15 +114,15 @@ export default function Hero() {
               de index.html y HOME_HERO_PRELOAD, o se bajan dos variantes. */}
           <figure className="lg:col-span-5 animate-settle">
             <img
-              src={img(c.imageUrl || IMAGES.equipoSede, 1024)}
-              srcSet={srcSet(c.imageUrl || IMAGES.equipoSede)}
+              src={img(c.imageUrl || IMAGES.equipoGw2025, 1024)}
+              srcSet={srcSet(c.imageUrl || IMAGES.equipoGw2025)}
               sizes="(max-width: 1023px) 100vw, 40vw"
-              alt={c.imageAlt || 'Ansatte i Global Working foran hovedkontoret i Alicante'}
-              className="gw-photo w-full aspect-[4/3] lg:aspect-[5/4] object-[40%_50%] !outline-white/10"
+              alt={c.imageAlt || 'Rundt 30 ansatte i Global Working smiler og vinker foran en mur med planter og blomster'}
+              className="gw-photo w-full aspect-[4/3] lg:aspect-[5/4] object-[50%_50%] !outline-white/10"
               loading="eager"
               fetchPriority="high"
-              width={2048}
-              height={1365}
+              width={1440}
+              height={959}
               decoding="sync"
             />
             {c.imageCaption ? (

@@ -172,8 +172,8 @@ const publishedContent = {
         "name": "Teamet",
         "role": "50+ ansatte",
         "hasImage": true,
-        "imageAlt": "Teamet i Global Working",
-        "imageUrl": "/assets/media/nc-equipo-sede-1024.webp",
+        "imageAlt": "Rundt 30 ansatte i Global Working smiler og vinker foran en mur med planter og blomster",
+        "imageUrl": "/assets/media/equipo-gw-2025-1024.webp",
         "initials": "T"
       }
     ],

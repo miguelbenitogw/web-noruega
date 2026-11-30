@@ -94,6 +94,10 @@ const CRITICAL_IMAGES = [
   // es 2048 y no 2560: withoutEnlargement no inventa píxeles.
   // Hero de la Home (~560 px a 1440, a ancho completo en móvil) y tarjeta «Teamet» de Om oss.
   { slug: 'nc-equipo-sede', source: 'src/assets/nextcloud/equipo-sede-albufereta.jpg', widths: [640, 1024, 1440, 2048] },
+  // Foto de equipo 2025 (30-11-2026): sustituye a nc-equipo-sede en el hero de la
+  // Home, GodeGrunner y la tarjeta «Teamet» de Om oss. El original mide 1500 px,
+  // así que el tope es 1440: withoutEnlargement no inventa píxeles.
+  { slug: 'equipo-gw-2025', source: 'src/assets/nextcloud/equipo-gw-2025.webp', widths: [640, 1024, 1440] },
   // Om oss, «Hvem er Global Working?» (~560 px).
   { slug: 'nc-oficina-abierta', source: 'src/assets/nextcloud/oficina-abierta-albufereta.jpg', widths: [640, 1024, 1440] },
   // /helse y /vr-rekrutteringsmodell, banda «Slik samarbeider vi med dere» (~600 px).
