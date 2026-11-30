@@ -17,7 +17,7 @@ const siteContent = {
     items: [
       'ISO 9001:2015-sertifisert av TÜV Nord',
       'Egen språkskole i Alicante',
-      'Kontor i Oslo',
+      'Over 2 000 sykepleiere har startet i Norge',
       'Ikke et vikarbyrå: dere ansetter kandidaten direkte',
     ],
   },
