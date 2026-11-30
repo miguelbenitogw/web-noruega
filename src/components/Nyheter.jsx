@@ -5,6 +5,7 @@ import { trackEvent } from '../lib/analytics'
 import { useNewsCollection } from '../hooks/useNews'
 import useContent from '../hooks/useContent'
 import RichText from './ui/RichText'
+import { sortNews } from '../lib/newsOrder'
 
 /**
  * Nyheter — la sección de prensa.
@@ -23,36 +24,9 @@ import RichText from './ui/RichText'
  * con `gw-panel-hover` repetidas diez veces en el archivo.
  */
 
-const parseNewsDate = (value) => {
-  if (!value) return null
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return null
-  return date
-}
-
-const isFeaturedArticle = (article) => Boolean(
-  article?.featured
-  || article?.content?.featured
-  || article?.metadata?.featured
-  || article?.metadata?.content?.featured,
-)
-
-const getNewsSortTime = (article) => {
-  const candidates = [article?.publishAt, article?.publishedAt, article?.date, article?.updatedAt, article?.createdAt]
-  for (const candidate of candidates) {
-    const date = parseNewsDate(candidate)
-    if (date) return date.getTime()
-  }
-  return 0
-}
-
-const sortNewsForDisplay = (articles) => articles.slice().sort((left, right) => {
-  if (isFeaturedArticle(left) !== isFeaturedArticle(right)) {
-    return Number(isFeaturedArticle(right)) - Number(isFeaturedArticle(left))
-  }
-
-  return getNewsSortTime(right) - getNewsSortTime(left)
-})
+// Destacadas arriba y luego de la más nueva a la más antigua. Es la misma
+// función que usan src/lib/news.js y el prerender (HTML estático y llms.txt).
+const sortNewsForDisplay = sortNews
 
 // Los artículos ya vienen completos del .md. Antes esto leía encima los
 // overrides del editor visual, que desapareció con Supabase.

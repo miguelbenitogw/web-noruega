@@ -10,6 +10,7 @@
  * `src/content/news/*.md`, así que ahora los locales son los de verdad.
  * Para publicar: un .md nuevo con el frontmatter de `_template.md`.
  */
+import { sortNews } from './newsOrder'
 
 // Sin guard a propósito. `import.meta.glob` NO es una función en runtime:
 // Vite sustituye la llamada en tiempo de compilación. El guard que había aquí
@@ -97,14 +98,8 @@ const normalizeLocalNews = (filePath, rawContent) => {
   }
 }
 
-// Destacados primero, luego por fecha descendente — el mismo orden que
-// aplicaba el backend.
-const sortNews = (articles) => articles.slice().sort((a, b) => {
-  if (a.featured !== b.featured) return a.featured ? -1 : 1
-  const left = new Date(a.publishAt || a.date || 0).getTime()
-  const right = new Date(b.publishAt || b.date || 0).getTime()
-  return right - left
-})
+// Destacados primero, luego por fecha descendente. La función vive en
+// newsOrder.js porque el prerender (HTML estático y llms.txt) usa la misma.
 
 const localNews = Object.entries(markdownModules)
   .map(([filePath, rawContent]) => normalizeLocalNews(filePath, rawContent))

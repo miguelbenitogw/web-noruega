@@ -5,6 +5,7 @@ import siteContent from '../src/data/siteContent.js'
 import { deepMergeContent } from '../src/lib/contentMappers.js'
 import { escapeHtml as esc, richTextToHtml, markdownTextToHtml, articleToHtml } from '../src/lib/staticHtml.js'
 import { parseTourChapters } from '../src/lib/talentTour.js'
+import { sortNews } from '../src/lib/newsOrder.js'
 
 const DIST_DIR = path.resolve('dist')
 const INDEX_PATH = path.join(DIST_DIR, 'index.html')
@@ -1096,14 +1097,13 @@ const loadLocalArticles = async () => {
 // es lo mismo que lee la web en src/lib/news.js.
 const loadArticles = async () => {
   const articles = await loadLocalArticles()
-  // Más nuevo primero. Antes el orden era el de `readdir`, o sea el del sistema
-  // de archivos: el índice de noticias y llms.txt salían en un orden arbitrario
-  // que cambiaba de máquina a máquina.
-  articles.sort((a, b) =>
-    String(b.publishAt || b.date || '').localeCompare(String(a.publishAt || a.date || '')),
-  )
-  console.log(`  Articles: ${articles.length} desde src/content/news`)
-  return articles
+  // Destacadas primero y luego la más nueva arriba: el mismo orden que la
+  // página /nyheter (src/lib/newsOrder.js). Antes el orden era el de `readdir`
+  // y después solo por fecha, así que el índice estático y llms.txt no
+  // coincidían con lo que ve un humano.
+  const sorted = sortNews(articles)
+  console.log(`  Articles: ${sorted.length} desde src/content/news`)
+  return sorted
 }
 
 // ── llms.txt ─────────────────────────────────────────────────────────────────
