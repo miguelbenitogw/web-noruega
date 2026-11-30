@@ -342,7 +342,7 @@ const siteContent = {
   helsenorsk: {
     breadcrumb: 'Helsenorsk',
     heroTitle: 'Helsenorsk',
-    heroSubtitle: 'Helsenorsk er yrkesrettet norsk for helsepersonell: fagterminologi og pasientkommunikasjon for jobb i norsk helsetjeneste. Hos oss er det opptil 650 timer på vår egen språkskole i Alicante, undervist av sykepleiere som har jobbet i Norge.',
+    heroSubtitle: 'Helsenorsk er yrkesrettet norsk for helsepersonell: fagterminologi og pasientkommunikasjon for jobb i norsk helsetjeneste. Helsenorsk inngår i opptil 650 timer norskopplæring på vår egen språkskole i Alicante, og undervises av sykepleiere som har jobbet i Norge.',
     heroImageUrl: IMAGES.enfermeria,
     heroImageAlt: 'Helsenorsk undervisning i Alicante',
     introTitle: 'Helsenorsk: yrkesrettet norsk for arbeid i helsesektoren',

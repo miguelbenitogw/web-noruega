@@ -410,7 +410,7 @@ const omOssFounderHtml = () => {
 const ROUTES = {
   '/vr-rekrutteringsmodell': {
     title: 'Slik rekrutterer du helsepersonell fra utlandet | Global Working',
-    description: 'Hvordan rekruttere helsepersonell fra utlandet? Se hele prosessen steg for steg: utvelgelse, 650 timer helsenorsk, autorisasjon og oppfølging frem til første arbeidsdag.',
+    description: 'Hvordan rekruttere helsepersonell fra utlandet? Se hele prosessen steg for steg: utvelgelse, opptil 650 timer norsk, autorisasjon og oppfølging frem til første arbeidsdag.',
     keywords: 'hvordan rekruttere helsepersonell, internasjonal rekruttering, rekruttering av sykepleiere, arbeidsinnvandring',
     breadcrumbName: 'Rekrutteringsmodell',
     // Corregido contra el contenido publicado: decía «opp til B2-nivå» para TODOS
@@ -550,11 +550,11 @@ const ROUTES = {
     // (71 caracteres) salía cortado. La descripción es también el primer <p> del
     // HTML estático: abre definiendo qué es helsenorsk (Semrush, pos. 17). Espejo de seo.js.
     title: 'Helsenorsk – norskkurs for helsepersonell | Global Working',
-    description: 'Helsenorsk er norsk for helsepersonell: fagterminologi og pasientkommunikasjon. Opptil 650 timer i Alicante, undervist av sykepleiere som har jobbet i Norge.',
+    description: 'Helsenorsk er norsk for helsepersonell, undervist av sykepleiere som har jobbet i Norge. Inngår i opptil 650 timer norskopplæring på vår språkskole i Alicante.',
     keywords: 'helsenorsk, helsenorsk kurs, norskkurs for helsepersonell, norsk for helsepersonell, norskkurs for helseassistenter, helsenorsk Alicante',
     breadcrumbName: 'Helsenorsk',
     parent: { name: 'Spansk i Alicante', path: '/spansk-i-alicante' },
-    bodyExtra: '<h2>Helsenorsk: yrkesrettet norsk for helsesektoren</h2><p>Helsenorsk er et sentralt spor i Global Workings opplæringsprogram. Gjennom 650 timer med yrkesrettet norskopplæring bygger sykepleiere og helsefagarbeidere opp et fagspråk knyttet til situasjoner de vil møte i norsk helsetjeneste. Programmet inkluderer simuleringer av realistiske arbeidssituasjoner, og undervises av spanske sykepleiere som selv har gått gjennom Global Working-programmet og jobbet i Norge.</p><p>Alle kandidatene må bestå B1-eksamen i norsk; målet settes ut fra rollen, ofte opp mot B2. Kommunen kan intervjue kandidatene og vurdere språket selv før ansettelse.</p>',
+    bodyExtra: '<h2>Helsenorsk: yrkesrettet norsk for helsesektoren</h2><p>Helsenorsk er et sentralt spor i Global Workings opplæringsprogram. Som en del av opptil 650 timer norskopplæring bygger sykepleiere og helsefagarbeidere opp et fagspråk knyttet til situasjoner de vil møte i norsk helsetjeneste. Programmet inkluderer simuleringer av realistiske arbeidssituasjoner, og undervises av spanske sykepleiere som selv har gått gjennom Global Working-programmet og jobbet i Norge.</p><p>Alle kandidatene må bestå B1-eksamen i norsk; målet settes ut fra rollen, ofte opp mot B2. Kommunen kan intervjue kandidatene og vurdere språket selv før ansettelse.</p>',
     related: ['/helse', '/vr-rekrutteringsmodell', 'news:praktisk-norsk', 'news:evaluere-norsk-spraak'],
     extras: {
       kind: 'course',

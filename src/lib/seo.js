@@ -312,7 +312,7 @@ const SECTION_SEO = {
     // una búsqueda real, y "Slik ..." es la forma noruega de responder a un "cómo".
     title: 'Slik rekrutterer du helsepersonell fra utlandet | Global Working',
     description:
-      'Hvordan rekruttere helsepersonell fra utlandet? Se hele prosessen steg for steg: utvelgelse, 650 timer helsenorsk, autorisasjon og oppfølging frem til første arbeidsdag.',
+      'Hvordan rekruttere helsepersonell fra utlandet? Se hele prosessen steg for steg: utvelgelse, opptil 650 timer norsk, autorisasjon og oppfølging frem til første arbeidsdag.',
     pathname: '/vr-rekrutteringsmodell',
     breadcrumbName: 'Rekrutteringsmodell',
     keywords: 'hvordan rekruttere helsepersonell, internasjonal rekruttering, rekruttering av sykepleiere, arbeidsinnvandring',
@@ -422,7 +422,7 @@ const SECTION_SEO = {
     // y luego dice dónde se enseña y quién enseña.
     title: 'Helsenorsk – norskkurs for helsepersonell | Global Working',
     description:
-      'Helsenorsk er norsk for helsepersonell: fagterminologi og pasientkommunikasjon. Opptil 650 timer i Alicante, undervist av sykepleiere som har jobbet i Norge.',
+      'Helsenorsk er norsk for helsepersonell, undervist av sykepleiere som har jobbet i Norge. Inngår i opptil 650 timer norskopplæring på vår språkskole i Alicante.',
     pathname: '/spansk-i-alicante/helsenorsk',
     breadcrumbName: 'Helsenorsk',
     parentSection: 'spansk-i-alicante',
