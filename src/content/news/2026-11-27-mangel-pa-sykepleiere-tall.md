@@ -53,7 +53,7 @@ Det er nesten 13 prosent av alle sysselsatte med sykepleierutdanning. Det tallet
 
 SSB teller etter landbakgrunn, ikke etter hvor utdanningen er tatt. Tallet viser derfor hvor mange som har kommet fra utlandet, ikke nøyaktig hvor mange som er utdannet der.
 
-Norge har ingen uttalt strategi for å rekruttere helsepersonell fra utlandet. Norge følger WHO-koden for etisk internasjonal rekruttering. ([Helsedirektoratet, 2025](https://www.helsedirektoratet.no/rapporter/arsrapport-kompetanseloft-2025-utviklingstrekk-og-status-2024/innsatsomrader-for-baerekraftige-helse-og-omsorgstjenester-copy-2/rekruttering-og-utvikling-i-arsverk))
+Norge har ingen uttalt strategi for å rekruttere helsepersonell fra utlandet. Norge følger WHO-kodeksen for etisk internasjonal rekruttering. ([Helsedirektoratet, 2025](https://www.helsedirektoratet.no/rapporter/arsrapport-kompetanseloft-2025-utviklingstrekk-og-status-2024/innsatsomrader-for-baerekraftige-helse-og-omsorgstjenester-copy-2/rekruttering-og-utvikling-i-arsverk))
 
 ## Hva kan kommunen gjøre?
 
@@ -62,9 +62,9 @@ Kildene peker på flere tiltak:
 - Insentiver: 68 prosent av kommunene har tatt i bruk insentivordninger, som lønnstillegg og boligtilbud. ([Helsedirektoratet, 2025](https://www.helsedirektoratet.no/rapporter/arsrapport-kompetanseloft-2025-utviklingstrekk-og-status-2024/innsatsomrader-for-baerekraftige-helse-og-omsorgstjenester-copy-2/rekruttering-og-utvikling-i-arsverk))
 - Større stillinger: Hvis de rundt 13 000 sykepleierne som jobbet under 70 prosent i 2022, økte stillingen til 70 prosent, kunne det gi rundt 4 000 ekstra årsverk. SSB påpeker at effekten er begrenset, fordi få jobber ufrivillig deltid. ([SSB, 2023](https://www.ssb.no/helse/helsetjenester/artikler/begrenset-potensial-i-okt-arbeidstid-for-sykepleiere))
 - Hjelp fra NAV: NAV kan bistå arbeidsgivere med en rekke virkemidler. ([NAV, 2026](https://www.nav.no/no/nav-og-samfunn/kunnskap/analyser-fra-nav/nyheter/bedriftsundersokelsen-2026-norske-virksomheter-mangler-34-000-personer))
-- Etisk rekruttering fra utlandet: Mange sykepleiere i Norge har kommet fra andre land, og WHO-koden gir rammene for hvordan det skal gjøres. ([Helsedirektoratet, 2025](https://www.helsedirektoratet.no/rapporter/arsrapport-kompetanseloft-2025-utviklingstrekk-og-status-2024/innsatsomrader-for-baerekraftige-helse-og-omsorgstjenester-copy-2/rekruttering-og-utvikling-i-arsverk))
+- Etisk rekruttering fra utlandet: Mange sykepleiere i Norge har kommet fra andre land, og WHO-kodeksen gir rammene for hvordan det skal gjøres. ([Helsedirektoratet, 2025](https://www.helsedirektoratet.no/rapporter/arsrapport-kompetanseloft-2025-utviklingstrekk-og-status-2024/innsatsomrader-for-baerekraftige-helse-og-omsorgstjenester-copy-2/rekruttering-og-utvikling-i-arsverk))
 
-Det siste er det vi jobber med. Global Working er et rekrutteringsselskap med egen språkskole i Alicante. Vi [rekrutterer sykepleiere fra Sør-Europa](/helse) og lærer dem norsk før oppstart. Kommunen ansetter dem direkte i faste stillinger. Lurer du på om det er etisk å rekruttere fra Spania? Les [Det du ikke visste om Spania og sykepleiere](/nyheter/spania-og-sykepleiere). Vil du vite mer, kan du [ta kontakt med oss](/kontakt).
+Vi følger WHOs kodeks og jobber derfor kun målrettet mot land som ikke er på fredet-listen. Global Working er et rekrutteringsselskap med egen språkskole i Alicante. Vi [rekrutterer sykepleiere fra Sør-Europa](/helse) og lærer dem norsk før oppstart. Kommunen ansetter dem direkte i faste stillinger. Lurer du på om det er etisk å rekruttere fra Spania? Les [Det du ikke visste om Spania og sykepleiere](/nyheter/spania-og-sykepleiere). Vil du vite mer, kan du [ta kontakt med oss](/kontakt).
 
 ## Kilder
 
