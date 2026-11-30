@@ -489,7 +489,7 @@ const siteContent = {
     steps: [
       { title: 'Rekrutterer kompetansen du trenger', description: 'Vi kartlegger kompetanse, motivasjon og ønsker før kandidatene presenteres for arbeidsgiver.' },
       { title: 'Språk og faglig forberedelse', description: 'Alle kandidater følger et strukturert løp med opptil 650 timer norsk, bransjeterminologi og arbeidskultur.' },
-      { title: 'Strukturert overgang', description: '1–4 uker etter opplæring gjennomføres intervju med arbeidsgivere, og oppstart og avreisedato avtales.' },
+      { title: 'Strukturert overgang', description: 'Mot slutten av opplæringen gjennomføres intervju med arbeidsgivere, og oppstart og avreisedato avtales. Kandidatene reiser når kurset er fullført.' },
       { title: 'Ekstra oppfølging ved behov', description: 'Ved behov tilrettelegger vi individuelt opplegg med ekstra språktrening før eller etter avreise.' },
     ],
   },
