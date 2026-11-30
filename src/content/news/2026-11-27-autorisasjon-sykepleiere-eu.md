@@ -56,9 +56,11 @@ Autorisasjonen faller automatisk bort når man fyller 80 år, ifølge [kommentar
 
 ## Hva med norskkravet?
 
-Helsedirektoratets liste over dokumenter for sykepleiere fra EU/EØS inneholder ikke noe språkkrav. Kravet om bestått norskprøve på B2-nivå gjelder [søkere utdannet utenfor EU/EØS](https://www.helsedirektoratet.no/autorisasjon-og-spesialistutdanning/autorisasjon-og-lisens/sok-om-autorisasjon-og-lisens/Tilleggskrav-for-s%C3%B8kere-utdannet-utenfor-EUE%C3%98S), og det er hjemlet i forskriften om tilleggskrav for helsepersonell utdannet utenfor EØS.
+Kravet om bestått norskprøve på B2-nivå gjelder [søkere utdannet utenfor EU/EØS](https://www.helsedirektoratet.no/autorisasjon-og-spesialistutdanning/autorisasjon-og-lisens/sok-om-autorisasjon-og-lisens/Tilleggskrav-for-s%C3%B8kere-utdannet-utenfor-EUE%C3%98S). For sykepleiere fra EU/EØS [anbefaler Helsedirektoratet](https://www.helsedirektoratet.no/veiledere/ansettelse-av-helsepersonell/arbeidsgivers-ansvar/om-helsepersonellets-sprakkompetanse) B2-nivå, men det er arbeidsgiveren som har ansvaret for at norsken er god nok.
 
-Det betyr ikke at språk er uviktig. [Helsedirektoratet anbefaler](https://www.helsedirektoratet.no/veiledere/ansettelse-av-helsepersonell/arbeidsgivers-ansvar/om-helsepersonellets-sprakkompetanse) at alt helsepersonell kan dokumentere norsk på B2-nivå, både skriftlig og muntlig. Det er arbeidsgiverens ansvar at helsepersonell snakker og forstår norsk godt nok til å gi forsvarlig helsehjelp. Arbeidsgiveren kan også stille strengere krav enn B2. For nyansatte kan kravet være at språket er dokumentert før prøvetiden er over.
+Slik jobber vi med språket: Kandidatene våre kommer til Norge med norsk på B1+-nivå, og de har tatt helsenorsk på B1- og B2-nivå. Vi jobber ikke mot en formell B2-prøve. Med de kravene vi stiller, ville det tatt for lang tid å komme dit. Vi bruker heller tiden på norsken de trenger i jobben: fagterminologi, pasientkommunikasjon og dokumentasjon.
+
+Et sertifikat sier heller ikke alt. Vi har sett at det finnes tilbydere som gir «B2»-sertifikater til kandidater som i praksis har et lavere nivå enn våre kandidater. Hør derfor hvordan kandidaten faktisk snakker, ikke bare hva papiret sier.
 
 ## Hva betyr dette for arbeidsgiver
 
@@ -83,7 +85,7 @@ Til slutt: Legg inn tid i planen. Med 3 måneders saksbehandlingstid lønner det
 
 Global Working er et rekrutteringsselskap, ikke et vikarbyrå. Kommunen ansetter sykepleieren direkte, i fast stilling.
 
-Kandidatene lærer norsk før de kommer til Norge. De gjennomfører opptil 650 undervisningstimer i norsk, inkludert helsenorsk med fagterminologi og pasientkommunikasjon. Alle kandidater må bestå B1-eksamen. Målet settes ut fra rollen, ofte opp mot B2.
+Kandidatene lærer norsk før de kommer til Norge. De gjennomfører opptil 650 undervisningstimer i norsk, inkludert helsenorsk med fagterminologi og pasientkommunikasjon. Alle kandidater må bestå B1-eksamen, og de kommer med norsk på B1+-nivå og helsenorsk på B1- og B2-nivå.
 
 Vi tar oss av søknaden om autorisasjon hos Helsedirektoratet som en del av forberedelsene, slik at kommunen slipper å vente på den. Fra kommunen har valgt sykepleier til sykepleieren er på plass, går det fra noen dager til noen få uker. Vi følger også opp gjennom prøveperioden. Les mer om [rekruttering av sykepleiere](/helse), eller [ta kontakt](/kontakt) hvis dere vil vite mer.
 
@@ -103,7 +105,7 @@ Gebyret for søkere utdannet innenfor EU/EØS er 1 665 kroner. Det betales i Alt
 
 ### Må sykepleieren dokumentere norsk for å få autorisasjon?
 
-Nei, ikke etter Helsedirektoratets dokumentliste for EU/EØS. Men arbeidsgiveren har ansvaret for at norsken er god nok, og Helsedirektoratet anbefaler B2-nivå.
+Nei, ikke etter Helsedirektoratets dokumentliste for EU/EØS. Men arbeidsgiveren har ansvaret for at norsken er god nok, og Helsedirektoratet anbefaler B2-nivå. Kandidatene våre kommer med norsk på B1+-nivå og helsenorsk på B1- og B2-nivå.
 
 ### Hvem søker om autorisasjon når vi rekrutterer gjennom Global Working?
 
