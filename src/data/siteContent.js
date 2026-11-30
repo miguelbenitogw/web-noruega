@@ -245,7 +245,7 @@ const siteContent = {
   helseHero: {
     breadcrumb: 'Helsesektor',
     h1: 'Rekruttering av helsepersonell',
-    description: 'Vår rekruttering av helsepersonell dekker hele veien – fra utvelgelse og språkopplæring til trygg oppstart i norske kommuner og helseforetak.',
+    description: 'Vår rekruttering av helsepersonell dekker hele prosessen – fra utvelgelse og språkopplæring til trygg oppstart i norske kommuner og helseforetak.',
     imageUrl: IMAGES.enfermeria,
     imageAlt: 'Helsepersonell i opplæring gjennom Global Working',
   },
