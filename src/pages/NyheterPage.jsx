@@ -84,7 +84,7 @@ export default function NyheterPage() {
                   hidden={!(valgt === FILTER.alle || a.tag === valgt)}
                 >
                   <div className="art-bilde">
-                    <img className="foto" src={bilde.src} width={bilde.width} height={bilde.height} loading="lazy" alt="" />
+                    <img className="foto" src={bilde.src} srcSet={bilde.srcSet} sizes={stor ? '(max-width: 980px) 100vw, 560px' : '(max-width: 980px) 100vw, 370px'} width={bilde.width} height={bilde.height} loading="lazy" alt="" />
                   </div>
                   <div className="art-tekst">
                     <p className="art-meta">

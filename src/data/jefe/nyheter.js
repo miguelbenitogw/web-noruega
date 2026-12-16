@@ -61,7 +61,8 @@ export const TITTEL = {
 // Miniaturas extraídas del diseño (public/assets/media), por slug.
 export const MINIATYR = {
   'spania-og-sykepleiere': { src: '/assets/media/gwk-art-spania-og-sykepleiere-640.webp', width: 640, height: 336 },
-  'vaga': { src: '/assets/media/gwk-art-vaga-640.webp', width: 640, height: 336 },
+  // Tarjeta grande (~550 px): la misma foto del artículo con variantes hasta 1200.
+  'vaga': { src: '/assets/media/nyhet-vaga-1200.webp', srcSet: '/assets/media/nyhet-vaga-640.webp 640w, /assets/media/nyhet-vaga-1024.webp 1024w, /assets/media/nyhet-vaga-1200.webp 1200w', width: 1200, height: 798 },
   'pablo-intervju': { src: '/assets/media/gwk-art-pablo-intervju-640.webp', width: 640, height: 336 },
   'rekrutteringspartner': { src: '/assets/media/gwk-art-rekrutteringspartner-760.webp', width: 760, height: 570 },
   'praktisk-norsk': { src: '/assets/media/gwk-art-praktisk-norsk-640.webp', width: 640, height: 336 },

@@ -38,7 +38,7 @@ export default function KontaktPage() {
     <JefeLayout scope="p-sub p-b2 p-kontakt" aktiv="/kontakt" kontakt={false}>
       <section className="sidehero">
         <div className="bg">
-          <img className="foto" src={K.bilde.src} alt="" style={{ objectPosition: K.bilde.objectPosition }} />
+          <img className="foto" src={K.bilde.src} srcSet={K.bilde.srcSet} sizes="100vw" alt="" style={{ objectPosition: K.bilde.objectPosition }} />
         </div>
         <div className="wrap">
           <p className="brodsmule">

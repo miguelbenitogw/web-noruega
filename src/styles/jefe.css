@@ -810,3 +810,5 @@
 /* Om oss: los bloques que se apilan (valores, equipo) no pasan de la mitad del ritmo de sección */
 .gwk.p-sub.p-om .verdier .wrap{row-gap:32px}
 @media (max-width:767px){.gwk.p-sub.p-om .team{gap:24px}}
+/* Ruta de sykepleierne en móvil: miniaturas de 96 px con su propio encuadre */
+@media (max-width:560px){.gwk.p-b2 .stegrute .sb img[style*="--pos-smal"]{object-position:var(--pos-smal) !important}}

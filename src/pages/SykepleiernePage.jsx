@@ -9,7 +9,9 @@ import {
  * Los textos viven en src/data/jefe/sykepleierne.js.
  */
 
-const pos = (p) => (p ? { objectPosition: p } : undefined)
+// `posSmal`: encuadre para la miniatura estrecha de la ruta en móvil (96 px de
+// ancho), donde el encuadre de escritorio dejaba fuera a las personas.
+const pos = (p, smal) => (p || smal ? { ...(p ? { objectPosition: p } : {}), ...(smal ? { '--pos-smal': smal } : {}) } : undefined)
 
 function Foto({ b }) {
   return (
@@ -20,7 +22,7 @@ function Foto({ b }) {
       height={b.height}
       alt={b.alt}
       loading="lazy"
-      style={pos(b.pos)}
+      style={pos(b.pos, b.posSmal)}
     />
   )
 }

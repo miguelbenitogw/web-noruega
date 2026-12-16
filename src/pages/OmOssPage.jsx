@@ -51,7 +51,7 @@ export default function OmOssPage() {
     >
       <section className="sidehero">
         <div className="bg">
-          <img className="foto" src={OM_OSS.bilde.src} alt="" style={{ objectPosition: OM_OSS.bilde.objectPosition }} />
+          <img className="foto" src={OM_OSS.bilde.src} srcSet={OM_OSS.bilde.srcSet} sizes="100vw" alt="" style={{ objectPosition: OM_OSS.bilde.objectPosition }} />
         </div>
         <div className="wrap">
           <p className="brodsmule">
@@ -233,7 +233,9 @@ function Medlem({ medlem }) {
         <img
           src={img(portrett, 640)}
           srcSet={srcSet(portrett)}
-          sizes="(min-width: 1024px) 270px, 50vw"
+          // Una foto de grupo apaisada en una ficha vertical se recorta a lo alto:
+          // pide una variante el doble de ancha para no verse pixelada.
+          sizes={gruppe ? '(min-width: 1024px) 540px, 100vw' : '(min-width: 1024px) 270px, 50vw'}
           width={640}
           height={800}
           alt={medlem.imageAlt || medlem.name}

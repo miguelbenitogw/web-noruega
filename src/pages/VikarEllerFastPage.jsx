@@ -41,7 +41,7 @@ function Hero() {
   return (
     <section className="sidehero">
       <div className="bg">
-        <img className="foto" src={HERO.bilde.src} alt="" style={{ objectPosition: HERO.bilde.objectPosition }} />
+        <img className="foto" src={HERO.bilde.src} srcSet={HERO.bilde.srcSet} sizes="100vw" alt="" style={{ objectPosition: HERO.bilde.objectPosition }} />
       </div>
       <div className="wrap">
         <p className="brodsmule">
@@ -232,6 +232,9 @@ function Oppfolging() {
           <img
             className="foto"
             src={OPPFOLGING.bilde.src}
+            srcSet={OPPFOLGING.bilde.srcSet}
+            sizes={OPPFOLGING.bilde.sizes}
+            style={{ objectPosition: OPPFOLGING.bilde.objectPosition }}
             width={OPPFOLGING.bilde.width}
             height={OPPFOLGING.bilde.height}
             alt={OPPFOLGING.bilde.alt}

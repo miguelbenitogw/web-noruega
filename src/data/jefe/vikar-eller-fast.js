@@ -8,9 +8,12 @@
  */
 
 export const HERO = {
+  // Antes og-sykepleier-bilde.jpg (recorte social de 1200 px, se pintaba a 1440):
+  // la misma foto en 3:2 con variantes hasta 1536.
   bilde: {
-    src: '/assets/media/og-sykepleier-bilde.jpg',
-    objectPosition: '30% 35%',
+    src: '/assets/media/sykepleier-bilde-1536.webp',
+    srcSet: '/assets/media/sykepleier-bilde-640.webp 640w, /assets/media/sykepleier-bilde-1024.webp 1024w, /assets/media/sykepleier-bilde-1536.webp 1536w',
+    objectPosition: '30% 30%',
   },
   brodsmule: { lenke: { href: '/', label: 'Forside' }, aktuell: 'Hvorfor fast sykepleier?' },
   tittel: 'Faste sykepleiere –',
@@ -117,9 +120,14 @@ export const OPPFOLGING = {
     'Vi setter sykepleieren i kontakt med andre spanske sykepleiere i området når det er mulig',
   ],
   bilde: {
-    src: '/assets/media/nc-helse-equipo-noruega-640.webp',
-    width: 640,
-    height: 480,
+    // Banda 21:9 a ~1124 px: variantes nuevas desde el máster de 2560 px
+    // (antes, la de 640 px estirada).
+    src: '/assets/media/gwk-vikar-oppfolging-team-1440.webp',
+    srcSet: '/assets/media/gwk-vikar-oppfolging-team-1024.webp 1024w, /assets/media/gwk-vikar-oppfolging-team-1440.webp 1440w, /assets/media/gwk-vikar-oppfolging-team-1920.webp 1920w, /assets/media/gwk-vikar-oppfolging-team-2560.webp 2560w',
+    sizes: '(max-width: 1180px) 100vw, 1124px',
+    objectPosition: '50% 58%',
+    width: 2560,
+    height: 1920,
     alt: 'Global Working-teamet samlet utendørs i Norge, ved sjøen',
   },
 }

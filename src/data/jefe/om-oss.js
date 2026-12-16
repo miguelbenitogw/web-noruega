@@ -7,7 +7,11 @@
 // Los heros de /om-oss y /kontakt usan fotos del equipo (antes, el banner de
 // cielo y montaña bajo un velo navy casi opaco: se leía como un fondo liso).
 export const OM_OSS = {
-  bilde: { src: '/assets/media/nc-equipo-completo-1440.webp', objectPosition: '50% 38%' },
+  bilde: {
+    src: '/assets/media/gwk-omoss-hero-team-1440.webp',
+    srcSet: '/assets/media/gwk-omoss-hero-team-1024.webp 1024w, /assets/media/gwk-omoss-hero-team-1440.webp 1440w, /assets/media/gwk-omoss-hero-team-1920.webp 1920w, /assets/media/gwk-omoss-hero-team-2560.webp 2560w',
+    objectPosition: '50% 38%',
+  },
   brodsmule: { lenke: { href: '/', label: 'Forside' } },
   intervjuLenke: { href: '/nyheter/pablo-intervju', label: 'Les hele intervjuet med Pablo her' },
   videoTittel: 'Møt teamet i Global Working',
@@ -17,7 +21,11 @@ export const OM_OSS = {
 }
 
 export const KONTAKT_SIDE = {
-  bilde: { src: '/assets/media/team-hero-1600.webp', objectPosition: '50% 40%' },
+  bilde: {
+    src: '/assets/media/gwk-kontakt-hero-team-1600.webp',
+    srcSet: '/assets/media/gwk-kontakt-hero-team-1024.webp 1024w, /assets/media/gwk-kontakt-hero-team-1600.webp 1600w, /assets/media/gwk-kontakt-hero-team-2400.webp 2400w, /assets/media/gwk-kontakt-hero-team-2880.webp 2880w',
+    objectPosition: '50% 40%',
+  },
   brodsmule: { lenke: { href: '/', label: 'Forside' } },
   mapsHref: 'https://maps.google.com/?q=Avenida+de+la+Albufereta+44+Alicante',
   skjema: {

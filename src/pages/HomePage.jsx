@@ -54,7 +54,9 @@ function Hero() {
           className="foto"
           src={HERO.bilde.src}
           srcSet={HERO.bilde.srcSet}
-          sizes="100vw"
+          // En móvil el hero es vertical y la foto 16:9 se recorta a lo alto:
+          // el ancho pintado equivale a ~1,7 veces la altura de la pantalla.
+          sizes="(max-width: 767px) 170vh, 100vw"
           width={HERO.bilde.width}
           height={HERO.bilde.height}
           alt={HERO.bilde.alt}

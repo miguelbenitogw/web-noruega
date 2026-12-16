@@ -91,12 +91,12 @@ export const VEIEN = {
   ingress: 'Før en sykepleier møter på første vakt i kommunen, har hun eller han vært gjennom et løp med språk, fag og kultur.',
   steg: [
     {
-      bilde: { src: `${M}gwk-syk-intervju-kandidat-638.webp`, width: 638, height: 399, alt: 'Intervju med en kandidat hos Global Working', pos: '50% 100%' },
+      bilde: { src: `${M}gwk-syk-intervju-kandidat-638.webp`, width: 638, height: 399, alt: 'Intervju med en kandidat hos Global Working', pos: '50% 100%', posSmal: '24% 50%' },
       tittel: 'Utvelgelse',
       tekst: 'Intervju om fagbakgrunn, erfaring og språkevne – og ikke minst motivasjonen for å jobbe som sykepleier i Norge. Ikke alle går videre.',
     },
     {
-      bilde: { src: `${M}gwk-syk-norsklaerer-900.webp`, width: 900, height: 599, alt: 'Norsklærer underviser hos Global Working' },
+      bilde: { src: `${M}gwk-syk-norsklaerer-900.webp`, width: 900, height: 599, alt: 'Norsklærer underviser hos Global Working', posSmal: '40% 50%' },
       merkelapp: '650+ timer',
       tittel: 'Norskkurs',
       tekst: [
@@ -105,13 +105,13 @@ export const VEIEN = {
       ],
     },
     {
-      bilde: { src: `${M}gwk-syk-ovingsrom-helsenorsk-900.webp`, width: 900, height: 600, alt: 'Øvingsrom der sykepleierne øver på helsenorsk' },
+      bilde: { src: `${M}gwk-syk-ovingsrom-helsenorsk-900.webp`, width: 900, height: 600, alt: 'Øvingsrom der sykepleierne øver på helsenorsk', posSmal: '4% 70%' },
       merkelapp: 'Fagspråk',
       tittel: 'Helsenorsk',
       tekst: 'Rapport, ISBAR, NEWS2, legemidler, dokumentasjon og samtaler med pasienter og pårørende – øvd i vårt eget øvingsrom.',
     },
     {
-      bilde: { src: `${M}gwk-syk-samtale-nordmenn-525.webp`, width: 525, height: 700, alt: 'Sykepleiere i samtale med nordmenn', pos: '50% 40%' },
+      bilde: { src: `${M}gwk-syk-samtale-nordmenn-525.webp`, width: 525, height: 700, alt: 'Sykepleiere i samtale med nordmenn', pos: '50% 40%', posSmal: '70% 40%' },
       merkelapp: 'Kultur',
       tittel: 'Norsk arbeidsliv',
       tekst: 'Flat struktur, medvirkning, tillit og direkte kommunikasjon. De møter også nordmenn og øver på hverdagssamtaler.',
@@ -122,7 +122,7 @@ export const VEIEN = {
       tekst: 'Autorisasjon som sykepleier fra Helsedirektoratet før første vakt.',
     },
     {
-      bilde: { src: `${M}gwk-kandidat-videopresentasjon-700.webp`, width: 700, height: 524, alt: 'Kandidat spiller inn videopresentasjon til Talentportalen', pos: '62% 45%' },
+      bilde: { src: `${M}gwk-kandidat-videopresentasjon-700.webp`, width: 700, height: 524, alt: 'Kandidat spiller inn videopresentasjon til Talentportalen', pos: '62% 45%', posSmal: '72% 45%' },
       tittel: 'Kommunen velger',
       tekst: [
         { t: 'CV-er og videopresentasjoner i ' },
