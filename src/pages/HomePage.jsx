@@ -24,8 +24,8 @@ export default function HomePage() {
       <Tall />
       <Bidrag />
       <Kart />
-      <VikarEllerFast />
       <Sporsmal />
+      <VikarEllerFast />
       <Media />
     </JefeLayout>
   )
@@ -273,10 +273,11 @@ function VikarEllerFast() {
 }
 
 /**
- * Seis preguntas. Escritorio: mosaico de fotos a sangre (7/5, 5/7, 7/5) con la
- * pregunta sobre un degradado navy; al abrir, la pieza se tiñe de navy y
- * muestra la respuesta. Móvil: rejilla de 2 columnas de tarjetas (foto
- * cuadrada + pregunta); la abierta ocupa el ancho completo. Estilos en
+ * Seis preguntas, justo después del mapa. Escritorio: mosaico de 3 × 2 piezas
+ * iguales y bajas (2 columnas en tableta), con la pregunta sobre un degradado
+ * navy; al abrir, la pieza se tiñe de navy y la respuesta se abre en un panel a
+ * todo el ancho, debajo de su fila. Móvil: rejilla de 2 columnas de tarjetas
+ * (foto cuadrada + pregunta); la abierta ocupa el ancho completo. Estilos en
  * src/styles/jefe-sporsmal.css. Una sola abierta a la vez.
  *
  * La respuesta está siempre en el DOM (plegada con `hidden`), y el HTML
@@ -299,11 +300,14 @@ function Sporsmal() {
     const vis = () => {
       const el = kortRef.current[neste]
       if (!el) return
-      const r = el.getBoundingClientRect()
-      const topp = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
-      // Solo si la tarjeta abierta no queda entera a la vista.
-      if (r.top < topp || r.bottom > window.innerHeight) {
-        el.scrollIntoView({ behavior: roligt ? 'auto' : 'smooth', block: 'start' })
+      // En escritorio la pieza abierta es display:contents (no tiene caja): se
+      // mide de la pregunta (h3) al final de la respuesta.
+      const h = el.querySelector('.spm-h')
+      const svar = el.querySelector('.spm-svar')
+      const topp = parseFloat(getComputedStyle(h).scrollMarginTop) || 0
+      // Solo si la pregunta y su respuesta no quedan enteras a la vista.
+      if (h.getBoundingClientRect().top < topp || svar.getBoundingClientRect().bottom > window.innerHeight) {
+        h.scrollIntoView({ behavior: roligt ? 'auto' : 'smooth', block: 'start' })
       }
     }
     if (vt) vt.finished.then(vis, vis)
@@ -315,18 +319,18 @@ function Sporsmal() {
       <div className="wrap">
         <div className="hode">
           <h2>{SPORSMAL.tittel}</h2>
+          <p>{SPORSMAL.tekst}</p>
         </div>
         <div className="spm-mosaikk">
           {SPORSMAL.kort.map((k, i) => {
             const erApen = apen === i
             const svarId = `${baseId}-svar-${i}`
-            const bred = i % 4 === 0 || i % 4 === 3
             return (
               <article
                 key={k.tag}
                 ref={(el) => { kortRef.current[i] = el }}
-                className={`spm-flis ${bred ? 'spm-bred' : 'spm-smal'}${erApen ? ' er-apen' : ''}`}
-                style={{ viewTransitionName: `spm-flis-${i}` }}
+                className={`spm-flis${erApen ? ' er-apen' : ''}`}
+                style={{ '--spm-vt': `spm-flis-${i}` }}
               >
                 <h3 className="spm-h">
                   <button type="button" className="spm-knapp" aria-expanded={erApen} aria-controls={svarId} onClick={() => veksle(i)}>
@@ -334,9 +338,7 @@ function Sporsmal() {
                       className="spm-foto"
                       src={k.bilde.src}
                       srcSet={k.bilde.srcSet}
-                      sizes={bred
-                        ? '(min-width: 1180px) 660px, (min-width: 768px) 58vw, 100vw'
-                        : '(min-width: 1180px) 470px, (min-width: 768px) 42vw, 100vw'}
+                      sizes="(min-width: 1180px) 380px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                       width={k.bilde.width}
                       height={k.bilde.height}
                       alt=""
