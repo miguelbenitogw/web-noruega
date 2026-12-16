@@ -270,6 +270,13 @@ const SECTION_SEO = {
     pathname: '/cookies',
     breadcrumbName: 'Informasjonskapsler',
   },
+  tilgjengelighet: {
+    title: 'Tilgjengelighetserklæring | Global Working Norge',
+    description:
+      'Slik jobber Global Working med universell utforming av globalworking.no: hva vi har gjort, kjente begrensninger og hvordan du sier fra.',
+    pathname: '/tilgjengelighet',
+    breadcrumbName: 'Tilgjengelighet',
+  },
 }
 
 const NOT_FOUND_SEO = {

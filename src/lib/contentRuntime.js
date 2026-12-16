@@ -25,6 +25,7 @@ const ROUTE_DEFINITIONS = {
   '/kvalitetspolicy': { sectionRoute: 'kvalitetspolicy' },
   '/vilkar': { sectionRoute: 'vilkar' },
   '/cookies': { sectionRoute: 'cookies' },
+  '/tilgjengelighet': { sectionRoute: 'tilgjengelighet' },
 }
 
 const normalizePath = (pathname) => {

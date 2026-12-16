@@ -441,6 +441,11 @@ const ROUTES = {
     description: 'Informasjon om hvilke cookies vi bruker, hvorfor vi bruker dem og hvordan du kan administrere samtykke.',
     breadcrumbName: 'Informasjonskapsler',
   },
+  '/tilgjengelighet': {
+    title: 'Tilgjengelighetserklæring | Global Working Norge',
+    description: 'Slik jobber Global Working med universell utforming av globalworking.no: hva vi har gjort, kjente begrensninger og hvordan du sier fra.',
+    breadcrumbName: 'Tilgjengelighet',
+  },
 }
 
 const parseFrontmatter = (input) => {
@@ -482,6 +487,7 @@ const FOOTER_LINKS = [
   { href: '/cookies', label: 'Informasjonskapsler' },
   { href: '/vilkar', label: 'Vilkår' },
   { href: '/kvalitetspolicy', label: 'Kvalitetspolicy' },
+  { href: '/tilgjengelighet', label: 'Tilgjengelighet' },
 ]
 
 /**
@@ -1083,7 +1089,7 @@ const run = async () => {
     h1: 'Siden ble ikke funnet',
     description: 'Kontroller adressen eller gå tilbake til forsiden.',
     breadcrumbs: null,
-    extraContent: '<p><a href="/">Tilbake til forsiden</a></p>',
+    extraContent: '<ul><li><a href="/">Forsiden</a></li><li><a href="/kontakt">Kontakt oss</a></li><li><a href="/nyheter">Artikler og nyheter</a></li></ul>',
   })
   const notFoundHtml = stripHomePreload(
     injectBody(baseHtml, notFoundSkeleton, '404'),

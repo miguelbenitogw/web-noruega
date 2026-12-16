@@ -61,6 +61,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://globalworking.no/tilgjengelighet</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://globalworking.no/nyheter/innkjopsgrense-juli-2026</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>

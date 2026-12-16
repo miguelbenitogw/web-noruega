@@ -668,34 +668,119 @@ const siteContent = {
   },
 
   legalPersonvern: {
+    kicker: 'Personvern',
     breadcrumb: 'Personvern',
     title: 'Personvernerklæring',
-    intro: 'Denne siden forklarer hvilke personopplysninger vi behandler, hvorfor vi gjør det og hvilke rettigheter du har.',
+    intro: 'Slik behandler Global Working Norway AS personopplysninger når du besøker globalworking.no, sender oss en melding eller kontakter oss på e-post eller telefon.',
+    updated: 'Sist oppdatert 16. desember 2026',
     blocks: [
       {
-        heading: 'Hvem er behandlingsansvarlig?',
-        body: 'Global Working Norway AS er behandlingsansvarlig for personopplysninger som samles inn via dette nettstedet.',
+        heading: 'Behandlingsansvarlig',
+        body: 'Global Working Norway AS er behandlingsansvarlig for personopplysningene som behandles via dette nettstedet.\n\nGlobal Working Norway AS\nOrg.nr. 918 941 851\nOscars gate 27, 0352 Oslo\nE-post: kontakt@globalworking.no\nTelefon: +47 408 98 448\n\nSpørsmål om personvern sender du til kontakt@globalworking.no. [MÅ BEKREFTES: om selskapet har personvernombud eller en egen kontaktperson for personvern, og i så fall navn og e-post.]',
       },
       {
-        heading: 'Hvilke opplysninger vi behandler',
-        body: 'Vi kan behandle kontaktinformasjon, henvendelser sendt via skjema, og tekniske data som IP-adresse, nettleser og bruksmønster.',
+        heading: 'Hva erklæringen gjelder',
+        body: 'Erklæringen gjelder nettstedet globalworking.no. Global Working Norway AS er en del av Global Working, og morselskapet er Global Working Recruitment S.L. i Spania.\n\nTalentportalen (talentportal.globalworking.net) og globalworking.net er egne tjenester. [MÅ BEKREFTES: lenke til personvernerklæringen som gjelder for Talentportalen og for kandidater, og hvem som er behandlingsansvarlig for opplysninger om kandidater.]',
       },
       {
-        heading: 'Formål og rettslig grunnlag',
-        body: 'Opplysninger behandles for å besvare henvendelser, levere tjenester, forbedre nettstedet og oppfylle lovpålagte krav.',
+        heading: 'Når du sender oss en melding via skjema',
+        body: 'Når du sender en melding via skjemaet på [Kontakt](/kontakt), behandler vi det du skriver inn:',
+        list: [
+          'navn (må fylles ut)',
+          'e-postadresse (må fylles ut)',
+          'telefonnummer (frivillig)',
+          'meldingen din (må fylles ut)',
+          'hva slags henvendelse det er, for eksempel fra en arbeidsgiver',
+        ],
+        after: 'Det samme gjelder skjemaet på sidene om Spansk i Alicante, der du kan melde interesse som kandidat.\n\nFormålet er å svare på henvendelsen og følge den opp. Uten navn, e-post og melding kan vi ikke svare deg. Rettslig grunnlag er personvernforordningen (GDPR) artikkel 6 nr. 1 bokstav b når du spør om tjenestene våre før en eventuell avtale, og ellers artikkel 6 nr. 1 bokstav f (vår berettigede interesse i å svare på henvendelser).\n\nSkjemaet sendes via tjenesten EmailJS, som videresender meldingen som e-post til oss. Ikke skriv helseopplysninger eller andre sensitive opplysninger i meldingen.\n\nFor å stoppe automatisert spam lagrer skjemaet tidspunktene for innsendingene dine i nettleseren din (se [Informasjonskapsler](/cookies)). Tidspunktene sendes ikke til oss.',
       },
       {
-        heading: 'Lagring og deling',
-        body: 'Personopplysninger lagres ikke lenger enn nødvendig. Vi kan dele data med databehandlere som leverer drift, analyse eller kommunikasjonstjenester.',
+        heading: 'Når du sender e-post eller ringer',
+        body: 'Skriver du til oss eller ringer, behandler vi opplysningene du selv gir oss, med samme formål og rettslige grunnlag som for skjemaet. E-post lagres hos e-postleverandøren vår. [MÅ BEKREFTES: hvilken e-postleverandør selskapet bruker (for eksempel Microsoft 365 eller Google Workspace), og om henvendelser legges inn i et kundesystem (CRM).]',
+      },
+      {
+        heading: 'Statistikk med Google Analytics (bare med samtykke)',
+        body: 'Hvis du godtar det i samtykkebanneret, bruker vi Google Analytics 4 til å telle besøk og se hvilke sider som brukes. Uten samtykke lastes ikke Google Analytics, og ingenting sendes til Google for statistikk.\n\nMed samtykke registreres blant annet hvilke sider du besøker og når, hvilken side du kom fra, omtrentlig sted (land og by, utledet av IP-adressen), enhetstype, nettleser og om du har sendt skjemaet (ikke hva du skrev). Google Analytics lagrer en tilfeldig ID i informasjonskapsler i nettleseren din. Funksjonene for annonsering er slått av, og opplysningene brukes ikke til markedsføring.\n\nRettslig grunnlag er samtykket ditt (GDPR artikkel 6 nr. 1 bokstav a og ekomloven § 3-15). Du kan trekke samtykket tilbake når som helst med «Endre samtykke» nederst på hver side eller på siden [Informasjonskapsler](/cookies). Da slettes informasjonskapslene fra Google Analytics, og ingenting mer sendes.\n\nStatistikken oppbevares i Google Analytics i [MÅ BEKREFTES: oppbevaringstiden som er valgt for hendelsesdata i Google Analytics, 2 eller 14 måneder].',
+      },
+      {
+        heading: 'Drift av nettstedet',
+        body: 'Nettstedet driftes hos Vercel Inc. Når du åpner en side, mottar serverne den tekniske informasjonen nettleseren alltid sender: IP-adresse, hvilken side som ble spurt etter, tidspunkt og nettlesertype. Dette er nødvendig for å levere siden og beskytte den mot misbruk. Rettslig grunnlag er berettiget interesse (GDPR artikkel 6 nr. 1 bokstav f). [MÅ BEKREFTES: hvor lenge Vercel oppbevarer serverloggene med det abonnementet selskapet har.]',
+      },
+      {
+        heading: 'Innhold som hentes fra Google og YouTube',
+        body: 'Noe innhold hentes direkte fra Google når du åpner en side. Da får Google IP-adressen din og informasjon om nettleseren din:',
+        list: [
+          'Skrifttypene (Google Fonts) hentes fra fonts.googleapis.com og fonts.gstatic.com på alle sider.',
+          'På sider med video hentes forhåndsbildet fra YouTube (i.ytimg.com).',
+          'Selve videoen lastes først når du klikker på den, fra youtube-nocookie.com. YouTube kan da lagre informasjon i nettleseren din.',
+        ],
+        after: 'Rettslig grunnlag er vår berettigede interesse i å vise nettstedet og videoene (GDPR artikkel 6 nr. 1 bokstav f). Google behandler opplysningene etter [Googles personvernerklæring](https://policies.google.com/privacy).',
+      },
+      {
+        heading: 'Hvem som mottar opplysningene',
+        body: 'Vi bruker disse leverandørene:',
+        table: {
+          caption: 'Leverandører som mottar personopplysninger',
+          columns: ['Leverandør', 'Hva de gjør', 'Hvor', 'Grunnlag for overføring ut av EØS'],
+          rows: [
+            ['Vercel Inc.', 'Drift av nettstedet (hosting og serverlogger)', 'USA', '[MÅ BEKREFTES: EU–US Data Privacy Framework eller EUs standardavtaler]'],
+            ['EmailJS', 'Videresender meldinger fra skjemaet som e-post', '[MÅ BEKREFTES: land]', '[MÅ BEKREFTES]'],
+            ['Google (Google Ireland Ltd. og Google LLC)', 'Google Analytics (bare med samtykke), Google Fonts og YouTube', 'EØS og USA', 'EU–US Data Privacy Framework'],
+            ['E-postleverandør', 'Lagring av e-post', '[MÅ BEKREFTES]', '[MÅ BEKREFTES]'],
+          ],
+        },
+        after: 'Vi selger ikke personopplysninger og deler dem ikke med andre for markedsføring. [MÅ BEKREFTES: at databehandleravtaler med Vercel, EmailJS og Google er inngått eller godtatt.]\n\nHenvendelser om rekruttering kan bli delt med morselskapet Global Working Recruitment S.L. i Spania (innenfor EØS) når det trengs for å svare deg. [MÅ BEKREFTES: at dette stemmer.] Opplysninger kan også bli utlevert når loven krever det.',
+      },
+      {
+        heading: 'Overføring til land utenfor EØS',
+        body: 'Vercel og Google LLC er amerikanske selskaper, så opplysninger kan bli behandlet i USA. For selskaper som er sertifisert under EU–US Data Privacy Framework, bygger overføringen på den. Ellers bygger den på EU-kommisjonens standardavtaler (standard contractual clauses). [MÅ BEKREFTES: overføringsgrunnlaget for Vercel og EmailJS.]',
+      },
+      {
+        heading: 'Hvor lenge vi lagrer opplysningene',
+        table: {
+          caption: 'Lagringstid',
+          columns: ['Opplysninger', 'Hvor lenge'],
+          rows: [
+            ['Henvendelser via skjema, e-post og telefon', '[MÅ BEKREFTES: for eksempel så lenge henvendelsen følges opp og deretter et bestemt antall måneder, eller lenger hvis det blir inngått avtale]'],
+            ['Meldinger hos EmailJS', '[MÅ BEKREFTES: om EmailJS lagrer en kopi av sendte meldinger, og hvor lenge]'],
+            ['Statistikk i Google Analytics', '[MÅ BEKREFTES: 2 eller 14 måneder]'],
+            ['Informasjonskapsler fra Google Analytics', 'Inntil 2 år, eller til du trekker samtykket tilbake eller sletter dem'],
+            ['Valget ditt om informasjonskapsler', 'I nettleseren din til du sletter det'],
+            ['Serverlogger hos Vercel', '[MÅ BEKREFTES]'],
+          ],
+        },
       },
       {
         heading: 'Dine rettigheter',
-        body: 'Du kan be om innsyn, retting, sletting, begrensning eller dataportabilitet, og protestere på behandling der det er relevant.',
+        body: 'Du har rett til å',
+        list: [
+          'få vite hvilke opplysninger vi har om deg, og få en kopi (GDPR artikkel 15)',
+          'få rettet opplysninger som er feil (artikkel 16)',
+          'få slettet opplysninger (artikkel 17)',
+          'få begrenset behandlingen (artikkel 18)',
+          'få utlevert opplysninger du har gitt oss, i et maskinlesbart format (artikkel 20)',
+          'protestere mot behandling som bygger på berettiget interesse (artikkel 21)',
+          'trekke tilbake et samtykke når som helst, uten at det påvirker behandlingen før du trakk det tilbake (artikkel 7 nr. 3)',
+        ],
+        after: 'Send en e-post til kontakt@globalworking.no. Vi svarer uten ugrunnet opphold og senest innen én måned. Vi kan be deg bekrefte hvem du er før vi utleverer opplysninger.',
+      },
+      {
+        heading: 'Klage til Datatilsynet',
+        body: 'Mener du at vi behandler personopplysninger i strid med regelverket, kan du klage til Datatilsynet. Les mer på [datatilsynet.no](https://www.datatilsynet.no/). Ta gjerne kontakt med oss først, så vi kan rette opp feilen.',
+      },
+      {
+        heading: 'Automatiserte avgjørelser',
+        body: 'Vi tar ingen avgjørelser om deg som bare bygger på automatisert behandling, heller ikke profilering, og som har rettsvirkning eller tilsvarende betydning for deg (GDPR artikkel 22).',
+      },
+      {
+        heading: 'Endringer',
+        body: 'Vi oppdaterer erklæringen når vi tar i bruk nye tjenester eller endrer hvordan vi behandler opplysninger. Datoen øverst viser når den sist ble endret.',
       },
     ],
   },
 
   legalKvalitetspolicy: {
+    kicker: 'Kvalitet',
     breadcrumb: 'Kvalitetspolicy',
     title: 'Kvalitetspolicy',
     intro: 'Slik arbeider vi for at kunder og kandidater skal kunne stole på tjenestene våre.',
@@ -728,17 +813,23 @@ const siteContent = {
   },
 
   legalVilkar: {
+    kicker: 'Vilkår',
     breadcrumb: 'Vilkår',
-    title: 'Vilkår for bruk',
-    intro: 'Disse vilkårene regulerer bruk av nettstedet og relaterte tjenester fra Global Working Norge.',
+    title: 'Vilkår for bruk av nettstedet',
+    intro: 'Disse vilkårene gjelder for bruk av globalworking.no, som drives av Global Working Norway AS (org.nr. 918 941 851).',
+    updated: 'Sist oppdatert 16. desember 2026',
     blocks: [
       {
         heading: 'Generelt',
         body: 'Ved å bruke dette nettstedet aksepterer du disse vilkårene. Dersom du ikke aksepterer vilkårene, ber vi deg avstå fra bruk.',
       },
       {
+        heading: 'Informasjon om tjenestene',
+        body: 'Nettstedet gir generell informasjon om tjenestene til Global Working. Det er ikke et bindende tilbud. Hva som gjelder for et konkret oppdrag, for eksempel pris, garantier og oppfølging, står i avtalen mellom kunden og Global Working.',
+      },
+      {
         heading: 'Innhold og immaterielle rettigheter',
-        body: 'Alt innhold på nettstedet tilhører Global Working Norge eller våre lisensgivere, med mindre annet er oppgitt.',
+        body: 'Alt innhold på nettstedet tilhører Global Working eller våre lisensgivere, med mindre annet er oppgitt.',
       },
       {
         heading: 'Ansvarsbegrensning',
@@ -749,36 +840,125 @@ const siteContent = {
         body: 'Nettstedet kan inneholde lenker til eksterne nettsteder. Vi er ikke ansvarlige for innhold eller praksis på slike nettsteder.',
       },
       {
+        heading: 'Personvern og informasjonskapsler',
+        body: 'Hvordan vi behandler personopplysninger, står i [personvernerklæringen](/personvern). Hvilke informasjonskapsler vi bruker, står på siden [Informasjonskapsler](/cookies).',
+      },
+      {
         heading: 'Endringer i vilkår',
         body: 'Vi kan oppdatere vilkårene ved behov. Oppdatert versjon publiseres på denne siden med virkning fra publiseringsdato.',
+      },
+      {
+        heading: 'Kontakt',
+        body: 'Global Working Norway AS, Oscars gate 27, 0352 Oslo. E-post: kontakt@globalworking.no.',
       },
     ],
   },
 
   legalCookies: {
-    breadcrumb: 'Cookies',
-    title: 'Informasjonskapsler (cookies)',
-    intro: 'Denne siden forklarer hvilke informasjonskapsler vi bruker, og hvordan du kan kontrollere eller trekke tilbake samtykke.',
+    kicker: 'Informasjonskapsler',
+    breadcrumb: 'Informasjonskapsler',
+    title: 'Informasjonskapsler',
+    intro: 'Her er alle informasjonskapslene og all annen lagring i nettleseren som globalworking.no bruker: hva de heter, hva de gjør, hvem som setter dem og hvor lenge de varer.',
+    updated: 'Sist oppdatert 16. desember 2026',
     blocks: [
       {
-        heading: 'Hva er cookies?',
-        body: 'Cookies er små tekstfiler som lagres i nettleseren din for å få nettstedet til å fungere, forbedre brukeropplevelsen og måle bruk.',
+        heading: 'Kort fortalt',
+        body: 'Vi bruker informasjonskapsler bare til statistikk, og bare hvis du sier ja. Sier du nei, eller ikke svarer, lastes ikke Google Analytics, og ingenting sendes til Google for statistikk. Vi bruker ingen informasjonskapsler til annonser eller markedsføring.\n\nI tillegg lagrer nettstedet to små opplysninger i nettleseren din som trengs for at det skal fungere: valget ditt om informasjonskapsler, og en sperre mot spam i skjemaet.',
       },
       {
-        heading: 'Typer cookies vi bruker',
-        body: 'Vi bruker nødvendige cookies for grunnleggende funksjonalitet, samt valgfri statistikk/analytiske cookies når du samtykker.',
+        heading: 'Ditt valg',
+        body: 'Du kan endre eller trekke tilbake samtykket når som helst, like enkelt som du ga det. Knappen «Endre samtykke» finnes også nederst på alle sider. Trekker du samtykket tilbake, sletter vi informasjonskapslene fra Google Analytics med en gang.',
+        action: 'samtykke',
       },
       {
-        heading: 'Samtykke og administrasjon',
-        body: 'Du kan når som helst endre cookie-valg i nettleseren din eller ved å oppdatere samtykket på nettstedet.',
+        heading: 'Nødvendig lagring (krever ikke samtykke)',
+        body: 'Ekomloven § 3-15 tillater lagring som er strengt nødvendig for å levere en tjeneste du har bedt om. Disse to opplysningene lagres i nettleserens lokale lagring (local storage), ikke som informasjonskapsler, og sendes aldri til oss eller andre.',
+        table: {
+          caption: 'Nødvendig lagring',
+          kode: true,
+          columns: ['Navn', 'Formål', 'Varighet', 'Levert av'],
+          rows: [
+            ['gw-cookies', 'Husker om du har godtatt eller avslått statistikk, så vi ikke spør på hver side.', 'Til du sletter nettleserdata', 'Global Working (globalworking.no)'],
+            ['gw_contact_rate_limit_v1', 'Tidspunktene for innsendinger fra skjemaet, for å stoppe automatisert spam (høyst tre meldinger på ti minutter). Settes bare når du sender et skjema.', 'Til du sletter nettleserdata. Tidspunkter eldre enn ti minutter brukes ikke.', 'Global Working (globalworking.no)'],
+          ],
+        },
       },
       {
-        heading: 'Tredjepartscookies',
-        body: 'Dersom analyseverktøy er aktivert, kan tredjepartsleverandører sette cookies i henhold til sine egne retningslinjer.',
+        heading: 'Statistikk (bare med samtykke)',
+        body: 'Disse informasjonskapslene settes bare hvis du godtar statistikk.',
+        table: {
+          caption: 'Informasjonskapsler for statistikk',
+          kode: true,
+          columns: ['Navn', 'Formål', 'Varighet', 'Levert av'],
+          rows: [
+            ['_ga', 'Skiller besøkende fra hverandre med en tilfeldig ID, slik at vi kan telle besøk.', 'Inntil 2 år', 'Google Analytics (Google)'],
+            ['_ga_<ID>', 'Husker økten din, for eksempel hvor mange sider du har sett. <ID> er målings-ID-en til nettstedet.', 'Inntil 2 år', 'Google Analytics (Google)'],
+          ],
+        },
+        after: 'Varigheten er den Google oppgir. Noen nettlesere, som Chrome, har en kortere øvre grense (400 dager). Les mer i [Googles personvernerklæring](https://policies.google.com/privacy).',
       },
       {
-        heading: 'Kontakt',
-        body: 'Har du spørsmål om vår bruk av cookies, kontakt oss på kontakt@globalworking.no.',
+        heading: 'Videoer fra YouTube',
+        body: 'Forhåndsbildene av videoene hentes fra YouTube (i.ytimg.com). Selve videoen lastes først når du klikker på den, fra youtube-nocookie.com. Når videoen spilles av, kan YouTube lagre informasjon i nettleseren din (informasjonskapsler eller lokal lagring) etter Googles egne regler. Starter du ikke videoen, lastes ikke YouTube-spilleren.',
+      },
+      {
+        heading: 'Skrifttyper fra Google Fonts',
+        body: 'Skrifttypene på nettstedet hentes fra Google Fonts. Det setter ingen informasjonskapsler, men Google får IP-adressen din når skrifttypene lastes. Se [personvernerklæringen](/personvern).',
+      },
+      {
+        heading: 'Slette informasjonskapsler i nettleseren',
+        body: 'Du kan også slette informasjonskapsler og lokal lagring i innstillingene i nettleseren din. Da spør vi deg på nytt neste gang du besøker nettstedet.',
+      },
+      {
+        heading: 'Spørsmål',
+        body: 'Spørsmål om informasjonskapsler sender du til kontakt@globalworking.no. Les også [personvernerklæringen](/personvern).',
+      },
+    ],
+  },
+
+  legalTilgjengelighet: {
+    kicker: 'Tilgjengelighet',
+    breadcrumb: 'Tilgjengelighet',
+    title: 'Tilgjengelighetserklæring',
+    intro: 'Vi vil at alle skal kunne bruke globalworking.no, uansett funksjonsevne og hjelpemiddel. Her står det hva vi har gjort, hva vi vet at ikke er godt nok ennå, og hvordan du sier fra.',
+    updated: 'Sist oppdatert 16. desember 2026',
+    blocks: [
+      {
+        heading: 'Hvilket nivå vi sikter mot',
+        body: 'Nettstedet skal oppfylle kravene til universell utforming i Norge. Målet er WCAG 2.1 nivå AA, som går lenger enn minstekravet for private virksomheter (WCAG 2.0 nivå A og AA).\n\nErklæringen bygger på vår egen gjennomgang av koden og testing i nettleseren i desember 2026. Den er ikke en uavhengig revisjon.',
+      },
+      {
+        heading: 'Dette har vi gjort',
+        list: [
+          'Alle bilder har tekstalternativ. Bilder som bare er pynt, har tom alt-tekst, så skjermlesere hopper over dem.',
+          'Meny, lenker, knapper, skjema og videoavspiller kan brukes med tastatur, og alt som kan velges, får en tydelig fokusmarkering.',
+          'Lenken «Hopp til hovedinnhold» lar deg hoppe over menyen.',
+          'Knapper og lenker i meny og navigasjon er minst 44 × 44 piksler, så de er lette å treffe på mobil.',
+          'Fargene på tekst og knapper har kontrast på minst 4,5:1 mot bakgrunnen (nivå AA). Den oransje knappefargen er gjort mørkere for å nå kravet.',
+          'Animasjoner slås av eller dempes når du har valgt redusert bevegelse i innstillingene på enheten din.',
+          'Alle skjemafelt har synlige etiketter. Feilmeldinger knyttes til feltet de gjelder, og markøren flyttes til den første feilen.',
+          'Sidene er merket med riktig språk (norsk bokmål) og har én hovedoverskrift.',
+          'Tabeller har overskrifter for rader og kolonner.',
+          'Videoer starter aldri av seg selv. De åpnes i et eget vindu som lukkes med Escape, og markøren går tilbake dit du var.',
+        ],
+      },
+      {
+        heading: 'Kjente begrensninger',
+        list: [
+          'Kartet på forsiden viser hvor mange sykepleiere hver kommune har fått. Tallet for hver kommune vises bare når du holder musepekeren over punktet, og er ikke tilgjengelig med tastatur eller skjermleser. Teksten ved siden av kartet og beskrivelsen av kartet gir hovedtallene.',
+          'Lenker inne i brødtekst er vanlige tekstlenker og kan være lavere enn 44 piksler.',
+          'Videoene ligger på YouTube. [MÅ BEKREFTES: om alle videoene har teksting.]',
+          'Sidene om Spansk i Alicante har eldre utforming og er ikke gått like grundig gjennom.',
+          'Talentportalen (talentportal.globalworking.net) er en egen tjeneste og omfattes ikke av denne erklæringen.',
+        ],
+      },
+      {
+        heading: 'Si fra om noe ikke fungerer',
+        body: 'Opplever du noe som er vanskelig å bruke, vil vi gjerne vite det. Skriv til kontakt@globalworking.no eller ring +47 408 98 448, og fortell hvilken side det gjelder og hva som ikke fungerte.',
+      },
+      {
+        heading: 'Tilsyn',
+        body: 'Tilsynet for universell utforming av ikt (Uutilsynet) fører tilsyn med at nettsteder i Norge følger regelverket. Les mer på [uutilsynet.no](https://www.uutilsynet.no/).',
       },
     ],
   },
@@ -821,9 +1001,11 @@ const siteContent = {
   },
 
   cookieConsent: {
-    title: 'Vi bruker informasjonskapsler',
-    description: 'Vi bruker informasjonskapsler for å forbedre opplevelsen på nettsiden vår. Ved å godta samtykker du til bruk av informasjonskapsler i samsvar med vår personvernerklæring.',
-    acceptLabel: 'Godta alle',
+    title: 'Får vi telle besøket ditt?',
+    description: 'Med ditt samtykke bruker vi Google Analytics til å se hvor mange som besøker nettstedet og hvilke sider som leses. Da settes informasjonskapsler fra Google. Vi bruker ikke informasjonskapsler til annonser. Du kan endre valget når som helst under «Endre samtykke» nederst på siden.',
+    moreLabel: 'Les mer om informasjonskapsler',
+    moreHref: '/cookies',
+    acceptLabel: 'Godta statistikk',
     declineLabel: 'Avslå',
   },
 
