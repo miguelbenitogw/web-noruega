@@ -29,9 +29,8 @@ export const MENY_FORSIDE = [
   { href: '/nyheter#media', label: 'I media' },
 ]
 
-/** Menú de las subpáginas: el mismo del diseño, con «Forside» delante. */
+/** Menú de las subpáginas: el mismo del diseño (sin «Forside»: el logo ya lleva a la portada). */
 export const MENY_UNDERSIDER = [
-  { href: '/', label: 'Forside' },
   { href: '/vikar-eller-fast-sykepleier', label: 'Hvorfor fast?' },
   { href: '/sykepleierne', label: 'Sykepleierne' },
   { href: '/talentportalen', label: 'Talentportalen' },
