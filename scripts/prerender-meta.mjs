@@ -424,8 +424,7 @@ const omOssFounderHtml = () => {
 
 const ROUTES = {
   '/vr-rekrutteringsmodell': {
-    // Oculta: fuera del menú, del pie y del sitemap (personvern y cookies
-    // siguen en el pie, en letra pequeña). Espejo de seo.js.
+    // Oculta (noindex): fuera del menú y del sitemap. Espejo de seo.js.
     robots: 'noindex',
     title: 'Slik rekrutterer du helsepersonell fra utlandet | Global Working',
     description: 'Hvordan rekruttere helsepersonell fra utlandet? Se hele prosessen steg for steg: utvelgelse, opptil 650 timer norsk, autorisasjon og oppfølging frem til første arbeidsdag.',
@@ -553,8 +552,7 @@ const ROUTES = {
     extras: { kind: 'contacts' },
   },
   '/spansk-i-alicante': {
-    // Oculta: fuera del menú, del pie y del sitemap (personvern y cookies
-    // siguen en el pie, en letra pequeña). Espejo de seo.js.
+    // Oculta (noindex): fuera del menú y del sitemap. Espejo de seo.js.
     robots: 'noindex',
     // `lær spansk i alicante` y `spanski i alicante` esperaban un curso de
     // español; el título viejo lo prometía. Ahora dice qué es. Espejo de seo.js.
@@ -565,8 +563,7 @@ const ROUTES = {
     bodyExtra: '<h2>Hva er Spansk i Alicante?</h2><p>Spansk i Alicante er et unikt program der norske deltakere bor gratis i Alicante og fungerer som samtaleassistenter for kandidater som lærer norsk. Du trenger ingen forkunnskaper i spansk — programmet er for deg som vil oppleve Alicante, bidra i et internasjonalt miljø og hjelpe fagfolk med å bli trygge i norsk. Oppholdet inkluderer fri bolig, sosialt fellesskap og mulighet til å lære spansk på fritiden.</p>',
   },
   '/spansk-i-alicante/hvorfor': {
-    // Oculta: fuera del menú, del pie y del sitemap (personvern y cookies
-    // siguen en el pie, en letra pequeña). Espejo de seo.js.
+    // Oculta (noindex): fuera del menú y del sitemap. Espejo de seo.js.
     robots: 'noindex',
     title: 'Hvorfor finnes Spansk i Alicante? | Global Working Norge',
     description: 'Lær hvorfor Spansk i Alicante er en viktig del av Global Working sin forberedelse av fagfolk til jobb i Norge.',
@@ -576,8 +573,7 @@ const ROUTES = {
     bodyExtra: '<h2>Hvorfor samtaleassistenter?</h2><p>Språkopplæring alene er ikke nok for å bli trygg i norsk. Kandidatene våre trenger daglig praksis med ekte norske samtaler. Samtaleassistentprogrammet gir dem akkurat det — naturlige, uformelle samtaler med nordmenn som bor i Alicante. Dette gjør overgangen til norsk arbeidsliv mye enklere.</p>',
   },
   '/spansk-i-alicante/livet-som-student': {
-    // Oculta: fuera del menú, del pie y del sitemap (personvern y cookies
-    // siguen en el pie, en letra pequeña). Espejo de seo.js.
+    // Oculta (noindex): fuera del menú y del sitemap. Espejo de seo.js.
     robots: 'noindex',
     title: 'Livet som student i Alicante | Global Working Norge',
     description: 'Slik er hverdagen for kandidatene våre i Alicante: undervisning, helsenorsk, samtaleassistenter og sosialt fellesskap.',
@@ -587,9 +583,6 @@ const ROUTES = {
     bodyExtra: '<h2>Hverdagen i Alicante</h2><p>Kandidatene våre følger et strukturert program med norskundervisning, helsenorsk, samtalegrupper med norske assistenter og sosialt fellesskap. Dagene er en blanding av klasseromsundervisning, praktiske øvelser og kulturelle aktiviteter. Alicante tilbyr et trygt og sosialt miljø med mildt klima, noe som gjør forberedelsesperioden til en positiv opplevelse.</p>',
   },
   '/spansk-i-alicante/helsenorsk': {
-    // Oculta: fuera del menú, del pie y del sitemap (personvern y cookies
-    // siguen en el pie, en letra pequeña). Espejo de seo.js.
-    robots: 'noindex',
     // `helsenorsk`: 165 impresiones, posición 10,9, CTR 3,6 %. El título viejo
     // (71 caracteres) salía cortado. La descripción es también el primer <p> del
     // HTML estático: abre definiendo qué es helsenorsk (Semrush, pos. 17). Espejo de seo.js.
@@ -612,32 +605,24 @@ const ROUTES = {
     },
   },
   '/personvern': {
-    // Oculta: fuera del menú, del pie y del sitemap (personvern y cookies
-    // siguen en el pie, en letra pequeña). Espejo de seo.js.
-    robots: 'noindex',
     title: 'Personvern | Global Working Norge',
     description: 'Les hvordan Global Working Norge behandler personopplysninger, formål, lagringstid og dine rettigheter.',
     breadcrumbName: 'Personvern',
   },
   '/kvalitetspolicy': {
-    // Oculta: fuera del menú, del pie y del sitemap (personvern y cookies
-    // siguen en el pie, en letra pequeña). Espejo de seo.js.
-    robots: 'noindex',
     title: 'Kvalitetspolicy | Global Working Norge',
     description: 'Kvalitetspolicyen til Global Working: våre forpliktelser overfor kunder og kandidater, og ISO 9001:2015-sertifiseringen fra TÜV NORD CERT.',
     breadcrumbName: 'Kvalitetspolicy',
   },
   '/vilkar': {
-    // Oculta: fuera del menú, del pie y del sitemap (personvern y cookies
-    // siguen en el pie, en letra pequeña). Espejo de seo.js.
+    // Oculta (noindex): fuera del menú y del sitemap. Espejo de seo.js.
     robots: 'noindex',
     title: 'Vilkår | Global Working Norge',
     description: 'Vilkår for bruk av nettstedet og tjenester fra Global Working Norge, inkludert ansvar og kontaktinformasjon.',
     breadcrumbName: 'Vilkår',
   },
   '/cookies': {
-    // Oculta: fuera del menú, del pie y del sitemap (personvern y cookies
-    // siguen en el pie, en letra pequeña). Espejo de seo.js.
+    // Oculta (noindex): fuera del menú y del sitemap. Espejo de seo.js.
     robots: 'noindex',
     title: 'Informasjonskapsler | Global Working Norge',
     description: 'Informasjon om hvilke cookies vi bruker, hvorfor vi bruker dem og hvordan du kan administrere samtykke.',
@@ -666,8 +651,7 @@ const escapeHtml = (str) => str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').r
 
 // ── Navigation links for body skeleton ──────────────────────────────
 // El menú y el pie del diseño del jefe (src/data/jefe/felles.js). Las páginas
-// ocultas (Spansk i Alicante, /vr-rekrutteringsmodell, legales salvo
-// personvern y cookies) no van aquí.
+// ocultas (Spansk i Alicante salvo helsenorsk, /vr-rekrutteringsmodell) no van aquí.
 const NAV_LINKS = [
   { href: '/', label: 'Forside' },
   { href: '/vikar-eller-fast-sykepleier', label: 'Hvorfor fast?' },
@@ -682,6 +666,8 @@ const FOOTER_LINKS = [
   { href: '/kontakt', label: 'Kontakt' },
   { href: '/personvern', label: 'Personvern' },
   { href: '/cookies', label: 'Informasjonskapsler' },
+  { href: '/vilkar', label: 'Vilkår' },
+  { href: '/kvalitetspolicy', label: 'Kvalitetspolicy' },
 ]
 
 /**
@@ -726,7 +712,7 @@ const buildBodySkeleton = ({ h1, description, breadcrumbs, extraContent }) => {
     : ''
   const footer = FOOTER_LINKS.map(l => `<a href="${l.href}">${l.label}</a>`).join(' ')
 
-  return `<header><a href="/" aria-label="Global Working Norge – hjem">Global Working Norge</a><nav aria-label="Hovedmeny">${nav}</nav></header><main id="main-content">${crumbs}<h1>${h1}</h1><p>${description}</p>${extraContent || ''}</main><footer><p>© ${new Date().getFullYear()} Global Working Norway AS</p><p>E-post: kontakt@globalworking.no | Telefon: +47 919 00 649</p><nav aria-label="Bunntekst">${footer}</nav></footer>`
+  return `<header><a href="/" aria-label="Global Working Norge – hjem">Global Working Norge</a><nav aria-label="Hovedmeny">${nav}</nav></header><main id="main-content">${crumbs}<h1>${h1}</h1><p>${description}</p>${extraContent || ''}</main><footer><p>© ${new Date().getFullYear()} Global Working Norway AS · Org.nr. 918 941 851</p><p>ISO 9001:2015-sertifisert: Global Working Recruitment S.L.</p><p>E-post: kontakt@globalworking.no | Telefon: +47 919 00 649</p><nav aria-label="Bunntekst">${footer}</nav></footer>`
 }
 
 // `Article`, no `NewsArticle`: eso último es para medios de comunicación.
@@ -1160,6 +1146,7 @@ const LLMS_PAGE_ORDER = [
   '/om-oss',
   '/kontakt',
   '/nyheter',
+  '/spansk-i-alicante/helsenorsk',
 ]
 
 const writeLlmsTxt = async (articles) => {

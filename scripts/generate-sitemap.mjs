@@ -173,6 +173,9 @@ const PAGE_SOURCES = {
   '/talentportalen': ['src/pages/TalentportalenPage.jsx', 'src/data/jefe/talentportalen.js'],
   '/om-oss': ['src/pages/OmOssPage.jsx', 'src/data/jefe/om-oss.js'],
   '/kontakt': ['src/pages/KontaktPage.jsx', 'src/hooks/useKontaktSkjema.js'],
+  '/spansk-i-alicante/helsenorsk': ['src/pages/HelsenorskPage.jsx'],
+  '/personvern': ['src/pages/PersonvernPage.jsx'],
+  '/kvalitetspolicy': ['src/pages/KvalitetspolicyPage.jsx'],
 }
 
 /** Rutas que listan noticias: publicar un artículo también las cambia a ellas. */
@@ -237,9 +240,10 @@ const run = async () => {
     return null
   }
 
-  // Solo las páginas visibles del menú y el pie nuevos. Las ocultas
-  // (Spansk i Alicante, /vr-rekrutteringsmodell, legales) llevan noindex y no
-  // van aquí; /helse es un 301.
+  // Las páginas visibles del menú y el pie nuevos, más helsenorsk (fuera del
+  // menú pero indexable: posiciona para «helsenorsk»). Las ocultas (resto de
+  // Spansk i Alicante, /vr-rekrutteringsmodell, vilkår, cookies) llevan noindex
+  // y no van aquí; /helse es un 301 a la portada.
   const mainPages = [
     { pathname: '/',                                     changefreq: 'weekly',  priority: '1.0' },
     { pathname: '/vikar-eller-fast-sykepleier',          changefreq: 'monthly', priority: '0.9' },
@@ -248,6 +252,9 @@ const run = async () => {
     { pathname: '/nyheter',                              changefreq: 'weekly',  priority: '0.9' },
     { pathname: '/om-oss',                               changefreq: 'monthly', priority: '0.8' },
     { pathname: '/kontakt',                              changefreq: 'monthly', priority: '0.8' },
+    { pathname: '/spansk-i-alicante/helsenorsk',         changefreq: 'monthly', priority: '0.7' },
+    { pathname: '/personvern',                           changefreq: 'yearly',  priority: '0.5' },
+    { pathname: '/kvalitetspolicy',                      changefreq: 'yearly',  priority: '0.5' },
   ].map(({ pathname, changefreq, priority }) => ({
     loc: pathname === '/' ? `${SITE_URL}/` : `${SITE_URL}${pathname}`,
     lastmod: resolveLastmod(pathname),

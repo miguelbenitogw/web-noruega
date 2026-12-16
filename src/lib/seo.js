@@ -424,8 +424,6 @@ const SECTION_SEO = {
     keywords: 'livet som student Alicante, hverdagen i Alicante, helsenorsk, samtaleassistenter, sosialt fellesskap',
   },
   'spansk-i-alicante-helsenorsk': {
-    // Oculta: sigue funcionando, fuera del menú, del pie y del sitemap. Espejo del prerender.
-    robots: 'noindex',
     // La consulta con más impresiones fuera de la marca: `helsenorsk`, 165
     // impresiones, posición 10,9, CTR 3,6 %. El título viejo tenía 71 caracteres y
     // Google lo cortaba. Ahora cabe, y añade `norskkurs for helsepersonell` (pos.
@@ -441,8 +439,6 @@ const SECTION_SEO = {
     keywords: 'helsenorsk, helsenorsk kurs, norskkurs for helsepersonell, norsk for helsepersonell, norskkurs for helseassistenter, helsenorsk Alicante',
   },
   personvern: {
-    // Oculta: sigue funcionando, fuera del menú, del pie y del sitemap. Espejo del prerender.
-    robots: 'noindex',
     title: 'Personvern | Global Working Norge',
     description:
       'Les hvordan Global Working Norge behandler personopplysninger, formål, lagringstid og dine rettigheter.',
@@ -450,8 +446,6 @@ const SECTION_SEO = {
     breadcrumbName: 'Personvern',
   },
   kvalitetspolicy: {
-    // Oculta: sigue funcionando, fuera del menú, del pie y del sitemap. Espejo del prerender.
-    robots: 'noindex',
     title: 'Kvalitetspolicy | Global Working Norge',
     description:
       'Kvalitetspolicyen til Global Working: våre forpliktelser overfor kunder og kandidater, og ISO 9001:2015-sertifiseringen fra TÜV NORD CERT.',
