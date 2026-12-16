@@ -98,6 +98,7 @@ export const VIKAR_ELLER_FAST = {
  */
 export const SPORSMAL = {
   tittel: 'Seks spørsmål vi ofte får – og svarene',
+  tekst: 'Dette lurer kommunene oftest på før de ansetter sykepleiere gjennom oss. Velg et spørsmål for å se svaret.',
   kort: [
     {
       bilde: { srcSet: '/assets/media/helse-nurses-640.webp 640w, /assets/media/helse-nurses-1024.webp 1024w, /assets/media/helse-nurses-1440.webp 1440w, /assets/media/helse-nurses-1920.webp 1920w', src: '/assets/media/helse-nurses-1024.webp', width: 1024, height: 682, pos: '62% 40%' },
