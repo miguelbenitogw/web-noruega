@@ -366,9 +366,11 @@ function Fordeler() {
             ))}
           </ul>
           <p className="gratis">{FORDELER.gratis}</p>
-          <Knapper liste={FORDELER.knapper} />
         </div>
-        <div className="bilde">
+        {/* Captura y, debajo, los dos botones: equilibra las columnas. En móvil
+            queda texto → captura → botones, el orden del DOM. */}
+        <div className="media">
+          <div className="bilde">
           <img
             src={FORDELER.bilde.src}
             width={FORDELER.bilde.width}
@@ -377,6 +379,8 @@ function Fordeler() {
             loading="lazy"
             style={{ display: 'block', width: '100%', height: 'auto' }}
           />
+          </div>
+          <Knapper liste={FORDELER.knapper} />
         </div>
       </div>
     </section>

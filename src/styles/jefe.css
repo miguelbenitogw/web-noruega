@@ -844,6 +844,10 @@
 .gwk.p-tal .tur-lukk:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
 .gwk.p-tal .tur-stor{position:relative;flex:1 1 auto;min-height:0;border-radius:var(--radius-md);overflow:hidden;background:var(--navy)}
 .gwk.p-tal .tur-stor iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+/* Talentportalen, «Oversikt i sanntid»: los botones bajo la captura, en la
+   columna derecha, alineados con su borde izquierdo. */
+.gwk.p-tal .fordeler .media{flex:1 1 420px;max-width:600px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.gwk.p-tal .fordeler .media .bilde{flex:none;width:100%;max-width:none}
 /* Saltos de ancla (#omvisning, #funksjoner, #slik, #kontakt): la sección
    arranca por debajo de la cabecera fija, no detrás de ella. */
 .gwk.p-tal :is(section, .kontakt)[id]{scroll-margin-top:var(--nav-h)}

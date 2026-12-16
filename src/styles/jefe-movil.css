@@ -266,6 +266,7 @@
 .gwk.p-b2.p-tal .fordeler{gap:28px}
 .gwk.p-b2.p-tal .fordeler .tekst{flex:none;width:100%}
 .gwk.p-b2.p-tal .fordeler .bilde{flex:none;width:100%}
+.gwk.p-b2.p-tal .fordeler .media{flex:none;width:100%;align-items:stretch;gap:20px}
 .gwk.p-b2.p-tal .gratis{border-left-color:var(--navy);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
 .gwk.p-b2.p-tal .fordeler .knapper{flex-direction:column}
 .gwk.p-b2.p-tal .fordeler .knapp{width:100%}
