@@ -5,7 +5,7 @@ excerpt: "Med bemanningsbyrå er sykepleieren ansatt i byrået og leid inn. Med 
 date: "2026-11-27"
 tag: "Guide"
 readTime: "5 min"
-coverImage: "/assets/media/og-sykepleier-bilde.jpg"
+coverImage: "/assets/media/og-nyhet-team-sede.jpg"
 featured: false
 status: "published"
 publishAt: "2026-11-27T09:00:00.000+00:00"

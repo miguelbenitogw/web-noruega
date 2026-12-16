@@ -5,7 +5,7 @@ excerpt: "Hvor mange sykepleiere er det i Norge, hvor stor er mangelen, og hvor 
 date: "2026-11-27"
 tag: "Artikkel"
 readTime: "4 min"
-coverImage: "/assets/media/og-sykepleier-hendergw.jpg"
+coverImage: "/assets/media/og-nyhet-glad-pa-vakt.jpg"
 featured: false
 status: "published"
 publishAt: "2026-11-27T10:00:00.000+00:00"

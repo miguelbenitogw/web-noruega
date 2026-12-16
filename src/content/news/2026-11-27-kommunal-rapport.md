@@ -5,7 +5,7 @@ excerpt: "Hva gjør kommunene når behovet for sykepleiere er permanent? I Kommu
 date: "2026-11-27"
 tag: "I media"
 readTime: "2 min"
-coverImage: "/assets/media/og-sykepleier-bilde.jpg"
+coverImage: "/assets/media/og-nyhet-team-norge.jpg"
 featured: false
 status: "published"
 publishAt: "2026-11-27T11:00:00.000+00:00"
