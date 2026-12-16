@@ -642,7 +642,7 @@ const siteContent = {
       ],
       Kontakt: [
         { label: 'Miriam.Svendsen@globalworking.net', href: 'mailto:Miriam.Svendsen@globalworking.net' },
-        { label: '+47 919 00 649', href: 'tel:+4791900649' },
+        { label: '+47 408 98 448', href: 'tel:+4740898448' },
         { label: 'Gro.anette@globalworking.net', href: 'mailto:Gro.anette@globalworking.net' },
         { label: '+47 408 98 448', href: 'tel:+4740898448' },
       ],

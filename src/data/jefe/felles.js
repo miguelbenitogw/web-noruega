@@ -72,14 +72,14 @@ export const KONTAKT = {
   tittel: 'Mangler kommunen sykepleiere?',
   tekst: 'Fortell oss om behovet. Vi sender gjerne et kundecase fra en kommune som ligner på deres.',
   knapper: [
-    { href: 'mailto:info@globalworking.net?subject=Sykepleiere%20til%20kommunen', label: 'Send oss en e-post', stil: 'oransje' },
-    { href: 'tel:+4792082516', label: 'Ring +47 920 82 516', stil: 'linje' },
+    { href: 'mailto:kontakt@globalworking.no?subject=Sykepleiere%20til%20kommunen', label: 'Send oss en e-post', stil: 'oransje' },
+    { href: 'tel:+4740898448', label: 'Ring +47 408 98 448', stil: 'linje' },
   ],
   firma: 'Global Working Norway AS',
   adresse: 'Oscars gate 27, 0352 Oslo',
   infoLenker: [
-    { href: 'tel:+4792082516', label: '+47 920 82 516' },
-    { href: 'mailto:info@globalworking.net', label: 'info@globalworking.net' },
+    { href: 'tel:+4740898448', label: '+47 408 98 448' },
+    { href: 'mailto:kontakt@globalworking.no', label: 'kontakt@globalworking.no' },
     { href: '/', label: 'globalworking.no' },
   ],
 }

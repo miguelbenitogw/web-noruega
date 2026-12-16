@@ -45,7 +45,7 @@ export default function OmOssPage() {
         tekst: kontaktTekst.description,
         knapper: [
           { href: '/kontakt', label: 'Kontakt oss', stil: 'oransje' },
-          { href: 'tel:+4792082516', label: 'Ring +47 920 82 516', stil: 'linje' },
+          { href: 'tel:+4740898448', label: 'Ring +47 408 98 448', stil: 'linje' },
         ],
       }}
     >

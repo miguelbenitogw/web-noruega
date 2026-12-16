@@ -117,20 +117,19 @@ const buildOrganizationNode = () => ({
   areaServed: NORWAY,
   knowsLanguage: ['nb-NO', 'es-ES', 'en'],
   email: 'kontakt@globalworking.no',
-  telephone: '+47 919 00 649',
+  telephone: '+47 408 98 448',
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'kundeservice',
     email: 'kontakt@globalworking.no',
-    telephone: '+47 919 00 649',
+    telephone: '+47 408 98 448',
     availableLanguage: ['nb-NO', 'es-ES'],
   },
   address: [
-    { '@type': 'PostalAddress', addressLocality: 'Oslo', addressCountry: 'NO' },
+    { '@type': 'PostalAddress', streetAddress: 'Oscars gate 27', postalCode: '0352', addressLocality: 'Oslo', addressCountry: 'NO' },
     {
       '@type': 'PostalAddress',
-      streetAddress: 'Carrer de Periodista Pirula Arderius, 4',
-      postalCode: '03001',
+      streetAddress: 'Avenida de la Albufereta 44',
       addressLocality: 'Alicante',
       addressCountry: 'ES',
     },
@@ -163,14 +162,12 @@ const buildAlicanteNode = () => ({
   parentOrganization: ORG_REF,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Carrer de Periodista Pirula Arderius, 4',
-    postalCode: '03001',
+    streetAddress: 'Avenida de la Albufereta 44',
     addressLocality: 'Alicante',
     addressRegion: 'Comunitat Valenciana',
     addressCountry: 'ES',
   },
-  geo: { '@type': 'GeoCoordinates', latitude: 38.3452, longitude: -0.481 },
-  telephone: '+47 919 00 649',
+  telephone: '+47 408 98 448',
   openingHours: 'Mo-Fr 09:00-17:00',
   priceRange: '$$',
 })
@@ -187,8 +184,7 @@ const buildRecruitmentNode = () => ({
   url: SITE_URL,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Carrer de Periodista Pirula Arderius, 4',
-    postalCode: '03001',
+    streetAddress: 'Avenida de la Albufereta 44',
     addressLocality: 'Alicante',
     addressCountry: 'ES',
   },
@@ -213,7 +209,7 @@ const buildServiceNode = (extras, url) => ({
   availableChannel: {
     '@type': 'ServiceChannel',
     serviceUrl: url,
-    servicePhone: '+47 919 00 649',
+    servicePhone: '+47 408 98 448',
     serviceLocation: { '@id': ALICANTE_ID },
   },
   audience: { '@type': 'Audience', audienceType: extras.audienceType },
@@ -568,7 +564,7 @@ const ROUTES = {
     description: 'Snakk med rådgiverne Miriam Svendsen og Gro Anette Nordskog om rekruttering av sykepleiere og helsefagarbeidere. Uforpliktende samtale, svar innen én virkedag.',
     keywords: 'kontakt Global Working, rekruttering kontakt, samarbeid Norge',
     breadcrumbName: 'Kontakt',
-    bodyExtra: '<h2>Ta kontakt med oss</h2><p>Har du spørsmål om rekruttering, samarbeid eller kandidatportalen? Vi svarer gjerne. E-post: kontakt@globalworking.no. Telefon: +47 919 00 649. Besøksadresse: Carrer de Periodista Pirula Arderius, 4, 03001 Alicante, Spania.</p>',
+    bodyExtra: '<h2>Ta kontakt med oss</h2><p>Har du spørsmål om rekruttering, samarbeid eller kandidatportalen? Vi svarer gjerne. E-post: kontakt@globalworking.no. Telefon: +47 408 98 448. Besøksadresse: Avenida de la Albufereta 44, Alicante, Spania.</p>',
     // La lista de personas se genera de `contacts` (ver buildContactsBody).
     contactsBody: true,
     extras: { kind: 'contacts' },
@@ -734,7 +730,7 @@ const buildBodySkeleton = ({ h1, description, breadcrumbs, extraContent }) => {
     : ''
   const footer = FOOTER_LINKS.map(l => `<a href="${l.href}">${l.label}</a>`).join(' ')
 
-  return `<header><a href="/" aria-label="Global Working Norge – hjem">Global Working Norge</a><nav aria-label="Hovedmeny">${nav}</nav></header><main id="main-content">${crumbs}<h1>${h1}</h1><p>${description}</p>${extraContent || ''}</main><footer><p>© ${new Date().getFullYear()} Global Working Norway AS · Org.nr. 918 941 851</p><p>ISO 9001:2015-sertifisert: Global Working Recruitment S.L.</p><p>E-post: kontakt@globalworking.no | Telefon: +47 919 00 649</p><nav aria-label="Bunntekst">${footer}</nav></footer>`
+  return `<header><a href="/" aria-label="Global Working Norge – hjem">Global Working Norge</a><nav aria-label="Hovedmeny">${nav}</nav></header><main id="main-content">${crumbs}<h1>${h1}</h1><p>${description}</p>${extraContent || ''}</main><footer><p>© ${new Date().getFullYear()} Global Working Norway AS · Org.nr. 918 941 851</p><p>ISO 9001:2015-sertifisert: Global Working Recruitment S.L.</p><p>E-post: kontakt@globalworking.no | Telefon: +47 408 98 448</p><nav aria-label="Bunntekst">${footer}</nav></footer>`
 }
 
 // `Article`, no `NewsArticle`: eso último es para medios de comunicación.

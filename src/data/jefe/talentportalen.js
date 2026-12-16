@@ -118,7 +118,7 @@ export const KONTAKT_TAL = {
   tittel: 'Vil kommunen få tilgang til Talentportalen?',
   tekst: 'Ta kontakt, så oppretter vi en personlig konto og viser dere hvilke sykepleiere som er klare nå.',
   knapper: [
-    { href: 'mailto:info@globalworking.net?subject=Tilgang%20til%20Talentportalen', label: 'Send oss en e-post', stil: 'oransje' },
-    { href: 'tel:+4792082516', label: 'Ring +47 920 82 516', stil: 'linje' },
+    { href: 'mailto:kontakt@globalworking.no?subject=Tilgang%20til%20Talentportalen', label: 'Send oss en e-post', stil: 'oransje' },
+    { href: 'tel:+4740898448', label: 'Ring +47 408 98 448', stil: 'linje' },
   ],
 }
