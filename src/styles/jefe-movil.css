@@ -17,12 +17,8 @@
    El acabado (jefe.css §7) manda: aquí no se redefinen tokens, ni el color y
    el radio de los botones, ni el foco, ni los kickers. Tamaños, radios, líneas
    y colores salen de las variables de .gwk (--fs-*, --radius-*, --linje,
-   --oransje-knapp…). Lo único propio: --linje-lys (filete sobre navy) y
-   --dock-h (alto de la barra inferior).
+   --oransje-knapp…). Lo único propio: --linje-lys (filete sobre navy).
    ========================================================================== */
-
-/* Fuera de móvil la barra inferior no existe. */
-.mv-dock{display:none}
 
 @media (max-width:767px){
 
@@ -46,7 +42,7 @@
 .gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.mosaikk .bit-xl h3, .sp-hode h3){font-size:20px;line-height:1.2}
 
 /* ---------- Base ---------- */
-.gwk:is(.p-home,.p-sub){--linje-lys:rgba(255,255,255,.2);--dock-h:71px;overflow-x:clip}
+.gwk:is(.p-home,.p-sub){--linje-lys:rgba(255,255,255,.2);overflow-x:clip}
 .gwk:is(.p-home,.p-sub) .hode{gap:10px}
 /* En móvil estos textos suben del peldaño small al de cuerpo. */
 .gwk:is(.p-home,.p-sub) .kort p,.gwk:is(.p-home,.p-sub) .behov-kort li,.gwk:is(.p-home,.p-sub) .grunn p,.gwk:is(.p-home,.p-sub) .liste-kort li{font-size:var(--fs-body)}
@@ -58,7 +54,7 @@
 .gwk:is(.p-home,.p-sub) :is(.mv-lesmer-knapp,.mv-fold-tittel button,.mv-seg button):focus-visible{outline:2px solid var(--bla);outline-offset:3px;border-radius:2px}
 
 /* ---------- Hero de la portada: foto a pantalla completa, texto abajo ---------- */
-.gwk.p-home:not(.p-sub) .hero .wrap{min-height:calc(100vh - var(--nav-h));min-height:calc(100svh - var(--nav-h));padding-top:120px;padding-bottom:calc(var(--dock-h) + 28px + env(safe-area-inset-bottom));gap:0;justify-content:flex-end}
+.gwk.p-home:not(.p-sub) .hero .wrap{min-height:calc(100vh - var(--nav-h));min-height:calc(100svh - var(--nav-h));padding-top:120px;padding-bottom:calc(28px + env(safe-area-inset-bottom));gap:0;justify-content:flex-end}
 .gwk.p-home:not(.p-sub) .hero-bilde img{object-position:66% 50%}
 .gwk.p-home:not(.p-sub) .hero-bilde::after{background:linear-gradient(180deg,rgba(6,42,106,0) 25%,rgba(6,42,106,.78) 55%,rgba(6,42,106,.96) 88%)}
 .gwk.p-home:not(.p-sub) .hero-tekst{gap:14px}
@@ -342,17 +338,6 @@
 .gwk:is(.p-home,.p-sub) .bunn a,.gwk:is(.p-home,.p-sub) .bunn .tekstknapp{display:inline-flex;align-items:center;min-height:44px}
 .gwk:is(.p-home,.p-sub) .fotokreditt{line-height:1.6}
 
-/* ---------- Barra inferior fija de contacto ---------- */
-.gwk:is(.p-home,.p-sub):has(>.mv-dock){padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom))}
-/* Alto: 10 + 50 + 10 + 1 de filete = --dock-h (71 px). Por debajo de la cabecera (z 20). */
-.gwk .mv-dock{position:fixed;left:0;right:0;bottom:0;z-index:19;display:grid;grid-template-columns:auto 1fr;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--linje)}
-.gwk .mv-dock a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:var(--radius-knapp);font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-body);line-height:1.2;text-decoration:none;transition:background-color .15s var(--ease)}
-.gwk .mv-dock .mv-dock-ring{color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
-.gwk .mv-dock .mv-dock-epost{background:var(--oransje-knapp);color:#fff}
-.gwk .mv-dock .mv-dock-epost:hover{background:var(--oransje-knapp-hover);color:#fff}
-/* Con el menú abierto la barra no estorba: el panel ya trae «Kontakt». */
-html.gwk-meny-apen .mv-dock{visibility:hidden}
-
 /* ---------- Listas largas recortadas (VisAlle, Mobil.jsx) ---------- */
 .gwk:is(.p-home,.p-sub) .mv-avkortet[data-mv-vis="3"]>:nth-child(n+4),
 .gwk:is(.p-home,.p-sub) .mv-avkortet[data-mv-vis="6"]>:nth-child(n+7){display:none}
@@ -388,6 +373,6 @@ html.gwk-meny-apen .mv-dock{visibility:hidden}
 }
 
 @media (max-width:767px) and (prefers-reduced-motion:reduce){
-  .gwk:is(.p-home,.p-sub) .mv-chev,.gwk:is(.p-home,.p-sub) .spm summary::after,.gwk .mv-dock a,.gwk:is(.p-home,.p-sub) .mv-seg button{transition:none}
+  .gwk:is(.p-home,.p-sub) .mv-chev,.gwk:is(.p-home,.p-sub) .spm summary::after,.gwk:is(.p-home,.p-sub) .mv-seg button{transition:none}
   .gwk.p-sub.p-b2 .stegrute{scroll-behavior:auto}
 }
