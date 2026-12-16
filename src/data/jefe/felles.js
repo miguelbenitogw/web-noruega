@@ -58,6 +58,7 @@ export const BUNN = {
     { href: '/cookies', label: 'Informasjonskapsler' },
     { href: '/vilkar', label: 'Vilkår' },
     { href: '/kvalitetspolicy', label: 'Kvalitetspolicy' },
+    { href: '/tilgjengelighet', label: 'Tilgjengelighet' },
   ],
   // Botón que vuelve a abrir el aviso de cookies para cambiar o retirar el consentimiento.
   samtykke: 'Endre samtykke',
