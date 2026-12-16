@@ -41,11 +41,6 @@ export default function KontaktPage() {
           <img className="foto" src={K.bilde.src} srcSet={K.bilde.srcSet} sizes="100vw" alt="" style={{ objectPosition: K.bilde.objectPosition }} />
         </div>
         <div className="wrap">
-          <p className="brodsmule">
-            <a href={K.brodsmule.lenke.href}>{K.brodsmule.lenke.label}</a>
-            {' › '}
-            {hero.breadcrumb}
-          </p>
           <h1 id="kontakt-hero-heading">
             {ord.length > 0 && `${ord.join(' ')} `}
             <span>{siste}</span>

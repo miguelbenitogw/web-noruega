@@ -332,8 +332,6 @@
 .gwk.p-sub .sidehero h1 span{color:var(--oransje)}
 .gwk.p-sub .sidehero .kicker{color:#fff}
 .gwk.p-sub .sidehero p.ingress{color:#fff;font-family:"Poppins",sans-serif;font-size:clamp(17px,1.7vw,20px);line-height:1.5;max-width:660px}
-.gwk.p-sub .brodsmule{font-size:14px;color:rgba(255,255,255,.8)}
-.gwk.p-sub .brodsmule a{color:#fff}
 .gwk.p-sub .behov .wrap{display:flex;flex-direction:column;gap:22px}
 .gwk.p-sub .behov-kort{border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:14px;background:var(--kort)}
 .gwk.p-sub .behov-kort.gw{background:var(--navy)}
@@ -610,7 +608,7 @@
 .gwk:is(.p-home,.p-sub) :is(.hode p, .sml-intro p, .problem-tekst p, .kart-tekst > p, .tema-tekst p, .delt-tekst p, .kontakt-tekst p, .kontakt-info, .bek-kort p, .medie-kort > p:not(.medie-meta), .art-feat p, details p, summary, .knapp, .steg li, .case-tekst blockquote, .case-tekst a, .tp p, .kontakt-venstre .hode p, .felt input, .felt textarea, .spill, .merke b, .spm .spm-ingress){font-size:var(--fs-body)}
 .gwk:is(.p-home,.p-sub) .problem-tekst p.bidrag{font-size:var(--fs-h3)}
 /* small: 14 */
-.gwk:is(.p-home,.p-sub) :is(.meny a, .meny .knapp, .brodsmule, .chip, .tall li, .faktum, .kart-tall span, .kart-topp, .forklaring, table.sml, table.sml thead th, table.sml tbody th, .bek-kort .lenkepil, .medie-kort .lenkepil, .medie-meta, .medie-kommune, .verktoy span, .eksempler span, .merke, .behov-kort li, .kort p, .grunn p, .tp-funk .grunn p, .stegrute .st p, .stegrute .cta-kort p, .stegrute .cta-kort .knapp, .liste-kort li, .merknad, .video p, .kortvideo figcaption, .steg-kort .t p, .steg4 p, .trinn li, .tur-lenke, .art-kort p, .art-meta, .les, .filter, .bunn, .sitat footer, .tema-tekst .lenkepil, .team-rutenett p, .person .rolle, .person a, .skjema-topp p, .felt label, .felt .feil, .varsel, .stegrute .sb .nr){font-size:var(--fs-small)}
+.gwk:is(.p-home,.p-sub) :is(.meny a, .meny .knapp, .chip, .tall li, .faktum, .kart-tall span, .kart-topp, .forklaring, table.sml, table.sml thead th, table.sml tbody th, .bek-kort .lenkepil, .medie-kort .lenkepil, .medie-meta, .medie-kommune, .verktoy span, .eksempler span, .merke, .behov-kort li, .kort p, .grunn p, .tp-funk .grunn p, .stegrute .st p, .stegrute .cta-kort p, .stegrute .cta-kort .knapp, .liste-kort li, .merknad, .video p, .kortvideo figcaption, .steg-kort .t p, .steg4 p, .trinn li, .tur-lenke, .art-kort p, .art-meta, .les, .filter, .bunn, .sitat footer, .tema-tekst .lenkepil, .team-rutenett p, .person .rolle, .person a, .skjema-topp p, .felt label, .felt .feil, .varsel, .stegrute .sb .nr){font-size:var(--fs-small)}
 .gwk.p-art .art-meta{font-size:var(--fs-small) !important}
 /* label: 12 */
 .gwk:is(.p-home,.p-sub) :is(.kicker, .tall small, .faktum small, .bek-tag, .niva, .medie-merke, .medie-navn, .bunn .lema, .fotokreditt, thead th, .skala small, .skala .dobbel small, .skala .timer, .skala-kilde, .natur-rad figcaption, .merkelapp, .stegrute .merkelapp, .steg-kort .merkelapp, .status, .tag){font-size:var(--fs-label)}

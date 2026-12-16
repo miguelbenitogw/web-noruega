@@ -65,8 +65,6 @@
 .gwk:is(.p-home,.p-sub) .sidehero .kicker,.gwk:is(.p-home,.p-sub) .sp-hero .kicker{color:var(--bla)}
 .gwk:is(.p-home,.p-sub) .sidehero p.ingress,.gwk:is(.p-home,.p-sub) .sp-hero .ingress{font-family:"Voces",sans-serif;line-height:1.5;color:var(--gra)}
 .gwk:is(.p-home,.p-sub) .sp-hero .ingress span{color:var(--navy);font-weight:600}
-.gwk:is(.p-home,.p-sub) .brodsmule{color:var(--gra)}
-.gwk:is(.p-home,.p-sub) .brodsmule a{color:var(--bla);display:inline-flex;align-items:center;min-height:44px}
 .gwk:is(.p-home,.p-sub) .sp-hero .knapper{flex-direction:column;align-items:flex-start}
 .gwk:is(.p-home,.p-sub) .sp-hero .knapp-linje{color:var(--navy);border-color:var(--navy)}
 .gwk:is(.p-home,.p-sub) .sp-hero .knapp-linje:hover{background:var(--kort)}

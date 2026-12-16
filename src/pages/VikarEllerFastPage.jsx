@@ -45,11 +45,6 @@ function Hero() {
         <img className="foto" src={HERO.bilde.src} srcSet={HERO.bilde.srcSet} sizes="100vw" alt="" style={{ objectPosition: HERO.bilde.objectPosition }} />
       </div>
       <div className="wrap">
-        <p className="brodsmule">
-          <a href={HERO.brodsmule.lenke.href}>{HERO.brodsmule.lenke.label}</a>
-          {' › '}
-          {HERO.brodsmule.aktuell}
-        </p>
         <h1>
           {HERO.tittel}
           {' '}

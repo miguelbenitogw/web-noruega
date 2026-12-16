@@ -42,11 +42,6 @@ export default function NyheterPage() {
           />
         </div>
         <div className="wrap">
-          <p className="brodsmule">
-            <a href={HERO.brodsmule.lenke.href}>{HERO.brodsmule.lenke.label}</a>
-            {' › '}
-            {HERO.brodsmule.aktuell}
-          </p>
           <h1>
             {HERO.tittel}
             {' '}

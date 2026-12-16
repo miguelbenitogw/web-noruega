@@ -55,11 +55,6 @@ export default function OmOssPage() {
           <img className="foto" src={OM_OSS.bilde.src} srcSet={OM_OSS.bilde.srcSet} sizes="100vw" alt="" style={{ objectPosition: OM_OSS.bilde.objectPosition }} />
         </div>
         <div className="wrap">
-          <p className="brodsmule">
-            <a href={OM_OSS.brodsmule.lenke.href}>{OM_OSS.brodsmule.lenke.label}</a>
-            {' › '}
-            {hero.breadcrumb}
-          </p>
           <h1 id="om-oss-hero-heading"><Tittel tekst={hero.h1} /></h1>
           <p className="ingress">{hero.description}</p>
         </div>

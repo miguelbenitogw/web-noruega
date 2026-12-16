@@ -62,11 +62,6 @@ function Hero() {
       </div>
       <div className="wrap">
         <div className="sp-hero-tekst">
-          <p className="brodsmule">
-            <a href={HERO.brodsmule.lenke.href}>{HERO.brodsmule.lenke.label}</a>
-            {' › '}
-            {HERO.brodsmule.aktuell}
-          </p>
           <h1>
             {HERO.tittel}
             {' '}
