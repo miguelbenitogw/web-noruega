@@ -1,18 +1,20 @@
-# Global Working Norge
+# Global Working
 
-> Global Working er et rekrutteringsselskap med egen språkskole i Alicante, Spania. Vi rekrutterer sykepleiere, helsefagarbeidere og andre fagfolk fra Sør-Europa, lærer dem norsk før oppstart, og norske arbeidsgivere – ofte kommuner – ansetter dem direkte i faste stillinger. Vi er ikke et vikarbyrå eller bemanningsbyrå.
+> Global Working rekrutterer faste sykepleiere fra Spania og Frankrike til norske kommuner, med norsk autorisasjon fra Helsedirektoratet, norsk og helsenorsk. Kandidatene lærer norsk på Global Workings egen språkskole i Alicante, Spania, og kommunen ansetter dem direkte i fast stilling. Global Working er ikke et vikarbyrå eller bemanningsbyrå.
 
 ## Kort om selskapet
 
-- Juridisk navn: Global Working Norway AS (org.nr. 918 941 851, Oscars gate 27, 0352 Oslo). Morselskap og språkskole i Spania: Global Working Recruitment S.L., som også er innehaver av ISO-sertifikatet.
-- Grunnlagt: 2014
+- Juridisk navn: Global Working Norway AS, org.nr. 918 941 851, Oscars gate 27, 0352 Oslo. Stiftet 1. april 2017 (Brønnøysundregistrene).
+- Morselskap og språkskole i Spania: Global Working Recruitment S.L., Avenida de la Albufereta 44, Alicante. Konsernet ble grunnlagt i 2014. Global Working Recruitment S.L. er innehaver av ISO-sertifikatet.
 - Hovedkontor og språkskole: Alicante, Spania. Kontor i Oslo, Norge.
 - Kvalitet: ISO 9001:2015, sertifikat nr. 4410015510134 utstedt av TÜV NORD CERT GmbH, gyldig 06.02.2025–07.01.2028. Virkeområde: «Utvelgelse av personell for internasjonal rekruttering. Opplæring i språk og kultur som hjelpemiddel til internasjonal rekruttering.»
-- Team: over 50 ansatte. 25 % av teamet er psykologer (seleksjon og oppfølging), 50 % er språklærere.
+- Team: over 50 ansatte i konsernet. 25 % av teamet er psykologer (seleksjon og oppfølging), 50 % er språklærere.
 - Opplæring: opptil 650 undervisningstimer i norsk, inkludert helsenorsk (fagterminologi og pasientkommunikasjon). Alle kandidater må bestå B1-eksamen; målet settes ut fra rollen, ofte opp mot B2.
 - Opplæringsløp: 5 måneder fysisk i Alicante, 7 måneder kombinert eller 9 måneder nettbasert. 17–20 grupper fullfører hvert år, så det finnes alltid kandidater.
 
 ## Global Working i tall
+
+Tallene slik de står på forsiden (egne tall, sesongen 2025–26 der det står).
 
 <!--LLMS-STATS-->
 
@@ -29,8 +31,7 @@ Nei. Global Working er et rekrutteringsselskap. Virksomheten som ansetter kandid
 
 - **Rekruttering av sykepleiere og helsepersonell**: Utvelgelse, norskopplæring, hjelp med autorisasjon hos Helsedirektoratet og oppfølging gjennom prøveperioden. Helsesektoren er spesialfeltet; vi rekrutterer også til industri og bygg, samt utdanning og barneomsorg.
 - **Helsenorsk**: Yrkesrettet norsk for helsepersonell, undervist av spanske sykepleiere som selv har gått gjennom programmet og jobbet i Norge.
-- **Talentportalen**: Kandidatportal der arbeidsgivere ser tilgjengelige kandidater og inviterer til intervju.
-- **Spansk i Alicante**: Program der nordmenn bor gratis i Alicante og jobber rundt 15 timer i uken som samtaleassistenter for kandidatene. Dette er ikke et spanskkurs.
+- **Talentportalen**: Kandidatportal der kommunen ser sykepleiere som er klare for fast ansettelse (CV, språknivå og video) og inviterer til intervju direkte.
 
 ## Kontaktinformasjon
 
@@ -38,9 +39,13 @@ Nei. Global Working er et rekrutteringsselskap. Virksomheten som ansetter kandid
 - E-post: kontakt@globalworking.no
 - Telefon: +47 408 98 448
 - Rådgivere: Miriam Svendsen og Gro Anette Nordskog
-- Adresse (hovedkontor og språkskole): Avenida de la Albufereta 44, Alicante, Spania
+- Kontor i Norge: Global Working Norway AS, Oscars gate 27, 0352 Oslo (org.nr. 918 941 851)
+- Hovedkontor og språkskole: Avenida de la Albufereta 44, Alicante, Spania
+- Kontaktside: https://globalworking.no/kontakt
 - LinkedIn: https://www.linkedin.com/company/globalworking-norge
+- Instagram: https://www.instagram.com/globalworkingnorge
 - YouTube: https://www.youtube.com/@GlobalWorkingNorge
+- Enhetsregisteret: https://data.brreg.no/enhetsregisteret/oppslag/enheter/918941851
 
 ## Viktige sider
 
@@ -53,4 +58,5 @@ Nei. Global Working er et rekrutteringsselskap. Virksomheten som ansetter kandid
 ## Vilkår
 
 Innholdet på dette nettstedet tilhører Global Working Norway AS.
+Personvern: https://globalworking.no/personvern
 Se fullstendige vilkår: https://globalworking.no/vilkar
