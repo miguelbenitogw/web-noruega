@@ -101,7 +101,7 @@ export default function PageHero({
         id={titleId}
         className={join(
           media ? 'text-display-sm sm:text-display' : 'text-display',
-          'font-semibold !text-white break-words',
+          'font-semibold !text-white break-words max-sm:hyphens-auto',
           TITLE_WIDTHS[titleWidth],
         )}
       >
@@ -128,7 +128,7 @@ export default function PageHero({
     // como un segundo párrafo.
     return (
       <section
-        className="bg-navy pt-32 pb-16 lg:pt-40 lg:pb-20"
+        className="bg-navy pt-24 sm:pt-32 pb-16 lg:pt-40 lg:pb-20"
         aria-labelledby={titleId}
       >
         {/* `grid-cols-1` + `min-w-0`: sin ellos la columna implícita de la
@@ -150,7 +150,7 @@ export default function PageHero({
   if (!media) {
     return (
       <section
-        className="bg-navy pt-32 pb-16 lg:pt-40 lg:pb-20"
+        className="bg-navy pt-24 sm:pt-32 pb-16 lg:pt-40 lg:pb-20"
         aria-labelledby={titleId}
       >
         <div className="container-xl">{body}</div>
@@ -161,7 +161,7 @@ export default function PageHero({
   return (
     <section className="bg-navy overflow-hidden" aria-labelledby={titleId}>
       <div className="container-xl">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center pt-32 pb-16 lg:pt-40 lg:pb-20">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center pt-24 sm:pt-32 pb-16 lg:pt-40 lg:pb-20">
           <div className="lg:col-span-6 animate-riseIn">{body}</div>
           <div className="lg:col-span-6 animate-settle">{media}</div>
         </div>
