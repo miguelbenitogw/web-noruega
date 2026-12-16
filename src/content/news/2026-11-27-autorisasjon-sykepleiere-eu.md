@@ -5,7 +5,7 @@ excerpt: "En sykepleier utdannet i EU/EØS har automatisk rett til autorisasjon 
 date: "2026-11-27"
 tag: "Guide"
 readTime: "6 min"
-coverImage: "/assets/media/og-sykepleier-bilde.jpg"
+coverImage: "/assets/media/og-nyhet-kontor-albufereta.jpg"
 featured: false
 status: "published"
 publishAt: "2026-11-27T08:00:00.000+00:00"

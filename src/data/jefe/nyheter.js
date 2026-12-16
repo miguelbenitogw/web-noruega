@@ -67,7 +67,8 @@ export const MINIATYR = {
   'rekrutteringspartner': { src: '/assets/media/gwk-art-rekrutteringspartner-760.webp', width: 760, height: 570 },
   'praktisk-norsk': { src: '/assets/media/gwk-art-praktisk-norsk-640.webp', width: 640, height: 336 },
   'hvordan-lykkes': { src: '/assets/media/gwk-art-hvordan-lykkes-640.webp', width: 640, height: 336 },
-  'sor-fron-intervju': { src: '/assets/media/gwk-art-sor-fron-intervju-640.webp', width: 640, height: 336 },
+  // La miniatura del diseño era la foto hecha con IA (enfermera y residente en silla de ruedas): ahora, tres sykepleiere reales en el trabajo.
+  'sor-fron-intervju': { src: '/assets/media/gwk-syk-tre-pa-jobb-525.webp', width: 525, height: 700 },
   'sommervikarer': { src: '/assets/media/gwk-art-sommervikarer-570.webp', width: 570, height: 760 },
   'evaluere-norsk-spraak': { src: '/assets/media/gwk-art-evaluere-norsk-spraak-760.webp', width: 760, height: 506 },
   'kandidatportal-lansert': { src: '/assets/media/gwk-art-kandidatportal-lansert-760.webp', width: 760, height: 389 },
