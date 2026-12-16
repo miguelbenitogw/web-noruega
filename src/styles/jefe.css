@@ -318,22 +318,22 @@
 
 /* Media */
 .gwk.p-home .media .wrap{display:flex;flex-direction:column;gap:22px}
-.gwk.p-home .medie-rad{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.gwk.p-home .medie-kort{background:#fff;border:1px solid #E4EAF4;border-radius:16px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:10px}
-.gwk.p-home .medie-topp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;min-height:34px;padding-bottom:12px;border-bottom:1px solid #E4EAF4;margin-bottom:4px}
-.gwk.p-home .medie-logo{display:inline-flex;align-items:center;gap:10px}
-.gwk.p-home .medie-svg{display:block;width:auto;flex:none}
-.gwk.p-home .medie-navn{font-family:"Poppins",sans-serif;font-weight:600;font-size:12.5px;line-height:1.2;color:#1B1B1B}
-.gwk.p-home .medie-logo img{display:block;height:28px;width:auto}
-.gwk.p-home .medie-merke{font-family:"Poppins",sans-serif;font-size:11.5px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--gra);background:var(--kort);border-radius:999px;padding:5px 10px;white-space:nowrap}
-.gwk.p-home .medie-meta{font-size:14px;color:var(--gra);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.gwk.p-home .medie-kommune{display:inline-flex;align-items:center;gap:4px;color:var(--oransje-mork);font-family:"Poppins",sans-serif;font-weight:600;font-size:13.5px}
-.gwk.p-home .medie-kort h3{font-size:18px;line-height:1.35}
-.gwk.p-home .medie-kort h3 a{color:var(--navy);text-decoration:none}
-.gwk.p-home .medie-kort h3 a:hover{color:var(--bla);text-decoration:underline}
-.gwk.p-home .medie-kort > p:not(.medie-meta){font-size:15.5px}
-.gwk.p-home .medie-kort .lenkepil{margin-top:auto;padding-top:6px;font-family:"Poppins",sans-serif;font-weight:500;font-size:14.5px;color:var(--navy);text-decoration:none}
-.gwk.p-home .medie-kort .pil{width:30px;height:30px}
+.gwk:is(.p-home,.p-art) .medie-rad{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.gwk:is(.p-home,.p-art) .medie-kort{background:#fff;border:1px solid #E4EAF4;border-radius:16px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:10px}
+.gwk:is(.p-home,.p-art) .medie-topp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;min-height:34px;padding-bottom:12px;border-bottom:1px solid #E4EAF4;margin-bottom:4px}
+.gwk:is(.p-home,.p-art) .medie-logo{display:inline-flex;align-items:center;gap:10px}
+.gwk:is(.p-home,.p-art) .medie-svg{display:block;width:auto;flex:none}
+.gwk:is(.p-home,.p-art) .medie-navn{font-family:"Poppins",sans-serif;font-weight:600;font-size:12.5px;line-height:1.2;color:#1B1B1B}
+.gwk:is(.p-home,.p-art) .medie-logo img{display:block;height:28px;width:auto}
+.gwk:is(.p-home,.p-art) .medie-merke{font-family:"Poppins",sans-serif;font-size:11.5px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--gra);background:var(--kort);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.gwk:is(.p-home,.p-art) .medie-meta{font-size:14px;color:var(--gra);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gwk:is(.p-home,.p-art) .medie-kommune{display:inline-flex;align-items:center;gap:4px;color:var(--oransje-mork);font-family:"Poppins",sans-serif;font-weight:600;font-size:13.5px}
+.gwk:is(.p-home,.p-art) .medie-kort h3{font-size:18px;line-height:1.35}
+.gwk:is(.p-home,.p-art) .medie-kort h3 a{color:var(--navy);text-decoration:none}
+.gwk:is(.p-home,.p-art) .medie-kort h3 a:hover{color:var(--bla);text-decoration:underline}
+.gwk:is(.p-home,.p-art) .medie-kort > p:not(.medie-meta){font-size:15.5px}
+.gwk:is(.p-home,.p-art) .medie-kort .lenkepil{margin-top:auto;padding-top:6px;font-family:"Poppins",sans-serif;font-weight:500;font-size:14.5px;color:var(--navy);text-decoration:none}
+.gwk:is(.p-home,.p-art) .medie-kort .pil{width:30px;height:30px}
 
 @media (max-width:760px){
   .gwk:is(.p-home,.p-sub) .sml-boks{overflow:visible;background:transparent;box-shadow:none}

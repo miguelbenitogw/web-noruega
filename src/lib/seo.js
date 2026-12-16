@@ -358,10 +358,10 @@ const SECTION_SEO = {
     breadcrumbName: 'Sykepleierne',
   },
   nyheter: {
-    // Title y descripción de design/jefe/artikler.html.
-    title: 'Artikler – Global Working',
+    // Artículos y prensa en una sola página (filtro «I media»).
+    title: 'Artikler og medieomtale – Global Working',
     description:
-      'Artikler, intervjuer og nyheter fra Global Working om rekruttering av faste sykepleiere fra Sør-Europa til norske kommuner.',
+      'Artikler, intervjuer og nyheter fra Global Working om rekruttering av faste sykepleiere fra Sør-Europa til norske kommuner, og hva mediene har skrevet om dem.',
     pathname: '/nyheter',
     // Es un índice de artículos, no una página de contenido: CollectionPage.
     schemaType: 'CollectionPage',

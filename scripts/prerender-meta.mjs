@@ -495,11 +495,13 @@ const ROUTES = {
   },
   '/nyheter': {
     schemaType: 'CollectionPage',
-    // Title y descripción de design/jefe/artikler.html. Espejo de seo.js.
-    title: 'Artikler – Global Working',
-    description: 'Artikler, intervjuer og nyheter fra Global Working om rekruttering av faste sykepleiere fra Sør-Europa til norske kommuner.',
+    // Artículos y prensa en una sola página (filtro «I media»). Espejo de seo.js.
+    title: 'Artikler og medieomtale – Global Working',
+    description: 'Artikler, intervjuer og nyheter fra Global Working om rekruttering av faste sykepleiere fra Sør-Europa til norske kommuner, og hva mediene har skrevet om dem.',
     h1: jefeH1(jefeNyheter.HERO),
-    sections: () => jefeTilHtml({ ingress: jefeNyheter.HERO.ingress }),
+    // La prensa va como enlaces rastreables, de la misma lista MEDIA que pinta
+    // React (src/data/jefe/forside.js), con su etiqueta de pago o de anunciante.
+    sections: () => jefeTilHtml({ ingress: jefeNyheter.HERO.ingress }) + jefeMediaHtml(jefeForside.MEDIA, jefeNyheter.MEDIE.anker),
     kontaktBody: true,
     keywords: 'Global Working nyheter, rekruttering nyheter Norge, arbeidsliv Norge',
     breadcrumbName: 'Nyheter',
@@ -679,6 +681,7 @@ const NAV_LINKS = [
   { href: '/sykepleierne', label: 'Sykepleierne' },
   { href: '/talentportalen', label: 'Talentportalen' },
   { href: '/nyheter', label: 'Artikler' },
+  { href: '/nyheter#media', label: 'I media' },
   { href: '/kontakt', label: 'Kontakt' },
 ]
 
@@ -885,6 +888,19 @@ const buildContactsBody = () => {
     })
     .join('')
   return `<h2>Rådgiverne våre</h2><ul>${items}</ul>`
+}
+
+/**
+ * Prensa de /nyheter: titular enlazado al medio, etiqueta («For abonnenter»,
+ * «Annonsørinnhold»…) si la tiene, municipio y fecha. Sale de MEDIA, la misma
+ * lista que pinta React, así que no puede desfasarse.
+ */
+const jefeMediaHtml = (media, anker) => {
+  if (!media?.saker?.length) return ''
+  const items = media.saker
+    .map((m) => `<li><a href="${esc(m.href)}">${esc(m.tittel)}</a>${m.merke ? ` [${esc(m.merke)}]` : ''} (${esc(m.kommune)}, ${esc(m.dato)}): ${esc(m.tekst)}</li>`)
+    .join('')
+  return `<section id="${esc(anker)}"><h2>${esc(media.tittel)}</h2><ul>${items}</ul></section>`
 }
 
 /** Índice de noticias generado de los .md, nunca a mano. */

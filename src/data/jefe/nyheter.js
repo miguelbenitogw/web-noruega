@@ -9,9 +9,12 @@
 export const HERO = {
   bilde: { src: '/assets/media/gwk-sidehero-banner-1536.webp', width: 1536, height: 560, objectPosition: '50% 50%' },
   brodsmule: { lenke: { href: '/', label: 'Forside' }, aktuell: 'Artikler' },
-  tittel: 'Nyheter og',
-  tittelUthevet: 'artikler',
-  ingress: 'Erfaringer fra kommunene, intervjuer og nytt om rekruttering, språkopplæring og regelverk – skrevet av oss i Global Working.',
+  // Artículos y prensa en una sola página. «medieomtale» es texto nuevo
+  // (pendiente de aprobar); la entradilla une dos frases que ya existían: la
+  // de esta página y la de la sección «I media» de la portada.
+  tittel: 'Artikler og',
+  tittelUthevet: 'medieomtale',
+  ingress: 'Erfaringer fra kommunene, intervjuer og nytt om rekruttering, språkopplæring og regelverk – skrevet av oss i Global Working. Lokale og nasjonale medier har fortalt om sykepleierne våre og kommunene de jobber i.',
 }
 
 export const FILTER = {
@@ -19,6 +22,20 @@ export const FILTER = {
   alle: 'Alle',
   // Orden del diseño; las etiquetas nuevas que aparezcan en los .md se añaden detrás.
   kategorier: ['Artikkel', 'Intervju', 'Nyhet', 'Plattform', 'Lovgivning'],
+}
+
+/**
+ * Prensa dentro de /nyheter. Las piezas (medio, fecha, titular, etiqueta) NO
+ * se copian aquí: salen de MEDIA en src/data/jefe/forside.js, la misma lista
+ * de la portada, ya ordenada de la más nueva a la más antigua.
+ * `filter` es la etiqueta que ya usan los .md de prensa (tag: "I media"), así
+ * el filtro junta esos artículos y las piezas de los medios.
+ * `anker` es el destino del menú: /nyheter#media abre la página con el filtro.
+ */
+export const MEDIE = {
+  filter: 'I media',
+  anker: 'media',
+  nyFane: '(åpnes i ny fane)',
 }
 
 export const KORT = {
