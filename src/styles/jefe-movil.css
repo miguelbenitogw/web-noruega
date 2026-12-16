@@ -51,13 +51,15 @@
 
 /* ---------- Hero de subpáginas: foto a sangre arriba, texto sobre blanco ---------- */
 .gwk:is(.p-home,.p-sub) .sidehero,.gwk:is(.p-home,.p-sub) .sp-hero{background:#fff;padding:0}
-.gwk:is(.p-home,.p-sub) .sidehero .bg{position:relative;height:300px}
+/* Foto a sangre en 16:9 (219 px a 390, 300 como máximo): así el CTA y la franja
+   de cifras entran en el primer pantallazo, por encima de la barra inferior. */
+.gwk:is(.p-home,.p-sub) .sidehero .bg{position:relative;height:clamp(180px,56.25vw,300px)}
 .gwk:is(.p-home,.p-sub) .sidehero .bg::after{content:none}
 .gwk:is(.p-home,.p-sub) .sidehero .wrap{padding-top:22px;padding-bottom:28px;gap:14px}
 .gwk:is(.p-home,.p-sub) .sp-hero .bg{display:none}
 .gwk:is(.p-home,.p-sub) .sp-hero .wrap{flex-direction:column;flex-wrap:nowrap;align-items:stretch;padding:0;gap:0}
 .gwk:is(.p-home,.p-sub) .sp-hero .hero-foto{order:-1;flex:none;max-width:none;width:100%}
-.gwk:is(.p-home,.p-sub) .sp-hero .hero-foto .ramme{aspect-ratio:auto;height:300px;border:0;border-radius:0;box-shadow:none}
+.gwk:is(.p-home,.p-sub) .sp-hero .hero-foto .ramme{aspect-ratio:auto;height:clamp(180px,56.25vw,300px);border:0;border-radius:0;box-shadow:none}
 .gwk:is(.p-home,.p-sub) .sp-hero .merke{display:none}
 .gwk:is(.p-home,.p-sub) .sp-hero-tekst{flex:none;padding:22px 20px 28px;gap:14px}
 .gwk:is(.p-home,.p-sub) .sidehero h1,.gwk:is(.p-home,.p-sub) .sp-hero h1{color:var(--navy);max-width:none}
@@ -65,7 +67,9 @@
 .gwk:is(.p-home,.p-sub) .sidehero .kicker,.gwk:is(.p-home,.p-sub) .sp-hero .kicker{color:var(--bla)}
 .gwk:is(.p-home,.p-sub) .sidehero p.ingress,.gwk:is(.p-home,.p-sub) .sp-hero .ingress{font-family:"Voces",sans-serif;line-height:1.5;color:var(--gra)}
 .gwk:is(.p-home,.p-sub) .sp-hero .ingress span{color:var(--navy);font-weight:600}
-.gwk:is(.p-home,.p-sub) .sp-hero .knapper{flex-direction:column;align-items:flex-start}
+/* Los dos botones del hero, lado a lado (una fila de 52 px en vez de dos). */
+.gwk:is(.p-home,.p-sub) .sp-hero .knapper{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));align-items:stretch}
+.gwk:is(.p-home,.p-sub) .sp-hero .knapper .knapp{padding-inline:12px}
 .gwk:is(.p-home,.p-sub) .sp-hero .knapp-linje{color:var(--navy);border-color:var(--navy)}
 .gwk:is(.p-home,.p-sub) .sp-hero .knapp-linje:hover{background:var(--kort)}
 
