@@ -1,0 +1,3 @@
+/* /nyheter: el diseño usaba <button> con line-height del navegador (normal);
+   el reset de .gwk lo hereda, así que se fija aquí sin tocar jefe.css. */
+.gwk.p-art .filter{line-height:normal}

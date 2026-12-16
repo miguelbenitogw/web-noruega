@@ -85,7 +85,7 @@ export default function NewsArticlePage({ slug }) {
 
   if (loading && !article) {
     return (
-      <section className="bg-white pt-32 pb-24">
+      <section className="bg-white pt-16 pb-24">
         <div className="container-xl">
           <h1 className="font-heading text-display-sm font-semibold text-navy">{nyheter.loadingTitle}</h1>
           <p className="mt-4 gw-measure text-ink-muted">{nyheter.loadingDescription}</p>
@@ -96,7 +96,7 @@ export default function NewsArticlePage({ slug }) {
 
   if (!article) {
     return (
-      <section className="bg-white pt-32 pb-24">
+      <section className="bg-white pt-16 pb-24">
         <div className="container-xl">
           <h1 className="font-heading text-display-sm font-semibold text-navy">{nyheter.notFoundTitle}</h1>
           <p className="mt-4 gw-measure text-ink-muted">{nyheter.notFoundDescription}</p>
@@ -117,7 +117,7 @@ export default function NewsArticlePage({ slug }) {
     <article className="bg-white">
       {/* ── Cabecera ────────────────────────────────────────────────────────
           Rubro, titular, bajada y firma. Nada más: es la portada del texto. */}
-      <div className="container-xl pt-28 lg:pt-32">
+      <div className="container-xl pt-12 lg:pt-16">
         <div className="mx-auto max-w-[56rem]">
           <a
             href="/nyheter#nyheter-arkiv"
