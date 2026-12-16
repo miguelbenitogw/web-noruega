@@ -307,17 +307,6 @@
 .gwk.p-b2.p-om .tema-side.video-side{max-width:280px;margin:0 auto}
 .gwk.p-b2.p-om .video{border-radius:var(--radius-md)}
 
-/* ---------- Kontakt ---------- */
-.gwk.p-b2.p-kontakt .kontakt-side .wrap{gap:36px}
-.gwk.p-b2.p-kontakt .personer{grid-template-columns:1fr;gap:0;border-top:2px solid var(--navy)}
-.gwk.p-b2.p-kontakt .person{display:grid;grid-template-columns:64px 1fr;gap:0 14px;background:none;border-radius:0;padding:16px 0;border-bottom:1px solid var(--linje)}
-.gwk.p-b2.p-kontakt .person img,.gwk.p-b2.p-kontakt .person .initialer{grid-row:span 4;width:64px;height:64px;margin:0}
-.gwk.p-b2.p-kontakt .person .rolle{margin:0 0 2px}
-.gwk.p-b2.p-kontakt .person a{min-height:44px;font-size:var(--fs-body)}
-.gwk.p-b2.p-kontakt .skjema-panel{margin:0 -20px;padding:28px 20px;border-radius:0}
-.gwk.p-b2.p-kontakt .felt input,.gwk.p-b2.p-kontakt .felt textarea{min-height:48px}
-.gwk.p-b2.p-kontakt .skjema-panel .knapp{align-self:stretch}
-
 /* ---------- Bloque «Kontakt» del final: navy, botones a todo el ancho ---------- */
 .gwk:is(.p-home,.p-sub) section.kontakt{padding-block:var(--section-y-band)}
 .gwk:is(.p-home,.p-sub) .kontakt .wrap{gap:28px}
