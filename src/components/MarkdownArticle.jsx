@@ -62,6 +62,13 @@ const renderInline = (text, baseKey) => {
   )
 }
 
+// Un punto de lista que es solo un enlace (las fuentes del final). En móvil
+// se le da zona táctil de 44 px (src/styles/legacy-movil.css, md-lenkepunkt).
+const isOnlyLink = (text) => {
+  const tokens = parseInlineLinkTokens(text.trim(), { allowExternal: true })
+  return tokens.length === 1 && tokens[0].type === 'link'
+}
+
 const slugifyHeading = (value) =>
   value
     .toLowerCase()
@@ -154,8 +161,8 @@ export default function MarkdownArticle({ markdown }) {
         {items.map((item, i) => (
           <li
             key={`${key}-${i}`}
-            className="relative pl-6 before:absolute before:left-0 before:top-[0.85em]
-                       before:h-px before:w-3 before:bg-primary-400"
+            className={`relative pl-6 before:absolute before:left-0 before:top-[0.85em]
+                       before:h-px before:w-3 before:bg-primary-400${isOnlyLink(item) ? ' md-lenkepunkt' : ''}`}
           >
             {renderInline(item, `${key}-${i}`)}
           </li>

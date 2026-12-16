@@ -54,14 +54,26 @@
   /* En móvil la sidehero del diseño es texto navy sobre blanco (jefe-movil.css). */
   .gwk.p-jur .jur-hero{background:#fff;border-bottom:1px solid var(--linje)}
   .gwk.p-jur .jur-oppdatert{color:var(--meta)}
-  /* «Tilgjengelighetserklæring» es una sola palabra de 25 letras: a 34 px no cabe en 375. */
-  .gwk.p-jur .jur-hero h1{font-size:clamp(24px,6.9vw,34px);overflow-wrap:anywhere}
+  /* H1 en la escala de los interiores (30-36 px). Con una palabra de 20 letras
+     o más («Tilgjengelighetserklæring», 25), LegalDocument pone .jur-langt-ord
+     y el h1 se queda en el tamaño que cabe en 375 px; overflow-wrap, por si acaso. */
+  .gwk.p-jur .jur-hero h1{font-size:clamp(30px,5.5vw + 11px,36px);line-height:1.08;overflow-wrap:anywhere}
+  .gwk.p-jur .jur-hero h1.jur-langt-ord{font-size:clamp(24px,6.9vw,34px)}
+  /* Del hero al primer apartado, menos de 96 px (los apartados ya traen su aire). */
+  .gwk.p-jur section.jur-dok{padding-top:24px}
+  .gwk.p-jur .jur-dok .wrap > .jur-deler:first-child > .jur-del:first-child{border-top:0;padding-top:8px}
   .gwk.p-jur .jur-del{grid-template-columns:minmax(0,1fr);gap:6px}
+  /* Títulos de apartado: el h2 de la web (26 px), no 20. */
+  .gwk.p-jur .jur-tekst h2{font-size:26px;line-height:1.15}
   .gwk.p-jur .jur-nr{padding-top:0}
   .gwk.p-jur .jur-innhold{padding:20px}
-  .gwk.p-jur .jur-innhold ol{columns:1}
+  /* Índice: enlaces a cuerpo (16 px), de 44 px de alto y con 4 px entre ellos. */
+  .gwk.p-jur .jur-innhold ol{columns:auto;display:flex;flex-direction:column;gap:4px}
+  .gwk.p-jur .jur-innhold li{font-size:var(--fs-body);line-height:1.35}
+  .gwk.p-jur .jur-innhold a{padding-block:6px}
   .gwk.p-jur .jur-tabell{overflow:visible;border:0}
-  .gwk.p-jur .jur-tabell table{min-width:0}
+  /* Como fichas, las celdas se leen como texto corrido: a cuerpo (16 px). */
+  .gwk.p-jur .jur-tabell table{min-width:0;font-size:var(--fs-body)}
   .gwk.p-jur .jur-tabell thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .gwk.p-jur .jur-tabell caption{padding:0 0 8px}
   .gwk.p-jur .jur-tabell tr{display:block;border:1px solid var(--linje);border-radius:var(--radius-md);padding:12px 16px;margin-bottom:12px}

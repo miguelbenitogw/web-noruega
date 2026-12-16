@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import '../../styles/jefe.css'
 import '../../styles/jefe-movil.css'
+import '../../styles/legacy-movil.css'
 import JefeHeader from './JefeHeader'
 import JefeFooter from './JefeFooter'
 import JefeKontakt from './JefeKontakt'
@@ -51,6 +52,11 @@ export function JefeRamme({ children }) {
       <main id="main-content">{children}</main>
       <div className="gwk p-sub" style={{ display: 'contents' }}>
         <JefeFooter />
+        {/* Dock de contacto de móvil, como en las páginas del jefe. El
+            envoltorio no tiene caja y no puede llevar su padding-bottom:
+            lo pone mv-dock-plass (src/styles/legacy-movil.css). */}
+        <div className="mv-dock-plass" aria-hidden="true" />
+        <MobilKontaktbar />
       </div>
     </>
   )

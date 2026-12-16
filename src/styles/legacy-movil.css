@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Móvil (< 768 px) de las páginas de legado que van dentro de JefeRamme:
+   el artículo (/nyheter/<slug>), /spansk-i-alicante/* (helsenorsk…) y el
+   resto de páginas antiguas con PageHero y PageEndNav.
+   Fuente: verificador móvil del 16/12/2026.
+
+   Solo contraste, zonas táctiles, aires concretos y el hueco del dock.
+   La escala tipográfica y el espaciado de sección globales NO van aquí
+   (bloque de tokens de jefe-movil.css e index.css).
+   Todo dentro de @media (max-width:767px): el escritorio no cambia.
+   ========================================================================== */
+
+/* El dock (MobilKontaktbar) solo existe en móvil; su hueco, igual. */
+.mv-dock-plass{display:none}
+
+@media (max-width:767px){
+
+/* ---------- Dock de contacto ----------
+   En JefeRamme el envoltorio .gwk es display:contents y no puede llevar el
+   padding-bottom de jefe-movil.css: un bloque vacío del alto del dock deja
+   el final del pie a la vista. */
+.gwk .mv-dock-plass{display:block;height:calc(var(--dock-h, 71px) + env(safe-area-inset-bottom))}
+
+/* ---------- Hero (PageHero) ----------
+   pt-24 estaba pensado para una cabecera fija que tapaba el hero; ahora la
+   cabecera es sticky y ocupa su sitio. 24 px + los 12 de aire de las migas
+   (gw-tap, 44 px de alto) dejan unos 36 px hasta el primer texto. */
+#main-content > section.bg-navy:first-child:not(.overflow-hidden),
+#main-content > section.bg-navy.overflow-hidden:first-child > .container-xl > .grid:first-child{padding-top:24px}
+/* Abajo, 40 px en vez de 68: con los 48 de la sección siguiente, menos de 96. */
+#main-content > section.bg-navy:first-child:not(.overflow-hidden),
+#main-content > section.bg-navy.overflow-hidden:first-child > .container-xl > .grid:first-child{padding-bottom:40px}
+
+/* ---------- Secciones de legado (py-14 = 59,5 px) ----------
+   48 px arriba y abajo, como --section-y de las páginas del jefe: el hueco
+   entre secciones baja de 119 a 96 px. También las piezas de dentro que
+   abren o cierran la sección con su propio pt-14 / pb-14 / mt-14. */
+#main-content > section.py-14{padding-top:48px;padding-bottom:48px}
+#main-content > section.pt-14{padding-top:48px}
+#main-content > section > .container-xl > .grid > .pt-14{padding-top:48px}
+#main-content > section > .container-xl > .grid > .pb-14{padding-bottom:48px}
+#main-content > section > .container-xl.mt-14{margin-top:48px}
+
+/* ---------- Contraste sobre bg-surface (#F1F4F9) ----------
+   El naranja de marca con texto blanco da 3,97:1: el botón pasa al naranja
+   de botón del diseño nuevo (#C44A24, 4,83:1). El azul primary-600 da
+   4,48:1: pasa al azul del diseño nuevo (#215CA5). */
+.gw-btn-ember{background-color:#C44A24}
+.gw-btn-ember:hover{background-color:#B9411F}
+.bg-surface .text-primary-600:not(:hover){color:#215CA5}
+
+/* ---------- Zonas táctiles ---------- */
+/* Enlaces de «Andre sider» (PageEndNav): 26 px → 44 px. */
+#main-content ul[role="list"] > li > a.font-ui.text-body-sm{display:inline-flex;align-items:center;min-height:44px;padding-bottom:0}
+#main-content ul[role="list"].gap-y-3{row-gap:4px}
+/* Correo y teléfono de los contactos, cada uno de 44 px: 8 px entre los dos. */
+#main-content a.gw-tap[href^="mailto:"] + a.gw-tap[href^="tel:"]{margin-top:8px}
+
+/* ---------- Artículo (/nyheter/<slug>) ---------- */
+/* Aire antes del H1: cabecera → «Tilbake» y «Tilbake» → rubro, unos 28 px
+   cada uno (16 + los 12 de aire del gw-tap). */
+#main-content > article > .container-xl:first-child{padding-top:16px}
+#main-content > article > .container-xl:first-child > div > .mt-10{margin-top:16px}
+/* H2 del texto y de «Relaterte»: 26 px, como el resto de la web. */
+#main-content > article h2.font-heading{font-size:26px;line-height:1.15}
+/* Índice: «Kilder» es una palabra corta; 44 px también de ancho. */
+#main-content > article nav[aria-label="Innholdsoversikt"] a.gw-tap{min-width:44px}
+/* Fuentes: enlaces solos en su punto de lista (MarkdownArticle, md-lenkepunkt).
+   44 px de alto: 8 px arriba y abajo, 2 de ellos recuperados con margen
+   negativo; entre un enlace y el siguiente quedan unos 6 px. */
+#main-content .md-lenkepunkt > a{display:inline-block;padding-block:8px;margin-block:-2px}
+#main-content .md-lenkepunkt::before{top:calc(.85em + 6px)}
+/* Relacionadas: separadas 8 px, cada una con su filete. */
+#main-content > article .grid.gap-px.bg-line{gap:8px;background-color:transparent}
+#main-content > article .grid.gap-px.bg-line > a{border-top:1px solid #D8E1EE}
+
+}

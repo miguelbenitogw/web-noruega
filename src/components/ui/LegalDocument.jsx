@@ -126,6 +126,10 @@ function Samtykke() {
   )
 }
 
+// Un título con una palabra muy larga («Tilgjengelighetserklæring», 25 letras)
+// no cabe en móvil a la escala normal del h1: jefe-juridisk.css lo baja.
+const LANGT_ORD = /\S{20,}/
+
 export default function LegalDocument({ content }) {
   const blocks = content.blocks || []
   const medInnhold = blocks.length >= 6
@@ -135,7 +139,7 @@ export default function LegalDocument({ content }) {
       <section className="sidehero jur-hero" aria-labelledby="jur-tittel">
         <div className="wrap">
           {content.kicker ? <p className="kicker">{content.kicker}</p> : null}
-          <h1 id="jur-tittel">{content.title}</h1>
+          <h1 id="jur-tittel" className={LANGT_ORD.test(content.title) ? 'jur-langt-ord' : undefined}>{content.title}</h1>
           {content.intro ? <p className="ingress">{content.intro}</p> : null}
           {content.updated ? <p className="jur-oppdatert">{content.updated}</p> : null}
         </div>
