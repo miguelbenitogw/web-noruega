@@ -7,6 +7,7 @@ tag: "Artikkel"
 readTime: "4 min"
 coverImage: "/assets/media/og-nyhet-glad-pa-vakt.jpg"
 featured: false
+updatedAt: "2026-12-16T08:00:00.000+00:00"
 status: "published"
 publishAt: "2026-11-27T10:00:00.000+00:00"
 author: "Pablo Lanza"
@@ -64,7 +65,7 @@ Kildene peker på flere tiltak:
 - Hjelp fra NAV: NAV kan bistå arbeidsgivere med en rekke virkemidler. ([NAV, 2026](https://www.nav.no/no/nav-og-samfunn/kunnskap/analyser-fra-nav/nyheter/bedriftsundersokelsen-2026-norske-virksomheter-mangler-34-000-personer))
 - Etisk rekruttering fra utlandet: Mange sykepleiere i Norge har kommet fra andre land, og WHO-kodeksen gir rammene for hvordan det skal gjøres. ([Helsedirektoratet, 2025](https://www.helsedirektoratet.no/rapporter/arsrapport-kompetanseloft-2025-utviklingstrekk-og-status-2024/innsatsomrader-for-baerekraftige-helse-og-omsorgstjenester-copy-2/rekruttering-og-utvikling-i-arsverk))
 
-Vi følger WHOs kodeks og jobber derfor kun målrettet mot land som ikke er på fredet-listen. Global Working er et rekrutteringsselskap med egen språkskole i Alicante. Vi [rekrutterer sykepleiere fra Sør-Europa](/) og lærer dem norsk før oppstart. Kommunen ansetter dem direkte i faste stillinger. Lurer du på om det er etisk å rekruttere fra Spania? Les [Det du ikke visste om Spania og sykepleiere](/nyheter/spania-og-sykepleiere). Vil du vite mer, kan du [ta kontakt med oss](/kontakt).
+Vi følger WHOs kodeks og jobber derfor kun målrettet mot land som ikke er på fredet-listen. Global Working er et rekrutteringsselskap med egen språkskole i Alicante. Vi [rekrutterer sykepleiere fra Sør-Europa](/) og [lærer dem norsk før oppstart](/sykepleierne#veien). Kommunen ansetter dem direkte i [faste stillinger](/vikar-eller-fast-sykepleier). Lurer du på om det er etisk å rekruttere fra Spania? Les [Det du ikke visste om Spania og sykepleiere](/nyheter/spania-og-sykepleiere). Vil du vite mer, kan du [ta kontakt med oss](/kontakt).
 
 ## Kilder
 

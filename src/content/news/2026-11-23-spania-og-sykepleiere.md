@@ -7,6 +7,7 @@ tag: "Artikkel"
 readTime: "3 min"
 coverImage: "/assets/media/og-spania-sykehus.jpg"
 featured: false
+updatedAt: "2026-12-16T08:00:00.000+00:00"
 status: "published"
 publishAt: "2026-11-23T08:00:00.000+00:00"
 author: "Global Working"
@@ -15,7 +16,7 @@ seoDescription: "Spania mangler ikke sykepleiere som vil jobbe, men faste stilli
 ---
 «Er det ikke uetisk å hente sykepleiere fra Spania, når Spania selv mangler dem?»
 
-Det spørsmålet får vi ofte, og det er et rimelig spørsmål. Men det bygger på en misforståelse. Spania mangler ikke sykepleiere som vil jobbe. Spania mangler faste stillinger å gi dem.
+Det spørsmålet får vi ofte, og det er et rimelig spørsmål. Men det bygger på en misforståelse. Spania mangler ikke sykepleiere som vil jobbe. Spania mangler [faste stillinger](/vikar-eller-fast-sykepleier) å gi dem.
 
 ## Mangelen er ikke det den ser ut som
 

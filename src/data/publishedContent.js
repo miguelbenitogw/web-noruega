@@ -17,7 +17,7 @@ const publishedContent = {
   "faq": {
     "items": [
       {
-        "a": "Vi starter med å finne kandidater som ønsker å jobbe i Norge og er motiverte for å lære norsk. De utvalgte får opplæring ved språkskolen vår, og lengden på prosessen avhenger av hvilket opplæringsløp de velger: Fysisk opplæring (5 måneder), hybrid (7 måneder) eller fullt nettbasert (9 måneder). Intervjuer med arbeidsgiver avtales normalt mot slutten av språkopplæringen. Siden vi har 17–20 klasser som fullfører programmet på ulike tidspunkt i løpet av et år, er det alltid kandidater tilgjengelig, uansett når du tar kontakt med oss.\n\n[Les mer om rekrutteringsprosessen vår her](/vr-rekrutteringsmodell#rekruttering)",
+        "a": "Vi starter med å finne kandidater som ønsker å jobbe i Norge og er motiverte for å lære norsk. De utvalgte får opplæring ved språkskolen vår, og lengden på prosessen avhenger av hvilket opplæringsløp de velger: Fysisk opplæring (5 måneder), hybrid (7 måneder) eller fullt nettbasert (9 måneder). Intervjuer med arbeidsgiver avtales normalt mot slutten av språkopplæringen. Siden vi har 17–20 klasser som fullfører programmet på ulike tidspunkt i løpet av et år, er det alltid kandidater tilgjengelig, uansett når du tar kontakt med oss.\n\n[Les mer om rekrutteringsprosessen vår her](/sykepleierne#veien)",
         "q": "Hvor lang tid tar rekrutteringsprosessen?"
       },
       {

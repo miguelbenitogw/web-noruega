@@ -7,6 +7,7 @@ tag: "Guide"
 readTime: "5 min"
 coverImage: "/assets/media/og-nyhet-team-sede.jpg"
 featured: false
+updatedAt: "2026-12-16T08:00:00.000+00:00"
 status: "published"
 publishAt: "2026-11-27T09:00:00.000+00:00"
 author: "Pablo Lanza"
@@ -64,11 +65,11 @@ Mange kommuner trenger begge deler: innleie for akutte behov, og rekruttering fo
 
 ## Slik jobber Global Working
 
-Global Working er ikke et bemanningsbyrå. Vi forbereder kandidatene gjennom strukturert opplæring. Deretter ansetter dere kandidaten direkte – uten mellomledd.
+Global Working er [ikke et bemanningsbyrå](/vikar-eller-fast-sykepleier). Vi forbereder kandidatene gjennom strukturert opplæring. Deretter ansetter dere kandidaten direkte – uten mellomledd.
 
 - Vi rekrutterer sykepleiere og helsefagarbeidere fra Sør-Europa til faste stillinger i norske kommuner og helseforetak.
-- Før oppstart får kandidatene opptil 650 timer norsk og helsenorsk på vår egen språkskole i Alicante.
-- Alle kandidatene må bestå B1-eksamen i norsk. De kommer med norsk på B1+-nivå og helsenorsk på B1- og B2-nivå.
+- Før oppstart får kandidatene opptil 650 timer norsk og [helsenorsk](/spansk-i-alicante/helsenorsk) på vår egen språkskole i Alicante.
+- Alle kandidatene må bestå B1-eksamen i norsk. De kommer med [norsk på B1+-nivå](/sykepleierne#b1) og helsenorsk på B1- og B2-nivå.
 - Vi hjelper med autorisasjon hos Helsedirektoratet, dokumenter og papirarbeid, og følger opp kandidat og arbeidsgiver gjennom prøveperioden.
 - Arbeidsgiveren kan intervjue så mange kandidater den ønsker uten å forplikte seg til ansettelse.
 

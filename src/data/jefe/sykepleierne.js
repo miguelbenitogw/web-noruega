@@ -125,7 +125,10 @@ export const VEIEN = {
     {
       bilde: { src: `${M}gwk-syk-autoriserte-avdeling-900.webp`, width: 900, height: 675, alt: 'Autoriserte sykepleiere fra Global Working i uniform på en norsk avdeling', pos: '50% 45%' },
       tittel: 'Norsk autorisasjon',
-      tekst: 'Autorisasjon som sykepleier fra Helsedirektoratet før første vakt.',
+      tekst: [
+        { a: 'Autorisasjon som sykepleier', href: '/nyheter/autorisasjon-sykepleiere-eu' },
+        { t: ' fra Helsedirektoratet før første vakt.' },
+      ],
     },
     {
       bilde: { src: `${M}gwk-kandidat-videopresentasjon-700.webp`, width: 700, height: 524, alt: 'Kandidat spiller inn videopresentasjon til Talentportalen', pos: '62% 45%', posSmal: '72% 45%' },

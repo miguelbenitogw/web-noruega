@@ -115,7 +115,9 @@ export const SPORSMAL = {
       tekst: [
         { t: 'Vi rekrutterer kun fra EU/EØS-land, og ingen av dem står på ' },
         { a: 'WHOs liste', href: 'https://www.who.int/publications/i/item/9789240069787' },
-        { t: ' over land med kritisk mangel på helsepersonell. Mange sykepleiere i Spania jobber på korte, midlertidige kontrakter. Vi tilbyr dem det de ikke får hjemme: en fast stilling.' },
+        { t: ' over land med kritisk mangel på helsepersonell. ' },
+        { a: 'Mange sykepleiere i Spania jobber på korte, midlertidige kontrakter', href: '/nyheter/spania-og-sykepleiere' },
+        { t: '. Vi tilbyr dem det de ikke får hjemme: en fast stilling.' },
       ],
     },
     {

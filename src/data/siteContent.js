@@ -808,7 +808,10 @@ const siteContent = {
     backLabel: 'Tilbake til forsiden',
     contactLabel: 'Kontakt oss',
     sections: [
-      { label: 'Rekrutteringsmodell', href: '/vr-rekrutteringsmodell' },
+      // Las mismas entradas y etiquetas del menú (src/data/jefe/felles.js):
+      // /vr-rekrutteringsmodell está oculta (noindex) y no se enlaza.
+      { label: 'Hvorfor fast?', href: '/vikar-eller-fast-sykepleier' },
+      { label: 'Sykepleierne', href: '/sykepleierne' },
       { label: 'Helsesektor', href: '/' },
       { label: 'Nyheter og Artikler', href: '/nyheter' },
       { label: 'Talentportalen', href: '/talentportalen' },

@@ -7,11 +7,12 @@ tag: "Artikkel"
 readTime: "3 min"
 coverImage: "/assets/media/og-group-office.jpg"
 featured: false
+updatedAt: "2026-12-16T08:00:00.000+00:00"
 status: "published"
 publishAt: "2026-05-04T13:17:31.796+00:00"
 author: "Global Working"
 seoTitle: "Slik trener vi sykepleierne i ekte norsk"
-seoDescription: "Hos Global Working kombinerer vi strukturert undervisning med ekte samtaletrening. Les om hvordan internasjonale sykepleiere blir virkelig gode i norsk før de starter i jobb."
+seoDescription: "Strukturert undervisning og ekte samtaletrening: slik blir sykepleierne fra Sør-Europa gode i norsk før de starter i jobb hos Global Working."
 ---
 
 ## Mer enn et norskkurs 
@@ -40,7 +41,7 @@ Kommuner som har intervjuet kandidatene våre, forteller gjerne at nivået er h�
 
 ## Hva betyr dette for deg som kommune?
 
-Når en sykepleier fra Global Working starter hos dere, har de ikke bare lært norsk i et klasserom, de har øvd på det levende språket. De har lært norsk gjennom rundt 650 undervisningstimer, som inkluderer helsenorsk og samvær med norske samtaleassistenter.
+Når en sykepleier fra Global Working starter hos dere, har de ikke bare lært norsk i et klasserom, de har øvd på det levende språket. De har lært norsk gjennom rundt 650 undervisningstimer, som inkluderer [helsenorsk](/spansk-i-alicante/helsenorsk) og samvær med norske samtaleassistenter.
 
 Det betyr kortere tilvenningsperiode, tryggere kommunikasjon med pasienter og kolleger, og en medarbeider som allerede har kunnskap om hva det vil si å være en del av et norsk miljø.
 
