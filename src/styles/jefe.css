@@ -854,13 +854,40 @@
   .gwk.p-tal .tur-rad{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap-kol)}
   .gwk.p-tal .tur-ramme{order:-1}
 }
-/* El marco aísla su propio apilamiento: el play (z-index 1) no compite con la
-   cabecera fija (z-index 20) y el zoom del hover queda recortado dentro. */
-.gwk.p-tal .tur-ramme{isolation:isolate;border-width:5px}
+/* La omvisning corre sola dentro del marco (iframe de la misma web). El alto
+   es fijo por proporción para que nada salte al cargar: escenario 1280/632 más
+   la narración de debajo. Hasta que el iframe pinta se ve la captura arriba,
+   sobre el mismo navy de la omvisning. Aísla su apilamiento: nada de dentro
+   compite con la cabecera fija (z-index 20). */
+.gwk.p-tal .tur-ramme{isolation:isolate;border-width:5px;background:var(--navy);aspect-ratio:var(--tur-forhold, 6/5)}
 .gwk.p-tal .tur-ramme::after{content:none}
-.gwk.p-tal .tur-spill{position:absolute;z-index:1;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-pill);background:rgba(6,42,106,.78);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.5),var(--shadow-float);transition:background-color .15s var(--ease)}
-.gwk.p-tal .tur-spill svg{margin-left:3px}
-.gwk.p-tal .tur-ramme:hover .tur-spill{background:var(--navy)}
+.gwk.p-tal .tur-ramme img{position:absolute;inset:0 0 auto;width:100%;height:auto;transition:opacity .3s var(--ease)}
+.gwk.p-tal .tur-ramme:hover img{transform:none}
+.gwk.p-tal .tur-ramme iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;opacity:0;transition:opacity .3s var(--ease)}
+.gwk.p-tal .tur-ramme.lastet iframe{opacity:1}
+.gwk.p-tal .tur-ramme.lastet img{opacity:0}
+/* Con movimiento reducido no hay iframe: el marco vuelve a la proporción de la captura */
+@media (prefers-reduced-motion:reduce){
+  .gwk.p-tal .tur-ramme{aspect-ratio:auto;background:#fff}
+  .gwk.p-tal .tur-ramme img{position:static}
+}
+/* Modal «Start omvisningen»: <dialog> a pantalla completa con fondo oscuro;
+   el recuadro centrado. Clic en la zona oscura = clic en el propio dialog. */
+.gwk.p-tal .tur-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:clamp(12px, 3vw, 32px);border:0;background:transparent;color:#fff;overflow:hidden}
+.gwk.p-tal .tur-dialog[open]{display:grid;place-items:center}
+.gwk.p-tal .tur-dialog::backdrop{background:rgba(3,16,42,.88)}
+.gwk.p-tal .tur-boks{display:flex;flex-direction:column;gap:12px;width:min(100%, 1280px);height:100%;max-height:calc(1280px * 632 / 1280 + 260px)}
+.gwk.p-tal .tur-topp{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.gwk.p-tal .tur-dialog .tur-topp h2{margin:0;font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-body);line-height:1.35;letter-spacing:0;color:#fff}
+.gwk.p-tal .tur-lukk{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-6px;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:var(--radius-sm);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;transition:background-color .15s var(--ease)}
+.gwk.p-tal .tur-lukk:hover{background:rgba(255,255,255,.2)}
+.gwk.p-tal .tur-lukk:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.gwk.p-tal .tur-stor{position:relative;flex:1 1 auto;min-height:0;border-radius:var(--radius-md);overflow:hidden;background:var(--navy)}
+.gwk.p-tal .tur-stor iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+/* Talentportalen, «Oversikt i sanntid»: los botones bajo la captura, en la
+   columna derecha, alineados con su borde izquierdo. */
+.gwk.p-tal .fordeler .media{flex:1 1 420px;max-width:600px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.gwk.p-tal .fordeler .media .bilde{flex:none;width:100%;max-width:none}
 /* Saltos de ancla (#omvisning, #funksjoner, #slik, #kontakt): la sección
    arranca por debajo de la cabecera fija, no detrás de ella. */
 .gwk.p-tal :is(section, .kontakt)[id]{scroll-margin-top:var(--nav-h)}

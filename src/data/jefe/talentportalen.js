@@ -51,6 +51,8 @@ export const TUR = {
     alt: 'Talentportalen: oversikt over tilgjengelige kandidater med status og filtre',
   },
   knapp: 'Start omvisningen',
+  // Texto accesible del botón de cerrar del modal (mismo patrón que «Lukk video»)
+  lukk: 'Lukk omvisningen',
 }
 
 export const FUNKSJONER = {
