@@ -15,15 +15,6 @@ import { KART_OMRISS, KART_KOMMUNER, KART_NAVNELAPPER } from '../data/jefe/kart'
  * Los textos viven en src/data/jefe/forside.js.
  */
 
-const chipStroke = { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: '#fff', strokeWidth: '1.8', strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' }
-
-const CHIP_IKONER = [
-  <svg key="0" {...chipStroke}><path d="M3 21V9l9-6 9 6v12" /><path d="M10 21v-5h4v5M12 9v4M10 11h4" /></svg>,
-  <svg key="1" {...chipStroke}><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /><path d="M12 17s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8C15 15.2 12 17 12 17z" /></svg>,
-  <svg key="2" {...chipStroke}><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M12 7v6M9 10h6M9 17h6" /></svg>,
-  <svg key="3" {...chipStroke}><path d="M3 20l6-10 4 6 3-4 5 8z" /></svg>,
-]
-
 const tdIkon = { flex: 'none', marginTop: 3 }
 
 export default function HomePage() {
@@ -78,11 +69,6 @@ function Hero() {
               <a className="knapp knapp-linje" href={HERO.knappLinje.href}>{HERO.knappLinje.label}</a>
             </div>
           </div>
-        </div>
-        <div className="chips" aria-label={HERO.chipsLabel}>
-          {HERO.chips.map((c, i) => (
-            <span key={c} className="chip">{CHIP_IKONER[i]}{c}</span>
-          ))}
         </div>
       </div>
     </section>
