@@ -252,12 +252,14 @@ export default function HelsenorskPage() {
                       >
                         {contact.email}
                       </a>
-                      <a
-                        href={`tel:${contact.phone.replace(/\s/g, '')}`}
-                        className="gw-tap flex font-ui text-sm text-ink-muted hover:text-primary-600 transition-colors"
-                      >
-                        {contact.phone}
-                      </a>
+                      {contact.phone ? (
+                        <a
+                          href={`tel:${contact.phone.replace(/\s/g, '')}`}
+                          className="gw-tap flex font-ui text-sm text-ink-muted hover:text-primary-600 transition-colors"
+                        >
+                          {contact.phone}
+                        </a>
+                      ) : null}
                     </div>
                   </div>
                 ))}
