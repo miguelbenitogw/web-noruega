@@ -489,8 +489,10 @@ const ROUTES = {
     description: 'Møt sykepleierne fra Spania og Frankrike: hvorfor de velger Norge, hvordan de forbereder seg med norsk, helsenorsk og kultur, og hva språknivå B1+ betyr i praksis.',
     breadcrumbName: 'Sykepleierne',
     h1: jefeH1(jefeSykepleierne.HERO),
-    sections: jefeSider(jefeSykepleierne),
-    kontaktBody: true,
+    sections: jefeSider(jefeSykepleierne, ['KONTAKT_SYK']),
+    // El cierre de la página es la variante del bloque «Kontakt» (con la
+    // Talentportalen dentro): se escribe una vez, como en /talentportalen.
+    kontaktBody: jefeSykepleierne.KONTAKT_SYK,
     related: ['/vikar-eller-fast-sykepleier', '/talentportalen', 'news:praktisk-norsk', 'news:evaluere-norsk-spraak'],
   },
   '/nyheter': {
