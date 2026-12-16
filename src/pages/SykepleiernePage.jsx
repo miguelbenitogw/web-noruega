@@ -188,10 +188,10 @@ function Sprak() {
           </Fold>
         </div>
       </div>
-      <p className="sp-merknad">{SPRAK.merknad}</p>
       <div className="sp-video">
         <VideoLightbox id={v.id} tittel={v.title} etikett={v.etikett} tekst={v.tekst} />
       </div>
+      <p className="sp-merknad">{SPRAK.merknad}</p>
       <p className="sp-kilde"><Tekst deler={SPRAK.kilde} /></p>
     </div>
   )
