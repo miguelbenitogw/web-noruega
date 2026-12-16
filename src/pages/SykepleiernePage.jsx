@@ -4,12 +4,20 @@ import { Fold } from '../components/jefe/Mobil'
 import VideoLightbox from '../components/jefe/VideoLightbox'
 import '../styles/jefe-sykepleierne.css'
 import {
-  HERO, TALL, HVORFOR, VEIEN, SPRAK, TP,
+  HERO, TALL, HVORFOR, VEIEN, SPRAK, KONTAKT_SYK,
 } from '../data/jefe/sykepleierne'
 
 /**
- * /sykepleierne: design/jefe/sykepleierne.html, sección a sección.
- * Los textos viven en src/data/jefe/sykepleierne.js.
+ * /sykepleierne en cuatro bloques:
+ *   1. Hero con las cuatro cifras en una fila al pie.
+ *   2. «De kommer for å bli» (#hvorfor): el mosaico.
+ *   3. «Slik forbereder vi sykepleierne» (#veien): los 7 pasos y, entre
+ *      Helsenorsk y Norsk arbeidsliv, el nivel de noruego (#b1): barra A1–C2,
+ *      listas, vídeo y fuentes.
+ *   4. Un solo cierre: el bloque «Kontakt» común con la variante KONTAKT_SYK
+ *      (contacto + Talentportalen).
+ * Los textos viven en src/data/jefe/sykepleierne.js; los estilos propios, en
+ * src/styles/jefe-sykepleierne.css (ámbito .p-syk).
  */
 
 // `posSmal`: encuadre para la miniatura estrecha de la ruta en móvil (96 px de
@@ -32,14 +40,10 @@ function Foto({ b }) {
 
 export default function SykepleiernePage() {
   return (
-    <JefeLayout scope="p-sub p-b2" aktiv="/sykepleierne">
+    <JefeLayout scope="p-sub p-b2 p-syk" aktiv="/sykepleierne" kontakt={KONTAKT_SYK}>
       <Hero />
-      <Tall />
       <Hvorfor />
       <Veien />
-      <Sprak />
-      <SprakHverdag />
-      <Talentportal />
     </JefeLayout>
   )
 }
@@ -91,19 +95,12 @@ function Hero() {
           </div>
         </div>
       </div>
-    </section>
-  )
-}
-
-function Tall() {
-  return (
-    <section className="tall" aria-label={TALL.label}>
-      <div className="wrap">
-        <ul>
+      <div className="wrap sp-tall-wrap">
+        <ul className="sp-tall" aria-label={TALL.label}>
           {TALL.punkter.map((p) => (
             <li key={p.tittel}>
               <strong>{p.tittel}</strong>
-              {p.tekst}
+              <span>{p.tekst}</span>
             </li>
           ))}
         </ul>
@@ -158,30 +155,40 @@ function Hvorfor() {
   )
 }
 
+function Steg({ s, nr }) {
+  return (
+    <li>
+      <div className="sb">
+        <Foto b={s.bilde} />
+        <span className="nr">{nr}</span>
+      </div>
+      <div className="st">
+        {s.merkelapp && <span className="merkelapp">{s.merkelapp}</span>}
+        <h3>{s.tittel}</h3>
+        <p><Tekst deler={s.tekst} /></p>
+      </div>
+    </li>
+  )
+}
+
+// Los pasos 1–3 (Utvelgelse, Norskkurs, Helsenorsk) van arriba; el nivel de
+// noruego, justo debajo; y los pasos 4–7, después. Dos <ol> con `start` para
+// que la numeración siga.
+const SPRAK_ETTER = 3
+
 function Veien() {
+  const forst = VEIEN.steg.slice(0, SPRAK_ETTER)
+  const sist = VEIEN.steg.slice(SPRAK_ETTER)
   return (
     <section className="vei" id={VEIEN.id}>
       <div className="wrap stack">
         <Hode d={VEIEN} />
-        <ol className="stegrute">
-          {VEIEN.steg.map((s, i) => (
-            <li key={s.tittel}>
-              <div className="sb">
-                <Foto b={s.bilde} />
-                <span className="nr">{i + 1}</span>
-              </div>
-              <div className="st">
-                {s.merkelapp && <span className="merkelapp">{s.merkelapp}</span>}
-                <h3>{s.tittel}</h3>
-                <p><Tekst deler={s.tekst} /></p>
-              </div>
-            </li>
-          ))}
-          <li className="cta-kort">
-            <h3>{VEIEN.cta.tittel}</h3>
-            <p>{VEIEN.cta.tekst}</p>
-            <a className="knapp knapp-oransje" href={VEIEN.cta.knapp.href}>{VEIEN.cta.knapp.label}</a>
-          </li>
+        <ol className="stegrute stegrute-3">
+          {forst.map((s, i) => <Steg key={s.tittel} s={s} nr={i + 1} />)}
+        </ol>
+        <Sprak />
+        <ol className="stegrute stegrute-4" start={SPRAK_ETTER + 1}>
+          {sist.map((s, i) => <Steg key={s.tittel} s={s} nr={SPRAK_ETTER + i + 1} />)}
         </ol>
       </div>
     </section>
@@ -189,89 +196,44 @@ function Veien() {
 }
 
 /**
- * Språk va en dos secciones (antes era un bloque de 1500 px con escala,
- * listas, nota y vídeo): primero la escala B1/B2 con su fuente; después, sobre
- * `kort`, las dos listas y, debajo, la nota con la miniatura del vídeo al lado
- * (VideoLightbox: el vídeo se abre en un modal al hacer clic).
+ * Nivel de noruego dentro de «Slik forbereder vi»: escala A1–C2 como barra
+ * fina (horizontal en escritorio, vertical en móvil), dos listas cortas, el
+ * vídeo (VideoLightbox: miniatura que abre un modal) y las fuentes en pequeño.
  */
 function Sprak() {
-  return (
-    <section id={SPRAK.id} className="sprak-skala">
-      <div className="wrap stack">
-        <Hode d={SPRAK} />
-        <div className="skala" role="img" aria-label={SPRAK.skalaLabel}>
-          {SPRAK.skala.map((n) => (
-            <div key={n.nivaa} className={n.her ? 'her dobbel' : undefined}>
-              <b>{n.nivaa}</b>
-              <small>{n.tekst}</small>
-              <em className="timer">{n.timer}</em>
-            </div>
-          ))}
-        </div>
-        <p className="skala-kilde"><Tekst deler={SPRAK.kilde} /></p>
-      </div>
-    </section>
-  )
-}
-
-function SprakHverdag() {
   const v = SPRAK.video
   return (
-    <section className="vei sprak-del">
-      <div className="wrap sprak-grid">
-        <div className="stack sprak-hoved">
-          <div className="to-kol">
-            <div className="liste-kort gw">
-              <Fold tittel={SPRAK.klarer.tittel} apen>
-              <ul>
-                {SPRAK.klarer.punkter.map((p) => (
-                  <li key={p}>
-                    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                      <circle cx="9" cy="9" r="9" fill="#DB532E" />
-                      <path d="M5 9.3l2.6 2.6L13 6.5" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              </Fold>
-            </div>
-            <div className="liste-kort">
-              <Fold tittel={SPRAK.tarTid.tittel}>
-              <ul>
-                {SPRAK.tarTid.punkter.map((p) => (
-                  <li key={p}>
-                    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                      <circle cx="9" cy="9" r="9" fill="#DCE6F5" />
-                      <path d="M7 5.5L10.5 9 7 12.5" fill="none" stroke="#062A6A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              </Fold>
-            </div>
-          </div>
-          <div className="merknad-rad">
-            <p className="merknad">{SPRAK.merknad}</p>
-            <VideoLightbox id={v.id} tittel={v.title} etikett={v.etikett} tekst={v.tekst} />
-          </div>
+    <div className="sprak-panel" id={SPRAK.id}>
+      <div className="sp-hode">
+        <h3>{SPRAK.tittel}</h3>
+        <p><Tekst deler={SPRAK.ingress} /></p>
+      </div>
+      <ol className="skala-bar" aria-label={SPRAK.skalaLabel}>
+        {SPRAK.skala.map((n) => (
+          <li key={n.nivaa} className={n.her ? 'her' : undefined}>
+            <b>{n.nivaa}</b>
+            <span className="beskr">{n.tekst}</span>
+            <span className="timer">{n.timer}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="sp-lister">
+        <div className="sp-liste">
+          <Fold tittel={SPRAK.klarer.tittel} apen>
+            <ul>{SPRAK.klarer.punkter.map((p) => <li key={p}>{p}</li>)}</ul>
+          </Fold>
+        </div>
+        <div className="sp-liste sp-liste-tid">
+          <Fold tittel={SPRAK.tarTid.tittel}>
+            <ul>{SPRAK.tarTid.punkter.map((p) => <li key={p}>{p}</li>)}</ul>
+          </Fold>
         </div>
       </div>
-    </section>
-  )
-}
-
-function Talentportal() {
-  return (
-    <section className="tp">
-      <div className="wrap">
-        <div>
-          <h2>{TP.tittel}</h2>
-          <p>{TP.tekst}</p>
-        </div>
-        <a className="knapp knapp-oransje" href={TP.knapp.href}>{TP.knapp.label}</a>
+      <p className="sp-merknad">{SPRAK.merknad}</p>
+      <div className="sp-video">
+        <VideoLightbox id={v.id} tittel={v.title} etikett={v.etikett} tekst={v.tekst} />
       </div>
-    </section>
+      <p className="sp-kilde"><Tekst deler={SPRAK.kilde} /></p>
+    </div>
   )
 }
