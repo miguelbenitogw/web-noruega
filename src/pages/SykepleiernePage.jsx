@@ -1,10 +1,285 @@
 import JefeLayout from '../components/jefe/JefeLayout'
+import { Tekst } from '../components/jefe/Tekst'
+import {
+  HERO, TALL, HVORFOR, VEIEN, SPRAK, HVERDAG, TP,
+} from '../data/jefe/sykepleierne'
 
-// Placeholder: se reconstruye desde design/jefe.
+/**
+ * /sykepleierne: design/jefe/sykepleierne.html, sección a sección.
+ * Los textos viven en src/data/jefe/sykepleierne.js.
+ */
+
+const pos = (p) => (p ? { objectPosition: p } : undefined)
+
+function Foto({ b }) {
+  return (
+    <img
+      className="foto"
+      src={b.src}
+      width={b.width}
+      height={b.height}
+      alt={b.alt}
+      loading="lazy"
+      style={pos(b.pos)}
+    />
+  )
+}
+
 export default function SykepleiernePage() {
   return (
     <JefeLayout scope="p-sub p-b2" aktiv="/sykepleierne">
-      <section><div className="wrap"><h1>SykepleiernePage</h1></div></section>
+      <Hero />
+      <Tall />
+      <Hvorfor />
+      <Veien />
+      <Sprak />
+      <Hverdag />
+      <Talentportal />
     </JefeLayout>
+  )
+}
+
+function Hero() {
+  return (
+    <section className="sp-hero">
+      <div className="bg">
+        <img className="foto" src={HERO.bilde.src} width={HERO.bilde.width} height={HERO.bilde.height} alt="" />
+      </div>
+      <div className="wrap">
+        <div className="sp-hero-tekst">
+          <p className="brodsmule">
+            <a href={HERO.brodsmule.lenke.href}>{HERO.brodsmule.lenke.label}</a>
+            {' › '}
+            {HERO.brodsmule.aktuell}
+          </p>
+          <p className="kicker">{HERO.kicker}</p>
+          <h1>
+            {HERO.tittel}
+            {' '}
+            <span>{HERO.tittelUthevet}</span>
+          </h1>
+          <p className="ingress">
+            {HERO.ingress}
+            <br />
+            <span>{HERO.ingressUthevet}</span>
+          </p>
+          <div className="knapper">
+            {HERO.knapper.map((k) => (
+              <a key={k.href} className={`knapp ${k.klasse}`} href={k.href}>{k.label}</a>
+            ))}
+          </div>
+        </div>
+        <div className="hero-foto">
+          <div className="ramme">
+            <img
+              className="foto"
+              src={HERO.foto.src}
+              width={HERO.foto.width}
+              height={HERO.foto.height}
+              alt={HERO.foto.alt}
+              style={pos(HERO.foto.objectPosition)}
+            />
+          </div>
+          <div className="merke">
+            <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+              <circle cx="17" cy="17" r="17" fill="#DB532E" />
+              <path d="M10 17.5l4.5 4.5L24 12.5" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span>
+              <b>{HERO.merke.tittel}</b>
+              {HERO.merke.tekst}
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Tall() {
+  return (
+    <section className="tall" aria-label={TALL.label}>
+      <div className="wrap">
+        <ul>
+          {TALL.punkter.map((p) => (
+            <li key={p.tittel}>
+              <strong>{p.tittel}</strong>
+              {p.tekst}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+function Hode({ d }) {
+  return (
+    <div className="hode">
+      <p className="kicker">{d.kicker}</p>
+      <h2>{d.tittel}</h2>
+      <p><Tekst deler={d.ingress} /></p>
+    </div>
+  )
+}
+
+function Hvorfor() {
+  return (
+    <section id={HVORFOR.id}>
+      <div className="wrap stack">
+        <Hode d={HVORFOR} />
+        <div className="grunner">
+          {HVORFOR.grunner.map((g) => (
+            <div className="grunn" key={g.tittel}>
+              <span className="ikon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#215CA5" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  {g.ikon.map((d) => (d === 'circle' ? <circle key={d} cx="12" cy="12" r="8" /> : <path key={d} d={d} />))}
+                </svg>
+              </span>
+              <h3>{g.tittel}</h3>
+              <p>{g.tekst}</p>
+            </div>
+          ))}
+        </div>
+        <div className="natur-rad">
+          {HVORFOR.natur.map((n) => (
+            <figure key={n.src}>
+              <Foto b={n} />
+              <figcaption>{n.tekst}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Veien() {
+  return (
+    <section className="vei" id={VEIEN.id}>
+      <div className="wrap stack">
+        <Hode d={VEIEN} />
+        <ol className="stegrute">
+          {VEIEN.steg.map((s, i) => (
+            <li key={s.tittel}>
+              <div className="sb">
+                <Foto b={s.bilde} />
+                <span className="nr">{i + 1}</span>
+              </div>
+              <div className="st">
+                {s.merkelapp && <span className="merkelapp">{s.merkelapp}</span>}
+                <h3>{s.tittel}</h3>
+                <p><Tekst deler={s.tekst} /></p>
+              </div>
+            </li>
+          ))}
+          <li className="cta-kort">
+            <h3>{VEIEN.cta.tittel}</h3>
+            <p>{VEIEN.cta.tekst}</p>
+            <a className="knapp knapp-oransje" href={VEIEN.cta.knapp.href}>{VEIEN.cta.knapp.label}</a>
+          </li>
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+function Sprak() {
+  const v = SPRAK.video
+  return (
+    <section id={SPRAK.id}>
+      <div className="wrap sprak-grid">
+        <div className="stack sprak-hoved">
+          <Hode d={SPRAK} />
+          <div className="skala" role="img" aria-label={SPRAK.skalaLabel}>
+            {SPRAK.skala.map((n) => (
+              <div key={n.nivaa} className={n.her ? 'her dobbel' : undefined}>
+                <b>{n.nivaa}</b>
+                <small>{n.tekst}</small>
+                <em className="timer">{n.timer}</em>
+              </div>
+            ))}
+          </div>
+          <p className="skala-kilde"><Tekst deler={SPRAK.kilde} /></p>
+          <div className="to-kol">
+            <div className="liste-kort gw">
+              <h3>{SPRAK.klarer.tittel}</h3>
+              <ul>
+                {SPRAK.klarer.punkter.map((p) => (
+                  <li key={p}>
+                    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                      <circle cx="9" cy="9" r="9" fill="#DB532E" />
+                      <path d="M5 9.3l2.6 2.6L13 6.5" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="liste-kort">
+              <h3>{SPRAK.tarTid.tittel}</h3>
+              <ul>
+                {SPRAK.tarTid.punkter.map((p) => (
+                  <li key={p}>
+                    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                      <circle cx="9" cy="9" r="9" fill="#DCE6F5" />
+                      <path d="M7 5.5L10.5 9 7 12.5" fill="none" stroke="#062A6A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <p className="merknad">{SPRAK.merknad}</p>
+        </div>
+        <figure className="kortvideo">
+          <div className="kortvideo-ramme">
+            <iframe
+              src={v.src}
+              title={v.title}
+              loading="lazy"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+          <figcaption>
+            <b>{v.tekstFet}</b>
+            {v.tekst}
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  )
+}
+
+function Hverdag() {
+  return (
+    <section className="vei" id={HVERDAG.id}>
+      <div className="wrap stack">
+        <Hode d={HVERDAG} />
+        <div className="galleri">
+          {HVERDAG.bilder.map((b) => (
+            <figure key={b.src}>
+              <Foto b={b} />
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Talentportal() {
+  return (
+    <section className="tp">
+      <div className="wrap">
+        <div>
+          <h2>{TP.tittel}</h2>
+          <p>{TP.tekst}</p>
+        </div>
+        <a className="knapp knapp-oransje" href={TP.knapp.href}>{TP.knapp.label}</a>
+      </div>
+    </section>
   )
 }
