@@ -1,6 +1,8 @@
 import JefeLayout from '../components/jefe/JefeLayout'
 import { Tekst } from '../components/jefe/Tekst'
 import { Fold } from '../components/jefe/Mobil'
+import VideoLightbox from '../components/jefe/VideoLightbox'
+import '../styles/jefe-sykepleierne.css'
 import {
   HERO, TALL, HVORFOR, VEIEN, SPRAK, HVERDAG, TP,
 } from '../data/jefe/sykepleierne'
@@ -121,32 +123,37 @@ function Hode({ d }) {
   )
 }
 
+// Tamaño de cada pieza del mosaico, en el orden de HVORFOR.grunner.
+// La rejilla y los tamaños de letra viven en src/styles/jefe-sykepleierne.css.
+const BIT = ['bit-xl', 'bit-l', '', 'bit-l', '', '']
+
 function Hvorfor() {
   return (
     <section id={HVORFOR.id}>
       <div className="wrap stack">
         <Hode d={HVORFOR} />
-        <div className="grunner">
-          {HVORFOR.grunner.map((g) => (
-            <div className="grunn" key={g.tittel}>
-              <span className="ikon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#215CA5" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  {g.ikon.map((d) => (d === 'circle' ? <circle key={d} cx="12" cy="12" r="8" /> : <path key={d} d={d} />))}
-                </svg>
-              </span>
-              <h3>{g.tittel}</h3>
-              <p>{g.tekst}</p>
-            </div>
+        <ul className="mosaikk">
+          {HVORFOR.grunner.map((g, i) => (
+            <li className={`bit ${BIT[i] || ''}`.trim()} key={g.tittel}>
+              <img
+                src={g.bilde.src}
+                srcSet={g.bilde.srcSet}
+                sizes={g.bilde.srcSet ? '(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw' : undefined}
+                width={g.bilde.width}
+                height={g.bilde.height}
+                alt={g.bilde.alt}
+                loading="lazy"
+                decoding="async"
+                style={pos(g.bilde.pos)}
+              />
+              {g.sted ? <span className="bit-sted">{g.sted}</span> : null}
+              <div className="bit-tekst">
+                <h3>{g.tittel}</h3>
+                <p>{g.tekst}</p>
+              </div>
+            </li>
           ))}
-        </div>
-        <div className="natur-rad">
-          {HVORFOR.natur.map((n) => (
-            <figure key={n.src}>
-              <Foto b={n} />
-              <figcaption>{n.tekst}</figcaption>
-            </figure>
-          ))}
-        </div>
+        </ul>
       </div>
     </section>
   )
@@ -185,7 +192,8 @@ function Veien() {
 /**
  * Språk va en dos secciones (antes era un bloque de 1500 px con escala,
  * listas, nota y vídeo): primero la escala B1/B2 con su fuente; después, sobre
- * `kort`, las dos listas y la nota a la izquierda y el vídeo a la derecha.
+ * `kort`, las dos listas y, debajo, la nota con la miniatura del vídeo al lado
+ * (VideoLightbox: el vídeo se abre en un modal al hacer clic).
  */
 function Sprak() {
   return (
@@ -245,23 +253,11 @@ function SprakHverdag() {
               </Fold>
             </div>
           </div>
-          <p className="merknad">{SPRAK.merknad}</p>
-        </div>
-        <figure className="kortvideo">
-          <div className="kortvideo-ramme">
-            <iframe
-              src={v.src}
-              title={v.title}
-              loading="lazy"
-              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
+          <div className="merknad-rad">
+            <p className="merknad">{SPRAK.merknad}</p>
+            <VideoLightbox id={v.id} tittel={v.title} etikett={v.etikett} tekst={v.tekst} />
           </div>
-          <figcaption>
-            <b>{v.tekstFet}</b>
-            {v.tekst}
-          </figcaption>
-        </figure>
+        </div>
       </div>
     </section>
   )

@@ -40,47 +40,55 @@ export const TALL = {
   ],
 }
 
-// Cada «grunn» lleva el trazado del icono (viewBox 24x24) como lista de `d`.
+// «De kommer for å bli»: mosaico editorial. Cada pieza lleva su foto de fondo
+// (`bilde`), el encuadre (`pos`) y, si la foto tiene lugar o momento, un pie
+// corto (`sted`) que antes iba en la fila de fotos de debajo.
+// Las fotos de la fila de naturaleza (fjelltur, fjellsjø, nordlys) viven ahora aquí.
 export const HVORFOR = {
   id: 'hvorfor',
   tittel: 'De kommer for å bli – ikke for en sesong',
   ingress: 'Sykepleierne våre har gjort et bevisst valg. De bruker måneder på å lære et nytt språk før de reiser. Dette er grunnene de oftest nevner.',
   grunner: [
     {
-      ikon: ['M3 11l9-7 9 7', 'M5 10v10h14V10', 'M10 20v-6h4v6'],
       tittel: 'En fast jobb',
       tekst: 'Mange sykepleiere i Spania går fra kontrakt til kontrakt. I Norge får de en fast stilling og kan planlegge livet.',
+      bilde: { src: `${M}gwk-art-sommervikarer-570.webp`, width: 570, height: 760, alt: 'Sykepleier i uniform på jobb', pos: '50% 30%' },
     },
     {
-      ikon: ['M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],
       tittel: 'Tid til pasientene',
       tekst: 'De ønsker en hverdag der det er tid til god pleie, og ikke bare til å rekke over flest mulig pasienter.',
+      bilde: { src: `${M}gwk-art-sor-fron-intervju-640.webp`, width: 640, height: 336, alt: 'Sykepleier sammen med en eldre beboer', pos: '30% 35%' },
     },
     {
-      ikon: ['M4 19h16', 'M7 15l4-4 3 3 5-6', 'M15 8h4v4'],
       tittel: 'Faglig utvikling',
       tekst: 'Selvstendig ansvar, flat struktur og muligheter for videreutdanning er viktig for mange.',
+      bilde: {
+        src: `${M}nc-helse-equipo-noruega-1024.webp`,
+        srcSet: `${M}nc-helse-equipo-noruega-640.webp 640w, ${M}nc-helse-equipo-noruega-1024.webp 1024w`,
+        width: 1024,
+        height: 768,
+        alt: 'Helsepersonell fra Global Working samlet utendørs i Norge',
+        pos: '45% 50%',
+      },
     },
     {
-      ikon: ['circle', 'M12 8v4l3 2'],
       tittel: 'Balanse i hverdagen',
       tekst: 'En forutsigbar turnus gir tid til familie, venner og fritid.',
+      bilde: { src: `${M}gwk-syk-nordlys-675.webp`, width: 675, height: 900, alt: 'Sykepleiere fra Global Working under nordlyset', pos: '50% 45%' },
+      sted: 'Nordlys med kollegene',
     },
     {
-      ikon: ['M2 19l7-11 4 6 3-4 6 9z'],
       tittel: 'Natur og små samfunn',
       tekst: 'Mange søker seg bevisst til mindre steder med fjell, fjord og et lokalsamfunn der de blir kjent med folk.',
+      bilde: { src: `${M}gwk-syk-fjelltur-fjord-525.webp`, width: 525, height: 700, alt: 'Sykepleier på fjelltur med utsikt over en fjord', pos: '50% 62%' },
+      sted: 'På fjelltur',
     },
     {
-      ikon: ['M4 5h16v10H9l-5 4z', 'M8 9h8M8 12h5'],
       tittel: 'Et nytt liv – på norsk',
       tekst: 'De lærer språket før de reiser og fortsetter å lære etter at de har begynt. Målet er å bli en del av kommunen.',
+      bilde: { src: `${M}gwk-syk-fjellsjo-525.webp`, width: 525, height: 700, alt: 'Sykepleier ved en grønn fjellsjø', pos: '50% 58%' },
+      sted: 'Oppstryn, Vestland',
     },
-  ],
-  natur: [
-    { src: `${M}gwk-syk-fjelltur-fjord-525.webp`, width: 525, height: 700, alt: 'Sykepleier på fjelltur med utsikt over en fjord', pos: '50% 62%', tekst: 'På fjelltur' },
-    { src: `${M}gwk-syk-fjellsjo-525.webp`, width: 525, height: 700, alt: 'Sykepleier ved en grønn fjellsjø', pos: '50% 60%', tekst: 'Oppstryn, Vestland' },
-    { src: `${M}gwk-syk-nordlys-675.webp`, width: 675, height: 900, alt: 'Sykepleiere fra Global Working under nordlyset', pos: '50% 45%', tekst: 'Nordlys med kollegene' },
   ],
 }
 
@@ -190,11 +198,12 @@ export const SPRAK = {
     ],
   },
   merknad: 'Språket blir raskt enda bedre i jobb – jo lenger de blir, jo bedre norsk og jo mer integrert. Det er arbeidsgiveren som vurderer hva som er forsvarlig, og kommunen kan selv intervjue sykepleierne og høre språket før de ansetter.',
+  // Short vertical de YouTube: miniatura junto a `merknad` y lightbox al hacer clic.
   video: {
-    src: 'https://www.youtube-nocookie.com/embed/4eaBePOnJYI?rel=0',
+    id: '4eaBePOnJYI',
     title: 'Hvordan lærer en spansk sykepleier norsk godt nok til å jobbe?',
-    tekstFet: 'Se video:',
-    tekst: ' Læreren vår forteller hvordan sykepleierne lærer norsk godt nok til å jobbe.',
+    etikett: 'Se video',
+    tekst: 'Læreren vår forteller',
   },
 }
 

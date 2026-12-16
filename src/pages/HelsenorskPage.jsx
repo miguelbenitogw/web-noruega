@@ -5,6 +5,7 @@ import { IMAGES, img, srcSet } from '../assets/images'
 import { trackEvent } from '../lib/analytics'
 import useContent from '../hooks/useContent'
 import BodyParagraph from '../components/ui/BodyParagraph'
+import VideoLightbox from '../components/jefe/VideoLightbox'
 
 /**
  * HelsenorskPage — las 650 horas de noruego sanitario.
@@ -20,6 +21,13 @@ import BodyParagraph from '../components/ui/BodyParagraph'
  * banda oscura de la página.
  */
 
+
+// Short de YouTube con la profesora de noruego (el mismo que en /sykepleierne).
+const HELSENORSK_VIDEO = {
+  id: '4eaBePOnJYI',
+  tittel: 'Hvordan lærer en spansk sykepleier norsk godt nok til å jobbe?',
+  tekst: 'Læreren vår forteller',
+}
 
 export default function HelsenorskPage() {
   const page = useContent('helsenorsk')
@@ -139,9 +147,19 @@ export default function HelsenorskPage() {
                 {page.undervisereTitle}
               </h2>
             </div>
-            <div className="gw-stack lg:col-span-6 lg:col-start-7 gw-measure">
-              <BodyParagraph value={page.undervisereP1} tone="dark" />
-              <BodyParagraph value={page.undervisereP2} tone="dark" />
+            {/* El Short de la profesora va al lado del texto (debajo en móvil):
+                miniatura con lightbox, nada de YouTube carga antes del clic. */}
+            <div className="lg:col-span-7 lg:col-start-6 flex flex-col sm:flex-row sm:items-start gap-10 lg:gap-12">
+              <div className="gw-stack gw-measure min-w-0 sm:flex-1">
+                <BodyParagraph value={page.undervisereP1} tone="dark" />
+                <BodyParagraph value={page.undervisereP2} tone="dark" />
+              </div>
+              <VideoLightbox
+                className="vl-mork"
+                id={HELSENORSK_VIDEO.id}
+                tittel={HELSENORSK_VIDEO.tittel}
+                tekst={HELSENORSK_VIDEO.tekst}
+              />
             </div>
           </div>
         </div>

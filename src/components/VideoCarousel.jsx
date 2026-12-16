@@ -5,8 +5,8 @@ import RichText from './ui/RichText'
 
 // Provider URL builders. Keeps the carousel agnostic of the video host so we can
 // switch YouTube → Vimeo later by flipping `homeVideos.provider` — no rewrite.
-// NB: youtube.com (not -nocookie) is used because the CSP frame-src in
-// vercel.json only whitelists youtube.com. i.ytimg.com is whitelisted in img-src.
+// NB: youtube.com is used here; the CSP frame-src in vercel.json also allows
+// youtube-nocookie.com (VideoLightbox). i.ytimg.com is whitelisted in img-src.
 const PROVIDERS = {
   youtube: {
     embed: (id) =>
