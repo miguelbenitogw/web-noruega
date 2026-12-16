@@ -131,6 +131,8 @@
 .gwk.p-kt .kt-folk img,.gwk.p-kt .kt-initial{width:96px;height:120px;border-radius:var(--radius-md);object-fit:cover;object-position:50% 28%;background:var(--kort)}
 .gwk.p-kt .kt-initial{display:flex;align-items:center;justify-content:center;font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-stat);color:var(--navy)}
 .gwk.p-kt .kt-rolle{font-size:var(--fs-small);color:var(--meta);margin-bottom:4px}
+/* Móvil: la dirección de correo en una línea (a 390 px; más estrecho, sigue pudiendo partirse). */
+@media (max-width:767px){ .gwk.p-kt .kt-folk a[href^="mailto:"]{font-size:var(--fs-small)} }
 @media (min-width:768px){
   .gwk.p-kt .kt-folk{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;border-top:0}
   .gwk.p-kt .kt-folk li{display:flex;flex-direction:column;gap:16px;padding:0;border-bottom:0}

@@ -42,6 +42,17 @@
 .vl-mork .vl-etikett{color:#9EC0E8}
 .vl-mork .vl-tittel{color:#fff}
 
+/* Móvil: miniatura estrecha con el rótulo al lado (una fila, no una columna
+   de 180 px con media pantalla vacía). /sykepleierne la ajusta aún más. */
+@media (max-width:767px){
+  .vl{width:100%}
+  .vl .vl-knapp{flex-direction:row;align-items:center;gap:16px}
+  .vl .vl-bilde{flex:0 0 108px;width:108px}
+  .vl .vl-spill{width:44px;height:44px;margin:-22px 0 0 -22px}
+  .vl .vl-tekst{flex:1 1 auto;min-width:0;gap:4px}
+  .vl .vl-tittel{font-size:var(--fs-body, 16px)}
+}
+
 @media (prefers-reduced-motion:reduce){
   .vl .vl-bilde img,.vl .vl-spill{transition:none}
   .vl .vl-knapp:hover .vl-bilde img{transform:none}
