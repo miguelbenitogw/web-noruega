@@ -6,6 +6,7 @@ import { trackEvent } from '../lib/analytics'
 import useContent from '../hooks/useContent'
 import BodyParagraph from '../components/ui/BodyParagraph'
 import VideoLightbox from '../components/jefe/VideoLightbox'
+import { LesMer } from '../components/jefe/Mobil'
 
 /**
  * HelsenorskPage — las 650 horas de noruego sanitario.
@@ -19,6 +20,9 @@ import VideoLightbox from '../components/jefe/VideoLightbox'
  * Ahora cada bloque es un carril —titular a la izquierda, lectura a la
  * derecha— y el argumento de confianza (quién enseña) se lleva la única
  * banda oscura de la página.
+ *
+ * Móvil (≤767 px): cada bloque enseña su primer párrafo y pliega el resto
+ * tras «Les mer» (LesMer: en escritorio devuelve los hijos tal cual).
  */
 
 
@@ -27,6 +31,11 @@ const HELSENORSK_VIDEO = {
   id: '4eaBePOnJYI',
   tittel: 'Hvordan lærer en spansk sykepleier norsk godt nok til å jobbe?',
   tekst: 'Læreren vår forteller',
+  // Miniatura local (la de YouTube pesa ~110 KB).
+  bilde: {
+    src: '/assets/media/gwk-video-helsenorsk-poster-540.webp',
+    srcSet: '/assets/media/gwk-video-helsenorsk-poster-360.webp 360w, /assets/media/gwk-video-helsenorsk-poster-540.webp 540w',
+  },
 }
 
 export default function HelsenorskPage() {
@@ -70,8 +79,10 @@ export default function HelsenorskPage() {
             </div>
             <div className="gw-stack lg:col-span-7 lg:col-start-6 gw-measure">
               <BodyParagraph value={page.introP1} />
-              <BodyParagraph value={page.introP2} />
-              <BodyParagraph value={page.introP3} />
+              <LesMer>
+                <BodyParagraph value={page.introP2} />
+                <BodyParagraph value={page.introP3} />
+              </LesMer>
             </div>
           </div>
         </div>
@@ -91,8 +102,10 @@ export default function HelsenorskPage() {
             </div>
             <div className="gw-stack lg:col-span-7 lg:col-start-6 gw-measure">
               <BodyParagraph value={page.praksisP1} />
-              <BodyParagraph value={page.praksisP2} />
-              <BodyParagraph value={page.praksisP3} />
+              <LesMer>
+                <BodyParagraph value={page.praksisP2} />
+                <BodyParagraph value={page.praksisP3} />
+              </LesMer>
               {page.praksisListIntro && (
                 <p className="mt-8 font-ui text-body-sm font-semibold text-navy">{page.praksisListIntro}</p>
               )}
@@ -126,7 +139,9 @@ export default function HelsenorskPage() {
                 {page.situasjonerTitle}
               </h2>
               <BodyParagraph value={page.situasjonerP1} className="mt-7" />
-              <BodyParagraph value={page.situasjonerP2} />
+              <LesMer>
+                <BodyParagraph value={page.situasjonerP2} />
+              </LesMer>
             </div>
 
           </div>
@@ -152,13 +167,16 @@ export default function HelsenorskPage() {
             <div className="lg:col-span-7 lg:col-start-6 flex flex-col sm:flex-row sm:items-start gap-10 lg:gap-12">
               <div className="gw-stack gw-measure min-w-0 sm:flex-1">
                 <BodyParagraph value={page.undervisereP1} tone="dark" />
-                <BodyParagraph value={page.undervisereP2} tone="dark" />
+                <LesMer>
+                  <BodyParagraph value={page.undervisereP2} tone="dark" />
+                </LesMer>
               </div>
               <VideoLightbox
                 className="vl-mork"
                 id={HELSENORSK_VIDEO.id}
                 tittel={HELSENORSK_VIDEO.tittel}
                 tekst={HELSENORSK_VIDEO.tekst}
+                bilde={HELSENORSK_VIDEO.bilde}
               />
             </div>
           </div>
@@ -179,7 +197,9 @@ export default function HelsenorskPage() {
             </div>
             <div className="gw-stack lg:col-span-7 lg:col-start-6 gw-measure">
               <BodyParagraph value={page.grunnlagP1} />
-              <BodyParagraph value={page.grunnlagP2} />
+              <LesMer>
+                <BodyParagraph value={page.grunnlagP2} />
+              </LesMer>
             </div>
           </div>
         </div>
@@ -217,7 +237,9 @@ export default function HelsenorskPage() {
                 {page.ctaTitle}
               </h2>
               <BodyParagraph value={page.ctaP1} className="mt-7" />
-              <BodyParagraph value={page.ctaP2} />
+              <LesMer>
+                <BodyParagraph value={page.ctaP2} />
+              </LesMer>
 
               <a
                 href="/kontakt"

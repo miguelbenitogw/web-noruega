@@ -42,8 +42,10 @@ function Kryss() {
  * @param {string} [tekst]   Título corto visible bajo el rótulo.
  * @param {string} [lukk]    Texto accesible del botón de cerrar.
  * @param {string} [className] Clases extra (p. ej. `vl-mork` sobre fondo oscuro).
+ * @param {{src:string,srcSet?:string}} [bilde] Miniatura local (webp) en vez de
+ *   la de YouTube: oardefault.jpg de un Short pesa hasta 380 KB (1080×1920).
  */
-export default function VideoLightbox({ id, tittel, etikett = 'Se video', tekst, lukk = 'Lukk video', className = '' }) {
+export default function VideoLightbox({ id, tittel, etikett = 'Se video', tekst, lukk = 'Lukk video', className = '', bilde }) {
   const [apen, setApen] = useState(false)
   const dialogRef = useRef(null)
   const knappRef = useRef(null)
@@ -106,7 +108,7 @@ export default function VideoLightbox({ id, tittel, etikett = 'Se video', tekst,
         onClick={() => setApen(true)}
       >
         <span className="vl-bilde">
-          <img src={miniatyr(id)} width="720" height="1280" alt="" loading="lazy" decoding="async" />
+          <img src={bilde?.src || miniatyr(id)} srcSet={bilde?.srcSet} sizes={bilde?.srcSet ? '(min-width: 768px) 280px, 200px' : undefined} width="720" height="1280" alt="" loading="lazy" decoding="async" />
           <span className="vl-spill"><Spill /></span>
         </span>
         <span className="vl-tekst">

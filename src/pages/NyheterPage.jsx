@@ -21,10 +21,16 @@ import { MEDIA } from '../data/jefe/forside'
 
 const erMedieAnker = () => window.location.hash === `#${MEDIE.anker}`
 
+// Las imágenes og (1200×630, 100-175 KB) tienen una variante webp de 480 px
+// (public/assets/media/og-*-480.webp) para la miniatura de 92 px del móvil.
+// Va en un <source media> para que el escritorio siga pidiendo la de siempre.
+const OG_JPG = /^\/assets\/media\/(og-[\w-]+)\.jpg$/
+
 const miniatyr = (artikkel) => {
   if (MINIATYR[artikkel.slug]) return MINIATYR[artikkel.slug]
   if (artikkel.coverImage && artikkel.coverImage.startsWith('/')) {
-    return { src: artikkel.coverImage, ...MINIATYR_COVER }
+    const og = artikkel.coverImage.match(OG_JPG)
+    return { src: artikkel.coverImage, mobil: og ? `/assets/media/${og[1]}-480.webp` : undefined, ...MINIATYR_COVER }
   }
   return MINIATYR_RESERVE
 }
@@ -121,7 +127,15 @@ export default function NyheterPage() {
                   hidden={!(valgt === FILTER.alle || a.tag === valgt)}
                 >
                   <div className="art-bilde">
-                    <img className="foto" src={bilde.src} srcSet={bilde.srcSet} sizes={stor ? '(max-width: 980px) 100vw, 560px' : '(max-width: 980px) 100vw, 370px'} width={bilde.width} height={bilde.height} loading="lazy" alt="" />
+                    {/* En móvil solo la primera tarjeta va a todo el ancho; las demás son miniaturas de 92 px. */}
+                    {bilde.mobil && i > 0 ? (
+                      <picture>
+                        <source media="(max-width: 767px)" srcSet={bilde.mobil} type="image/webp" />
+                        <img className="foto" src={bilde.src} sizes={stor ? '(max-width: 980px) 100vw, 560px' : '(max-width: 980px) 100vw, 370px'} width={bilde.width} height={bilde.height} loading="lazy" alt="" />
+                      </picture>
+                    ) : (
+                      <img className="foto" src={bilde.src} srcSet={bilde.srcSet} sizes={stor ? '(max-width: 980px) 100vw, 560px' : '(max-width: 980px) 100vw, 370px'} width={bilde.width} height={bilde.height} loading="lazy" alt="" />
+                    )}
                   </div>
                   <div className="art-tekst">
                     <p className="art-meta">
