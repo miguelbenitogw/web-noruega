@@ -26,6 +26,25 @@
 
 @media (max-width:767px){
 
+/* ---------- Escala móvil única (verificador móvil, 16/12/2026) ----------
+   Tokens de .gwk redefinidos por debajo de 768 px. Mismos valores que las
+   páginas de legado (index.css, bloque «Escala móvil»):
+   h1 interior clamp(30,5.5vw+11,36) · h1 portada 36 · h2 26 · h3 18 ·
+   entradilla 17 · cuerpo 16 · small 14 · etiqueta 13. Nada por debajo de 12.
+   Sección: 48 px arriba y abajo (hueco de 96 entre secciones). */
+.gwk:is(.p-home,.p-sub){--fs-h1-sub:clamp(30px, 5.5vw + 11px, 36px);--fs-h1-home:36px;--fs-h2:26px;--fs-h3:18px;--fs-lead:17px;--fs-body:16px;--fs-small:14px;--fs-label:13px;--fs-stat:clamp(26px, 1.2rem + 1vw, 32px);--section-y:clamp(48px, 4vw + 32px, 88px)}
+/* jefe.css §7.1 baja a 14 px (peldaño small) listas y textos corridos con un
+   selector de peso 0,5,0; aquí, con más peso, suben a cuerpo. */
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.tall li, .gevinster li, .behov-kort li, .kort p, .grunn p, .tp-funk .grunn p, .stegrute .st p, .liste-kort li, .steg4 p, .bit p, .sp-liste li, .sp-merknad, ul.hake li, .trygghet li, .verdier .kort p, .kart-topp, .forklaring, .merknad){font-size:var(--fs-body);line-height:1.5}
+/* Peldaño small (14): fuentes, metadatos, tarjeta de visita, pie, escala y cifras. */
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.tall small, .faktum small, .vk-firma, .vk-adresse, .vk-adresse span, .vk-kontor2, .vk-fot, .bunn, .bunn a, .bunn .tekstknapp, .fotokreditt, .fotokreditt a, .skala-bar li, .skala-bar .timer, .skala-bar .beskr, .sp-kilde, .art-meta, .medie-meta, .trinn li){font-size:var(--fs-small);line-height:1.5}
+/* Etiquetas (13, 600, mayúsculas donde ya lo eran). */
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.kicker, .tag, .status, .merkelapp, .stegrute .merkelapp, .spm-tag, .bek-tag, .niva, .medie-merke, .medie-navn, .bunn .lema, .bit-sted, thead th, .natur-rad figcaption, .vl-etikett){font-size:var(--fs-label);line-height:1.3}
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .trinn li::before{font-size:12px}
+/* h3: un solo tamaño (18); 20 solo en la pieza destacada. */
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.mosaikk .bit h3, .mosaikk .bit-l h3, .stegrute .st h3, .mv-fold-tittel, .mv-fold-tittel button){font-size:var(--fs-h3);line-height:1.3}
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.mosaikk .bit-xl h3, .sp-hode h3){font-size:20px;line-height:1.2}
+
 /* ---------- Base ---------- */
 .gwk:is(.p-home,.p-sub){--linje-lys:rgba(255,255,255,.2);--dock-h:71px;overflow-x:clip}
 .gwk:is(.p-home,.p-sub) .hode{gap:10px}
@@ -333,6 +352,39 @@
 .gwk .mv-dock .mv-dock-epost:hover{background:var(--oransje-knapp-hover);color:#fff}
 /* Con el menú abierto la barra no estorba: el panel ya trae «Kontakt». */
 html.gwk-meny-apen .mv-dock{visibility:hidden}
+
+/* ---------- Listas largas recortadas (VisAlle, Mobil.jsx) ---------- */
+.gwk:is(.p-home,.p-sub) .mv-avkortet[data-mv-vis="3"]>:nth-child(n+4),
+.gwk:is(.p-home,.p-sub) .mv-avkortet[data-mv-vis="6"]>:nth-child(n+7){display:none}
+.gwk:is(.p-home,.p-sub) .mv-visalle{margin-top:-8px}
+
+/* ---------- Prensa: cada pieza es un solo toque ----------
+   El titular ya es el enlace: se estira a toda la pieza y la fila «Les saken»
+   (repetida) sobra. La flecha en diagonal queda al final del titular. */
+.gwk:is(.p-home,.p-sub) .medie-kort{position:relative;padding:16px 0 14px}
+.gwk:is(.p-home,.p-sub) .medie-kort h3 a{min-height:0;padding-block:2px}
+.gwk:is(.p-home,.p-sub) .medie-kort h3 a::before{content:"";position:absolute;inset:0}
+.gwk:is(.p-home,.p-sub) .medie-kort h3 a::after{content:"\2197";display:inline-block;margin-left:6px;font-family:system-ui,sans-serif;font-weight:400;font-size:.85em;color:var(--bla)}
+.gwk:is(.p-home,.p-sub) .medie-kort h3 a:focus-visible{outline:none}
+.gwk:is(.p-home,.p-sub) .medie-kort:has(h3 a:focus-visible){outline:2px solid var(--bla);outline-offset:4px;border-radius:2px}
+.gwk:is(.p-home,.p-sub) .medie-kort .lenkepil{display:none}
+
+/* ---------- Talentportalen: la omvisning y luego el botón (pulgar) ---------- */
+.gwk.p-b2.p-tal .tur-tekst{display:contents}
+.gwk.p-b2.p-tal .tur-ramme{order:1}
+.gwk.p-b2.p-tal .tur-tekst .knapper{order:2;margin-top:-4px}
+/* Funciones: acordeón de filetes (Fold); el título es el botón. */
+.gwk.p-b2.p-tal .tp-funk .grunn{padding:0}
+.gwk.p-b2.p-tal .tp-funk .mv-fold-inn{padding-bottom:16px}
+.gwk.p-b2.p-tal .tp-funk .mv-fold-inn p{margin-top:0}
+
+/* ---------- Om oss ---------- */
+/* La foto del edificio pequeña junto a su ficha, como en escritorio. */
+.gwk.p-b2.p-om .kontor-rad{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px;align-items:center}
+.gwk.p-b2.p-om .kontor-rad img{aspect-ratio:4/3}
+/* La misma fachada vuelve en «Våre kontorer»: aquí, más baja. */
+.gwk.p-b2.p-om [aria-labelledby="om-oss-offices-heading"] .tema-bilde{aspect-ratio:16/9}
+.gwk.p-b2.p-om .video-rad{gap:20px}
 }
 
 @media (max-width:767px) and (prefers-reduced-motion:reduce){

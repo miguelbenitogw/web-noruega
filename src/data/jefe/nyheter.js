@@ -43,6 +43,8 @@ export const KORT = {
   lesMer: 'Les mer →',
   lesetid: 'lesetid',
   antallStore: 2,
+  // Móvil, filtro «Alle»: artículos visibles antes de «Vis alle».
+  mobilAntall: 6,
 }
 
 // Extractos abreviados del diseño, por slug (los demás usan el excerpt del .md).

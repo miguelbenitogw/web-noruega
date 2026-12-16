@@ -198,7 +198,7 @@ export default function NewsArticlePage({ slug }) {
               </p>
               <ol className="mt-4 space-y-2.5">
                 {sections.map((section, index) => (
-                  <li key={section.id} className="flex gap-3">
+                  <li key={section.id} className="flex max-lg:items-baseline gap-3">
                     <span className="font-ui text-[0.75rem] tabular-nums text-ink-soft pt-[0.2rem]">
                       {String(index + 1).padStart(2, '0')}
                     </span>

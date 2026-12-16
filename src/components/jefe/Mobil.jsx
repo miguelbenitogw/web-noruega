@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { MOBIL } from '../../data/jefe/mobil'
 import useErMobil from '../../hooks/useErMobil'
 
@@ -92,6 +92,42 @@ export function SmlBytte({ children, gw, vikar, vis, antall }) {
         </button>
       ) : null}
     </div>
+  )
+}
+
+/**
+ * Lista larga recortada en móvil: solo las `vis` primeras piezas y un botón
+ * «Vis alle» que muestra el resto (no vuelve a plegar). Pinta el contenedor
+ * (`as`, `className`) con los hijos dentro; en escritorio, o con `aktiv`
+ * en false, el contenedor sale tal cual, sin clases ni nodos de más.
+ * Al abrir, el foco pasa al primer enlace de la primera pieza nueva.
+ */
+export function VisAlle({ vis, antall, aktiv = true, as: Tag = 'div', className, children, ...rest }) {
+  const mobil = useErMobil()
+  const [alle, setAlle] = useState(false)
+  const ref = useRef(null)
+  const id = useId()
+  const kort = mobil && aktiv && !alle && antall > vis
+  const apne = () => {
+    setAlle(true)
+    requestAnimationFrame(() => {
+      const neste = ref.current?.children[vis]
+      const maal = neste?.matches('a') ? neste : neste?.querySelector('a')
+      maal?.focus()
+    })
+  }
+  return (
+    <>
+      <Tag ref={ref} id={kort ? id : undefined} className={kort ? `${className || ''} mv-avkortet`.trim() : className} data-mv-vis={kort ? vis : undefined} {...rest}>
+        {children}
+      </Tag>
+      {kort ? (
+        <button type="button" className="mv-lesmer-knapp mv-visalle" aria-expanded="false" aria-controls={id} onClick={apne}>
+          {MOBIL.visAlleKort}
+          <Chevron />
+        </button>
+      ) : null}
+    </>
   )
 }
 

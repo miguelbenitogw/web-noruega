@@ -57,7 +57,7 @@ export default function HelsenorskPage() {
       />
 
       {/* ── Intro ─────────────────────────────────────────────────────────── */}
-      <section className="py-20 lg:py-28 bg-white" aria-labelledby="helsenorsk-intro-heading">
+      <section className="py-14 sm:py-20 lg:py-28 bg-white" aria-labelledby="helsenorsk-intro-heading">
         <div className="container-xl">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
             <div className="lg:col-span-4">
@@ -78,7 +78,7 @@ export default function HelsenorskPage() {
       </section>
 
       {/* ── Lengua aplicada ───────────────────────────────────────────────── */}
-      <section className="py-20 lg:py-28 bg-surface" aria-labelledby="helsenorsk-praksis-heading">
+      <section className="py-14 sm:py-20 lg:py-28 bg-surface" aria-labelledby="helsenorsk-praksis-heading">
         <div className="container-xl">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
             <div className="lg:col-span-4">
@@ -108,7 +108,7 @@ export default function HelsenorskPage() {
         <div className="container-xl">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
 
-            <div className="lg:col-span-6 order-2 lg:order-1 pb-20 lg:py-28">
+            <div className="lg:col-span-6 order-2 lg:order-1 pb-14 sm:pb-20 lg:py-28">
               <img
                 src={img(page.situasjonerImageUrl || IMAGES.helseHealthTeam, 1400)}
                 alt={page.situasjonerImageAlt || 'Simulering av helsesituasjoner'}
@@ -118,7 +118,7 @@ export default function HelsenorskPage() {
               />
             </div>
 
-            <div className="gw-stack lg:col-span-5 lg:col-start-8 order-1 lg:order-2 pt-24 lg:py-28">
+            <div className="gw-stack lg:col-span-5 lg:col-start-8 order-1 lg:order-2 pt-14 sm:pt-24 lg:py-28">
               <h2
                 id="helsenorsk-situasjoner-heading"
                 className="text-display-sm font-semibold text-navy break-words"
@@ -136,7 +136,7 @@ export default function HelsenorskPage() {
       {/* ── Quién enseña ──────────────────────────────────────────────────
           El argumento de confianza de la página: lo enseñan enfermeras
           españolas que ya trabajaron en Noruega. Se lleva la banda oscura. */}
-      <section className="py-20 lg:py-28 bg-navy-deep" aria-labelledby="helsenorsk-undervisere-heading">
+      <section className="py-14 sm:py-20 lg:py-28 bg-navy-deep" aria-labelledby="helsenorsk-undervisere-heading">
         <div className="container-xl">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
             <div className="lg:col-span-5">
@@ -166,7 +166,7 @@ export default function HelsenorskPage() {
       </section>
 
       {/* ── Base lingüística ──────────────────────────────────────────────── */}
-      <section className="pt-20 lg:pt-28 bg-white" aria-labelledby="helsenorsk-grunnlag-heading">
+      <section className="pt-14 sm:pt-20 lg:pt-28 bg-white" aria-labelledby="helsenorsk-grunnlag-heading">
         <div className="container-xl">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
             <div className="lg:col-span-4">
@@ -187,7 +187,7 @@ export default function HelsenorskPage() {
         {/* El aula, de borde a borde. Sin caja: es el cierre del argumento. */}
         {/* Dentro del ancho máximo, como todas las fotos desde el 25/11/2026: a
             pantalla completa quedaba descompensada frente al texto en monitores anchos. */}
-        <div className="container-xl mt-20 lg:mt-28">
+        <div className="container-xl mt-14 sm:mt-20 lg:mt-28">
           <img
             src={img(page.grunnlagImageUrl || IMAGES.helsenorskClase, 1920)}
             srcSet={srcSet(page.grunnlagImageUrl || IMAGES.helsenorskClase)}
@@ -204,9 +204,9 @@ export default function HelsenorskPage() {
       </section>
 
       {/* ── Contacto ──────────────────────────────────────────────────────── */}
-      <section className="py-20 lg:py-28 bg-surface" aria-labelledby="helsenorsk-cta-heading">
+      <section className="py-14 sm:py-20 lg:py-28 bg-surface" aria-labelledby="helsenorsk-cta-heading">
         <div className="container-xl">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
 
             <div className="gw-stack lg:col-span-6">
               <span className="gw-label text-primary-600">{page.ctaLabel}</span>
