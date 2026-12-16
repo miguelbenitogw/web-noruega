@@ -581,7 +581,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 (() => {
 'use strict';
 /* ===================== CONFIG ===================== */
-const CTA_URL    = '#kontakt';   // <- lenke for «Be om tilgang»
+const CTA_URL    = '/talentportalen#kontakt';   // <- lenke for «Be om tilgang» (absoluta: con target _top, '#kontakt' abría esta misma pieza a pantalla completa)
 const CTA_TARGET = '_top';       // _top = åpner i hovedsiden når tutorialen ligger i en iframe
 const DEFAULT_LANG = 'nb';       // 'nb' | 'en'
 const AUTOPLAY   = true;
@@ -1030,7 +1030,7 @@ const TOTAL = CHAPTERS.reduce((a, c) => a + c.dur, 0);
 const START = []; CHAPTERS.reduce((a, c, i) => (START[i] = a, a + c.dur), 0);
 
 /* ===================== PLAYER ===================== */
-let ci = 0, t = 0, fired = 0, tweens = [], playing = false, userPaused = false, onScreen = true, inst = false, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ci = 0, t = 0, fired = 0, tweens = [], playing = false, userPaused = false, onScreen = true, hostPaused = false, inst = false, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lastTs = 0;
 
 function enter(i, instant) {
@@ -1066,7 +1066,7 @@ function frame(ts) {
   requestAnimationFrame(frame);
 }
 function setPlaying() {
-  playing = !userPaused && onScreen && !reduced;
+  playing = !userPaused && !hostPaused && onScreen && !reduced;
   $('#icPause').style.display = playing ? '' : 'none';
   $('#icPlay').style.display = playing ? 'none' : '';
   $('#bPlay').setAttribute('aria-label', playing ? T('pause') : T('play'));
@@ -1117,6 +1117,15 @@ if (deckEl) new ResizeObserver(() => {
 $('#cta').href = CTA_URL; $('#cta').target = CTA_TARGET;
 document.addEventListener('visibilitychange', () => { onScreen = !document.hidden; setPlaying(); });
 if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting && !document.hidden; setPlaying(); }, {threshold: .25}).observe(wrap);
+/* La página que la incrusta puede pausarla (p. ej. mientras la abre en grande en
+   un modal, para que no corran dos a la vez). Solo mensajes del mismo origen. */
+window.addEventListener('message', e => {
+  if (e.origin !== location.origin) return;
+  if (e.data === 'gw-tur:pause') hostPaused = true;
+  else if (e.data === 'gw-tur:play') hostPaused = false;
+  else return;
+  setPlaying();
+});
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', e => { reduced = e.matches; player.classList.toggle('reduced', reduced); inst = reduced; enter(ci, reduced); setPlaying(); });
 
 /* boot */

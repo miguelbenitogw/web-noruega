@@ -209,8 +209,49 @@
 .gwk:is(.p-home,.p-sub) .kontakt h2{color:#fff}
 .gwk:is(.p-home,.p-sub) .kontakt .kicker{color:var(--lysbla)}
 .gwk:is(.p-home,.p-sub) .kontakt-tekst p{color:rgba(255,255,255,.88);font-size:18px}
-.gwk:is(.p-home,.p-sub) .kontakt-info{flex:1 1 340px;background:#fff;border-radius:16px;padding:34px;display:flex;flex-direction:column;gap:8px}
-.gwk:is(.p-home,.p-sub) .kontakt-info h3{margin-bottom:6px}
+/* Tarjeta de visita (85 × 55 mm → aspect-ratio 85/55). Papel crema, filete
+   naranja en el canto inferior, sombra navy de dos capas y una inclinación
+   de 1,5° que se endereza al pasar el ratón o al enfocar un enlace. Los
+   tamaños internos escalan con el ancho de la tarjeta (cqi). Si el contenido
+   no cabe (móvil estrecho), la tarjeta crece en alto en vez de desbordar. */
+.gwk:is(.p-home,.p-sub) .visittkort-plass{flex:1 1 340px;min-width:0;display:flex;justify-content:center;container-type:inline-size;padding:8px 4px}
+.gwk:is(.p-home,.p-sub) .visittkort{--papir:#FCFAF6;--vk-pad:clamp(18px, 6cqi, 28px);
+  position:relative;width:100%;max-width:460px;aspect-ratio:85/55;margin:0;
+  display:flex;flex-direction:column;gap:clamp(4px, 1.6cqi, 8px);
+  padding:var(--vk-pad) calc(var(--vk-pad) + 2px) calc(var(--vk-pad) - 4px);
+  background:var(--papir);border-radius:var(--radius-md);border-bottom:3px solid var(--oransje-knapp);
+  font-style:normal;color:var(--meta);line-height:1.35;
+  box-shadow:0 2px 4px rgba(2,14,40,.28), 0 24px 48px -10px rgba(2,14,40,.55);
+  transform:rotate(-1.5deg);transform-origin:50% 60%;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease)}
+@media (hover:hover){
+  .gwk:is(.p-home,.p-sub) .visittkort:hover{transform:rotate(0) translateY(-3px);box-shadow:0 4px 8px rgba(2,14,40,.28), 0 32px 60px -12px rgba(2,14,40,.6)}
+}
+.gwk:is(.p-home,.p-sub) .visittkort:focus-within{transform:rotate(0)}
+.gwk:is(.p-home,.p-sub) .vk-logo{display:block;width:clamp(150px, 44cqi, 204px);height:auto}
+.gwk:is(.p-home,.p-sub) .vk-kanaler{display:flex;flex-direction:column;align-items:flex-start;margin-block:auto}
+.gwk:is(.p-home,.p-sub) .visittkort a{display:inline-flex;align-items:center;gap:10px;min-height:44px;max-width:100%;text-decoration:none;font-family:"Poppins",sans-serif;color:var(--navy);transition:color .15s ease-out}
+.gwk:is(.p-home,.p-sub) .visittkort a svg{flex:none;color:var(--meta);display:block}
+.gwk:is(.p-home,.p-sub) .visittkort a span{text-underline-offset:4px;text-decoration-thickness:1.5px;overflow-wrap:anywhere}
+.gwk:is(.p-home,.p-sub) .visittkort a:hover{color:var(--bla)}
+.gwk:is(.p-home,.p-sub) .visittkort a:hover span{text-decoration-line:underline}
+.gwk:is(.p-home,.p-sub) .vk-tel{font-weight:600;font-size:clamp(19px, 5.6cqi, 25px);letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.1}
+.gwk:is(.p-home,.p-sub) .vk-epost{font-weight:500;font-size:clamp(15px, 3.9cqi, 17px);line-height:1.2}
+.gwk:is(.p-home,.p-sub) .kontakt .visittkort a:focus-visible{outline-color:var(--bla);border-radius:4px}
+.gwk:is(.p-home,.p-sub) .vk-fot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding-top:10px;border-top:1px solid var(--linje);font-size:clamp(13px, 3.2cqi, 14px)}
+.gwk:is(.p-home,.p-sub) .vk-fot p{display:flex;flex-direction:column;margin:0}
+.gwk:is(.p-home,.p-sub) .vk-firma strong{font-family:"Poppins",sans-serif;font-weight:600;color:var(--navy)}
+.gwk:is(.p-home,.p-sub) .vk-firma span{font-variant-numeric:tabular-nums}
+.gwk:is(.p-home,.p-sub) .vk-adresse{text-align:right}
+.gwk:is(.p-home,.p-sub) .vk-kontor2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin:0;font-size:var(--fs-label);line-height:1.4}
+/* Tarjeta estrecha: el dominio sobra (ya se está en él) y la razón social ocupa todo el ancho */
+@container (max-width:400px){
+  .gwk:is(.p-home,.p-sub) .vk-nett{display:none}
+  .gwk:is(.p-home,.p-sub) .vk-fot{font-size:13px;gap:2px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .gwk:is(.p-home,.p-sub) .visittkort,.gwk:is(.p-home,.p-sub) .visittkort:hover{transform:none}
+}
 
 /* Bunn */
 .gwk:is(.p-home,.p-sub) .bunn{padding:28px 0;font-size:13.5px}
@@ -603,7 +644,7 @@
 /* títulos de la franja de beneficios (vikar): peldaño h3 */
 .gwk:is(.p-home,.p-sub) :is(.gevinster strong, .problem-tekst p.bidrag, .garanti p){font-size:var(--fs-h3)}
 /* cuerpo: 16 */
-.gwk:is(.p-home,.p-sub) :is(.hode p, .sml-intro p, .problem-tekst p, .kart-tekst > p, .tema-tekst p, .delt-tekst p, .kontakt-tekst p, .kontakt-info, .bek-kort p, .medie-kort > p:not(.medie-meta), .art-feat p, details p, summary, .knapp, .steg li, .case-tekst blockquote, .case-tekst a, .tp p, .kontakt-venstre .hode p, .felt input, .felt textarea, .merke b, .spm .spm-ingress){font-size:var(--fs-body)}
+.gwk:is(.p-home,.p-sub) :is(.hode p, .sml-intro p, .problem-tekst p, .kart-tekst > p, .tema-tekst p, .delt-tekst p, .kontakt-tekst p, .bek-kort p, .medie-kort > p:not(.medie-meta), .art-feat p, details p, summary, .knapp, .steg li, .case-tekst blockquote, .case-tekst a, .tp p, .kontakt-venstre .hode p, .felt input, .felt textarea, .merke b, .spm .spm-ingress){font-size:var(--fs-body)}
 .gwk:is(.p-home,.p-sub) .problem-tekst p.bidrag{font-size:var(--fs-h3)}
 /* small: 14 */
 .gwk:is(.p-home,.p-sub) :is(.meny a, .meny .knapp, .chip, .tall li, .faktum, .kart-tall span, .kart-topp, .forklaring, table.sml, table.sml thead th, table.sml tbody th, .bek-kort .lenkepil, .medie-kort .lenkepil, .medie-meta, .medie-kommune, .verktoy span, .eksempler span, .merke, .behov-kort li, .kort p, .grunn p, .tp-funk .grunn p, .stegrute .st p, .stegrute .cta-kort p, .stegrute .cta-kort .knapp, .liste-kort li, .merknad, .video p, .kortvideo figcaption, .steg-kort .t p, .steg4 p, .trinn li, .tur-lenke, .art-kort p, .art-meta, .les, .filter, .bunn, .sitat footer, .tema-tekst .lenkepil, .team-rutenett p, .person .rolle, .person a, .skjema-topp p, .felt label, .felt .feil, .varsel, .stegrute .sb .nr){font-size:var(--fs-small)}
@@ -758,7 +799,6 @@
 .gwk.p-b2 .skala .dobbel{box-shadow:0 8px 20px rgba(6,42,106,.25)}
 
 /* ---------- 7.10 Zonas táctiles ≥ 44 px ---------- */
-.gwk:is(.p-home,.p-sub) .kontakt-info a{display:flex;align-items:center;min-height:44px}
 .gwk.p-kontakt .person a{min-height:44px}
 .gwk.p-tal .tur-lenke{display:inline-flex;align-items:center;min-height:44px}
 .gwk:is(.p-home,.p-sub) .medie-kort h3 a{display:block;padding-block:4px;min-height:44px}
@@ -814,13 +854,40 @@
   .gwk.p-tal .tur-rad{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap-kol)}
   .gwk.p-tal .tur-ramme{order:-1}
 }
-/* El marco aísla su propio apilamiento: el play (z-index 1) no compite con la
-   cabecera fija (z-index 20) y el zoom del hover queda recortado dentro. */
-.gwk.p-tal .tur-ramme{isolation:isolate;border-width:5px}
+/* La omvisning corre sola dentro del marco (iframe de la misma web). El alto
+   es fijo por proporción para que nada salte al cargar: escenario 1280/632 más
+   la narración de debajo. Hasta que el iframe pinta se ve la captura arriba,
+   sobre el mismo navy de la omvisning. Aísla su apilamiento: nada de dentro
+   compite con la cabecera fija (z-index 20). */
+.gwk.p-tal .tur-ramme{isolation:isolate;border-width:5px;background:var(--navy);aspect-ratio:var(--tur-forhold, 6/5)}
 .gwk.p-tal .tur-ramme::after{content:none}
-.gwk.p-tal .tur-spill{position:absolute;z-index:1;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-pill);background:rgba(6,42,106,.78);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.5),var(--shadow-float);transition:background-color .15s var(--ease)}
-.gwk.p-tal .tur-spill svg{margin-left:3px}
-.gwk.p-tal .tur-ramme:hover .tur-spill{background:var(--navy)}
+.gwk.p-tal .tur-ramme img{position:absolute;inset:0 0 auto;width:100%;height:auto;transition:opacity .3s var(--ease)}
+.gwk.p-tal .tur-ramme:hover img{transform:none}
+.gwk.p-tal .tur-ramme iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;opacity:0;transition:opacity .3s var(--ease)}
+.gwk.p-tal .tur-ramme.lastet iframe{opacity:1}
+.gwk.p-tal .tur-ramme.lastet img{opacity:0}
+/* Con movimiento reducido no hay iframe: el marco vuelve a la proporción de la captura */
+@media (prefers-reduced-motion:reduce){
+  .gwk.p-tal .tur-ramme{aspect-ratio:auto;background:#fff}
+  .gwk.p-tal .tur-ramme img{position:static}
+}
+/* Modal «Start omvisningen»: <dialog> a pantalla completa con fondo oscuro;
+   el recuadro centrado. Clic en la zona oscura = clic en el propio dialog. */
+.gwk.p-tal .tur-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:clamp(12px, 3vw, 32px);border:0;background:transparent;color:#fff;overflow:hidden}
+.gwk.p-tal .tur-dialog[open]{display:grid;place-items:center}
+.gwk.p-tal .tur-dialog::backdrop{background:rgba(3,16,42,.88)}
+.gwk.p-tal .tur-boks{display:flex;flex-direction:column;gap:12px;width:min(100%, 1280px);height:100%;max-height:calc(1280px * 632 / 1280 + 260px)}
+.gwk.p-tal .tur-topp{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.gwk.p-tal .tur-dialog .tur-topp h2{margin:0;font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-body);line-height:1.35;letter-spacing:0;color:#fff}
+.gwk.p-tal .tur-lukk{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-6px;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:var(--radius-sm);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;transition:background-color .15s var(--ease)}
+.gwk.p-tal .tur-lukk:hover{background:rgba(255,255,255,.2)}
+.gwk.p-tal .tur-lukk:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.gwk.p-tal .tur-stor{position:relative;flex:1 1 auto;min-height:0;border-radius:var(--radius-md);overflow:hidden;background:var(--navy)}
+.gwk.p-tal .tur-stor iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+/* Talentportalen, «Oversikt i sanntid»: los botones bajo la captura, en la
+   columna derecha, alineados con su borde izquierdo. */
+.gwk.p-tal .fordeler .media{flex:1 1 420px;max-width:600px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.gwk.p-tal .fordeler .media .bilde{flex:none;width:100%;max-width:none}
 /* Saltos de ancla (#omvisning, #funksjoner, #slik, #kontakt): la sección
    arranca por debajo de la cabecera fija, no detrás de ella. */
 .gwk.p-tal :is(section, .kontakt)[id]{scroll-margin-top:var(--nav-h)}

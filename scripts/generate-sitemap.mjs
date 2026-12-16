@@ -172,7 +172,7 @@ const PAGE_SOURCES = {
   '/nyheter': ['src/pages/NyheterPage.jsx', 'src/data/jefe/nyheter.js'],
   '/talentportalen': ['src/pages/TalentportalenPage.jsx', 'src/data/jefe/talentportalen.js'],
   '/om-oss': ['src/pages/OmOssPage.jsx', 'src/data/jefe/om-oss.js'],
-  '/kontakt': ['src/pages/KontaktPage.jsx', 'src/hooks/useKontaktSkjema.js'],
+  '/kontakt': ['src/pages/KontaktPage.jsx', 'src/data/jefe/kontakt.js', 'src/hooks/useKontaktSkjema.js'],
   '/spansk-i-alicante/helsenorsk': ['src/pages/HelsenorskPage.jsx'],
   '/personvern': ['src/pages/PersonvernPage.jsx'],
   '/kvalitetspolicy': ['src/pages/KvalitetspolicyPage.jsx'],

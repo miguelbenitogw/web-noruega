@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import JefeLayout from '../components/jefe/JefeLayout'
 import {
   HERO, TALL, TUR, FUNKSJONER, SLIK, FORDELER, KONTAKT_TAL,
@@ -118,12 +119,114 @@ function Tall() {
   )
 }
 
+// La omvisning es una página HTML animada que se reproduce sola
+// (public/tutorial-talent-portal/index.html). Se incrusta en un iframe del mismo
+// origen: frame-src 'self' en la CSP de vercel.json.
+const reduserBevegelse = () => typeof window !== 'undefined'
+  && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+function Kryss() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+      <path d="M5 5l10 10M15 5L5 15" />
+    </svg>
+  )
+}
+
 function Tur() {
+  // Con movimiento reducido no arranca sola: queda la captura y el botón.
+  const [redusert] = useState(reduserBevegelse)
+  const [naer, setNaer] = useState(false) // la sección está a ≤ 200 px: se monta el iframe
+  const [lastet, setLastet] = useState(false) // el iframe ya pintó: se retira la captura
+  const [apen, setApen] = useState(false)
+  const rammeRef = useRef(null)
+  const innebygdRef = useRef(null)
+  const dialogRef = useRef(null)
+  const knappRef = useRef(null)
+  const lukkRef = useRef(null)
+  const tittelId = useId()
+
+  useEffect(() => {
+    if (redusert || naer) return undefined
+    const el = rammeRef.current
+    if (!el || !('IntersectionObserver' in window)) return undefined
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) {
+        setNaer(true)
+        io.disconnect()
+      }
+    }, { rootMargin: '200px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [redusert, naer])
+
+  // Modal abierto: la pequeña se pausa (no corren dos a la vez) y el scroll de
+  // la página se bloquea. Al cerrar, vuelve a correr la pequeña.
+  useEffect(() => {
+    const d = dialogRef.current
+    if (!d) return undefined
+    const melding = (m) => innebygdRef.current?.contentWindow?.postMessage(m, window.location.origin)
+    if (!apen) return undefined
+    if (!d.open) d.showModal()
+    lukkRef.current?.focus()
+    melding('gw-tur:pause')
+    const html = document.documentElement
+    const forrige = html.style.overflow
+    html.style.overflow = 'hidden'
+    return () => {
+      html.style.overflow = forrige
+      melding('gw-tur:play')
+    }
+  }, [apen])
+
+  const lukkDialog = useCallback(() => dialogRef.current?.close(), [])
+  // `close` llega del botón, de Escape (cancel → close) y del clic en el fondo.
+  const vedLukk = () => {
+    setApen(false)
+    knappRef.current?.focus()
+  }
+  const vedKlikk = (e) => {
+    if (e.target === dialogRef.current) lukkDialog()
+  }
+  // La omvisning es del mismo origen: sus teclas no suben a la página, así que
+  // se escuchan dentro. Escape cierra; Tab desde su último control (o Mayús+Tab
+  // desde el primero) vuelve al botón de cerrar, sin escaparse del diálogo.
+  const vedStorLastet = (e) => {
+    const doc = e.currentTarget.contentDocument
+    if (!doc) return
+    doc.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') {
+        ev.preventDefault()
+        lukkDialog()
+        return
+      }
+      if (ev.key !== 'Tab') return
+      const kontroller = [...doc.querySelectorAll('a[href], button, [tabindex]:not([tabindex="-1"])')]
+        .filter((el) => !el.disabled && el.getClientRects().length)
+      const forste = kontroller[0]
+      const siste = kontroller[kontroller.length - 1]
+      if ((ev.shiftKey && doc.activeElement === forste) || (!ev.shiftKey && doc.activeElement === siste)) {
+        ev.preventDefault()
+        lukkRef.current?.focus()
+      }
+    })
+  }
+  // Foco atrapado entre el botón de cerrar y el iframe.
+  const vedTast = (e) => {
+    if (e.key !== 'Tab') return
+    const fokuserbare = [...(dialogRef.current?.querySelectorAll('button, iframe') || [])]
+    e.preventDefault()
+    if (fokuserbare.length < 2) return
+    const i = fokuserbare.indexOf(document.activeElement)
+    const neste = e.shiftKey ? i - 1 : i + 1
+    fokuserbare[(neste + fokuserbare.length) % fokuserbare.length].focus()
+  }
+
   return (
     <section className="tur" id="omvisning">
-      {/* Dos columnas en escritorio (captura a la izquierda, texto a la derecha);
-          en móvil, primero el texto y debajo la captura. El orden del DOM es el
-          de móvil: la captura se adelanta con `order` solo en escritorio. */}
+      {/* Dos columnas en escritorio (omvisning a la izquierda, texto a la
+          derecha); en móvil, primero el texto y debajo la omvisning. El orden
+          del DOM es el de móvil: el marco se adelanta con `order` en escritorio. */}
       <div className="wrap tur-rad">
         <div className="tur-tekst">
           <div className="hode">
@@ -132,15 +235,21 @@ function Tur() {
             <p>{TUR.tekst}</p>
           </div>
           <div className="knapper">
-            <a className="knapp knapp-oransje" href={TUR.href}>
+            <button
+              ref={knappRef}
+              type="button"
+              className="knapp knapp-oransje"
+              aria-haspopup="dialog"
+              onClick={() => setApen(true)}
+            >
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
               {TUR.knapp}
-            </a>
+            </button>
           </div>
         </div>
-        {/* La captura también abre la omvisning; fuera del tabulador porque el
-            botón de al lado ya es la parada de teclado. */}
-        <a className="tur-ramme" href={TUR.href} tabIndex={-1}>
+        {/* La omvisning corre sola aquí, a este tamaño. Hasta que el iframe
+            pinta se ve la captura del portal, en el mismo sitio. */}
+        <div ref={rammeRef} className={`tur-ramme${lastet ? ' lastet' : ''}`}>
           <img
             src={TUR.bilde.src}
             width={TUR.bilde.width}
@@ -148,11 +257,37 @@ function Tur() {
             alt={TUR.bilde.alt}
             loading="lazy"
           />
-          <span className="tur-spill" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
-          </span>
-        </a>
+          {naer && !redusert ? (
+            <iframe
+              ref={innebygdRef}
+              src={TUR.href}
+              title={TUR.tittel}
+              onLoad={() => setLastet(true)}
+            />
+          ) : null}
+        </div>
       </div>
+
+      <dialog
+        ref={dialogRef}
+        className="tur-dialog"
+        aria-labelledby={tittelId}
+        onClose={vedLukk}
+        onClick={vedKlikk}
+        onKeyDown={vedTast}
+      >
+        <div className="tur-boks">
+          <div className="tur-topp">
+            <h2 id={tittelId}>{TUR.tittel}</h2>
+            <button ref={lukkRef} type="button" className="tur-lukk" onClick={lukkDialog} aria-label={TUR.lukk}>
+              <Kryss />
+            </button>
+          </div>
+          <div className="tur-stor">
+            {apen ? <iframe src={TUR.href} title={TUR.tittel} allow="fullscreen" onLoad={vedStorLastet} /> : null}
+          </div>
+        </div>
+      </dialog>
     </section>
   )
 }
@@ -231,9 +366,11 @@ function Fordeler() {
             ))}
           </ul>
           <p className="gratis">{FORDELER.gratis}</p>
-          <Knapper liste={FORDELER.knapper} />
         </div>
-        <div className="bilde">
+        {/* Captura y, debajo, los dos botones: equilibra las columnas. En móvil
+            queda texto → captura → botones, el orden del DOM. */}
+        <div className="media">
+          <div className="bilde">
           <img
             src={FORDELER.bilde.src}
             width={FORDELER.bilde.width}
@@ -242,6 +379,8 @@ function Fordeler() {
             loading="lazy"
             style={{ display: 'block', width: '100%', height: 'auto' }}
           />
+          </div>
+          <Knapper liste={FORDELER.knapper} />
         </div>
       </div>
     </section>

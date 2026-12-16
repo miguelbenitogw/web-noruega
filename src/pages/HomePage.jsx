@@ -1,9 +1,13 @@
+import { useEffect, useId, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import JefeLayout from '../components/jefe/JefeLayout'
 import MedieLogo from '../components/jefe/MedieLogo'
 import { KnappPil, Lenkepil, Hake, Strek } from '../components/jefe/Ikoner'
 import { Tekst } from '../components/jefe/Tekst'
-import { LesMer, Fold, SmlBytte } from '../components/jefe/Mobil'
-import { HERO, TALL, BIDRAG, KART, VIKAR_ELLER_FAST, SPORSMAL, MEDIA } from '../data/jefe/forside'
+import { LesMer, SmlBytte } from '../components/jefe/Mobil'
+import { HERO, TALL, BIDRAG, KART, VIKAR_ELLER_FAST, SPORSMAL, SPORSMAL_KNAPP, MEDIA } from '../data/jefe/forside'
+import '../styles/jefe-sporsmal.css'
+import '../styles/jefe-kart.css'
 import { KART_OMRISS, KART_KOMMUNER, KART_NAVNELAPPER } from '../data/jefe/kart'
 
 /**
@@ -19,17 +23,6 @@ const CHIP_IKONER = [
   <svg key="2" {...chipStroke}><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M12 7v6M9 10h6M9 17h6" /></svg>,
   <svg key="3" {...chipStroke}><path d="M3 20l6-10 4 6 3-4 5 8z" /></svg>,
 ]
-
-const bekStroke = { width: 26, height: 26, viewBox: '0 0 24 24', fill: 'none', stroke: '#215CA5', strokeWidth: '1.8', strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' }
-
-const BEK_IKONER = {
-  klode: <svg {...bekStroke}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>,
-  boble: <svg {...bekStroke}><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9h8M8 12h5" /></svg>,
-  hus: <svg {...bekStroke}><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /><path d="M10 20v-5h4v5" /></svg>,
-  mynt: <svg {...bekStroke}><circle cx="12" cy="12" r="9" /><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5v11" /></svg>,
-  dokument: <svg {...bekStroke}><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5M10 13h6M10 17h6" /></svg>,
-  klokke: <svg {...bekStroke}><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5M10 2h4" /></svg>,
-}
 
 const tdIkon = { flex: 'none', marginTop: 3 }
 
@@ -141,16 +134,82 @@ function Bidrag() {
   )
 }
 
-function Kart() {
+/*
+ * Animación del mapa: los puntos aparecen de norte a sur (por cy) cuando la
+ * sección entra en pantalla, una sola vez; las etiquetas, después de su punto;
+ * las cifras cuentan de 0 a su valor a la vez. Es solo visual (clases y CSS en
+ * src/styles/jefe-kart.css): el DOM tiene siempre los puntos y las cifras
+ * finales, y con prefers-reduced-motion (o sin IntersectionObserver) no se anima.
+ */
+const KART_STEG_MS = 85
+const KART_RANG = new Map(
+  [...KART_KOMMUNER].sort((a, b) => a.cy - b.cy).map((k, i) => [k.navn, i]),
+)
+const kartForsinkelse = (navn, y) => {
+  if (KART_RANG.has(navn)) return KART_RANG.get(navn) * KART_STEG_MS
+  // Etiqueta sin punto del mismo nombre: la del punto más cercano en altura.
+  const naermest = KART_KOMMUNER.reduce((a, b) => (Math.abs(b.cy - y) < Math.abs(a.cy - y) ? b : a))
+  return KART_RANG.get(naermest.navn) * KART_STEG_MS
+}
+const KART_TOTAL_MS = (KART_KOMMUNER.length - 1) * KART_STEG_MS + 900
+
+const kanAnimere = () =>
+  typeof window !== 'undefined' &&
+  'IntersectionObserver' in window &&
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function Teller({ verdi, start }) {
+  const maal = Number.parseInt(verdi, 10)
+  const [vist, setVist] = useState(() => (kanAnimere() && Number.isFinite(maal) ? 0 : maal))
+  useEffect(() => {
+    if (!start || !Number.isFinite(maal)) return undefined
+    let raf
+    const t0 = performance.now()
+    const steg = (t) => {
+      const p = Math.min(1, (t - t0) / KART_TOTAL_MS)
+      setVist(Math.round(maal * (1 - (1 - p) ** 3)))
+      if (p < 1) raf = requestAnimationFrame(steg)
+    }
+    raf = requestAnimationFrame(steg)
+    return () => cancelAnimationFrame(raf)
+  }, [start, maal])
+  if (!Number.isFinite(maal)) return verdi
   return (
-    <section className="kart" id="kart">
+    <>
+      <span aria-hidden="true">{vist}</span>
+      <span className="sr-only">{verdi}</span>
+    </>
+  )
+}
+
+function Kart() {
+  const ref = useRef(null)
+  // 'vent' = esperando a entrar en pantalla (puntos ocultos), 'spill' = animando, 'ferdig'/null = todo visible
+  const [fase, setFase] = useState(() => (kanAnimere() ? 'vent' : null))
+
+  useEffect(() => {
+    if (fase !== 'vent' || !ref.current) return undefined
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        io.disconnect()
+        setFase('spill')
+      }
+    }, { threshold: 0.55 })
+    io.observe(ref.current)
+    return () => io.disconnect()
+  }, [fase])
+
+  const klasse = fase === 'vent' ? ' kart-vent' : fase === 'spill' ? ' kart-spill' : ''
+
+  return (
+    <section className={`kart${klasse}`} id="kart" ref={ref}>
       <div className="wrap">
         <div className="kart-tekst">
           <h2>{KART.tittel}</h2>
           <p>{KART.tekst}</p>
           <div className="kart-tall">
             {KART.tall.map((t) => (
-              <div key={t.tall}><b>{t.tall}</b><span>{t.tekst}</span></div>
+              <div key={t.tall}><b><Teller verdi={t.tall} start={fase === 'spill'} /></b><span>{t.tekst}</span></div>
             ))}
           </div>
           <p className="kart-topp"><Tekst deler={KART.topp} /></p>
@@ -167,12 +226,12 @@ function Kart() {
             <desc id="kart-desc">{KART.svgBeskrivelse}</desc>
             <path d={KART_OMRISS} fill="#CFDBEE" stroke="#FFFFFF" strokeWidth="1.2" strokeLinejoin="round" />
             {KART_KOMMUNER.map((k) => (
-              <circle key={k.navn} cx={k.cx} cy={k.cy} r={k.r} fill="#DB532E" fillOpacity=".82" stroke="#FFFFFF" strokeWidth="1.5">
+              <circle key={k.navn} className="kart-punkt" cx={k.cx} cy={k.cy} r={k.r} fill="#DB532E" fillOpacity=".82" stroke="#FFFFFF" strokeWidth="1.5" style={{ '--d': `${KART_RANG.get(k.navn) * KART_STEG_MS}ms` }}>
                 <title>{`${k.navn}: ${k.antall} ${k.antall === 1 ? 'sykepleier' : 'sykepleiere'}`}</title>
               </circle>
             ))}
             {KART_NAVNELAPPER.map((n) => (
-              <g key={n.navn}>
+              <g key={n.navn} className="kart-lapp" style={{ '--d': `${kartForsinkelse(n.navn, n.y) + 500}ms` }}>
                 <text x={n.x} y={n.y} textAnchor={n.anchor} fontFamily="Poppins, sans-serif" fontSize="13" fontWeight="600" fill="none" stroke="#FFFFFF" strokeWidth="3.5" strokeLinejoin="round" aria-hidden="true">{n.navn}</text>
                 <text x={n.x} y={n.y} textAnchor={n.anchor} fontFamily="Poppins, sans-serif" fontSize="13" fontWeight="600" fill="#062A6A">{n.navn}</text>
               </g>
@@ -227,26 +286,95 @@ function VikarEllerFast() {
   )
 }
 
+/**
+ * Seis preguntas. Escritorio: mosaico de fotos a sangre (7/5, 5/7, 7/5) con la
+ * pregunta sobre un degradado navy; al abrir, la pieza se tiñe de navy y
+ * muestra la respuesta. Móvil: rejilla de 2 columnas de tarjetas (foto
+ * cuadrada + pregunta); la abierta ocupa el ancho completo. Estilos en
+ * src/styles/jefe-sporsmal.css. Una sola abierta a la vez.
+ *
+ * La respuesta está siempre en el DOM (plegada con `hidden`), y el HTML
+ * prerenderizado la escribe desde SPORSMAL en scripts/prerender-meta.mjs.
+ */
 function Sporsmal() {
+  const [apen, setApen] = useState(null)
+  const kortRef = useRef([])
+  const baseId = useId()
+
+  const veksle = (i) => {
+    const neste = apen === i ? null : i
+    const roligt = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const oppdater = () => flushSync(() => setApen(neste))
+    // Transición suave del cambio de tamaño (la tarjeta pasa a ancho completo
+    // en móvil): View Transitions donde existe; si no, cambio directo.
+    const vt = !roligt && document.startViewTransition ? document.startViewTransition(oppdater) : null
+    if (!vt) oppdater()
+    if (neste === null) return
+    const vis = () => {
+      const el = kortRef.current[neste]
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      const topp = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
+      // Solo si la tarjeta abierta no queda entera a la vista.
+      if (r.top < topp || r.bottom > window.innerHeight) {
+        el.scrollIntoView({ behavior: roligt ? 'auto' : 'smooth', block: 'start' })
+      }
+    }
+    if (vt) vt.finished.then(vis, vis)
+    else vis()
+  }
+
   return (
-    <section className="bekymringer" id="spm">
+    <section className="sporsmal" id="spm">
       <div className="wrap">
         <div className="hode">
           <h2>{SPORSMAL.tittel}</h2>
         </div>
-        <div className="bek-rad">
-          {SPORSMAL.kort.map((k) => (
-            <article key={k.tag} className="bek-kort">
-              <div className="bek-topp">
-                <span className="bek-ikon">{BEK_IKONER[k.ikon]}</span>
-                <span className="bek-tag">{k.tag}</span>
-              </div>
-              <Fold tittel={k.tittel}>
-                <p><Tekst deler={k.tekst} /></p>
-                {k.lenke ? <Lenkepil href={k.lenke.href}>{k.lenke.label}</Lenkepil> : null}
-              </Fold>
-            </article>
-          ))}
+        <div className="spm-mosaikk">
+          {SPORSMAL.kort.map((k, i) => {
+            const erApen = apen === i
+            const svarId = `${baseId}-svar-${i}`
+            const bred = i % 4 === 0 || i % 4 === 3
+            return (
+              <article
+                key={k.tag}
+                ref={(el) => { kortRef.current[i] = el }}
+                className={`spm-flis ${bred ? 'spm-bred' : 'spm-smal'}${erApen ? ' er-apen' : ''}`}
+                style={{ viewTransitionName: `spm-flis-${i}` }}
+              >
+                <h3 className="spm-h">
+                  <button type="button" className="spm-knapp" aria-expanded={erApen} aria-controls={svarId} onClick={() => veksle(i)}>
+                    <img
+                      className="spm-foto"
+                      src={k.bilde.src}
+                      srcSet={k.bilde.srcSet}
+                      sizes={bred
+                        ? '(min-width: 1180px) 660px, (min-width: 768px) 58vw, 100vw'
+                        : '(min-width: 1180px) 470px, (min-width: 768px) 42vw, 100vw'}
+                      width={k.bilde.width}
+                      height={k.bilde.height}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      style={{ objectPosition: k.bilde.pos }}
+                    />
+                    <span className="spm-tekst">
+                      <span className="spm-tag">{k.tag}</span>
+                      <span className="spm-tittel">{k.tittel}</span>
+                      <span className="spm-mer" aria-hidden="true">
+                        <span className="spm-pm" />
+                        {erApen ? SPORSMAL_KNAPP.lukk : SPORSMAL_KNAPP.apne}
+                      </span>
+                    </span>
+                  </button>
+                </h3>
+                <div id={svarId} className="spm-svar" hidden={!erApen}>
+                  <p><Tekst deler={k.tekst} /></p>
+                  {k.lenke ? <Lenkepil href={k.lenke.href}>{k.lenke.label}</Lenkepil> : null}
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

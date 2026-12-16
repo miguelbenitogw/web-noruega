@@ -91,11 +91,16 @@ export const VIKAR_ELLER_FAST = {
   knapp: { href: '/vikar-eller-fast-sykepleier', label: 'Hvorfor fast sykepleier?' },
 }
 
+/**
+ * Las seis preguntas: mosaico de fotos en escritorio y tarjetas en móvil.
+ * `bilde` es decorativa (la pregunta es el contenido), así que va sin alt;
+ * `pos` es el object-position del recorte. Todas son fotos reales.
+ */
 export const SPORSMAL = {
   tittel: 'Seks spørsmål vi ofte får – og svarene',
   kort: [
     {
-      ikon: 'klode',
+      bilde: { srcSet: '/assets/media/helse-nurses-640.webp 640w, /assets/media/helse-nurses-1024.webp 1024w, /assets/media/helse-nurses-1440.webp 1440w, /assets/media/helse-nurses-1920.webp 1920w', src: '/assets/media/helse-nurses-1024.webp', width: 1024, height: 682, pos: '62% 40%' },
       tag: 'Etikk',
       tittel: 'Er det riktig å hente sykepleiere fra et annet land?',
       tekst: [
@@ -105,35 +110,35 @@ export const SPORSMAL = {
       ],
     },
     {
-      ikon: 'boble',
+      bilde: { srcSet: '/assets/media/nc-silje-pizarra-640.webp 640w, /assets/media/nc-silje-pizarra-1024.webp 1024w, /assets/media/nc-silje-pizarra-1440.webp 1440w', src: '/assets/media/nc-silje-pizarra-1024.webp', width: 1024, height: 682, pos: '30% 30%' },
       tag: 'Språk',
       tittel: 'Snakker de godt nok norsk?',
       tekst: [{ t: 'Opptil 650 timer norsk og kurs i helsenorsk på B1 og B2 før første vakt. De kjenner ISBAR, NEWS2 og Felleskatalogen – verktøyene teamet allerede bruker.' }],
       lenke: { href: '/spansk-i-alicante/helsenorsk', label: 'Les om helsenorsk' },
     },
     {
-      ikon: 'hus',
+      bilde: { srcSet: '/assets/media/gwk-syk-fjellsjo-525.webp 525w', src: '/assets/media/gwk-syk-fjellsjo-525.webp', width: 525, height: 700, pos: '50% 80%' },
       tag: 'Varighet',
       tittel: 'Blir de, eller reiser de hjem?',
       tekst: [{ t: 'Ifølge våre anslag blir rundt 80 % av sykepleierne i Norge i mer enn to år. Sykepleieren har egen koordinator, en norsktalende rådgiver og kontakt med andre sykepleiere i området. Slutter en sykepleier i starten, skaffer vi en ny uten ekstra kostnad.' }],
       lenke: { href: '/vikar-eller-fast-sykepleier#oppfolging', label: 'Se hvordan vi følger opp' },
     },
     {
-      ikon: 'mynt',
+      bilde: { srcSet: '/assets/media/gwk-syk-autoriserte-avdeling-900.webp 900w', src: '/assets/media/gwk-syk-autoriserte-avdeling-900.webp', width: 900, height: 675, pos: '50% 40%' },
       tag: 'Pris',
       tittel: 'Blir det like dyrt som vikarbyrå?',
       tekst: [{ t: 'Nei, modellen er en annen. Kommunen betaler per sykepleier – månedlig eller samlet – og sykepleieren får vanlig lønn som egen ansatt. Det er ingen løpende innleiekostnad. I mange tilfeller koster det mindre enn en tidel av et bemanningsbyrå.' }],
       lenke: { href: '/vikar-eller-fast-sykepleier#kostnad', label: 'Se hva fast ansettelse betyr for økonomien' },
     },
     {
-      ikon: 'dokument',
+      bilde: { srcSet: '/assets/media/gwk-vikar-oppfolging-team-1024.webp 1024w, /assets/media/gwk-vikar-oppfolging-team-1440.webp 1440w, /assets/media/gwk-vikar-oppfolging-team-1920.webp 1920w', src: '/assets/media/gwk-vikar-oppfolging-team-1024.webp', width: 1024, height: 768, pos: '50% 45%' },
       tag: 'Anskaffelse',
       tittel: 'Blir det mye ekstra arbeid for kommunen?',
       tekst: [{ t: 'Fra 1. juli 2026 er terskelen for offentlige anskaffelser 500 000 kroner eks. mva. Under terskelen kan kommunen kjøpe uten full konkurranse. Rekruttering er en annen tjeneste enn innleie, så en rammeavtale for vikarer dekker ikke nødvendigvis dette. Vi er også med i enkelte rammeavtaler.' }],
       lenke: { href: '/nyheter/innkjopsgrense-juli-2026', label: 'Les mer om den nye terskelen' },
     },
     {
-      ikon: 'klokke',
+      bilde: { srcSet: '/assets/media/gwk-syk-glad-pa-vakt-800.webp 800w', src: '/assets/media/gwk-syk-glad-pa-vakt-800.webp', width: 800, height: 600, pos: '50% 30%' },
       tag: 'Tid',
       tittel: 'Hvor raskt kan vi få en sykepleier?',
       tekst: [{ t: 'Vi har sykepleiere klare til å reise nær sagt hele året. Kommunen logger inn i Talentportalen, ser CV-ene, velger ut favoritter, intervjuer dem og ansetter den som passer best. Når valget er tatt, kan sykepleieren være på plass i løpet av 2–6 uker.' }],
@@ -141,6 +146,9 @@ export const SPORSMAL = {
     },
   ],
 }
+
+/** Palabras de interfaz del botón de cada pregunta (fuera de SPORSMAL para que el prerender no las publique como texto). */
+export const SPORSMAL_KNAPP = { apne: 'Se svaret', lukk: 'Lukk' }
 
 export const MEDIA = {
   tittel: 'Kommunene og sykepleierne våre i media',
