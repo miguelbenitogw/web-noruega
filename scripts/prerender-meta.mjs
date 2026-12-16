@@ -40,6 +40,9 @@ const content = deepMergeContent(siteContent, publishedContent)
 const ORG_ID = `${SITE_URL}/#organization`
 const WEBSITE_ID = `${SITE_URL}/#website`
 const ALICANTE_ID = `${SITE_URL}/#alicante`
+// Global Working Norway AS (org.nr. 918941851) es la Organization principal (ORG_ID);
+// Global Working Recruitment S.L. va aparte, como su parentOrganization.
+const RECRUITMENT_ID = `${SITE_URL}/#global-working-recruitment`
 const ORG_REF = { '@id': ORG_ID }
 
 const NORWAY = { '@type': 'Country', name: 'Norway' }
@@ -101,7 +104,7 @@ const buildOrganizationNode = () => ({
   logo: { '@type': 'ImageObject', '@id': `${SITE_URL}/#logo`, url: 'https://globalworking.no/assets/media/logo-512.jpg' },
   image: { '@id': `${SITE_URL}/#logo` },
   description: 'Rekrutteringsselskap med egen språkskole i Alicante. Vi rekrutterer og lærer opp sykepleiere og andre fagfolk fra Sør-Europa til faste stillinger hos norske arbeidsgivere, som ansetter kandidaten direkte. Vi er ikke et vikarbyrå.',
-  hasCertification: ISO_CERTIFICATION,
+  parentOrganization: { '@id': RECRUITMENT_ID },
   knowsAbout: [
     'Rekruttering av sykepleiere',
     'Rekruttering av helsepersonell fra utlandet',
@@ -173,7 +176,26 @@ const buildAlicanteNode = () => ({
 })
 
 /** Nodos de entidad que van en TODAS las rutas. Lo demás apunta a sus `@id`. */
-const entityNodes = () => [buildOrganizationNode(), buildWebSiteNode(), buildAlicanteNode(), buildFounderNode()]
+const buildRecruitmentNode = () => ({
+  // Sociedad española del grupo (Alicante). Es la que tiene la certificación
+  // ISO 9001:2015, así que `hasCertification` va aquí y no en la empresa noruega.
+  // Sin identificador fiscal: no lo tenemos. Espejo exacto entre seo.js y el prerender.
+  '@type': 'Organization',
+  '@id': RECRUITMENT_ID,
+  name: 'Global Working Recruitment S.L.',
+  alternateName: 'Global Working',
+  url: SITE_URL,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Carrer de Periodista Pirula Arderius, 4',
+    postalCode: '03001',
+    addressLocality: 'Alicante',
+    addressCountry: 'ES',
+  },
+  hasCertification: ISO_CERTIFICATION,
+})
+
+const entityNodes = () => [buildRecruitmentNode(), buildOrganizationNode(), buildWebSiteNode(), buildAlicanteNode(), buildFounderNode()]
 
 // ── Nodos por ruta ───────────────────────────────────────────────────────────
 // `Service` para lo que se contrata, `Course` para lo que se enseña. El que
