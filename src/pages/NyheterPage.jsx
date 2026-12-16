@@ -2,6 +2,7 @@ import '../styles/jefe-nyheter.css'
 import { useEffect, useState } from 'react'
 import JefeLayout from '../components/jefe/JefeLayout'
 import MedieKort from '../components/jefe/MedieKort'
+import { VisAlle } from '../components/jefe/Mobil'
 import { useNewsCollection } from '../hooks/useNews'
 import {
   HERO, FILTER, MEDIE, KORT, UTDRAG, TITTEL, MINIATYR, MINIATYR_RESERVE, MINIATYR_COVER,
@@ -107,7 +108,7 @@ export default function NyheterPage() {
               </button>
             ))}
           </div>
-          <div className="art-rutenett" hidden={ingenArtikler}>
+          <VisAlle className="art-rutenett" hidden={ingenArtikler} vis={KORT.mobilAntall} antall={articles.length} aktiv={valgt === FILTER.alle}>
             {articles.map((a, i) => {
               const stor = i < KORT.antallStore
               const bilde = miniatyr(a)
@@ -134,7 +135,7 @@ export default function NyheterPage() {
                 </a>
               )
             })}
-          </div>
+          </VisAlle>
           <div className="medie-blokk" hidden={!visMedia}>
             <h2>{MEDIA.tittel}</h2>
             <div className="medie-rad">
