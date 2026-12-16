@@ -25,7 +25,6 @@ export const MENY_FORSIDE = [
   { href: '/talentportalen', label: 'Talentportalen' },
   { href: '/nyheter', label: 'Artikler' },
   { href: '#kart', label: 'Over hele landet' },
-  { href: '#spm', label: 'Spørsmål' },
   { href: '#media', label: 'I media' },
 ]
 
@@ -36,7 +35,6 @@ export const MENY_UNDERSIDER = [
   { href: '/sykepleierne', label: 'Sykepleierne' },
   { href: '/talentportalen', label: 'Talentportalen' },
   { href: '/nyheter', label: 'Artikler' },
-  { href: '/#spm', label: 'Spørsmål' },
   { href: '/#media', label: 'I media' },
 ]
 
