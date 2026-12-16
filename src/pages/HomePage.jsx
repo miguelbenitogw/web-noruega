@@ -31,11 +31,14 @@ export default function HomePage() {
   )
 }
 
-// Mismo hero que /sykepleierne (RammeHero): texto a la izquierda, foto real
-// enmarcada a la derecha y las cuatro cifras de TALL al pie, dentro del hero.
+// Hero de la portada (RammeHero): en escritorio sin marco (fotoKunMobil) y
+// las cuatro cifras de TALL al pie, dentro del hero.
 function Hero() {
   return (
     <RammeHero
+      foto={HERO.foto}
+      merke={HERO.merke}
+      fotoKunMobil
       bakgrunn={HERO.bilde}
       kicker={HERO.kicker}
       tittel={HERO.tittelLinje}
@@ -49,9 +52,7 @@ function Hero() {
         </a>,
         <a key="linje" className="knapp knapp-linje" href={HERO.knappLinje.href}>{HERO.knappLinje.label}</a>,
       ]}
-      foto={HERO.foto}
-      merke={HERO.merke}
-      tall={{ label: TALL.label, punkter: TALL.punkter.map((p) => ({ tittel: p.tall, tekst: p.tekst, kilde: p.kilde })) }}
+      tall={{ label: TALL.label, punkter: TALL.punkter.map((p) => ({ tittel: p.tall, tekst: p.tekst, kilde: p.kilde, kort: p.kort })) }}
       prioritet
     />
   )

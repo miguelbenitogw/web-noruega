@@ -39,9 +39,9 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- LCP de la Home: la foto enmarcada del hero la pinta React despues del
+    <!-- LCP de la Home: la foto de fondo del hero la pinta React despues del
          bundle, asi que sin este preload el navegador la descubre tarde.
-         Tiene que coincidir con HERO.foto en src/data/jefe/forside.js (src,
+         Escritorio: HERO.bilde; movil: HERO.foto. Tienen que coincidir con HERO en src/data/jefe/forside.js (src,
          srcSet y sizes), o se descargan dos variantes distintas.
 
          Los marcadores no son decoracion: scripts/prerender-meta.mjs borra
@@ -53,9 +53,16 @@
       rel="preload"
       as="image"
       type="image/webp"
+      href="/assets/media/gwk-sidehero-banner-1536.webp"
+      media="(min-width: 768px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
       href="/assets/media/gwk-syk-tre-pa-jobb-525.webp"
-      imagesrcset="/assets/media/gwk-syk-tre-pa-jobb-525.webp 525w"
-      imagesizes="(max-width: 767px) 100vw, 340px"
+      media="(max-width: 767px)"
       fetchpriority="high"
     />
     <!--HOME-PRELOAD-END-->

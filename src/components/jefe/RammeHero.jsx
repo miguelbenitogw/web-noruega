@@ -18,21 +18,27 @@
  *   foto      { src, srcSet?, sizes?, width, height, alt, objectPosition? }
  *   merke     { tittel, tekst }                    la tarjeta sobre la foto
  *   tall      { label, punkter: [{ tittel, tekst, kilde? }] }
- *   prioritet true en la portada: la foto es el LCP en móvil
+ *   prioritet true en la portada: la foto (o el fondo, si no hay foto) es el LCP
+ *   fotoKunMobil: la foto enmarcada solo se ve en móvil; en escritorio el hero
+ *   va como sin foto (.ramme-skjult).
+ *   Sin `foto`: no hay marco; el fondo es la foto y en móvil se ve
+ *   arriba como banda. Clase .uten-foto (jefe.css §7.13).
  */
 export default function RammeHero({
-  bakgrunn, kicker, tittel, tittelUthevet, ingress, ingressUthevet, knapper, foto, merke, tall, prioritet = false,
+  bakgrunn, kicker, tittel, tittelUthevet, ingress, ingressUthevet, knapper, foto, merke, tall, prioritet = false, fotoKunMobil = false, variant = '',
 }) {
   return (
-    <section className="sp-hero hero-ramme">
+    <section className={['sp-hero hero-ramme', foto ? '' : 'uten-foto', fotoKunMobil ? 'ramme-skjult' : '', variant].filter(Boolean).join(' ')}>
       <div className="bg">
         <img
           className="foto"
           src={bakgrunn.src}
           srcSet={bakgrunn.srcSet}
+          sizes={bakgrunn.srcSet ? bakgrunn.sizes : undefined}
           width={bakgrunn.width}
           height={bakgrunn.height}
-          alt=""
+          alt={bakgrunn.alt || ''}
+          fetchPriority={!foto && prioritet ? 'high' : undefined}
         />
       </div>
       <div className="wrap">
@@ -50,38 +56,41 @@ export default function RammeHero({
           </p>
           <div className="knapper">{knapper}</div>
         </div>
-        <div className="hero-foto">
-          <div className="ramme">
-            <img
-              className="foto"
-              src={foto.src}
-              srcSet={foto.srcSet}
-              sizes={foto.srcSet ? foto.sizes : undefined}
-              width={foto.width}
-              height={foto.height}
-              alt={foto.alt}
-              style={foto.objectPosition ? { objectPosition: foto.objectPosition } : undefined}
-              fetchPriority={prioritet ? 'high' : undefined}
-            />
+        {foto ? (
+          <div className="hero-foto">
+            <div className="ramme">
+              <img
+                className="foto"
+                src={foto.src}
+                srcSet={foto.srcSet}
+                sizes={foto.srcSet ? foto.sizes : undefined}
+                width={foto.width}
+                height={foto.height}
+                alt={foto.alt}
+                style={foto.objectPosition ? { objectPosition: foto.objectPosition } : undefined}
+                fetchPriority={prioritet ? 'high' : undefined}
+              />
+            </div>
+            <div className="merke">
+              <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+                <circle cx="17" cy="17" r="17" fill="#DB532E" />
+                <path d="M10 17.5l4.5 4.5L24 12.5" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span>
+                <b>{merke.tittel}</b>
+                {merke.tekst}
+              </span>
+            </div>
           </div>
-          <div className="merke">
-            <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-              <circle cx="17" cy="17" r="17" fill="#DB532E" />
-              <path d="M10 17.5l4.5 4.5L24 12.5" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <span>
-              <b>{merke.tittel}</b>
-              {merke.tekst}
-            </span>
-          </div>
-        </div>
+        ) : null}
       </div>
       <div className="wrap sp-tall-wrap">
         <ul className="sp-tall" aria-label={tall.label}>
           {tall.punkter.map((p) => (
             <li key={p.tittel}>
               <strong>{p.tittel}</strong>
-              <span>{p.tekst}</span>
+              <span className="lang">{p.tekst}</span>
+              {p.kort ? <span className="tall-kort" aria-hidden="true">{p.kort}</span> : null}
               {p.kilde ? <small>{p.kilde}</small> : null}
             </li>
           ))}

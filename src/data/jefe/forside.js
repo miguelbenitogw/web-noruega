@@ -6,15 +6,16 @@
  * { a: 'texto del enlace', href: '…' }.
  */
 
-// Hero con marco, el mismo patrón que /sykepleierne (RammeHero):
-// `bilde` es el fondo de cielo y montaña con velo (el mismo de /sykepleierne),
-// `foto` la foto real enmarcada y `merke` la tarjeta sobre la foto.
+// Hero de la portada (RammeHero). Escritorio: fondo de cielo y montaña con
+// velo, sin foto enmarcada, y el hero llena la pantalla menos la cabecera con
+// las cuatro cifras al pie. Móvil: de momento sigue la foto de las tres
+// sykepleiere arriba (fotoKunMobil), a la espera del rediseño móvil.
 export const HERO = {
   bilde: { src: '/assets/media/gwk-sidehero-banner-1536.webp', width: 1536, height: 560 },
   foto: {
     src: '/assets/media/gwk-syk-tre-pa-jobb-525.webp',
     srcSet: '/assets/media/gwk-syk-tre-pa-jobb-525.webp 525w',
-    sizes: '(max-width: 767px) 100vw, 340px',
+    sizes: '100vw',
     width: 525,
     height: 700,
     alt: 'Tre sykepleiere fra Global Working sammen på jobb',
@@ -33,13 +34,14 @@ export const HERO = {
 }
 
 // Las cuatro cifras van dentro del hero, en una fila al pie (ya no es una franja aparte).
+// `kort`: versión corta de cada cifra para el hero en móvil (resume `tekst`).
 export const TALL = {
   label: 'Global Working i tall',
   punkter: [
-    { tall: 'Nr. 1', tekst: 'Rekrutteringspartneren som har formidlet flest sykepleiere fra utlandet til den offentlige helsetjenesten i Norge hvert år siden 2018', kilde: 'Kilde: Helsedirektoratet' },
-    { tall: '2 000+', tekst: 'sykepleiere fra Spania, Portugal, Hellas, Italia og Frankrike inn i den norske helsetjenesten de siste 13 årene' },
-    { tall: '120+', tekst: 'nye sykepleiere tilført den norske helsetjenesten hvert år' },
-    { tall: '25+', tekst: 'kommuner har fått faste sykepleiere – og flere har bestilt igjen' },
+    { tall: 'Nr. 1', tekst: 'Rekrutteringspartneren som har formidlet flest sykepleiere fra utlandet til den offentlige helsetjenesten i Norge hvert år siden 2018', kilde: 'Kilde: Helsedirektoratet', kort: 'formidler flest sykepleiere fra utlandet' },
+    { tall: '2 000+', tekst: 'sykepleiere fra Spania, Portugal, Hellas, Italia og Frankrike inn i den norske helsetjenesten de siste 13 årene', kort: 'sykepleiere til Norge' },
+    { tall: '120+', tekst: 'nye sykepleiere tilført den norske helsetjenesten hvert år', kort: 'nye sykepleiere hvert år' },
+    { tall: '25+', tekst: 'kommuner har fått faste sykepleiere – og flere har bestilt igjen', kort: 'kommuner med faste sykepleiere' },
   ],
 }
 
