@@ -252,7 +252,10 @@
 .gwk.p-b2.p-tal .tur-ramme::after{content:none}
 .gwk.p-b2.p-tal .tur-ramme img{border-radius:var(--radius-md);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 16px 32px -20px rgba(0,0,0,.6)}
 .gwk.p-b2.p-tal .tur-ramme:hover img{transform:none}
-.gwk.p-b2.p-tal .spill{position:static;transform:none;display:flex;justify-content:center;width:100%;margin-top:14px;min-height:52px;padding:0 20px;box-shadow:none}
+.gwk.p-b2.p-tal .tur-rad{gap:24px}
+.gwk.p-b2.p-tal .tur-tekst{gap:20px}
+.gwk.p-b2.p-tal .tur-tekst .knapp{width:100%;justify-content:center}
+.gwk.p-b2.p-tal .tur-spill{width:48px;height:48px;margin:-24px 0 0 -24px}
 .gwk.p-b2.p-tal .tp-funk{display:block;border-top:1px solid var(--linje)}
 .gwk.p-b2.p-tal .tp-funk .grunn p{font-size:var(--fs-body)}
 .gwk.p-b2.p-tal .statusrad{margin-top:10px;gap:4px 14px}
