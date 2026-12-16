@@ -94,12 +94,13 @@
 .gwk.p-sub.p-b2.p-syk .sp-liste li::before{content:"";position:absolute;left:0;top:.68em;width:8px;height:2px;background:var(--navy)}
 .gwk.p-sub.p-b2.p-syk .sp-liste-tid li::before{background:#9AA9C2}
 
-.gwk.p-sub.p-b2.p-syk .sp-merknad{margin:0;font-size:var(--fs-small);line-height:1.5;color:var(--gra);max-width:var(--text-max)}
-.gwk.p-sub.p-b2.p-syk .sp-kilde{margin:0;padding-top:14px;border-top:1px solid var(--linje);font-size:var(--fs-label);line-height:1.5;color:var(--gra)}
+/* La nota y las fuentes van debajo de la línea, a todo el ancho del panel */
+.gwk.p-sub.p-b2.p-syk .sp-merknad{margin:0;padding-top:14px;border-top:1px solid var(--linje);font-size:var(--fs-small);line-height:1.5;color:var(--gra);max-width:none}
+.gwk.p-sub.p-b2.p-syk .sp-kilde{margin:0;font-size:var(--fs-label);line-height:1.5;color:var(--gra)}
 .gwk.p-sub.p-b2.p-syk .sp-kilde a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 
 @media (min-width:768px){
-  .gwk.p-sub.p-b2.p-syk .sprak-panel{grid-template-columns:minmax(0,1fr) clamp(150px, 14vw, 196px);grid-template-areas:"hode video" "skala video" "lister video" "merknad video" "kilde kilde";gap:24px clamp(24px, 3vw, 48px)}
+  .gwk.p-sub.p-b2.p-syk .sprak-panel{grid-template-columns:minmax(0,1fr) clamp(150px, 14vw, 196px);grid-template-areas:"hode video" "skala video" "lister video" "merknad merknad" "kilde kilde";gap:24px clamp(24px, 3vw, 48px)}
   .gwk.p-sub.p-b2.p-syk .sp-hode{grid-area:hode}
   .gwk.p-sub.p-b2.p-syk .skala-bar{grid-area:skala}
   .gwk.p-sub.p-b2.p-syk .sp-lister{grid-area:lister;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
