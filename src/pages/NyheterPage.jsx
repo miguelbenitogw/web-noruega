@@ -1,15 +1,24 @@
 import '../styles/jefe-nyheter.css'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import JefeLayout from '../components/jefe/JefeLayout'
+import MedieKort from '../components/jefe/MedieKort'
 import { useNewsCollection } from '../hooks/useNews'
 import {
-  HERO, FILTER, KORT, UTDRAG, TITTEL, MINIATYR, MINIATYR_RESERVE, MINIATYR_COVER,
+  HERO, FILTER, MEDIE, KORT, UTDRAG, TITTEL, MINIATYR, MINIATYR_RESERVE, MINIATYR_COVER,
 } from '../data/jefe/nyheter'
+import { MEDIA } from '../data/jefe/forside'
 
 /**
  * /nyheter: design/jefe/artikler.html. Las tarjetas salen de los .md
  * (useNewsCollection, ya ordenados); los textos fijos, de src/data/jefe/nyheter.js.
+ *
+ * Artículos y prensa en una sola página: el filtro «I media» (la etiqueta que
+ * ya llevan los .md de prensa) muestra esos artículos y, debajo, las piezas de
+ * los medios (MEDIA de la portada). En «Alle» se ve todo. /nyheter#media abre
+ * la página con ese filtro puesto; elegir otro filtro quita el ancla.
  */
+
+const erMedieAnker = () => window.location.hash === `#${MEDIE.anker}`
 
 const miniatyr = (artikkel) => {
   if (MINIATYR[artikkel.slug]) return MINIATYR[artikkel.slug]
@@ -21,12 +30,43 @@ const miniatyr = (artikkel) => {
 
 export default function NyheterPage() {
   const { articles } = useNewsCollection()
-  const [valgt, setValgt] = useState(FILTER.alle)
+  const [valgt, setValgt] = useState(() => (
+    typeof window !== 'undefined' && erMedieAnker() ? MEDIE.filter : FILTER.alle
+  ))
+
+  // Un clic en «I media» del menú estando ya en /nyheter solo cambia el hash.
+  useEffect(() => {
+    const onHash = () => { if (erMedieAnker()) setValgt(MEDIE.filter) }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  // En móvil la fila de filtros se desplaza en horizontal: al llegar con
+  // #media, «I media» quedaría fuera de la vista aunque esté marcado.
+  useEffect(() => {
+    const rad = document.querySelector('.p-art .filtre')
+    const knapp = rad?.querySelector('.filter.aktiv')
+    if (!rad || !knapp || rad.scrollWidth <= rad.clientWidth) return
+    const venstre = knapp.offsetLeft - rad.offsetLeft
+    if (venstre < rad.scrollLeft || venstre + knapp.offsetWidth > rad.scrollLeft + rad.clientWidth) {
+      rad.scrollLeft = venstre - 20
+    }
+  }, [valgt])
+
+  const velg = (kat) => {
+    setValgt(kat)
+    const { pathname, search } = window.location
+    const hash = kat === MEDIE.filter ? `#${MEDIE.anker}` : ''
+    window.history.replaceState(window.history.state, '', `${pathname}${search}${hash}`)
+  }
 
   const ekstra = articles
     .map((a) => a.tag)
-    .filter((tag, i, liste) => tag && !FILTER.kategorier.includes(tag) && liste.indexOf(tag) === i)
-  const kategorier = [FILTER.alle, ...FILTER.kategorier, ...ekstra]
+    .filter((tag, i, liste) => tag && tag !== MEDIE.filter && !FILTER.kategorier.includes(tag) && liste.indexOf(tag) === i)
+  // «I media» siempre está (hay prensa aunque no haya ningún .md con esa etiqueta).
+  const kategorier = [FILTER.alle, ...FILTER.kategorier, MEDIE.filter, ...ekstra]
+  const visMedia = valgt === FILTER.alle || valgt === MEDIE.filter
+  const ingenArtikler = !articles.some((a) => valgt === FILTER.alle || a.tag === valgt)
 
   return (
     <JefeLayout scope="p-sub p-b2 p-art" aktiv="/nyheter">
@@ -52,7 +92,7 @@ export default function NyheterPage() {
       </section>
 
       <section>
-        <div className="wrap stack">
+        <div className="wrap stack" id="media">
           <div className="filtre" role="group" aria-label={FILTER.label}>
             {kategorier.map((kat) => (
               <button
@@ -60,13 +100,14 @@ export default function NyheterPage() {
                 type="button"
                 className={valgt === kat ? 'filter aktiv' : 'filter'}
                 data-kat={kat}
-                onClick={() => setValgt(kat)}
+                aria-pressed={valgt === kat}
+                onClick={() => velg(kat)}
               >
                 {kat}
               </button>
             ))}
           </div>
-          <div className="art-rutenett">
+          <div className="art-rutenett" hidden={ingenArtikler}>
             {articles.map((a, i) => {
               const stor = i < KORT.antallStore
               const bilde = miniatyr(a)
@@ -93,6 +134,14 @@ export default function NyheterPage() {
                 </a>
               )
             })}
+          </div>
+          <div className="medie-blokk" hidden={!visMedia}>
+            <h2>{MEDIA.tittel}</h2>
+            <div className="medie-rad">
+              {MEDIA.saker.map((s) => (
+                <MedieKort key={s.href} sak={s} nyFane={MEDIE.nyFane} />
+              ))}
+            </div>
           </div>
         </div>
       </section>
