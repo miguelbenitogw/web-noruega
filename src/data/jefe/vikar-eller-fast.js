@@ -106,7 +106,8 @@ export const DISTRIKT = {
     'En fast sykepleier flytter til kommunen og blir en del av lokalsamfunnet. Det betyr mye i kommuner der det er langt til nærmeste by, og der vikarer ofte må reise inn til vaktene.',
     'Vi har sykepleiere som ønsker å jobbe i små kommuner og distriktene. I sesongen 2025–26 jobbet de blant annet i:',
   ],
-  kommuner: ['Berlevåg', 'Lurøy', 'Andøy', 'Snåsa', 'Vågå', 'Åfjord', 'Grane', 'Vang'],
+  // Sin nombres de kommuner salvo Vågå y Sør-Fron (decisión del cliente, 16-12-2026).
+  kommuner: ['Vågå'],
   lenke: { href: '/#kart', label: 'Se kartet over alle kommunene' },
   bilde: { src: '/assets/media/og-vaga.jpg', alt: 'Fjell og vann i Innlandet' },
 }
