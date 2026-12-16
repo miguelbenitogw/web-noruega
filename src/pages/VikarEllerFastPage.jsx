@@ -6,6 +6,7 @@ import { LesMer, SmlBytte } from '../components/jefe/Mobil'
 import {
   HERO, GEVINSTER, BEHOV, SAMMENLIGNING, KONTINUITET, KOSTNAD, DISTRIKT, OPPFOLGING, SPORSMAL,
 } from '../data/jefe/vikar-eller-fast'
+import '../styles/movil-v4-sider.css'
 
 /**
  * /vikar-eller-fast-sykepleier: design/jefe/vikar-eller-fast-sykepleier.html,
@@ -24,7 +25,7 @@ const kortBg = { background: 'var(--kort)' }
 
 export default function VikarEllerFastPage() {
   return (
-    <JefeLayout scope="p-sub" aktiv="/vikar-eller-fast-sykepleier">
+    <JefeLayout scope="p-sub p-vik" aktiv="/vikar-eller-fast-sykepleier">
       <Hero />
       <Gevinster />
       <Behov />
