@@ -40,7 +40,7 @@ export function LesMer({ children, etikett = MOBIL.lesMer }) {
  * Acordeón de filetes en móvil: el título pasa a ser un botón y el resto se
  * pliega. En escritorio pinta <Tag>{tittel}</Tag> y los hijos, como antes.
  */
-export function Fold({ tittel, tag = 'h3', className, apen: start = false, children }) {
+export function Fold({ tittel, tag = 'h3', className, id: tittelId, apen: start = false, children }) {
   const Tag = tag
   const mobil = useErMobil()
   const [apen, setApen] = useState(start)
@@ -48,14 +48,14 @@ export function Fold({ tittel, tag = 'h3', className, apen: start = false, child
   if (!mobil) {
     return (
       <>
-        <Tag className={className}>{tittel}</Tag>
+        <Tag id={tittelId} className={className}>{tittel}</Tag>
         {children}
       </>
     )
   }
   return (
     <>
-      <Tag className={`mv-fold-tittel ${className || ''}`.trim()}>
+      <Tag id={tittelId} className={`mv-fold-tittel ${className || ''}`.trim()}>
         <button type="button" aria-expanded={apen} aria-controls={id} onClick={() => setApen((a) => !a)}>
           <span>{tittel}</span>
           <Chevron />

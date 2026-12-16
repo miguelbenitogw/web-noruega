@@ -99,7 +99,6 @@ const publishedContent = {
       "name": "Miriam Svendsen",
       "role": "Rådgiver",
       "email": "miriam.svendsen@globalworking.net",
-      "phone": "+47 919 00 649",
       "imageAlt": "Miriam Svendsen",
       "imageUrl": "https://hahqimviirkkzkvmusga.supabase.co/storage/v1/object/public/content-media/team/miriam-svendsen.jpg"
     },

@@ -220,7 +220,7 @@ const siteContent = {
   },
 
   contacts: [
-    { name: 'Miriam Svendsen', role: 'Rekrutteringsansvarlig', email: 'miriam.svendsen@globalworking.net', phone: '+47 919 00 649', imageUrl: IMAGES.contactMiriam, imageAlt: 'Miriam Svendsen' },
+    { name: 'Miriam Svendsen', role: 'Rekrutteringsansvarlig', email: 'miriam.svendsen@globalworking.net', imageUrl: IMAGES.contactMiriam, imageAlt: 'Miriam Svendsen' },
     { name: 'Gro Anette Nordskog', role: 'Kandidatoppfølging', email: 'gro.anette@globalworking.net', phone: '+47 408 98 448', imageUrl: IMAGES.contactGro, imageAlt: 'Gro Anette Nordskog' },
   ],
 

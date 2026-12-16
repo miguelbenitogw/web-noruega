@@ -6,6 +6,7 @@ import { setArticleSEO } from '../lib/seo'
 import { useNewsArticle } from '../hooks/useNews'
 import useContent from '../hooks/useContent'
 import RichText from '../components/ui/RichText'
+import { Fold } from '../components/jefe/Mobil'
 
 /**
  * NewsArticlePage — la página de prensa.
@@ -202,9 +203,9 @@ export default function NewsArticlePage({ slug }) {
               className="mb-12 border-t border-line pt-5 lg:mb-0 lg:col-span-4 lg:col-start-9 lg:row-start-1
                          lg:sticky lg:top-28 lg:self-start"
             >
-              <p className="font-ui text-body-xs font-semibold text-ink-soft">
-                {nyheter.jumpToSectionLabel}
-              </p>
+              {/* En móvil el índice se pliega tras su título (Fold); en
+                  escritorio sale igual que siempre. */}
+              <Fold tag="p" tittel={nyheter.jumpToSectionLabel} className="font-ui text-body-xs font-semibold text-ink-soft">
               <ol className="mt-4 space-y-2.5">
                 {sections.map((section, index) => (
                   <li key={section.id} className="flex max-lg:items-baseline gap-3">
@@ -220,6 +221,7 @@ export default function NewsArticlePage({ slug }) {
                   </li>
                 ))}
               </ol>
+              </Fold>
             </nav>
           )}
 
