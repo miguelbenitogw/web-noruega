@@ -60,6 +60,11 @@
   ],
   "redirects": [
     {
+      "source": "/helse",
+      "destination": "/vikar-eller-fast-sykepleier",
+      "permanent": true
+    },
+    {
       "source": "/journal",
       "destination": "/nyheter",
       "permanent": true
