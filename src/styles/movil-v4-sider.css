@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Rediseño móvil v4: el CUERPO (no el hero) de /sykepleierne,
+   /vikar-eller-fast-sykepleier y /talentportalen.
+
+   Cada sección cuenta UNA idea y usa el patrón visual de esa idea (ver el
+   comentario de cada bloque). Todo va dentro de @media (max-width:767px):
+   el escritorio no cambia.
+
+   Especificidad: .gwk.gwk.p-sub… (0,5,0 o más) para ganar a jefe.css,
+   jefe-movil.css y jefe-sider.css, que llegan en otros chunks, sin !important
+   (salvo el encuadre de las miniaturas, que el JSX pone en línea).
+   Tokens de tipografía y espaciado: bloque de tokens de jefe-movil.css.
+   ========================================================================== */
+
+@media (max-width:767px){
+
+/* ==========================================================================
+   /sykepleierne
+   ========================================================================== */
+
+/* «De kommer for å bli» — idea: vienen para quedarse, y por qué. Patrón:
+   carrusel de fotos con el motivo encima (ya era así). Solo se quita el aire
+   de abajo: #veien empieza en navy y el cambio de fondo ya separa (antes,
+   80 px propios bajo las tarjetas y 136 hasta el texto de #veien). */
+.gwk.gwk.p-sub.p-b2.p-syk #hvorfor{padding-bottom:24px}
+
+/* «Slik forbereder vi» — idea: antes de la primera guardia hay un camino de
+   7 pasos. Patrón: línea de tiempo vertical numerada (antes, dos carruseles
+   separados por el panel del idioma: el mismo proceso partido en dos y los
+   pasos 4–7 escondidos a la derecha). Cada paso: la foto como nodo redondo
+   de la línea, el número encima, y el texto al lado. */
+.gwk.gwk.p-sub.p-b2.p-syk .stegrute{display:block;overflow:visible;margin:0;padding:0;scroll-snap-type:none}
+.gwk.gwk.p-sub.p-b2.p-syk .stegrute>li{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 16px;align-items:start;padding:0 0 28px;flex:none;background:none}
+.gwk.gwk.p-sub.p-b2.p-syk .stegrute>li:last-child{padding-bottom:0}
+/* El hilo entre nodos: del pie de una foto a la siguiente. */
+.gwk.gwk.p-sub.p-b2.p-syk .stegrute>li::before{content:"";position:absolute;left:35px;top:80px;bottom:8px;width:2px;border-radius:1px;background:rgba(158,192,232,.45)}
+.gwk.gwk.p-sub.p-b2.p-syk .stegrute>li:last-child::before{content:none}
+.gwk.gwk.p-sub.p-b2.p-syk .stegrute .sb{position:relative;width:72px;height:72px;min-height:0;aspect-ratio:1;margin:0;overflow:visible;background:none}
+.gwk.gwk.p-sub.p-b2.p-syk .stegrute .sb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 0 0 2px var(--navy),0 0 0 4px rgba(158,192,232,.55)}
+.gwk.gwk.p-sub.p-b2.p-syk .stegrute .sb img[style*="--pos-smal"]{object-position:var(--pos-smal) !important}
+.gwk.gwk.p-sub.p-b2.p-syk .stegrute .sb .nr{position:absolute;left:auto;top:auto;right:-6px;bottom:-4px;display:grid;place-items:center;width:28px;height:28px;border:2px solid var(--navy);border-radius:50%;background:var(--lysbla);color:var(--navy);font-family:"Poppins",sans-serif;font-size:var(--fs-label);font-weight:700;line-height:1}
+.gwk.gwk.p-sub.p-b2.p-syk .stegrute .st{padding:6px 0 0;gap:4px}
+.gwk.gwk.p-sub.p-b2.p-syk .stegrute .st h3{margin:0;color:#fff}
+.gwk.gwk.p-sub.p-b2.p-syk .stegrute .st p{line-height:1.5;color:rgba(255,255,255,.85)}
+/* Enlaces del texto de los pasos sobre navy («Timer per nivå»,
+   «Autorisasjon…», «Talentportalen»): el azul de siempre daba 2,03:1. En
+   lysbla, 7,2:1. */
+.gwk.gwk.p-sub.p-b2.p-syk .vei .stegrute .st p a{color:var(--lysbla);text-decoration:underline;text-underline-offset:3px}
+.gwk.gwk.p-sub.p-b2.p-syk .vei .stegrute .st p a:hover{color:#fff}
+
+/* Panel del idioma — idea: B1+/B2 es un nivel concreto de la escala. Patrón:
+   la escala A1–C2 (barra vertical) manda; las dos listas, plegadas; la nota
+   y las fuentes, tras «Mer om språknivået». */
+.gwk.gwk.p-sub.p-b2.p-syk .sprak-panel{gap:18px;padding:24px 20px}
+.gwk.gwk.p-sub.p-b2.p-syk .sprak-panel .mv-lesmer{gap:8px}
+.gwk.gwk.p-sub.p-b2.p-syk .sprak-panel .mv-lesmer-inn{gap:12px;padding-bottom:4px}
+.gwk.gwk.p-sub.p-b2.p-syk .sprak-panel .mv-lesmer-knapp{margin-top:-8px}
+.gwk.gwk.p-sub.p-b2.p-syk .sprak-panel .sp-merknad{padding-top:0;border-top:0;font-size:var(--fs-body)}
+.gwk.gwk.p-sub.p-b2.p-syk .sprak-panel .sp-kilde{font-size:var(--fs-small)}
+/* Enlaces de las fuentes: zona táctil de 44 px sin mover el texto. */
+.gwk.gwk.p-sub.p-b2.p-syk .sprak-panel .sp-kilde a{padding-block:12px}
+
+/* ==========================================================================
+   /vikar-eller-fast-sykepleier  (ámbito .p-vik)
+   ========================================================================== */
+
+/* Gevinster — idea: un fijo trae cuatro ganancias concretas. Patrón: lista de
+   cuatro titulares con su frase debajo, una columna (antes, dos columnas de
+   170 px a 14 px con palabras cortadas en tres líneas). */
+.gwk.gwk.p-sub.p-vik .tall.gevinster ul{display:block;border-top:2px solid var(--navy)}
+.gwk.gwk.p-sub.p-vik .tall.gevinster li{padding:16px 0;border-bottom:1px solid var(--linje);font-size:var(--fs-body);line-height:1.5;color:var(--gra)}
+.gwk.gwk.p-sub.p-vik .tall.gevinster strong{display:block;margin-bottom:4px;font-size:var(--fs-h3);font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--navy)}
+
+/* Behov — idea: venimos cuando la plaza tiene que cubrirse a largo plazo.
+   Patrón: la lista de criterios en navy a sangre, que cierra la sección (sin
+   el aire de debajo: antes 103 px bajo su último texto y 159 hasta la
+   sección siguiente). */
+.gwk.gwk.p-sub.p-vik section.behov{padding-bottom:0}
+.gwk.gwk.p-sub.p-vik .behov-kort.gw{padding-block:28px}
+
+/* Kontinuitet y Kostnad — idea: una cifra que duele (17 de 100 guardias sin
+   cubrir; 121 000 kr cada baja). Patrón: la cifra grande justo bajo el
+   título, y el razonamiento tras «Les mer» (antes la cifra quedaba debajo
+   del «Les mer», como pie). */
+.gwk.gwk.p-sub.p-vik .tema:has(.faktum) .wrap{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:16px}
+.gwk.gwk.p-sub.p-vik .tema:has(.faktum) .tema-tekst{display:contents}
+.gwk.gwk.p-sub.p-vik .tema:has(.faktum) .tema-side{order:1}
+.gwk.gwk.p-sub.p-vik .tema:has(.faktum) .mv-lesmer{order:2}
+.gwk.gwk.p-sub.p-vik .tema:has(.faktum) .faktum{padding:16px 0 14px;font-size:var(--fs-body);line-height:1.5}
+.gwk.gwk.p-sub.p-vik .tema:has(.faktum) .faktum b{display:block;font-size:clamp(30px, 6vw + 8px, 36px);line-height:1.08;letter-spacing:-.035em;margin-bottom:8px;text-wrap:balance}
+.gwk.gwk.p-sub.p-vik .tema:has(.faktum) .faktum small{display:block;margin-top:8px}
+/* Kostnad lleva la cifra en blanco (estilo en línea) sobre gris: tarjeta con aire. */
+.gwk.gwk.p-sub.p-vik .tema-speil:has(.faktum) .faktum{padding:18px 18px 16px;border-radius:0 0 var(--radius-sm) var(--radius-sm)}
+/* «Kilde»: zona táctil de 44 px sin mover el texto. */
+.gwk.gwk.p-sub.p-vik .faktum small a{padding-block:14px}
+
+/* Distrikt — idea: la enfermera vive en el municipio, también en los
+   pequeños y lejanos. Patrón: la foto del lugar arriba a sangre y los
+   municipios como lista de lugares con su punto (el mapa completo está en la
+   portada, el enlace lleva allí). */
+.gwk.gwk.p-sub.p-vik .tema:has(.eksempler) .wrap{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:24px}
+/* Alto fijo (16:10 del ancho de pantalla): en esta columna flexible el
+   aspect-ratio solo daba 0 px. */
+.gwk.gwk.p-sub.p-vik .tema:has(.eksempler) .tema-bilde{order:-1;flex:none;margin:calc(var(--section-y) * -1) -20px 0;width:auto;max-width:none;height:62.5vw;aspect-ratio:auto;border-radius:0}
+.gwk.gwk.p-sub.p-vik .tema:has(.eksempler) .tema-tekst{flex:none}
+.gwk.gwk.p-sub.p-vik .tema:has(.eksempler) .tema-bilde img{width:100%;height:100%;object-fit:cover}
+.gwk.gwk.p-sub.p-vik .eksempler{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;border-top:1px solid var(--linje)}
+.gwk.gwk.p-sub.p-vik .eksempler span{display:flex;align-items:center;gap:10px;min-height:40px;border-bottom:1px solid var(--linje);font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-body);color:var(--navy)}
+.gwk.gwk.p-sub.p-vik .eksempler span::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--bla)}
+.gwk.gwk.p-sub.p-vik .eksempler span:not(:last-child)::after{content:none}
+.gwk.gwk.p-sub.p-vik .tema:has(.eksempler) .lenkepil{min-height:44px;display:inline-flex;align-items:center}
+
+/* Oppfølging — idea: no soltamos a la enfermera tras el primer día. Patrón:
+   la foto del equipo arriba y el acompañamiento como hilo de puntos, del
+   primer día a las reuniones de después (antes, filetes iguales a todo). */
+.gwk.gwk.p-sub.p-vik .tema-band .wrap{gap:24px}
+.gwk.gwk.p-sub.p-vik .tema-band .tema-bilde{aspect-ratio:3/2}
+.gwk.gwk.p-sub.p-vik .tema-band ul.hake{border-top:0;margin-top:4px}
+.gwk.gwk.p-sub.p-vik .tema-band ul.hake li{position:relative;padding:0 0 18px 28px;border:0}
+.gwk.gwk.p-sub.p-vik .tema-band ul.hake li:last-child{padding-bottom:0}
+.gwk.gwk.p-sub.p-vik .tema-band ul.hake li::before{content:"";position:absolute;left:0;top:.42em;width:12px;height:12px;border-radius:50%;background:var(--navy)}
+.gwk.gwk.p-sub.p-vik .tema-band ul.hake li::after{content:"";position:absolute;left:5px;top:calc(.42em + 16px);bottom:2px;width:2px;background:var(--linje)}
+.gwk.gwk.p-sub.p-vik .tema-band ul.hake li:last-child::after{content:none}
+
+/* Spørsmål — idea: las dudas de siempre, con respuesta. Patrón: acordeón
+   (ya lo era); la pregunta en navy y semibold para que se lea como botón. */
+.gwk.gwk.p-sub.p-vik .trygghet .spm summary{font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-body);color:var(--navy)}
+
+/* ==========================================================================
+   /talentportalen
+   ========================================================================== */
+
+/* Omvisning — idea: así se ve el portal por dentro. Patrón: la demo animada
+   como protagonista y el botón debajo. Mientras el iframe no pinta, la
+   captura llena el marco (antes quedaba arriba a su proporción, 179 px de
+   385, con un bloque navy vacío debajo). Con movimiento reducido no hay
+   iframe y manda jefe.css (el marco a la proporción de la captura). */
+@media (prefers-reduced-motion:no-preference){
+  .gwk.gwk.p-sub.p-b2.p-tal .tur-ramme img{inset:0;height:100%;object-fit:cover;object-position:0 0}
+}
+
+/* Funksjoner — idea: el portal trae todo lo que la kommune necesita para
+   elegir. Patrón: carrusel de tarjetas con scroll-snap al 82 % (se ve que
+   hay más) con el texto a la vista; antes, ocho títulos plegados sin nada
+   que leer. */
+.gwk.gwk.p-sub.p-b2.p-tal .tp-funk{display:flex;gap:12px;margin:0 -20px;padding:0 20px 6px;border:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;overscroll-behavior-x:contain;scrollbar-width:none}
+.gwk.gwk.p-sub.p-b2.p-tal .tp-funk::-webkit-scrollbar{display:none}
+.gwk.gwk.p-sub.p-b2.p-tal .tp-funk .grunn{flex:0 0 82%;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;padding:22px 20px;border:0;border-radius:var(--radius-md);background:var(--kort);text-align:left;align-items:flex-start}
+.gwk.gwk.p-sub.p-b2.p-tal .tp-funk .grunn .ikon{display:none}
+.gwk.gwk.p-sub.p-b2.p-tal .tp-funk .grunn h3{margin:0;font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-h3);line-height:1.3;color:var(--navy)}
+.gwk.gwk.p-sub.p-b2.p-tal .tp-funk .grunn p{margin:0;font-size:var(--fs-body);line-height:1.5;color:var(--tekst)}
+.gwk.gwk.p-sub.p-b2.p-tal .tp-funk .statusrad{margin-top:auto;padding-top:6px;gap:6px 14px}
+.gwk.gwk.p-sub.p-b2.p-tal .tp-funk .status{font-size:var(--fs-label)}
+.gwk.gwk.p-sub.p-b2.p-tal .tp-funk .trinn{margin-top:auto;padding-top:6px}
+
+/* Slik — idea: cuatro pasos de la cuenta al contrato fijo. Patrón: línea de
+   tiempo vertical con los números como nodos (antes, una lista de filetes). */
+.gwk.gwk.p-sub.p-b2.p-tal .steg4{border-top:0}
+.gwk.gwk.p-sub.p-b2.p-tal .steg4 li{position:relative;grid-template-columns:40px minmax(0,1fr);gap:2px 16px;padding:0 0 24px;border:0}
+.gwk.gwk.p-sub.p-b2.p-tal .steg4 li:last-child{padding-bottom:0}
+.gwk.gwk.p-sub.p-b2.p-tal .steg4 li::before{content:"";position:absolute;left:19px;top:46px;bottom:6px;width:2px;background:var(--linje)}
+.gwk.gwk.p-sub.p-b2.p-tal .steg4 li:last-child::before{content:none}
+.gwk.gwk.p-sub.p-b2.p-tal .steg4 .tall-nr{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;font-size:var(--fs-small);font-weight:600;line-height:1}
+.gwk.gwk.p-sub.p-b2.p-tal .steg4 h3{margin:0;padding-top:8px}
+.gwk.gwk.p-sub.p-b2.p-tal .steg4 p{line-height:1.5;color:var(--gra)}
+
+/* Fordeler — idea: el portal da la foto en tiempo real y gratis. Patrón: la
+   captura del perfil manda (arriba), la lista corta debajo y los botones al
+   final; «Be om tilgang» en contorno: un solo naranja por pantalla. */
+.gwk.gwk.p-sub.p-b2.p-tal .fordeler{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:24px}
+.gwk.gwk.p-sub.p-b2.p-tal .fordeler .media{display:contents}
+.gwk.gwk.p-sub.p-b2.p-tal .fordeler .bilde{order:-1}
+.gwk.gwk.p-sub.p-b2.p-tal .fordeler .bilde img{border-radius:var(--radius-md);box-shadow:0 16px 32px -20px rgba(6,42,106,.55)}
+.gwk.gwk.p-sub.p-b2.p-tal .fordeler .knapper{order:1;display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.gwk.gwk.p-sub.p-b2.p-tal .fordeler .knapper .knapp{width:100%}
+.gwk.gwk.p-sub.p-b2.p-tal .fordeler .knapp-navy{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.gwk.gwk.p-sub.p-b2.p-tal .fordeler .knapp-navy:hover{background:var(--kort)}
+.gwk.gwk.p-sub.p-b2.p-tal .fordeler .tekst{gap:16px}
+
+}

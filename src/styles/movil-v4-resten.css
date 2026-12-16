@@ -1,0 +1,222 @@
+/* ==========================================================================
+   Rediseño móvil v4 — zona RESTEN (por debajo de 768 px; el escritorio no cambia)
+
+   Cuerpo (no el hero, que va en movil-v4-hero.css) de /nyheter, los
+   artículos, /om-oss, /spansk-i-alicante/helsenorsk, el bloque «Kontakt»
+   compartido (JefeKontakt + visittkort) y el pie. /kontakt vive en
+   jefe-kontakt.css y las legales y la 404 en jefe-juridisk.css (cargan
+   después, con la página).
+
+   Se importa una vez, desde JefeFooter.jsx (sale en todas las páginas), así
+   que entra en el bundle principal: antes que las hojas de cada página
+   (jefe-sider.css, jefe-nyheter.css…), que llegan en su chunk, y jefe-movil.css
+   ya sube la escala con `.gwk.gwk.gwk.gwk`. Por eso aquí el ámbito es
+   `.gwk×5` + las clases de la página (.p-sub.p-b2.p-om…): gana sin !important.
+
+   Páginas de legado (artículo, helsenorsk…): van en JefeRamme, cuyo <main
+   id="main-content"> NO cuelga de .gwk. Ámbito: `:not(.gwk) > #main-content`.
+
+   Tokens: los del bloque de jefe-movil.css (h2 26, h3 18, entradilla 17,
+   cuerpo 16, small 14, etiqueta 13; sección 48 px).
+   ========================================================================== */
+
+@media (max-width:767px){
+
+/* ==========================================================================
+   1. Bloque «Kontakt» (JefeKontakt) — idea: «una llamada o un correo y
+   habláis con una persona». Patrón: UNA acción naranja + la tarjeta de visita
+   como prueba de empresa real (org.nr., dirección) y con el teléfono y el
+   correo dentro. El botón de contorno «Ring …» repetía el teléfono de la
+   tarjeta: fuera en móvil. La tarjeta, recta (sin inclinar) y compacta.
+   ========================================================================== */
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .kontakt .knapper .knapp-linje{display:none}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .kontakt .wrap{gap:24px}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .kontakt-tekst{gap:12px}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .kontakt .knapper{margin-top:4px}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .visittkort-plass{padding:0}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .visittkort{transform:none;aspect-ratio:auto;gap:6px;padding:18px 20px 14px}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .vk-logo{width:150px;height:auto;object-fit:contain}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .vk-kanaler{margin-block:4px 2px;gap:8px}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .vk-tel{font-size:20px}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .vk-epost{font-size:var(--fs-body)}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .vk-fot{gap:2px 12px;line-height:1.5}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .vk-kontor2{line-height:1.5}
+
+/* ==========================================================================
+   2. Pie — idea: «quién está detrás y dónde está lo legal». Patrón: bloques
+   apilados; los enlaces legales en una rejilla de 2 columnas de 44 px de alto
+   (antes, una tira de enlaces de 12 px pegados). Los « · » (span.sep) fuera.
+   ========================================================================== */
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn{padding:28px 0 32px}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn .wrap{flex-direction:column;align-items:stretch;gap:12px}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn .sep{display:none}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn .lema{font-size:var(--fs-label);line-height:1.3}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn-lenker{display:flex;gap:8px 24px}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn-lenker a{font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-body);color:var(--navy)}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn-copy{font-size:var(--fs-small);line-height:1.5;color:var(--gra)}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn-copy a{min-height:44px}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn .fotokreditt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;padding-top:8px;border-top:1px solid var(--linje);line-height:1.4}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn .fotokreditt > span:not(.bunn-iso):not(.sep){display:flex}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn .fotokreditt a,.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn .fotokreditt .tekstknapp{justify-content:flex-start;min-height:44px;text-align:left}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn .bunn-iso{grid-column:1 / -1;padding-top:8px;color:var(--gra)}
+
+/* Las listas recortadas con «Vis alle» (VisAlle) de las páginas de esta zona:
+   el botón con su aire, no pegado a la última pieza. */
+.gwk.gwk.gwk.gwk.gwk:is(.p-sub) .mv-visalle{margin-top:8px}
+
+/* ==========================================================================
+   3. /nyheter (cuerpo)
+   - Lista de artículos — idea: «lo último que hemos escrito, el más nuevo
+     primero». Patrón: una tarjeta grande con foto + lista con miniatura
+     (ya estaba); separadas por filete, ahora con aire y la etiqueta a 13.
+   - «I media» — idea: «medios locales y nacionales han contado los casos».
+     Patrón: prueba → piezas de prensa con su medio, en carrusel horizontal
+     (tarjetas al 84 %) en vez de cinco filas seguidas.
+   ========================================================================== */
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-art .art-kort{padding:16px 0}
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-art .art-kort:first-child{padding:20px 0 18px}
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-art .art-meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-art .art-meta .tag{font-size:var(--fs-label)}
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-art section:not(.sidehero){padding-bottom:var(--section-y)}
+
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-art .medie-blokk{gap:16px;margin-top:24px}
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-art .medie-rad{display:flex;gap:12px;margin:0 -20px;padding:2px 20px 10px;border:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;overscroll-behavior-x:contain;scrollbar-width:thin}
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-art .medie-kort{flex:0 0 84%;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:18px 18px 16px;background:#fff;border:1px solid var(--linje);border-radius:var(--radius-md)}
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-art .medie-kort h3{margin-top:2px}
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-art .medie-merke,.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-art .medie-navn{font-size:var(--fs-label)}
+
+/* ==========================================================================
+   4. /om-oss (cuerpo)
+   - Cifras (2014 · 50 · ISO 9001) — idea: «empresa asentada, con tamaño y
+     certificada». Patrón: prueba → cifras grandes, las tres en UNA fila.
+   - «Om Global Working» — idea: «la fundó Pablo para dar trabajo fijo a
+     enfermeras europeas». Patrón: la cita del fundador manda; el texto
+     largo sigue tras «Les mer». La ficha «Alicante · Hovedkontor» con la foto
+     de la fachada se repetía tal cual en «Våre kontorer»: fuera aquí.
+   - Valores — filetes con su texto a cuerpo (ya estaba).
+   - Equipo — personas: retratos con nombre y cargo, 2 columnas, más bajos.
+   - Vídeo — la misma tarjeta, con miniatura local (antes 376 KB de YouTube).
+   - Oficinas — dirección + foto apaisada.
+   - Preguntas — acordeón con 8 px entre preguntas.
+   ========================================================================== */
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-om section.tall{padding-block:28px}
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-om .tall ul{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,.6fr) minmax(0,1fr);gap:12px;border-top:2px solid var(--navy);padding-top:14px}
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-om .tall li{display:flex;flex-direction:column;padding:0;border:0;font-size:var(--fs-small);line-height:1.35;color:var(--gra)}
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-om .tall strong{display:block;font-size:28px;line-height:1;margin-bottom:6px;white-space:nowrap}
+
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-om .kontor-rad{display:none}
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-om .tema-tekst blockquote.sitat{padding:16px 0 0;border-top:2px solid var(--navy)}
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-om .tema-tekst blockquote.sitat p{font-size:var(--fs-lead);line-height:1.4}
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-om .tema-tekst > p > a,.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-om .tema-tekst .lenkepil{display:inline-flex;align-items:center;min-height:44px}
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-om section.verdier{padding-bottom:calc(var(--section-y) - 14px)}
+
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-om .team-rutenett{gap:20px 12px}
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-om .team-rutenett img,.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-om .team-rutenett .initialer{aspect-ratio:1;margin-bottom:6px}
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-om .team-rutenett h3{font-size:var(--fs-body);line-height:1.3}
+
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-om .video-rad{gap:16px}
+
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-om [aria-labelledby="om-oss-offices-heading"] .tema-bilde{aspect-ratio:16/9;border-radius:var(--radius-md)}
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-om #om-oss-faq details + details{margin-top:8px}
+.gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-om #om-oss-faq details a{display:inline-flex;align-items:center;min-height:44px}
+
+/* ==========================================================================
+   5. Páginas de legado (JefeRamme): artículo, helsenorsk y el resto de
+   /spansk-i-alicante. Lo útil del wip de movil-legacy (sin el dock, que se
+   quita, ni el hero, que es del agente del hero).
+   ========================================================================== */
+/* Secciones a 48 px arriba y abajo (py-14/py-20 = 59-85 px). */
+:not(.gwk) > #main-content > section:is(.py-14,.py-20):not(:first-child){padding-top:48px;padding-bottom:48px}
+:not(.gwk) > #main-content > section:is(.pt-14,.pt-20):not(:first-child){padding-top:48px}
+:not(.gwk) > #main-content > section > .container-xl > .grid > :is(.pt-14,.pt-20){padding-top:48px}
+:not(.gwk) > #main-content > section > .container-xl > .grid > :is(.pb-14,.pb-20){padding-bottom:48px}
+:not(.gwk) > #main-content > section > .container-xl:is(.mt-14,.mt-20){margin-top:32px}
+/* H2 del legado: 34 px (= H1) → 26. */
+:not(.gwk) > #main-content h2.text-display-sm{font-size:26px;line-height:1.15}
+/* Contraste sobre bg-surface: botón naranja #DB532E (3,97:1) → #C44A24
+   (4,83:1); azul primary-600 (4,48:1) → #215CA5. */
+:not(.gwk) > #main-content .gw-btn-ember{background-color:#C44A24}
+:not(.gwk) > #main-content .gw-btn-ember:hover{background-color:#B9411F}
+:not(.gwk) > #main-content .bg-surface .text-primary-600:not(:hover){color:#215CA5}
+/* «Andre sider» (PageEndNav) y migas: 26 px → 44 px de alto. */
+:not(.gwk) > #main-content ul[role="list"] > li > a.font-ui.text-body-sm{display:inline-flex;align-items:center;min-height:44px;padding-bottom:0}
+:not(.gwk) > #main-content ul[role="list"].gap-y-3{row-gap:4px}
+/* Correo y teléfono de los contactos: 8 px entre las dos zonas de 44. */
+:not(.gwk) > #main-content a.gw-tap[href^="mailto:"] + a.gw-tap[href^="tel:"]{margin-top:8px}
+/* Metadatos a 14 px como mínimo (13,8 en el legado). */
+:not(.gwk) > #main-content :is(.gw-meta, .gw-label){font-size:14px}
+:not(.gwk) > #main-content :is(.gw-kicker, .vl-etikett){font-size:13px}
+/* Nada se sale del ancho (helsenorsk a 360 px tenía 6 px de scroll horizontal). */
+:not(.gwk) > #main-content .grid > *{min-width:0}
+:not(.gwk) > #main-content :is(p, li, a, h2, h3){overflow-wrap:break-word}
+/* La causa real a 360: el correo de un contacto (una sola «palabra» de 33
+   letras en un enlace flex) no podía partirse. A 14 px cabe; si no, se parte. */
+:not(.gwk) > #main-content a.gw-tap[href^="mailto:"]{font-size:14px;overflow-wrap:anywhere;min-width:0}
+
+/* Piezas de Mobil.jsx (LesMer, Fold) fuera de .gwk: mismo aspecto que dentro. */
+:not(.gwk) > #main-content .mv-lesmer,:not(.gwk) > #main-content .mv-lesmer-inn{display:flex;flex-direction:column;gap:16px}
+:not(.gwk) > #main-content .mv-lesmer-inn[hidden]{display:none}
+:not(.gwk) > #main-content .mv-lesmer-knapp{all:unset;box-sizing:border-box;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;font-family:"Poppins",sans-serif;font-weight:500;font-size:16px;color:#215CA5}
+:not(.gwk) > #main-content .bg-navy-deep .mv-lesmer-knapp{color:#9EC0E8}
+:not(.gwk) > #main-content .mv-chev{flex:none;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+:not(.gwk) > #main-content [aria-expanded="true"] > .mv-chev{transform:rotate(180deg)}
+:not(.gwk) > #main-content :is(.mv-lesmer-knapp, .mv-fold-tittel button):focus-visible{outline:2px solid #215CA5;outline-offset:3px;border-radius:2px}
+:not(.gwk) > #main-content .mv-fold-tittel button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;cursor:pointer;font-family:"Poppins",sans-serif;font-weight:600;font-size:16px;line-height:1.3;color:#062A6A}
+:not(.gwk) > #main-content .mv-fold-inn[hidden]{display:none}
+
+/* ==========================================================================
+   6. Artículo (/nyheter/<slug>)
+   - Cabecera — idea: «de qué va y cuánto se tarda en leer». Menos aire antes
+     del H1 (top 245 → ~150 px) y el H1 en la escala de interiores (de 4 a 3
+     líneas).
+   - Índice — idea: «saltar a lo que me interesa». Patrón: desplegable
+     («Hopp til seksjon» → Fold) cerrado: antes ocupaba ~450 px antes del texto.
+   - Texto — lectura larga: se queda entero (es la página): serif a 16 px
+     (escala de legado de index.css), h2 26.
+   - Fuentes — enlaces de 44 px. Relacionadas — tarjetas con 8 px entre ellas.
+   ========================================================================== */
+:not(.gwk) > #main-content > article > .container-xl:first-child{padding-top:12px}
+:not(.gwk) > #main-content > article > .container-xl:first-child > div > .mt-10{margin-top:12px}
+:not(.gwk) > #main-content > article h1{font-size:clamp(30px, 5.5vw + 11px, 36px);line-height:1.08;margin-top:14px}
+:not(.gwk) > #main-content > article h1 + div{margin-top:16px}
+:not(.gwk) > #main-content > article h1 + div p{font-size:17px;line-height:1.55}
+:not(.gwk) > #main-content > article .container-xl:first-child .mt-8{margin-top:20px}
+:not(.gwk) > #main-content > article > .container-xl:nth-child(2){margin-top:28px}
+:not(.gwk) > #main-content > article > .container-xl:nth-child(2) img{height:200px}
+:not(.gwk) > #main-content > article > .container-xl:nth-child(3) > div{margin-top:28px}
+:not(.gwk) > #main-content > article nav[aria-label="Innholdsoversikt"]{margin-bottom:28px;padding-top:4px;border-bottom:1px solid #D8E1EE}
+:not(.gwk) > #main-content > article nav[aria-label="Innholdsoversikt"] .mv-fold-tittel{font-size:16px}
+:not(.gwk) > #main-content > article nav[aria-label="Innholdsoversikt"] .mv-fold-inn{padding-bottom:12px}
+:not(.gwk) > #main-content > article nav[aria-label="Innholdsoversikt"] ol{margin-top:0}
+:not(.gwk) > #main-content > article nav[aria-label="Innholdsoversikt"] a.gw-tap{min-width:44px;font-size:15px}
+:not(.gwk) > #main-content > article nav[aria-label="Innholdsoversikt"] li > span{font-size:13px}
+:not(.gwk) > #main-content > article h2.font-heading{font-size:26px;line-height:1.15}
+:not(.gwk) > #main-content .md-lenkepunkt > a{display:inline-block;padding-block:9px;margin-block:-2px}
+:not(.gwk) > #main-content .md-lenkepunkt::before{top:calc(.85em + 6px)}
+:not(.gwk) > #main-content > article > .border-t.bg-surface{padding-block:48px}
+:not(.gwk) > #main-content > article .grid.gap-px.bg-line{gap:8px;background-color:transparent;margin-top:20px}
+:not(.gwk) > #main-content > article .grid.gap-px.bg-line > a{background:#fff;border:1px solid #D8E1EE;border-radius:12px;padding:18px 18px 16px}
+
+/* ==========================================================================
+   7. /spansk-i-alicante/helsenorsk (cuerpo; el hero es PageHero, del agente
+   del hero). Seis bloques de 2-4 párrafos: en móvil, el primer párrafo de
+   cada uno y el resto tras «Les mer» (HelsenorskPage.jsx). Ver el informe.
+   ========================================================================== */
+:not(.gwk) > #main-content [aria-labelledby="helsenorsk-praksis-heading"] ul.border-t > li{font-size:16px;line-height:1.5}
+/* «Realistiske situasjoner»: la foto (la simulación) primero y el texto debajo. */
+:not(.gwk) > #main-content [aria-labelledby="helsenorsk-situasjoner-heading"] .grid{row-gap:20px}
+:not(.gwk) > #main-content [aria-labelledby="helsenorsk-situasjoner-heading"] img{height:220px}
+:not(.gwk) > #main-content [aria-labelledby="helsenorsk-situasjoner-heading"] .order-2{order:1;padding:32px 0 0}
+:not(.gwk) > #main-content [aria-labelledby="helsenorsk-situasjoner-heading"] .order-1{order:2;padding:0 0 48px}
+:not(.gwk) > #main-content [aria-labelledby="helsenorsk-grunnlag-heading"] img{height:220px}
+:not(.gwk) > #main-content [aria-labelledby="helsenorsk-undervisere-heading"] .grid{gap:24px}
+:not(.gwk) > #main-content [aria-labelledby="helsenorsk-cta-heading"] .gw-btn{margin-top:24px;align-self:stretch;justify-content:center}
+:not(.gwk) > #main-content [aria-labelledby="helsenorsk-cta-heading"] .grid{gap:28px}
+:not(.gwk) > #main-content [aria-labelledby$="-heading"] .grid.gap-10{row-gap:20px}
+
+}
+
+@media (max-width:767px) and (prefers-reduced-motion:reduce){
+  :not(.gwk) > #main-content .mv-chev{transition:none}
+  .gwk.gwk.gwk.gwk.gwk.p-sub.p-b2.p-art .medie-rad{scroll-behavior:auto}
+}

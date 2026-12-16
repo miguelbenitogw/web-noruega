@@ -160,6 +160,7 @@ export default function OmOssPage() {
             id={OM_OSS.videoId}
             tittel={team.videoHeading || OM_OSS.videoTittel}
             tekst={OM_OSS.videoTittel}
+            bilde={OM_OSS.videoBilde}
           />
         </div>
       </section>

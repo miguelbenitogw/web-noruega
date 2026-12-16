@@ -2,10 +2,11 @@ import JefeLayout from '../components/jefe/JefeLayout'
 import { Hake, Strek, Lenkepil } from '../components/jefe/Ikoner'
 import { KONTAKT } from '../data/jefe/felles'
 import { Tekst } from '../components/jefe/Tekst'
-import { LesMer, SmlBytte } from '../components/jefe/Mobil'
+import { EnSetning, LesMer, SmlBytte } from '../components/jefe/Mobil'
 import {
   HERO, GEVINSTER, BEHOV, SAMMENLIGNING, KONTINUITET, KOSTNAD, DISTRIKT, OPPFOLGING, SPORSMAL,
 } from '../data/jefe/vikar-eller-fast'
+import '../styles/movil-v4-sider.css'
 
 /**
  * /vikar-eller-fast-sykepleier: design/jefe/vikar-eller-fast-sykepleier.html,
@@ -24,7 +25,7 @@ const kortBg = { background: 'var(--kort)' }
 
 export default function VikarEllerFastPage() {
   return (
-    <JefeLayout scope="p-sub" aktiv="/vikar-eller-fast-sykepleier">
+    <JefeLayout scope="p-sub p-vik" aktiv="/vikar-eller-fast-sykepleier">
       <Hero />
       <Gevinster />
       <Behov />
@@ -50,7 +51,7 @@ function Hero() {
           {' '}
           <span>{HERO.tittelUthevet}</span>
         </h1>
-        <p className="ingress">{HERO.ingress}</p>
+        <p className="ingress"><EnSetning tekst={HERO.ingress} vis={1} /></p>
         <div className="knapper">
           <a className="knapp knapp-oransje" href={HERO_KNAPP.href}>{HERO_KNAPP.label}</a>
         </div>

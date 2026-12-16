@@ -196,6 +196,8 @@ export const SPRAK = {
       'Lengre, mer nyanserte tekster i journalen',
     ],
   },
+  // Solo móvil: botón que despliega la nota y las fuentes.
+  lesMer: 'Mer om språknivået',
   merknad: 'Språket blir raskt enda bedre i jobb – jo lenger de blir, jo bedre norsk og jo mer integrert. Det er arbeidsgiveren som vurderer hva som er forsvarlig, og kommunen kan selv intervjue sykepleierne og høre språket før de ansetter.',
   // Short vertical de YouTube: miniatura junto a `merknad` y lightbox al hacer clic.
   video: {

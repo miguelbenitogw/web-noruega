@@ -17,17 +17,32 @@
    El acabado (jefe.css §7) manda: aquí no se redefinen tokens, ni el color y
    el radio de los botones, ni el foco, ni los kickers. Tamaños, radios, líneas
    y colores salen de las variables de .gwk (--fs-*, --radius-*, --linje,
-   --oransje-knapp…). Lo único propio: --linje-lys (filete sobre navy) y
-   --dock-h (alto de la barra inferior).
+   --oransje-knapp…). Lo único propio: --linje-lys (filete sobre navy).
    ========================================================================== */
-
-/* Fuera de móvil la barra inferior no existe. */
-.mv-dock{display:none}
 
 @media (max-width:767px){
 
+/* ---------- Escala móvil única (verificador móvil, 16/12/2026) ----------
+   Tokens de .gwk redefinidos por debajo de 768 px. Mismos valores que las
+   páginas de legado (index.css, bloque «Escala móvil»):
+   h1 interior clamp(30,5.5vw+11,36) · h1 portada 36 · h2 26 · h3 18 ·
+   entradilla 17 · cuerpo 16 · small 14 · etiqueta 13. Nada por debajo de 12.
+   Sección: 48 px arriba y abajo (hueco de 96 entre secciones). */
+.gwk:is(.p-home,.p-sub){--fs-h1-sub:clamp(30px, 5.5vw + 11px, 36px);--fs-h1-home:36px;--fs-h2:26px;--fs-h3:18px;--fs-lead:17px;--fs-body:16px;--fs-small:14px;--fs-label:13px;--fs-stat:clamp(26px, 1.2rem + 1vw, 32px);--section-y:clamp(48px, 4vw + 32px, 88px)}
+/* jefe.css §7.1 baja a 14 px (peldaño small) listas y textos corridos con un
+   selector de peso 0,5,0; aquí, con más peso, suben a cuerpo. */
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.tall li, .gevinster li, .behov-kort li, .kort p, .grunn p, .tp-funk .grunn p, .stegrute .st p, .liste-kort li, .steg4 p, .bit p, .sp-liste li, .sp-merknad, ul.hake li, .trygghet li, .verdier .kort p, .kart-topp, .forklaring, .merknad){font-size:var(--fs-body);line-height:1.5}
+/* Peldaño small (14): fuentes, metadatos, tarjeta de visita, pie, escala y cifras. */
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.tall small, .faktum small, .vk-firma, .vk-adresse, .vk-adresse span, .vk-kontor2, .vk-fot, .bunn, .bunn a, .bunn .tekstknapp, .fotokreditt, .fotokreditt a, .skala-bar li, .skala-bar .timer, .skala-bar .beskr, .sp-kilde, .art-meta, .medie-meta, .trinn li){font-size:var(--fs-small);line-height:1.5}
+/* Etiquetas (13, 600, mayúsculas donde ya lo eran). */
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.kicker, .tag, .status, .merkelapp, .stegrute .merkelapp, .spm-tag, .bek-tag, .niva, .medie-merke, .medie-navn, .bunn .lema, .bit-sted, thead th, .natur-rad figcaption, .vl-etikett){font-size:var(--fs-label);line-height:1.3}
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .trinn li::before{font-size:12px}
+/* h3: un solo tamaño (18); 20 solo en la pieza destacada. */
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.mosaikk .bit h3, .mosaikk .bit-l h3, .stegrute .st h3, .mv-fold-tittel, .mv-fold-tittel button){font-size:var(--fs-h3);line-height:1.3}
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.mosaikk .bit-xl h3, .sp-hode h3){font-size:20px;line-height:1.2}
+
 /* ---------- Base ---------- */
-.gwk:is(.p-home,.p-sub){--linje-lys:rgba(255,255,255,.2);--dock-h:71px;overflow-x:clip}
+.gwk:is(.p-home,.p-sub){--linje-lys:rgba(255,255,255,.2);overflow-x:clip}
 .gwk:is(.p-home,.p-sub) .hode{gap:10px}
 /* En móvil estos textos suben del peldaño small al de cuerpo. */
 .gwk:is(.p-home,.p-sub) .kort p,.gwk:is(.p-home,.p-sub) .behov-kort li,.gwk:is(.p-home,.p-sub) .grunn p,.gwk:is(.p-home,.p-sub) .liste-kort li{font-size:var(--fs-body)}
@@ -39,7 +54,7 @@
 .gwk:is(.p-home,.p-sub) :is(.mv-lesmer-knapp,.mv-fold-tittel button,.mv-seg button):focus-visible{outline:2px solid var(--bla);outline-offset:3px;border-radius:2px}
 
 /* ---------- Hero de la portada: foto a pantalla completa, texto abajo ---------- */
-.gwk.p-home:not(.p-sub) .hero .wrap{min-height:calc(100vh - var(--nav-h));min-height:calc(100svh - var(--nav-h));padding-top:120px;padding-bottom:calc(var(--dock-h) + 28px + env(safe-area-inset-bottom));gap:0;justify-content:flex-end}
+.gwk.p-home:not(.p-sub) .hero .wrap{min-height:calc(100vh - var(--nav-h));min-height:calc(100svh - var(--nav-h));padding-top:120px;padding-bottom:calc(28px + env(safe-area-inset-bottom));gap:0;justify-content:flex-end}
 .gwk.p-home:not(.p-sub) .hero-bilde img{object-position:66% 50%}
 .gwk.p-home:not(.p-sub) .hero-bilde::after{background:linear-gradient(180deg,rgba(6,42,106,0) 25%,rgba(6,42,106,.78) 55%,rgba(6,42,106,.96) 88%)}
 .gwk.p-home:not(.p-sub) .hero-tekst{gap:14px}
@@ -323,19 +338,41 @@
 .gwk:is(.p-home,.p-sub) .bunn a,.gwk:is(.p-home,.p-sub) .bunn .tekstknapp{display:inline-flex;align-items:center;min-height:44px}
 .gwk:is(.p-home,.p-sub) .fotokreditt{line-height:1.6}
 
-/* ---------- Barra inferior fija de contacto ---------- */
-.gwk:is(.p-home,.p-sub):has(>.mv-dock){padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom))}
-/* Alto: 10 + 50 + 10 + 1 de filete = --dock-h (71 px). Por debajo de la cabecera (z 20). */
-.gwk .mv-dock{position:fixed;left:0;right:0;bottom:0;z-index:19;display:grid;grid-template-columns:auto 1fr;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--linje)}
-.gwk .mv-dock a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:var(--radius-knapp);font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-body);line-height:1.2;text-decoration:none;transition:background-color .15s var(--ease)}
-.gwk .mv-dock .mv-dock-ring{color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
-.gwk .mv-dock .mv-dock-epost{background:var(--oransje-knapp);color:#fff}
-.gwk .mv-dock .mv-dock-epost:hover{background:var(--oransje-knapp-hover);color:#fff}
-/* Con el menú abierto la barra no estorba: el panel ya trae «Kontakt». */
-html.gwk-meny-apen .mv-dock{visibility:hidden}
+/* ---------- Listas largas recortadas (VisAlle, Mobil.jsx) ---------- */
+.gwk:is(.p-home,.p-sub) .mv-avkortet[data-mv-vis="3"]>:nth-child(n+4),
+.gwk:is(.p-home,.p-sub) .mv-avkortet[data-mv-vis="6"]>:nth-child(n+7){display:none}
+.gwk:is(.p-home,.p-sub) .mv-visalle{margin-top:-8px}
+
+/* ---------- Prensa: cada pieza es un solo toque ----------
+   El titular ya es el enlace: se estira a toda la pieza y la fila «Les saken»
+   (repetida) sobra. La flecha en diagonal queda al final del titular. */
+.gwk:is(.p-home,.p-sub) .medie-kort{position:relative;padding:16px 0 14px}
+.gwk:is(.p-home,.p-sub) .medie-kort h3 a{min-height:0;padding-block:2px}
+.gwk:is(.p-home,.p-sub) .medie-kort h3 a::before{content:"";position:absolute;inset:0}
+.gwk:is(.p-home,.p-sub) .medie-kort h3 a::after{content:"\2197";display:inline-block;margin-left:6px;font-family:system-ui,sans-serif;font-weight:400;font-size:.85em;color:var(--bla)}
+.gwk:is(.p-home,.p-sub) .medie-kort h3 a:focus-visible{outline:none}
+.gwk:is(.p-home,.p-sub) .medie-kort:has(h3 a:focus-visible){outline:2px solid var(--bla);outline-offset:4px;border-radius:2px}
+.gwk:is(.p-home,.p-sub) .medie-kort .lenkepil{display:none}
+
+/* ---------- Talentportalen: la omvisning y luego el botón (pulgar) ---------- */
+.gwk.p-b2.p-tal .tur-tekst{display:contents}
+.gwk.p-b2.p-tal .tur-ramme{order:1}
+.gwk.p-b2.p-tal .tur-tekst .knapper{order:2;margin-top:-4px}
+/* Funciones: acordeón de filetes (Fold); el título es el botón. */
+.gwk.p-b2.p-tal .tp-funk .grunn{padding:0}
+.gwk.p-b2.p-tal .tp-funk .mv-fold-inn{padding-bottom:16px}
+.gwk.p-b2.p-tal .tp-funk .mv-fold-inn p{margin-top:0}
+
+/* ---------- Om oss ---------- */
+/* La foto del edificio pequeña junto a su ficha, como en escritorio. */
+.gwk.p-b2.p-om .kontor-rad{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px;align-items:center}
+.gwk.p-b2.p-om .kontor-rad img{aspect-ratio:4/3}
+/* La misma fachada vuelve en «Våre kontorer»: aquí, más baja. */
+.gwk.p-b2.p-om [aria-labelledby="om-oss-offices-heading"] .tema-bilde{aspect-ratio:16/9}
+.gwk.p-b2.p-om .video-rad{gap:20px}
 }
 
 @media (max-width:767px) and (prefers-reduced-motion:reduce){
-  .gwk:is(.p-home,.p-sub) .mv-chev,.gwk:is(.p-home,.p-sub) .spm summary::after,.gwk .mv-dock a,.gwk:is(.p-home,.p-sub) .mv-seg button{transition:none}
+  .gwk:is(.p-home,.p-sub) .mv-chev,.gwk:is(.p-home,.p-sub) .spm summary::after,.gwk:is(.p-home,.p-sub) .mv-seg button{transition:none}
   .gwk.p-sub.p-b2 .stegrute{scroll-behavior:auto}
 }

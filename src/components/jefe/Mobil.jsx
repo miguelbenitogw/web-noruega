@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { Fragment, useId, useRef, useState } from 'react'
 import { MOBIL } from '../../data/jefe/mobil'
 import useErMobil from '../../hooks/useErMobil'
 
@@ -40,7 +40,7 @@ export function LesMer({ children, etikett = MOBIL.lesMer }) {
  * Acordeón de filetes en móvil: el título pasa a ser un botón y el resto se
  * pliega. En escritorio pinta <Tag>{tittel}</Tag> y los hijos, como antes.
  */
-export function Fold({ tittel, tag = 'h3', className, apen: start = false, children }) {
+export function Fold({ tittel, tag = 'h3', className, id: tittelId, apen: start = false, children }) {
   const Tag = tag
   const mobil = useErMobil()
   const [apen, setApen] = useState(start)
@@ -48,14 +48,14 @@ export function Fold({ tittel, tag = 'h3', className, apen: start = false, child
   if (!mobil) {
     return (
       <>
-        <Tag className={className}>{tittel}</Tag>
+        <Tag id={tittelId} className={className}>{tittel}</Tag>
         {children}
       </>
     )
   }
   return (
     <>
-      <Tag className={`mv-fold-tittel ${className || ''}`.trim()}>
+      <Tag id={tittelId} className={`mv-fold-tittel ${className || ''}`.trim()}>
         <button type="button" aria-expanded={apen} aria-controls={id} onClick={() => setApen((a) => !a)}>
           <span>{tittel}</span>
           <Chevron />
@@ -95,13 +95,56 @@ export function SmlBytte({ children, gw, vikar, vis, antall }) {
   )
 }
 
-/** Barra inferior fija con «Ring» y «Send oss en e-post». Oculta en escritorio por CSS. */
-export function MobilKontaktbar() {
-  const k = MOBIL.kontaktbar
+/**
+ * Lista larga recortada en móvil: solo las `vis` primeras piezas y un botón
+ * «Vis alle» que muestra el resto (no vuelve a plegar). Pinta el contenedor
+ * (`as`, `className`) con los hijos dentro; en escritorio, o con `aktiv`
+ * en false, el contenedor sale tal cual, sin clases ni nodos de más.
+ * Al abrir, el foco pasa al primer enlace de la primera pieza nueva.
+ */
+export function VisAlle({ vis, antall, aktiv = true, as: Tag = 'div', className, children, ...rest }) {
+  const mobil = useErMobil()
+  const [alle, setAlle] = useState(false)
+  const ref = useRef(null)
+  const id = useId()
+  const kort = mobil && aktiv && !alle && antall > vis
+  const apne = () => {
+    setAlle(true)
+    requestAnimationFrame(() => {
+      const neste = ref.current?.children[vis]
+      const maal = neste?.matches('a') ? neste : neste?.querySelector('a')
+      maal?.focus()
+    })
+  }
   return (
-    <nav className="mv-dock" aria-label={k.label}>
-      <a className="mv-dock-ring" href={k.ring.href} aria-label={k.ring.aria}>{k.ring.label}</a>
-      <a className="mv-dock-epost" href={k.epost.href}>{k.epost.label}</a>
-    </nav>
+    <>
+      <Tag ref={ref} id={kort ? id : undefined} className={kort ? `${className || ''} mv-avkortet`.trim() : className} data-mv-vis={kort ? vis : undefined} {...rest}>
+        {children}
+      </Tag>
+      {kort ? (
+        <button type="button" className="mv-lesmer-knapp mv-visalle" aria-expanded="false" aria-controls={id} onClick={apne}>
+          {MOBIL.visAlleKort}
+          <Chevron />
+        </button>
+      ) : null}
+    </>
   )
+}
+
+/**
+ * Entradilla del hero con una sola frase en móvil: parte `tekst` en frases y
+ * envuelve todas menos la `vis` (0 = la primera) en <span class="mv-skjul">,
+ * que movil-v4-hero.css oculta por debajo de 768 px. En escritorio el texto
+ * sale entero y seguido, igual que antes; el texto completo sigue en el DOM.
+ */
+export function EnSetning({ tekst, vis = 0 }) {
+  if (typeof tekst !== 'string') return tekst
+  const setninger = tekst.split(/(?<=[.!?])\s+/)
+  if (setninger.length < 2) return tekst
+  return setninger.map((s, i) => (
+    <Fragment key={i}>
+      {i > 0 ? ' ' : null}
+      {i === vis ? s : <span className="mv-skjul">{s}</span>}
+    </Fragment>
+  ))
 }

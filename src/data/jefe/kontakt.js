@@ -12,8 +12,9 @@
  * Frases NUEVAS (pendientes de aprobación, marcadas con «NY»):
  *   - STEG.tittel
  *   - STEG.steg[0].tekst
+ *   - TEAM.tittel, TEAM.ingress y la traducción de los cargos del equipo
  */
-import { KONTAKT } from './felles.js'
+import { KONTAKT, VISITTKORT } from './felles.js'
 import { TALL, VIKAR_ELLER_FAST } from './forside.js'
 import { SLIK } from './talentportalen.js'
 import { SPORSMAL as VIKAR_SPORSMAL } from './vikar-eller-fast.js'
@@ -70,7 +71,9 @@ export const BEVIS = {
 }
 
 export const KONTOR = {
-  oslo: { navn: KONTAKT.firma, adresse: KONTAKT.adresse },
+  // Antes leía KONTAKT.firma / KONTAKT.adresse, que no existen: «Oslo» salía
+  // sin dirección. Los datos oficiales están en la tarjeta de visita.
+  oslo: { navn: VISITTKORT.firma, adresse: VISITTKORT.adresse.join(', ') },
   bilde: {
     src: `${M}nc-sede-fachada-1024.webp`,
     srcSet: `${M}nc-sede-fachada-640.webp 640w, ${M}nc-sede-fachada-1024.webp 1024w, ${M}nc-sede-fachada-1440.webp 1440w`,
@@ -83,6 +86,62 @@ export const KONTOR = {
 export const SPORSMAL = {
   tittel: VIKAR_SPORSMAL.tittel,
   punkter: VIKAR_SPORSMAL.punkter.slice(0, 3),
+}
+
+/**
+ * «Teamet bak»: el equipo que publica la propia empresa en
+ * https://globalworking.net/quienes-somos/ (comprobado el 16/12/2026), en el
+ * mismo orden y por los mismos grupos: dirección, selección, profesorado y
+ * marketing/IA/administración. Miriam (consultora) y Gro no se repiten: ya
+ * salen arriba con su contacto. Solo nombre y cargo: sin correos ni
+ * teléfonos. Fotos: public/assets/media/gwk-team-<slug>-160/320.webp (las de
+ * esa página). Cargo original en castellano en el comentario de cada línea.
+ * PENDIENTE: que la empresa confirme que pueden salir en la web noruega.
+ */
+const person = (slug, navn, rolle) => ({
+  slug,
+  navn,
+  rolle,
+  src: `${M}gwk-team-${slug}-160.webp`,
+  srcSet: `${M}gwk-team-${slug}-160.webp 160w, ${M}gwk-team-${slug}-320.webp 320w`,
+})
+
+const SPES = 'Spesialist i rekruttering og talentutvikling' // Especialista en Selección y Desarrollo del Talento
+const MARKED = 'Rådgiver for det norske markedet'          // Consultora del mercado noruego
+
+export const TEAM = {
+  tittel: 'Teamet bak', // NY
+  ingress: 'Rekrutterere, norsklærere og administrasjon i Alicante: de som finner, lærer opp og følger opp sykepleierne dere ansetter.', // NY
+  folk: [
+    person('pablo', 'Pablo Lanza', 'Gründer og daglig leder'),                          // Fundador y Director General
+    person('francisco', 'Francisco', 'Leder for rekruttering og talentutvikling'),       // Director de Selección y Desarrollo del Talento
+    person('lorena', 'Lorena', SPES),
+    person('amalia', 'Amalia', SPES),
+    person('carlos', 'Carlos', SPES),
+    person('amanda', 'Amanda', SPES),
+    person('lidia', 'Lidia', 'Konsulent i rekruttering og talentutvikling'),            // Técnico en Selección y Desarrollo del Talento
+    person('frida', 'Frida', MARKED),
+    person('laura', 'Laura', SPES),
+    person('francesco', 'Francesco', SPES),
+    person('delphine', 'Delphine', SPES),
+    person('jagna', 'Jagna', 'Norsklærer'),                                             // Profesora de noruego
+    person('claudio', 'Claudio', 'Norsklærer'),                                         // Profesor de noruego
+    person('danai', 'Danai', 'Norsklærer'),                                             // Profesora de noruego
+    person('miriam', 'Miriam', 'Norsklærer'),                                           // Profesora de noruego
+    person('carina', 'Carina', 'Norsklærer'),                                           // Profesora de noruego
+    person('carina-jacobsen', 'Carina Jacobsen', MARKED),
+    person('nicola', 'Nicola', 'Norsklærer'),                                           // Profesor de noruego
+    person('matteo', 'Matteo', 'Norsklærer'),                                           // Profesor de noruego
+    person('johannes', 'Johannes', 'Tysklærer'),                                        // Profesor de alemán
+    person('mani', 'Mani', 'Tysklærer'),                                                // Profesor de alemán
+    person('rebeca', 'Rebeca', 'Tysklærer'),                                            // Profesora de alemán
+    person('elsa', 'Elsa', 'Norsklærer'),                                               // Profesora de noruego
+    person('lara', 'Lara', 'Spesialist i markedsføring og kommunikasjon'),              // Especialista en Marketing y Comunicación
+    person('youssef', 'Youssef', 'Spesialist i markedsføring og kommunikasjon'),        // Especialista en Marketing y Comunicación
+    person('miguel', 'Miguel', 'Spesialist i prosessautomatisering og KI'),             // Especialista en automatización de procesos e integración de IA
+    person('cristina', 'Cristina', 'Administrasjon'),                                   // Administración
+    person('lourdes', 'Lourdes', 'Administrasjon'),                                     // Administración
+  ],
 }
 
 export const GENERELL = {

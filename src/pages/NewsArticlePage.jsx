@@ -6,6 +6,7 @@ import { setArticleSEO } from '../lib/seo'
 import { useNewsArticle } from '../hooks/useNews'
 import useContent from '../hooks/useContent'
 import RichText from '../components/ui/RichText'
+import { Fold } from '../components/jefe/Mobil'
 
 /**
  * NewsArticlePage — la página de prensa.
@@ -116,69 +117,78 @@ export default function NewsArticlePage({ slug }) {
   return (
     <article className="bg-white">
       {/* ── Cabecera ────────────────────────────────────────────────────────
-          Rubro, titular, bajada y firma. Nada más: es la portada del texto. */}
-      <div className="container-xl pt-12 lg:pt-16">
-        <div className="mx-auto max-w-[56rem]">
-          <a
-            href="/nyheter#nyheter-arkiv"
-            className="group gw-tap inline-flex items-center gap-2 font-ui text-body-xs font-semibold text-ink-soft hover:text-navy transition-colors"
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
-              <path d="M19 12H5M12 19l-7-7 7-7" />
-            </svg>
-            {nyheter.backToNewsLabel}
-          </a>
+          Rubro, titular, bajada y firma. Nada más: es la portada del texto.
+          En móvil (movil-v4-hero.css) la foto sube arriba a sangre y una
+          tarjeta blanca con la vuelta, el rubro y el titular la pisa; la
+          bajada y la firma siguen debajo. En escritorio, igual que antes. */}
+      <header className="art-hero">
+        <div className="art-hero-tekst container-xl pt-12 lg:pt-16">
+          <div className="mx-auto max-w-[56rem]">
+            <div className="art-hero-kort">
+              <a
+                href="/nyheter#nyheter-arkiv"
+                className="group gw-tap inline-flex items-center gap-2 font-ui text-body-xs font-semibold text-ink-soft hover:text-navy transition-colors"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+                  <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+                {nyheter.backToNewsLabel}
+              </a>
 
-          <div className="mt-10 max-w-measure">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <span className="gw-kicker">{effectiveArticle.tag}</span>
-              {/* El mismo filete corto de `.gw-label`, que acá no se usa porque
-                  el rubro ya hace de etiqueta. Era naranja; desde que el naranja
-                  quedó reservado a la acción principal, va en el gris de filete,
-                  igual que en la portada de noticias. */}
-              <span className="h-px w-5 bg-line" aria-hidden="true" />
-              <span className="gw-meta">
-                <time dateTime={effectiveArticle.date}>{effectiveArticle.dateLabel}</time>
-              </span>
+              <div className="mt-10 max-w-measure">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <span className="gw-kicker">{effectiveArticle.tag}</span>
+                  {/* El mismo filete corto de `.gw-label`, que acá no se usa porque
+                      el rubro ya hace de etiqueta. Era naranja; desde que el naranja
+                      quedó reservado a la acción principal, va en el gris de filete,
+                      igual que en la portada de noticias. */}
+                  <span className="h-px w-5 bg-line" aria-hidden="true" />
+                  <span className="gw-meta">
+                    <time dateTime={effectiveArticle.date}>{effectiveArticle.dateLabel}</time>
+                  </span>
+                </div>
+
+                <h1 className="mt-5 text-display-sm font-semibold text-navy">{effectiveArticle.title}</h1>
+              </div>
             </div>
 
-            <h1 className="mt-5 text-display-sm font-semibold text-navy">{effectiveArticle.title}</h1>
+            <div className="art-hero-ingress max-w-measure">
+              <RichText
+                value={effectiveArticle.excerpt}
+                className="mt-6 text-[1.125rem] lg:text-[1.25rem] leading-[1.6] text-ink-muted"
+              />
 
-            <RichText
-              value={effectiveArticle.excerpt}
-              className="mt-6 text-[1.125rem] lg:text-[1.25rem] leading-[1.6] text-ink-muted"
-            />
-
-            <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-4">
-              <span className="font-ui text-body-xs font-semibold text-ink">{effectiveArticle.author}</span>
-              <span className="gw-meta" aria-hidden="true">·</span>
-              <span className="gw-meta">
-                <span>{effectiveArticle.readTime}</span>
-                {' '}{nyheter.readTimeSuffix}
-              </span>
+              <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-4">
+                <span className="font-ui text-body-xs font-semibold text-ink">{effectiveArticle.author}</span>
+                <span className="gw-meta" aria-hidden="true">·</span>
+                <span className="gw-meta">
+                  <span>{effectiveArticle.readTime}</span>
+                  {' '}{nyheter.readTimeSuffix}
+                </span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* ── Foto ────────────────────────────────────────────────────────────
-          Sale más ancha que el texto: es la única ruptura de la columna. */}
-      <div className="container-xl mt-12 lg:mt-14">
-        <div className="mx-auto max-w-[56rem] overflow-hidden rounded-panel bg-frost">
-          <img
-            src={img(coverImage, 1200)}
-            srcSet={srcSet(coverImage, [640, 1024, 1200])}
-            sizes="(max-width: 1024px) 100vw, 960px"
-            alt={effectiveArticle.title}
-            className="w-full h-[220px] sm:h-[340px] lg:h-[440px] object-cover"
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            width={1200}
-            height={440}
-          />
+        {/* ── Foto ────────────────────────────────────────────────────────────
+            Sale más ancha que el texto: es la única ruptura de la columna. */}
+        <div className="art-hero-foto container-xl mt-12 lg:mt-14">
+          <div className="mx-auto max-w-[56rem] overflow-hidden rounded-panel bg-frost">
+            <img
+              src={img(coverImage, 1200)}
+              srcSet={srcSet(coverImage, [640, 1024, 1200])}
+              sizes="(max-width: 1024px) 100vw, 960px"
+              alt={effectiveArticle.title}
+              className="w-full h-[220px] sm:h-[340px] lg:h-[440px] object-cover"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              width={1200}
+              height={440}
+            />
+          </div>
         </div>
-      </div>
+      </header>
 
       {/* ── Cuerpo + índice ────────────────────────────────────────────────
           Dos columnas: el texto a la medida de lectura y el índice al costado,
@@ -193,12 +203,12 @@ export default function NewsArticlePage({ slug }) {
               className="mb-12 border-t border-line pt-5 lg:mb-0 lg:col-span-4 lg:col-start-9 lg:row-start-1
                          lg:sticky lg:top-28 lg:self-start"
             >
-              <p className="font-ui text-body-xs font-semibold text-ink-soft">
-                {nyheter.jumpToSectionLabel}
-              </p>
+              {/* En móvil el índice se pliega tras su título (Fold); en
+                  escritorio sale igual que siempre. */}
+              <Fold tag="p" tittel={nyheter.jumpToSectionLabel} className="font-ui text-body-xs font-semibold text-ink-soft">
               <ol className="mt-4 space-y-2.5">
                 {sections.map((section, index) => (
-                  <li key={section.id} className="flex gap-3">
+                  <li key={section.id} className="flex max-lg:items-baseline gap-3">
                     <span className="font-ui text-[0.75rem] tabular-nums text-ink-soft pt-[0.2rem]">
                       {String(index + 1).padStart(2, '0')}
                     </span>
@@ -211,6 +221,7 @@ export default function NewsArticlePage({ slug }) {
                   </li>
                 ))}
               </ol>
+              </Fold>
             </nav>
           )}
 

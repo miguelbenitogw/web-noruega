@@ -229,12 +229,14 @@ export default function Kontakt() {
                     >
                       <EmailText email={contact.email} />
                     </a>
-                    <a
-                      href={`tel:${contact.phone.replace(/\s/g, '')}`}
-                      className="flex min-h-[44px] items-center font-ui text-body-xs text-ink-muted tabular-nums transition-colors hover:text-primary-600"
-                    >
-                      {contact.phone}
-                    </a>
+                    {contact.phone ? (
+                      <a
+                        href={`tel:${contact.phone.replace(/\s/g, '')}`}
+                        className="flex min-h-[44px] items-center font-ui text-body-xs text-ink-muted tabular-nums transition-colors hover:text-primary-600"
+                      >
+                        {contact.phone}
+                      </a>
+                    ) : null}
                   </div>
                 </div>
               ))}

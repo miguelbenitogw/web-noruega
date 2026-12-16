@@ -17,6 +17,11 @@ export const OM_OSS = {
   videoTittel: 'Møt teamet i Global Working',
   // YouTube Short: miniatura + modal (VideoLightbox), nada de YouTube antes del clic.
   videoId: 'KC5OgaAj_VM',
+  // Miniatura local del Short (la oardefault.jpg de YouTube pesaba 376 KB).
+  videoBilde: {
+    src: '/assets/media/gwk-video-omoss-poster-540.webp',
+    srcSet: '/assets/media/gwk-video-omoss-poster-360.webp 360w, /assets/media/gwk-video-omoss-poster-540.webp 540w',
+  },
   kontorBildeFallback: '/assets/media/nc-sede-fachada-1440.webp',
   spmKnapp: { href: '/kontakt' },
 }

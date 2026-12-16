@@ -140,6 +140,30 @@
   .gwk.p-kt .kt-personer .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap-kol);align-items:start}
 }
 
+/* ---------- El equipo de detrás («Teamet bak») ----------
+   Idea: detrás de los dos contactos hay un equipo real (selección, profesores
+   de noruego y administración). Patrón «personas»: retratos redondos con
+   nombre y cargo, sin contacto. Sigue a .kt-personer, también blanca: sin
+   padding arriba. Móvil: 3 columnas, 6 personas + «Vis alle» (VisAlle);
+   4 columnas desde 768 y 7 desde 1024. */
+.gwk.p-kt .kt-team{padding-top:0}
+.gwk.p-kt .kt-team .wrap{display:flex;flex-direction:column;gap:28px}
+.gwk.p-kt .kt-team-hode{display:flex;flex-direction:column;gap:12px}
+.gwk.p-kt .kt-team-hode p{max-width:52ch}
+.gwk.p-kt .kt-team-liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 12px;width:100%}
+.gwk.p-kt .kt-team-liste li{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.gwk.p-kt .kt-team-liste img{width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--kort);margin-bottom:10px}
+.gwk.p-kt .kt-team-liste h3{font-size:var(--fs-body);line-height:1.3}
+.gwk.p-kt .kt-team-liste p{font-size:var(--fs-small);line-height:1.35;color:var(--meta);margin-top:2px;overflow-wrap:break-word;hyphens:manual}
+@media (min-width:768px){
+  .gwk.p-kt .kt-team-liste{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
+  .gwk.p-kt .kt-team-liste img{width:112px;height:112px;margin-bottom:12px}
+}
+@media (min-width:1024px){
+  .gwk.p-kt .kt-team .wrap{gap:36px}
+  .gwk.p-kt .kt-team-liste{grid-template-columns:repeat(7,minmax(0,1fr));gap:32px 20px}
+}
+
 /* ---------- Preguntas ---------- */
 .gwk.p-kt .kt-spm{background:var(--kort)}
 .gwk.p-kt .kt-spm .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
@@ -166,6 +190,46 @@
 @media (min-width:560px){ .gwk.p-kt .kt-adresser{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (min-width:1024px){
   .gwk.p-kt .kt-kontor .wrap{grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--gap-kol)}
+}
+
+/* ---------- Móvil (≤767 px): rediseño v4 del cuerpo ----------
+   El hero (.kt-foto/.kt-intro) lo lleva movil-v4-hero.css. Escritorio intacto.
+   - Formulario: título en el peldaño h2 y subtítulo a cuerpo.
+   - «Hva skjer…»: proceso → línea de tiempo vertical numerada (un hilo une los pasos).
+   - Pruebas: la foto más baja (3:2) y las cifras grandes sobre filetes.
+   - Personas: 8 px entre correo y teléfono; sin hueco doble al final.
+   - Oficinas: la foto apaisada, más baja. */
+@media (max-width:767px){
+  .gwk.p-kt .kt-skjema{padding-bottom:40px}
+  .gwk.p-kt .kt-skjema-topp h2{font-size:var(--fs-h2);line-height:1.15}
+  .gwk.p-kt .kt-skjema-topp p{font-size:var(--fs-body);margin-top:6px}
+
+  .gwk.p-kt .kt-steg .wrap{gap:24px}
+  .gwk.p-kt .kt-steg li,.gwk.p-kt .kt-steg li:last-child{position:relative;grid-template-columns:36px minmax(0,1fr);column-gap:14px;row-gap:2px;padding:0 0 22px;border:0}
+  .gwk.p-kt .kt-steg li:last-child{padding-bottom:4px}
+  .gwk.p-kt .kt-steg li::before{content:"";position:absolute;left:14px;top:36px;bottom:6px;width:2px;background:var(--linje)}
+  .gwk.p-kt .kt-steg li:last-child::before{display:none}
+  .gwk.p-kt .kt-nr{line-height:30px;width:30px;height:30px;font-size:var(--fs-small);text-align:center;color:var(--navy);background:#fff;box-shadow:inset 0 0 0 2px var(--navy);border-radius:50%}
+  .gwk.p-kt .kt-steg h3{line-height:30px}
+
+  .gwk.p-kt .kt-bevis .wrap{gap:24px}
+  .gwk.p-kt .kt-bevis-foto{max-width:none;border-radius:var(--radius-md)}
+  .gwk.p-kt .kt-bevis-foto img{aspect-ratio:3/2;object-position:50% 28%}
+  .gwk.p-kt .kt-bevis dl{margin-top:16px}
+  .gwk.p-kt .kt-bevis dl > div{padding:16px 0}
+  .gwk.p-kt .kt-bevis dl > div:last-child{padding-bottom:0}
+  .gwk.p-kt .kt-artikler{gap:8px}
+
+  .gwk.p-kt .kt-generell,.gwk.p-kt .kt-folk li > div{gap:8px}
+  .gwk.p-kt .kt-rolle{margin-bottom:0}
+  .gwk.p-kt :is(.kt-generell, .kt-folk) a{font-size:var(--fs-small);overflow-wrap:break-word}
+  .gwk.p-kt .kt-folk li{grid-template-columns:80px minmax(0,1fr);padding:16px 0}
+  .gwk.p-kt .kt-folk img,.gwk.p-kt .kt-initial{width:80px;height:100px}
+
+  .gwk.p-kt .kt-spm details > p{padding-top:8px}
+  .gwk.p-kt .kt-kontor .wrap{gap:24px}
+  .gwk.p-kt .kt-kontor-foto{border-radius:var(--radius-md)}
+  .gwk.p-kt .kt-kontor-foto img{aspect-ratio:16/9}
 }
 
 @media (prefers-reduced-motion:reduce){

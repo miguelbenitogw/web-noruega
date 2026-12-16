@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Portada en móvil (rediseño v4): el cuerpo, sección a sección. Todo dentro
+   de @media (max-width:767px): el escritorio no cambia. Importado una vez en
+   HomePage.jsx. El hero está en movil-v4-hero.css.
+
+   Cada sección cuenta UNA idea con el patrón que le corresponde:
+   · Vårt bidrag  — «faltan sykepleiere en los municipios; nosotros traemos
+                    nuevas»: la frase y las tres cifras grandes en tarjetas
+                    deslizables; el texto largo, tras «Les mer», al final.
+   · Kart         — «trabajan en 52 kommuner de norte a sur»: el mapa manda,
+                    con las dos cifras encima, en el mar de arriba a la izquierda.
+   · Spørsmål     — «respondemos las dudas de siempre»: acordeón de seis filas
+                    con miniatura; la respuesta se abre debajo.
+   · Vikar / fast — «el vikar se va; el fijo se queda»: dos columnas
+                    enfrentadas, fila a fila, sin conmutador.
+   · Media        — «la prensa ya lo ha contado»: carrusel de recortes con el
+                    logo del medio.
+
+   Especificidad: .gwk.gwk.p-home + sección, para ganar sin !important a
+   jefe.css, jefe-movil.css y jefe-sporsmal.css.
+   ========================================================================== */
+
+@media (max-width:767px){
+
+/* ---------- Vårt bidrag: frase → cifras → «Les mer» ---------- */
+.gwk.gwk.p-home .problem .wrap{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:14px}
+.gwk.gwk.p-home .problem-tekst{display:contents}
+.gwk.gwk.p-home .problem-tekst .mv-lesmer{order:2}
+.gwk.gwk.p-home .problem-fakta{order:1;flex:none;display:flex;flex-direction:row;gap:12px;margin:10px -20px 0;padding:0 20px 4px;border:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none;overscroll-behavior-x:contain}
+.gwk.gwk.p-home .problem-fakta::-webkit-scrollbar{display:none}
+.gwk.gwk.p-home .problem-fakta .faktum{flex:0 0 84%;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:18px 18px 16px;border:0;border-radius:var(--radius-md);background:var(--kort)}
+.gwk.gwk.p-home .problem-fakta .faktum b{margin:0;font-size:30px;line-height:1.08}
+.gwk.gwk.p-home .problem-fakta .faktum small{margin-top:auto;padding-top:6px}
+
+/* ---------- Kart: el mapa manda, las cifras encima ---------- */
+.gwk.gwk.p-home .kart .wrap{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"tittel" "tekst" "kart" "topp" "forklaring";gap:14px;align-items:start}
+.gwk.gwk.p-home .kart-tekst{display:contents}
+.gwk.gwk.p-home .kart-tekst > h2{grid-area:tittel}
+.gwk.gwk.p-home .kart-tekst > p:first-of-type{grid-area:tekst}
+.gwk.gwk.p-home .kart-figur{grid-area:kart;width:auto;margin:0 -12px 0 0}
+.gwk.gwk.p-home .kart-tall{grid-area:kart;position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;width:46%;padding-top:6px}
+.gwk.gwk.p-home .kart-tall div{padding:0;border:0;background:none}
+.gwk.gwk.p-home #kart .kart-tall b{font-size:44px;line-height:1;letter-spacing:-.035em;color:var(--navy);margin-bottom:4px}
+.gwk.gwk.p-home .kart-tall span{display:block;font-size:var(--fs-small);line-height:1.35;color:var(--tekst)}
+.gwk.gwk.p-home .kart-topp{grid-area:topp}
+.gwk.gwk.p-home .forklaring{grid-area:forklaring;font-size:var(--fs-small)}
+
+/* ---------- Spørsmål: acordeón con miniatura ---------- */
+.gwk.gwk.p-home .sporsmal .wrap{gap:20px}
+.gwk.gwk.p-home .spm-mosaikk{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--linje)}
+.gwk.gwk.p-home .spm-flis,.gwk.gwk.p-home .spm-flis.er-apen{border-radius:0;background:none;border-bottom:1px solid var(--linje);overflow:visible}
+.gwk.gwk.p-home .spm-knapp{flex-direction:row;align-items:center;gap:14px;min-height:72px;padding:10px 0}
+.gwk.gwk.p-home .spm-knapp::after{content:"";flex:none;width:8px;height:8px;margin:0 6px 0 2px;border-right:1.8px solid var(--bla);border-bottom:1.8px solid var(--bla);transform:translateY(-3px) rotate(45deg);transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.gwk.gwk.p-home .spm-knapp[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
+.gwk.gwk.p-home .spm-foto,.gwk.gwk.p-home .er-apen .spm-foto{flex:none;width:56px;height:56px;aspect-ratio:1;border-radius:10px}
+.gwk.gwk.p-home .spm-tekst,.gwk.gwk.p-home .er-apen .spm-tekst{flex:1;min-width:0;padding:0;gap:2px}
+.gwk.gwk.p-home .er-apen .spm-tag{color:var(--meta)}
+.gwk.gwk.p-home .spm-tittel,.gwk.gwk.p-home .er-apen .spm-tittel{font-size:17px;line-height:1.3;color:var(--navy)}
+.gwk.gwk.p-home .spm-mer{display:none}
+.gwk.gwk.p-home .spm-svar{padding:0 0 18px;color:var(--tekst)}
+.gwk.gwk.p-home .spm-svar p a{color:var(--navy)}
+.gwk.gwk.p-home .spm-svar p a:hover{color:var(--bla)}
+.gwk.gwk.p-home .spm-svar .lenkepil,.gwk.gwk.p-home .spm-svar .lenkepil:hover{color:var(--bla);text-decoration:none}
+.gwk.gwk.p-home .spm-svar a:focus-visible{outline-color:var(--bla)}
+.gwk.gwk.p-home .spm-flis:has(.spm-knapp:focus-visible){outline:2px solid var(--bla);outline-offset:2px}
+
+/* ---------- Vikar eller fast: dos columnas enfrentadas ---------- */
+.gwk.gwk.p-home #vikar-eller-fast .sml-boks{border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+.gwk.gwk.p-home #vikar-eller-fast table.sml{display:block;min-width:0}
+.gwk.gwk.p-home #vikar-eller-fast table.sml :is(thead,tbody){display:block}
+.gwk.gwk.p-home #vikar-eller-fast table.sml tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px;margin:0;padding:14px 0;border-radius:0;background:none;border-bottom:1px solid #D9E1EE}
+.gwk.gwk.p-home #vikar-eller-fast table.sml thead tr{padding:0;border:0}
+.gwk.gwk.p-home #vikar-eller-fast table.sml :is(th,td){display:block;width:auto;padding:0;border:0;background:none;text-align:left}
+.gwk.gwk.p-home #vikar-eller-fast table.sml thead th:first-child{display:none}
+.gwk.gwk.p-home #vikar-eller-fast table.sml thead th{padding:0 0 10px;border-bottom:3px solid #C9D3E3;border-radius:0;font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-small);line-height:1.3;letter-spacing:0;text-transform:none;color:var(--gra)}
+.gwk.gwk.p-home #vikar-eller-fast table.sml thead th.gw-kol{border-bottom-color:var(--navy);color:var(--navy)}
+.gwk.gwk.p-home #vikar-eller-fast table.sml tbody th{grid-column:1 / -1;font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-label);line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--meta)}
+.gwk.gwk.p-home #vikar-eller-fast table.sml td{font-size:var(--fs-body);line-height:1.4}
+.gwk.gwk.p-home #vikar-eller-fast table.sml td::before,.gwk.gwk.p-home #vikar-eller-fast table.sml td svg{content:none;display:none}
+.gwk.gwk.p-home #vikar-eller-fast table.sml td.vikar-kol{color:var(--gra);font-weight:400}
+.gwk.gwk.p-home #vikar-eller-fast table.sml td.gw-kol{color:var(--navy);font-weight:600}
+.gwk.gwk.p-home #vikar-eller-fast table.sml tbody tr:last-child{border-bottom:0}
+
+/* ---------- Media: carrusel de recortes ---------- */
+.gwk.gwk.p-home .media .medie-rad{display:flex;gap:12px;margin:0 -20px;padding:2px 20px 6px;border:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none;overscroll-behavior-x:contain}
+.gwk.gwk.p-home .media .medie-rad::-webkit-scrollbar{display:none}
+.gwk.gwk.p-home .media .medie-kort{flex:0 0 84%;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;border:1px solid #E4EAF4;border-radius:var(--radius-md);background:#fff}
+.gwk.gwk.p-home .media .medie-topp{padding-bottom:10px;border-bottom:1px solid #E4EAF4;margin-bottom:4px}
+.gwk.gwk.p-home .media .medie-kort > p:not(.medie-meta){display:block;font-size:var(--fs-body);line-height:1.45;color:var(--tekst)}
+.gwk.gwk.p-home .media .medie-kort:has(h3 a:focus-visible){outline-offset:2px;border-radius:var(--radius-md)}
+}
+
+@media (max-width:767px) and (prefers-reduced-motion:reduce){
+  .gwk.gwk.p-home .spm-knapp::after{transition:none}
+}

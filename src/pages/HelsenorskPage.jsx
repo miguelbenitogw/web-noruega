@@ -6,6 +6,7 @@ import { trackEvent } from '../lib/analytics'
 import useContent from '../hooks/useContent'
 import BodyParagraph from '../components/ui/BodyParagraph'
 import VideoLightbox from '../components/jefe/VideoLightbox'
+import { LesMer } from '../components/jefe/Mobil'
 
 /**
  * HelsenorskPage — las 650 horas de noruego sanitario.
@@ -19,6 +20,9 @@ import VideoLightbox from '../components/jefe/VideoLightbox'
  * Ahora cada bloque es un carril —titular a la izquierda, lectura a la
  * derecha— y el argumento de confianza (quién enseña) se lleva la única
  * banda oscura de la página.
+ *
+ * Móvil (≤767 px): cada bloque enseña su primer párrafo y pliega el resto
+ * tras «Les mer» (LesMer: en escritorio devuelve los hijos tal cual).
  */
 
 
@@ -27,6 +31,11 @@ const HELSENORSK_VIDEO = {
   id: '4eaBePOnJYI',
   tittel: 'Hvordan lærer en spansk sykepleier norsk godt nok til å jobbe?',
   tekst: 'Læreren vår forteller',
+  // Miniatura local (la de YouTube pesa ~110 KB).
+  bilde: {
+    src: '/assets/media/gwk-video-helsenorsk-poster-540.webp',
+    srcSet: '/assets/media/gwk-video-helsenorsk-poster-360.webp 360w, /assets/media/gwk-video-helsenorsk-poster-540.webp 540w',
+  },
 }
 
 export default function HelsenorskPage() {
@@ -43,6 +52,7 @@ export default function HelsenorskPage() {
         title={page.heroTitle}
         titleWidth="18ch"
         description={page.heroSubtitle}
+        kortMobil
         media={(
           <img
             src={img(page.heroImageUrl || IMAGES.enfermeria, 1400)}
@@ -57,7 +67,7 @@ export default function HelsenorskPage() {
       />
 
       {/* ── Intro ─────────────────────────────────────────────────────────── */}
-      <section className="py-20 lg:py-28 bg-white" aria-labelledby="helsenorsk-intro-heading">
+      <section className="py-14 sm:py-20 lg:py-28 bg-white" aria-labelledby="helsenorsk-intro-heading">
         <div className="container-xl">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
             <div className="lg:col-span-4">
@@ -70,15 +80,17 @@ export default function HelsenorskPage() {
             </div>
             <div className="gw-stack lg:col-span-7 lg:col-start-6 gw-measure">
               <BodyParagraph value={page.introP1} />
-              <BodyParagraph value={page.introP2} />
-              <BodyParagraph value={page.introP3} />
+              <LesMer>
+                <BodyParagraph value={page.introP2} />
+                <BodyParagraph value={page.introP3} />
+              </LesMer>
             </div>
           </div>
         </div>
       </section>
 
       {/* ── Lengua aplicada ───────────────────────────────────────────────── */}
-      <section className="py-20 lg:py-28 bg-surface" aria-labelledby="helsenorsk-praksis-heading">
+      <section className="py-14 sm:py-20 lg:py-28 bg-surface" aria-labelledby="helsenorsk-praksis-heading">
         <div className="container-xl">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
             <div className="lg:col-span-4">
@@ -91,8 +103,10 @@ export default function HelsenorskPage() {
             </div>
             <div className="gw-stack lg:col-span-7 lg:col-start-6 gw-measure">
               <BodyParagraph value={page.praksisP1} />
-              <BodyParagraph value={page.praksisP2} />
-              <BodyParagraph value={page.praksisP3} />
+              <LesMer>
+                <BodyParagraph value={page.praksisP2} />
+                <BodyParagraph value={page.praksisP3} />
+              </LesMer>
               {page.praksisListIntro && (
                 <p className="mt-8 font-ui text-body-sm font-semibold text-navy">{page.praksisListIntro}</p>
               )}
@@ -108,7 +122,7 @@ export default function HelsenorskPage() {
         <div className="container-xl">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
 
-            <div className="lg:col-span-6 order-2 lg:order-1 pb-20 lg:py-28">
+            <div className="lg:col-span-6 order-2 lg:order-1 pb-14 sm:pb-20 lg:py-28">
               <img
                 src={img(page.situasjonerImageUrl || IMAGES.helseHealthTeam, 1400)}
                 alt={page.situasjonerImageAlt || 'Simulering av helsesituasjoner'}
@@ -118,7 +132,7 @@ export default function HelsenorskPage() {
               />
             </div>
 
-            <div className="gw-stack lg:col-span-5 lg:col-start-8 order-1 lg:order-2 pt-24 lg:py-28">
+            <div className="gw-stack lg:col-span-5 lg:col-start-8 order-1 lg:order-2 pt-14 sm:pt-24 lg:py-28">
               <h2
                 id="helsenorsk-situasjoner-heading"
                 className="text-display-sm font-semibold text-navy break-words"
@@ -126,7 +140,9 @@ export default function HelsenorskPage() {
                 {page.situasjonerTitle}
               </h2>
               <BodyParagraph value={page.situasjonerP1} className="mt-7" />
-              <BodyParagraph value={page.situasjonerP2} />
+              <LesMer>
+                <BodyParagraph value={page.situasjonerP2} />
+              </LesMer>
             </div>
 
           </div>
@@ -136,7 +152,7 @@ export default function HelsenorskPage() {
       {/* ── Quién enseña ──────────────────────────────────────────────────
           El argumento de confianza de la página: lo enseñan enfermeras
           españolas que ya trabajaron en Noruega. Se lleva la banda oscura. */}
-      <section className="py-20 lg:py-28 bg-navy-deep" aria-labelledby="helsenorsk-undervisere-heading">
+      <section className="py-14 sm:py-20 lg:py-28 bg-navy-deep" aria-labelledby="helsenorsk-undervisere-heading">
         <div className="container-xl">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
             <div className="lg:col-span-5">
@@ -152,13 +168,16 @@ export default function HelsenorskPage() {
             <div className="lg:col-span-7 lg:col-start-6 flex flex-col sm:flex-row sm:items-start gap-10 lg:gap-12">
               <div className="gw-stack gw-measure min-w-0 sm:flex-1">
                 <BodyParagraph value={page.undervisereP1} tone="dark" />
-                <BodyParagraph value={page.undervisereP2} tone="dark" />
+                <LesMer>
+                  <BodyParagraph value={page.undervisereP2} tone="dark" />
+                </LesMer>
               </div>
               <VideoLightbox
                 className="vl-mork"
                 id={HELSENORSK_VIDEO.id}
                 tittel={HELSENORSK_VIDEO.tittel}
                 tekst={HELSENORSK_VIDEO.tekst}
+                bilde={HELSENORSK_VIDEO.bilde}
               />
             </div>
           </div>
@@ -166,7 +185,7 @@ export default function HelsenorskPage() {
       </section>
 
       {/* ── Base lingüística ──────────────────────────────────────────────── */}
-      <section className="pt-20 lg:pt-28 bg-white" aria-labelledby="helsenorsk-grunnlag-heading">
+      <section className="pt-14 sm:pt-20 lg:pt-28 bg-white" aria-labelledby="helsenorsk-grunnlag-heading">
         <div className="container-xl">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
             <div className="lg:col-span-4">
@@ -179,7 +198,9 @@ export default function HelsenorskPage() {
             </div>
             <div className="gw-stack lg:col-span-7 lg:col-start-6 gw-measure">
               <BodyParagraph value={page.grunnlagP1} />
-              <BodyParagraph value={page.grunnlagP2} />
+              <LesMer>
+                <BodyParagraph value={page.grunnlagP2} />
+              </LesMer>
             </div>
           </div>
         </div>
@@ -187,7 +208,7 @@ export default function HelsenorskPage() {
         {/* El aula, de borde a borde. Sin caja: es el cierre del argumento. */}
         {/* Dentro del ancho máximo, como todas las fotos desde el 25/11/2026: a
             pantalla completa quedaba descompensada frente al texto en monitores anchos. */}
-        <div className="container-xl mt-20 lg:mt-28">
+        <div className="container-xl mt-14 sm:mt-20 lg:mt-28">
           <img
             src={img(page.grunnlagImageUrl || IMAGES.helsenorskClase, 1920)}
             srcSet={srcSet(page.grunnlagImageUrl || IMAGES.helsenorskClase)}
@@ -204,9 +225,9 @@ export default function HelsenorskPage() {
       </section>
 
       {/* ── Contacto ──────────────────────────────────────────────────────── */}
-      <section className="py-20 lg:py-28 bg-surface" aria-labelledby="helsenorsk-cta-heading">
+      <section className="py-14 sm:py-20 lg:py-28 bg-surface" aria-labelledby="helsenorsk-cta-heading">
         <div className="container-xl">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
 
             <div className="gw-stack lg:col-span-6">
               <span className="gw-label text-primary-600">{page.ctaLabel}</span>
@@ -217,7 +238,9 @@ export default function HelsenorskPage() {
                 {page.ctaTitle}
               </h2>
               <BodyParagraph value={page.ctaP1} className="mt-7" />
-              <BodyParagraph value={page.ctaP2} />
+              <LesMer>
+                <BodyParagraph value={page.ctaP2} />
+              </LesMer>
 
               <a
                 href="/kontakt"
@@ -252,12 +275,14 @@ export default function HelsenorskPage() {
                       >
                         {contact.email}
                       </a>
-                      <a
-                        href={`tel:${contact.phone.replace(/\s/g, '')}`}
-                        className="gw-tap flex font-ui text-sm text-ink-muted hover:text-primary-600 transition-colors"
-                      >
-                        {contact.phone}
-                      </a>
+                      {contact.phone ? (
+                        <a
+                          href={`tel:${contact.phone.replace(/\s/g, '')}`}
+                          className="gw-tap flex font-ui text-sm text-ink-muted hover:text-primary-600 transition-colors"
+                        >
+                          {contact.phone}
+                        </a>
+                      ) : null}
                     </div>
                   </div>
                 ))}

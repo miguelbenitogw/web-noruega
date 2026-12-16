@@ -36,7 +36,9 @@ const DIALOGUE_CLASS = 'pl-[0.85em] [text-indent:-0.85em]'
 // blancos—, y el noruego tiene palabras compuestas muy largas que lo empeoran.
 // `hyphens-auto` corta por sílabas en noruego porque <html lang="nb">.
 // Solo párrafos: títulos, listas y citas siguen alineados a la izquierda.
-const JUSTIFY_CLASS = 'text-justify hyphens-auto'
+// En móvil (< 640 px) van a la izquierda: en una columna de 350 px ni el corte
+// silábico evita los huecos entre palabras.
+const JUSTIFY_CLASS = 'sm:text-justify hyphens-auto'
 
 const DIALOGUE_RE = /^[–—]\s/
 // Uno o dos dígitos a propósito: así una frase que arranca con un año
@@ -58,6 +60,13 @@ const renderInline = (text, baseKey) => {
         >{token.value}</a>
       : token.value
   )
+}
+
+// Un punto de lista que es solo un enlace (las fuentes del final). En móvil
+// se le da zona táctil de 44 px (src/styles/legacy-movil.css, md-lenkepunkt).
+const isOnlyLink = (text) => {
+  const tokens = parseInlineLinkTokens(text.trim(), { allowExternal: true })
+  return tokens.length === 1 && tokens[0].type === 'link'
 }
 
 const slugifyHeading = (value) =>
@@ -152,8 +161,8 @@ export default function MarkdownArticle({ markdown }) {
         {items.map((item, i) => (
           <li
             key={`${key}-${i}`}
-            className="relative pl-6 before:absolute before:left-0 before:top-[0.85em]
-                       before:h-px before:w-3 before:bg-primary-400"
+            className={`relative pl-6 before:absolute before:left-0 before:top-[0.85em]
+                       before:h-px before:w-3 before:bg-primary-400${isOnlyLink(item) ? ' md-lenkepunkt' : ''}`}
           >
             {renderInline(item, `${key}-${i}`)}
           </li>

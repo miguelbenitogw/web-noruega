@@ -4,11 +4,12 @@ import JefeLayout from '../components/jefe/JefeLayout'
 import MedieLogo from '../components/jefe/MedieLogo'
 import { KnappPil, Lenkepil, Hake, Strek } from '../components/jefe/Ikoner'
 import { Tekst } from '../components/jefe/Tekst'
-import { LesMer, SmlBytte } from '../components/jefe/Mobil'
+import { LesMer } from '../components/jefe/Mobil'
 import RammeHero from '../components/jefe/RammeHero'
 import { HERO, TALL, BIDRAG, KART, VIKAR_ELLER_FAST, SPORSMAL, SPORSMAL_KNAPP, MEDIA } from '../data/jefe/forside'
 import '../styles/jefe-sporsmal.css'
 import '../styles/jefe-kart.css'
+import '../styles/movil-v4-forside.css'
 import { KART_OMRISS, KART_KOMMUNER, KART_NAVNELAPPER } from '../data/jefe/kart'
 
 /**
@@ -203,7 +204,7 @@ function VikarEllerFast() {
           <h2>{v.tittel}</h2>
           <p>{v.tekst}</p>
         </div>
-        <SmlBytte gw={v.kolonner.gwKort} vikar={v.kolonner.vikar} vis={3} antall={v.rader.length}>
+        {/* Móvil: las dos columnas enfrentadas (movil-v4-forside.css), sin conmutador. */}
         <div className="sml-boks">
           <table className="sml">
             <thead>
@@ -228,7 +229,6 @@ function VikarEllerFast() {
             </tbody>
           </table>
         </div>
-        </SmlBytte>
         <a className="knapp knapp-oransje lenkeknapp" href={v.knapp.href}>
           {v.knapp.label} <KnappPil />
         </a>
@@ -342,6 +342,7 @@ function Media() {
           <h2>{MEDIA.tittel}</h2>
           <p>{MEDIA.tekst}</p>
         </div>
+        {/* Móvil: carrusel deslizable (movil-v4-forside.css), sin «Vis alle». */}
         <div className="medie-rad">
           {MEDIA.saker.map((s) => (
             <article key={s.href} className="medie-kort">

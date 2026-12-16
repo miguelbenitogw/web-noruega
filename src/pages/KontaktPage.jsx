@@ -2,12 +2,14 @@ import { useEffect, useRef } from 'react'
 import JefeLayout from '../components/jefe/JefeLayout'
 import { KnappPil, Lenkepil } from '../components/jefe/Ikoner'
 import { Tekst } from '../components/jefe/Tekst'
+import { EnSetning } from '../components/jefe/Mobil'
 import RikTekstJefe from '../components/RikTekstJefe'
 import { IMAGES, img } from '../assets/images'
 import useContent from '../hooks/useContent'
 import useKontaktSkjema, { isEmailConfigured } from '../hooks/useKontaktSkjema'
 import { KONTAKT_SIDE as K } from '../data/jefe/om-oss'
-import { HERO, STEG, BEVIS, KONTOR, SPORSMAL, GENERELL } from '../data/jefe/kontakt'
+import { HERO, STEG, BEVIS, KONTOR, SPORSMAL, GENERELL, TEAM } from '../data/jefe/kontakt'
+import { VisAlle } from '../components/jefe/Mobil'
 import '../styles/jefe-kontakt.css'
 
 /**
@@ -15,7 +17,7 @@ import '../styles/jefe-kontakt.css'
  *
  * Orden: hero con el formulario a la vista (escritorio) o justo debajo de las
  * dos acciones directas (móvil) → qué pasa después → pruebas → personas →
- * preguntas → oficinas. Sin bloque «Kontakt» final ni barra inferior móvil:
+ * el equipo de detrás («Teamet bak») → preguntas → oficinas. Sin bloque «Kontakt» final ni barra inferior móvil:
  * las acciones ya están en la página.
  *
  * Textos: src/data/jefe/kontakt.js (y useContent para formulario y personas).
@@ -58,7 +60,7 @@ export default function KontaktPage() {
         <div className="kt-intro">
           <p className="kicker">{hero.h1}</p>
           <h1 id="kontakt-hero-heading">{HERO.tittel}</h1>
-          <p className="kt-ingress">{HERO.ingress}</p>
+          <p className="kt-ingress"><EnSetning tekst={HERO.ingress} /></p>
           <div className="kt-direkte">
             {HERO.knapper.map((b) => (
               <a key={b.href} className="knapp knapp-linje" href={b.href}>{b.label}</a>
@@ -145,6 +147,24 @@ export default function KontaktPage() {
               )
             })}
           </ul>
+        </div>
+      </section>
+
+      <section className="kt-team" aria-labelledby="kt-team-heading">
+        <div className="wrap">
+          <div className="kt-team-hode">
+            <h2 id="kt-team-heading">{TEAM.tittel}</h2>
+            <p>{TEAM.ingress}</p>
+          </div>
+          <VisAlle as="ul" className="kt-team-liste" vis={6} antall={TEAM.folk.length}>
+            {TEAM.folk.map((p) => (
+              <li key={p.slug}>
+                <img src={p.src} srcSet={p.srcSet} sizes="(min-width: 768px) 112px, 88px" width={160} height={160} alt="" loading="lazy" decoding="async" />
+                <h3>{p.navn}</h3>
+                <p>{p.rolle}</p>
+              </li>
+            ))}
+          </VisAlle>
         </div>
       </section>
 

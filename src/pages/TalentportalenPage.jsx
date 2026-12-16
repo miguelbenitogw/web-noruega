@@ -3,6 +3,7 @@ import JefeLayout from '../components/jefe/JefeLayout'
 import {
   HERO, TALL, TUR, FUNKSJONER, SLIK, FORDELER, KONTAKT_TAL,
 } from '../data/jefe/talentportalen'
+import '../styles/movil-v4-sider.css'
 
 /**
  * /talentportalen: design/jefe/talentportalen.html, sección a sección.
@@ -303,6 +304,8 @@ function Funksjoner() {
           {FUNKSJONER.punkter.map((p) => (
             <div className="grunn" key={p.tittel}>
               <span className="ikon"><svg {...ikonProps}>{IKONER[p.ikon]}</svg></span>
+              {/* En móvil, tarjeta de un carrusel (movil-v4-sider.css): el
+                  texto se ve sin abrir nada. Mismo DOM que en escritorio. */}
               <h3>{p.tittel}</h3>
               <p>{p.tekst}</p>
               {p.status && (
