@@ -42,8 +42,10 @@ export const TALL = {
 
 // «De kommer for å bli»: mosaico editorial. Cada pieza lleva su foto de fondo
 // (`bilde`), el encuadre (`pos`) y, si la foto tiene lugar o momento, un pie
-// corto (`sted`) que antes iba en la fila de fotos de debajo.
-// Las fotos de la fila de naturaleza (fjelltur, fjellsjø, nordlys) viven ahora aquí.
+// corto (`sted`). Todas son fotos que las sykepleierne han compartido desde
+// Noruega: las de la antigua galería «Sykepleierne våre i Norge» (que ya no
+// existe) y las de la fila de naturaleza. Solo hay una resolución de cada una:
+// la pieza grande lleva la mayor (glad-pa-vakt, 800 px).
 export const HVORFOR = {
   id: 'hvorfor',
   tittel: 'De kommer for å bli – ikke for en sesong',
@@ -52,24 +54,17 @@ export const HVORFOR = {
     {
       tittel: 'En fast jobb',
       tekst: 'Mange sykepleiere i Spania går fra kontrakt til kontrakt. I Norge får de en fast stilling og kan planlegge livet.',
-      bilde: { src: `${M}gwk-art-sommervikarer-570.webp`, width: 570, height: 760, alt: 'Sykepleier i uniform på jobb', pos: '50% 30%' },
+      bilde: { src: `${M}gwk-syk-glad-pa-vakt-800.webp`, width: 800, height: 600, alt: 'Glad sykepleier på vakt', pos: '55% 35%' },
     },
     {
       tittel: 'Tid til pasientene',
       tekst: 'De ønsker en hverdag der det er tid til god pleie, og ikke bare til å rekke over flest mulig pasienter.',
-      bilde: { src: `${M}gwk-art-sor-fron-intervju-640.webp`, width: 640, height: 336, alt: 'Sykepleier sammen med en eldre beboer', pos: '30% 35%' },
+      bilde: { src: `${M}gwk-syk-tre-pa-jobb-525.webp`, width: 525, height: 700, alt: 'Tre sykepleiere fra Global Working sammen på jobb', pos: '50% 28%' },
     },
     {
       tittel: 'Faglig utvikling',
       tekst: 'Selvstendig ansvar, flat struktur og muligheter for videreutdanning er viktig for mange.',
-      bilde: {
-        src: `${M}nc-helse-equipo-noruega-1024.webp`,
-        srcSet: `${M}nc-helse-equipo-noruega-640.webp 640w, ${M}nc-helse-equipo-noruega-1024.webp 1024w`,
-        width: 1024,
-        height: 768,
-        alt: 'Helsepersonell fra Global Working samlet utendørs i Norge',
-        pos: '45% 50%',
-      },
+      bilde: { src: `${M}gwk-syk-medisinrom-525.webp`, width: 525, height: 700, alt: 'Sykepleier i uniform på medisinrommet', pos: '50% 72%' },
     },
     {
       tittel: 'Balanse i hverdagen',
@@ -80,8 +75,8 @@ export const HVORFOR = {
     {
       tittel: 'Natur og små samfunn',
       tekst: 'Mange søker seg bevisst til mindre steder med fjell, fjord og et lokalsamfunn der de blir kjent med folk.',
-      bilde: { src: `${M}gwk-syk-fjelltur-fjord-525.webp`, width: 525, height: 700, alt: 'Sykepleier på fjelltur med utsikt over en fjord', pos: '50% 62%' },
-      sted: 'På fjelltur',
+      bilde: { src: `${M}gwk-syk-lofoten-420.webp`, width: 420, height: 560, alt: 'Sykepleier på fjelltur over en strand i Lofoten', pos: '50% 62%' },
+      sted: 'Lofoten',
     },
     {
       tittel: 'Et nytt liv – på norsk',
@@ -205,18 +200,6 @@ export const SPRAK = {
     etikett: 'Se video',
     tekst: 'Læreren vår forteller',
   },
-}
-
-export const HVERDAG = {
-  id: 'hverdag',
-  tittel: 'Sykepleierne våre i Norge',
-  ingress: 'Bilder sykepleierne selv har delt fra jobb og fritid i norske kommuner.',
-  bilder: [
-    { src: `${M}gwk-syk-medisinrom-525.webp`, width: 525, height: 700, alt: 'Sykepleier i uniform på medisinrommet', pos: '50% 40%' },
-    { src: `${M}gwk-syk-tre-pa-jobb-525.webp`, width: 525, height: 700, alt: 'Tre sykepleiere fra Global Working sammen på jobb', pos: '50% 40%' },
-    { src: `${M}gwk-syk-glad-pa-vakt-800.webp`, width: 800, height: 600, alt: 'Glad sykepleier på vakt', pos: '55% 40%' },
-    { src: `${M}gwk-syk-lofoten-420.webp`, width: 420, height: 560, alt: 'Sykepleier på fjelltur over en strand i Lofoten', pos: '50% 60%' },
-  ],
 }
 
 export const TP = {

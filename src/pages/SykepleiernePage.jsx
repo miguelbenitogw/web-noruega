@@ -4,7 +4,7 @@ import { Fold } from '../components/jefe/Mobil'
 import VideoLightbox from '../components/jefe/VideoLightbox'
 import '../styles/jefe-sykepleierne.css'
 import {
-  HERO, TALL, HVORFOR, VEIEN, SPRAK, HVERDAG, TP,
+  HERO, TALL, HVORFOR, VEIEN, SPRAK, TP,
 } from '../data/jefe/sykepleierne'
 
 /**
@@ -39,7 +39,6 @@ export default function SykepleiernePage() {
       <Veien />
       <Sprak />
       <SprakHverdag />
-      <Hverdag />
       <Talentportal />
     </JefeLayout>
   )
@@ -262,23 +261,6 @@ function SprakHverdag() {
             <p className="merknad">{SPRAK.merknad}</p>
             <VideoLightbox id={v.id} tittel={v.title} etikett={v.etikett} tekst={v.tekst} />
           </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Hverdag() {
-  return (
-    <section id={HVERDAG.id}>
-      <div className="wrap stack">
-        <Hode d={HVERDAG} />
-        <div className="galleri">
-          {HVERDAG.bilder.map((b) => (
-            <figure key={b.src}>
-              <Foto b={b} />
-            </figure>
-          ))}
         </div>
       </div>
     </section>
