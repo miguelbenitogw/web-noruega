@@ -1,5 +1,3 @@
-import siteContent from '../data/siteContent.js'
-
 import publishedContent from '../data/publishedContent.js'
 
 const SITE_URL = 'https://globalworking.no'
@@ -159,12 +157,12 @@ const EXTRAS = {
     summary: 'Utvelgelse, språklig og faglig kvalifisering, autorisasjon og oppfølging frem til første arbeidsdag i Norge.',
     audienceType: 'Norske arbeidsgivere',
   },
-  '/helse': {
+  '/vikar-eller-fast-sykepleier': {
     kind: 'service',
-    name: 'Rekruttering av sykepleiere og helsefagarbeidere til Norge',
+    name: 'Rekruttering av faste sykepleiere til kommunen',
     serviceType: 'Rekruttering av helsepersonell',
-    summary: 'Vi finner, forbereder og følger opp utenlandske sykepleiere og helsefagarbeidere til norske kommuner og sykehus — med språk, autorisasjon og trygg oppstart.',
-    audienceType: 'Norske kommuner, sykehus og sykehjem',
+    summary: 'Vi velger ut, lærer opp og følger opp sykepleiere fra Spania og Frankrike som kommunen ansetter i fast stilling – ikke vikarer.',
+    audienceType: 'Norske kommuner',
   },
   // Talentportalen como servicio: es lo único que ningún competidor tiene, y
   // sin nodo era una página más. Sin precio ni condiciones de acceso: eso
@@ -173,7 +171,7 @@ const EXTRAS = {
     kind: 'service',
     name: 'Talentportalen',
     serviceType: 'Kandidatportal for rekruttering av helsepersonell',
-    summary: 'Talentportalen er vår kandidatportal: se tilgjengelige sykepleiere og helsefagarbeidere med dokumentert norsknivå, og inviter til intervju direkte.',
+    summary: 'Talentportalen: se sykepleiere som er klare for fast ansettelse, les profiler med språknivå og video, og inviter til intervju direkte. Gratis for alle kommuner.',
     audienceType: 'Norske arbeidsgivere',
   },
   '/spansk-i-alicante/helsenorsk': {
@@ -298,9 +296,11 @@ const DEFAULT_SEO = {
   // Dos páginas peleando por la misma frase se reparten la señal y ninguna sube.
   // La portada se queda con lo que busca quien ya nos nombra (la empresa y la
   // escuela propia) y /helse con «rekruttering av sykepleiere».
-  title: 'Global Working Norge – rekruttering med egen språkskole',
+  // Portada nueva (diseño del jefe): title y descripción de
+  // design/jefe/global-working-kommuner_7.html.
+  title: 'Faste sykepleiere til kommunen – Global Working',
   description:
-    'Ikke et vikarbyrå: dere ansetter sykepleiere og fagfolk fra Sør-Europa direkte. Egen språkskole i Alicante, ISO 9001:2015-sertifisert, siden 2014.',
+    'Global Working velger ut, lærer opp og følger opp sykepleiere fra Spania og Frankrike med norsk på B1+-nivå og helsenorsk. Kommunen ansetter dem i fast stilling. Ikke et vikarbyrå.',
   pathname: '/',
   image: DEFAULT_IMAGE,
   type: 'website',
@@ -308,6 +308,8 @@ const DEFAULT_SEO = {
 
 const SECTION_SEO = {
   rekruttering: {
+    // Oculta: sigue funcionando, fuera del menú, del pie y del sitemap. Espejo del prerender.
+    robots: 'noindex',
     // "Vår rekrutteringsmodell" habla de nosotros. `hvordan rekruttere helsepersonell` es
     // una búsqueda real, y "Slik ..." es la forma noruega de responder a un "cómo".
     title: 'Slik rekrutterer du helsepersonell fra utlandet | Global Working',
@@ -317,27 +319,28 @@ const SECTION_SEO = {
     breadcrumbName: 'Rekrutteringsmodell',
     keywords: 'hvordan rekruttere helsepersonell, internasjonal rekruttering, rekruttering av sykepleiere, arbeidsinnvandring',
   },
-  helse: {
-    // "Helsesektor" describe el sector, no lo que alguien escribe cuando tiene el problema.
-    // Nadie busca "helsesektor" para contratar a nadie.
-    // Google ya manda aquí `rekruttering sykepleiere` y `rekruttering
-    // helsepersonell` (Semrush: posición 20, 170 búsquedas/mes, KD 11). Por eso
-    // «rekruttering av helsepersonell» va en el title, el H1 y el primer párrafo,
-    // sin perder «sykepleiere». La descripción (82 impresiones y 0 clics en tres
-    // meses) arranca con la consulta y dice lo que
-    // separa esto de un vikarbyrå (contratación directa) y nombra dos kommuner
-    // reales con artículo propio, que es la prueba que busca quien decide.
-    title: 'Rekruttering av helsepersonell og sykepleiere | Global Working',
+  'vikar-eller-fast': {
+    // Página nueva del diseño del jefe; sustituye a /helse (301 en vercel.json).
+    // Title y descripción de design/jefe/vikar-eller-fast-sykepleier.html.
+    title: 'Hvorfor fast sykepleier og ikke vikar? – Global Working',
     description:
-      'Rekruttering av helsepersonell: sykepleiere med opptil 650 timer norsk, ansatt direkte hos dere – ikke via vikarbyrå. Slik gjorde Vågå og Sør-Fron kommune.',
-    pathname: '/helse',
-    breadcrumbName: 'Helsesektor',
-    keywords: 'rekruttering sykepleiere, rekruttering helsepersonell, utenlandske sykepleiere i Norge, faste sykepleiere kommune, mangel på sykepleiere',
+      'Global Working rekrutterer kun faste sykepleiere, ikke vikarer. Se forskjellen fra innleie via vikarbyrå: kontinuitet for pasientene, mindre belastning på teamet og forutsigbar bemanning.',
+    pathname: '/vikar-eller-fast-sykepleier',
+    breadcrumbName: 'Hvorfor fast sykepleier?',
+  },
+  sykepleierne: {
+    // Página nueva del diseño del jefe. Title y descripción de design/jefe/sykepleierne.html.
+    title: 'Sykepleierne – Global Working',
+    description:
+      'Møt sykepleierne fra Spania og Frankrike: hvorfor de velger Norge, hvordan de forbereder seg med norsk, helsenorsk og kultur, og hva språknivå B1+ betyr i praksis.',
+    pathname: '/sykepleierne',
+    breadcrumbName: 'Sykepleierne',
   },
   nyheter: {
-    title: 'Nyheter & artikler | Global Working Norge',
+    // Title y descripción de design/jefe/artikler.html.
+    title: 'Artikler – Global Working',
     description:
-      'Følg siste nytt, artikler og oppdateringer fra Global Working om rekruttering, språk og arbeidsliv i Norge.',
+      'Artikler, intervjuer og nyheter fra Global Working om rekruttering av faste sykepleiere fra Sør-Europa til norske kommuner.',
     pathname: '/nyheter',
     // Es un índice de artículos, no una página de contenido: CollectionPage.
     schemaType: 'CollectionPage',
@@ -348,9 +351,10 @@ const SECTION_SEO = {
     // "Talentportalen" es el nombre interno del producto. En Search Console la gente la
     // encuentra buscando `kandidatportalen` (12 apariciones, puesto 7) — o sea, buscan la
     // palabra genérica. El nombre propio se queda, pero detrás de la que se busca.
-    title: 'Kandidatportal for norske arbeidsgivere | Global Working',
+    // Title y descripción de design/jefe/talentportalen.html.
+    title: 'Talentportalen – Global Working',
     description:
-      'Talentportalen er vår kandidatportal: se tilgjengelige sykepleiere og helsefagarbeidere med dokumentert norsknivå, og inviter til intervju direkte.',
+      'Talentportalen: se sykepleiere som er klare for fast ansettelse, les profiler med språknivå og video, og inviter til intervju direkte. Gratis for alle kommuner.',
     pathname: '/talentportalen',
     breadcrumbName: 'Talentportalen',
     keywords: 'kandidatportal, kandidatportalen, talentportalen, tilgjengelige sykepleiere, rekrutteringsportal',
@@ -383,6 +387,8 @@ const SECTION_SEO = {
     keywords: 'kontakt Global Working, rekruttering kontakt, samarbeid Norge',
   },
   'spansk-i-alicante': {
+    // Oculta: sigue funcionando, fuera del menú, del pie y del sitemap. Espejo del prerender.
+    robots: 'noindex',
     // 186 impresiones, CTR 4,3 %, posición 12. `lær spansk i alicante` (pos. 16,6)
     // y `spanski i alicante` (pos. 4, 0 clics) buscan un curso de español, y el
     // título viejo prometía justo eso. El programa es otro: vivir gratis como
@@ -396,6 +402,8 @@ const SECTION_SEO = {
     keywords: 'spansk i Alicante, lær spansk i Alicante, bli samtaleassistent, bo gratis Alicante, språkopphold Spania',
   },
   'spansk-i-alicante-hvorfor': {
+    // Oculta: sigue funcionando, fuera del menú, del pie y del sitemap. Espejo del prerender.
+    robots: 'noindex',
     title: 'Hvorfor finnes Spansk i Alicante? | Global Working Norge',
     description:
       'Lær hvorfor Spansk i Alicante er en viktig del av Global Working sin forberedelse av fagfolk til jobb i Norge.',
@@ -405,6 +413,8 @@ const SECTION_SEO = {
     keywords: 'hvorfor Spansk i Alicante, språkforberedelse fagfolk, Global Working Alicante',
   },
   'spansk-i-alicante-livet-som-student': {
+    // Oculta: sigue funcionando, fuera del menú, del pie y del sitemap. Espejo del prerender.
+    robots: 'noindex',
     title: 'Livet som student i Alicante | Global Working Norge',
     description:
       'Slik er hverdagen for kandidatene våre i Alicante: undervisning, helsenorsk, samtaleassistenter og sosialt fellesskap.',
@@ -414,6 +424,8 @@ const SECTION_SEO = {
     keywords: 'livet som student Alicante, hverdagen i Alicante, helsenorsk, samtaleassistenter, sosialt fellesskap',
   },
   'spansk-i-alicante-helsenorsk': {
+    // Oculta: sigue funcionando, fuera del menú, del pie y del sitemap. Espejo del prerender.
+    robots: 'noindex',
     // La consulta con más impresiones fuera de la marca: `helsenorsk`, 165
     // impresiones, posición 10,9, CTR 3,6 %. El título viejo tenía 71 caracteres y
     // Google lo cortaba. Ahora cabe, y añade `norskkurs for helsepersonell` (pos.
@@ -429,6 +441,8 @@ const SECTION_SEO = {
     keywords: 'helsenorsk, helsenorsk kurs, norskkurs for helsepersonell, norsk for helsepersonell, norskkurs for helseassistenter, helsenorsk Alicante',
   },
   personvern: {
+    // Oculta: sigue funcionando, fuera del menú, del pie y del sitemap. Espejo del prerender.
+    robots: 'noindex',
     title: 'Personvern | Global Working Norge',
     description:
       'Les hvordan Global Working Norge behandler personopplysninger, formål, lagringstid og dine rettigheter.',
@@ -436,6 +450,8 @@ const SECTION_SEO = {
     breadcrumbName: 'Personvern',
   },
   kvalitetspolicy: {
+    // Oculta: sigue funcionando, fuera del menú, del pie y del sitemap. Espejo del prerender.
+    robots: 'noindex',
     title: 'Kvalitetspolicy | Global Working Norge',
     description:
       'Kvalitetspolicyen til Global Working: våre forpliktelser overfor kunder og kandidater, og ISO 9001:2015-sertifiseringen fra TÜV NORD CERT.',
@@ -443,6 +459,8 @@ const SECTION_SEO = {
     breadcrumbName: 'Kvalitetspolicy',
   },
   vilkar: {
+    // Oculta: sigue funcionando, fuera del menú, del pie y del sitemap. Espejo del prerender.
+    robots: 'noindex',
     title: 'Vilkår | Global Working Norge',
     description:
       'Vilkår for bruk av nettstedet og tjenester fra Global Working Norge, inkludert ansvar og kontaktinformasjon.',
@@ -450,6 +468,8 @@ const SECTION_SEO = {
     breadcrumbName: 'Vilkår',
   },
   cookies: {
+    // Oculta: sigue funcionando, fuera del menú, del pie y del sitemap. Espejo del prerender.
+    robots: 'noindex',
     title: 'Informasjonskapsler | Global Working Norge',
     description:
       'Informasjon om hvilke cookies vi bruker, hvorfor vi bruker dem og hvordan du kan administrere samtykke.',
@@ -578,40 +598,6 @@ const buildWebPageNode = ({ title, description, url, type = 'WebPage', hasBreadc
   }
 }
 
-// Provider-specific URL helpers for VideoObject schema. Mirrors VideoCarousel's
-// PROVIDERS map so the structured data stays in sync with what we embed.
-const VIDEO_SCHEMA_PROVIDERS = {
-  youtube: {
-    thumb: (id) => `https://i.ytimg.com/vi/${id}/oardefault.jpg`,
-    embed: (id) => `https://www.youtube.com/embed/${id}`,
-    watch: (id) => `https://www.youtube.com/watch?v=${id}`,
-  },
-  vimeo: {
-    thumb: () => null,
-    embed: (id) => `https://player.vimeo.com/video/${id}`,
-    watch: (id) => `https://vimeo.com/${id}`,
-  },
-}
-
-const buildVideoNodes = () => {
-  const data = siteContent.homeVideos
-  const items = Array.isArray(data?.items) ? data.items.filter((it) => it && it.id) : []
-  if (items.length === 0) return []
-
-  const builder = VIDEO_SCHEMA_PROVIDERS[data.provider] || VIDEO_SCHEMA_PROVIDERS.youtube
-
-  return items.map((item) => ({
-    '@type': 'VideoObject',
-    '@id': `${SITE_URL}/#video-${item.id}`,
-    name: item.title || data.heading || SITE_NAME,
-    description: item.description || data.description || DEFAULT_SEO.description,
-    thumbnailUrl: [item.poster || builder.thumb(item.id) || DEFAULT_IMAGE],
-    uploadDate: item.uploadDate || '2026-06-17',
-    contentUrl: builder.watch(item.id),
-    embedUrl: builder.embed(item.id),
-    publisher: ORG_REF,
-  }))
-}
 
 /**
  * Ahora todo va en UN solo <script id="page-schema">, el del `@graph`. Los
@@ -639,7 +625,6 @@ export function setDefaultSEO() {
       description: DEFAULT_SEO.description,
       url,
     }),
-    ...buildVideoNodes(),
   ])
 }
 

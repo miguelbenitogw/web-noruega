@@ -4,8 +4,15 @@ import publishedContent from '../src/data/publishedContent.js'
 import siteContent from '../src/data/siteContent.js'
 import { deepMergeContent } from '../src/lib/contentMappers.js'
 import { escapeHtml as esc, richTextToHtml, markdownTextToHtml, articleToHtml } from '../src/lib/staticHtml.js'
-import { parseTourChapters } from '../src/lib/talentTour.js'
 import { sortNews } from '../src/lib/newsOrder.js'
+// Textos de las páginas con el diseño del jefe: el HTML estático sale de los
+// mismos archivos de datos que pinta React (src/data/jefe/*.js).
+import * as jefeForside from '../src/data/jefe/forside.js'
+import * as jefeVikar from '../src/data/jefe/vikar-eller-fast.js'
+import * as jefeSykepleierne from '../src/data/jefe/sykepleierne.js'
+import * as jefeTalentportalen from '../src/data/jefe/talentportalen.js'
+import * as jefeNyheter from '../src/data/jefe/nyheter.js'
+import { KONTAKT as JEFE_KONTAKT } from '../src/data/jefe/felles.js'
 
 const DIST_DIR = path.resolve('dist')
 const INDEX_PATH = path.join(DIST_DIR, 'index.html')
@@ -283,15 +290,6 @@ const buildExtraNodes = (route, url) => {
   return []
 }
 
-// Texto que separa a Global Working de un vikarbyrå, sacado de la pregunta que
-// ya está publicada en el FAQ. No se reescribe aquí: si el cliente cambia la
-// respuesta, cambia en todas partes.
-const vikarbyraAnswer = () => {
-  const items = Array.isArray(publishedContent?.faq?.items) ? publishedContent.faq.items : []
-  const hit = items.find((i) => /vikarbyrå/i.test(String(i?.q ?? '')))
-  return hit ? flattenAnswer(hit.a) : ''
-}
-
 // ── Cuerpo completo de las páginas de servicio ──────────────────────────────
 // Antes el HTML estático de /helse, /vr-rekrutteringsmodell y /talentportalen
 // era UN párrafo escrito a mano (180–280 palabras con la nav). Las fases, las
@@ -326,34 +324,6 @@ const godeGrunnerHtml = () => {
   return section(c.heading, `${richTextToHtml(c.description)}${link}`)
 }
 
-const helseSections = () => {
-  const comp = content.helsesektorComp || {}
-  // Mismas cifras y en el mismo orden que <Helsesektor />: stats + grupos.
-  const metrics = [
-    ...(comp.stats || []),
-    ...(comp.groupsValue ? [{ value: comp.groupsValue, label: comp.groupsLabel }] : []),
-  ]
-  const phases = content.helsePhases || {}
-  const partnership = content.helsePartnership || {}
-  return [
-    heroLead('helseHero'),
-    section(comp.heading, [
-      richTextToHtml(comp.description),
-      listOf(metrics, (m) => (m.value ? `${esc(m.value)} ${esc(m.label)}` : '')),
-    ].join('')),
-    section(phases.heading, [
-      richTextToHtml(phases.description),
-      listOf(phases.phases, (p) => [
-        `<h3>${esc(p.title)}</h3>`,
-        richTextToHtml(p.description),
-        listOf(p.formats, (f) => `${esc(f.duration)}: ${esc(f.label)}`),
-      ].join(''), 'ol'),
-    ].join('')),
-    section(partnership.heading, `${richTextToHtml(partnership.p1)}${richTextToHtml(partnership.p2)}`),
-    godeGrunnerHtml(),
-  ].join('')
-}
-
 const rekrutteringSections = () => {
   const hva = content.hvaGjor || {}
   const comp = content.rekrutteringComp || {}
@@ -375,26 +345,70 @@ const rekrutteringSections = () => {
   ].join('')
 }
 
-// El recorrido del iframe, leído de su propio HTML (ver src/lib/talentTour.js).
-// Se carga una vez, en run(), antes de generar las rutas.
-let tourChapters = []
+// ── Páginas con el diseño del jefe ──────────────────────────────────────────
+// Su texto vive en src/data/jefe/*.js, en objetos con la forma que necesita
+// cada página. Aquí se recorren en el orden en que están escritos (que es el
+// orden de la página) y se saca TODO el texto visible: `tittel` de cada bloque
+// como <h2>, títulos de tarjetas como <h3>, el resto como párrafos, y los
+// trozos con enlace como <a>. Las claves que no son texto visible (rutas de
+// imágenes, alt, iconos, clases) se saltan. Así el HTML estático no se puede
+// quedar atrás del que pinta React: es el mismo archivo.
+const JEFE_IKKE_TEKST = new Set([
+  'href', 'src', 'srcSet', 'alt', 'ikon', 'bilde', 'foto', 'width', 'height', 'stil', 'klasse', 'c',
+  'medie', 'objectPosition', 'video', 'url', 'id', 'label', 'svgTittel', 'svgBeskrivelse', 'kolonner',
+  'chipsLabel', 'brodsmule', 'ny', 'r', 'cx', 'cy',
+])
+const isTekstDel = (p) => p && typeof p === 'object' && !Array.isArray(p)
+  && ['t', 'a', 'b', 'i', 's', 'br'].some((k) => k in p)
+const tekstDeler = (deler) => deler.map((p) => {
+  if (typeof p === 'string') return esc(p)
+  if (p.br) return ' '
+  if (p.a != null) return `<a href="${esc(p.href)}">${esc(p.a)}</a>`
+  return esc(p.t ?? p.b ?? p.i ?? p.s ?? '')
+}).join('')
 
-const talentportalenSections = () => {
-  const comp = content.talentportalenComp || {}
-  const steps = content.talentportalenSteps || {}
-  const benefits = content.talentportalenBenefits || {}
-  return [
-    heroLead('talentportalenHero'),
-    // El mismo titular que lleva la sección del iframe en TalentportalenPage.
-    section('Se Talent Portal i praksis', listOf(tourChapters, (ch) =>
-      `<h3>${esc(ch.title)}</h3><dl>${ch.steps.map((s) => `<dt>${esc(s.t)}</dt><dd>${esc(s.d)}</dd>`).join('')}</dl>`, 'ol')),
-    section(comp.heading, [
-      richTextToHtml(comp.description),
-      listOf(comp.benefits, (b) => `<h3>${esc(b.title)}</h3>${richTextToHtml(b.desc)}`),
-    ].join('')),
-    section(steps.heading, listOf(steps.steps, (s) => `<h3>${esc(s.title)}</h3>${richTextToHtml(s.desc)}`, 'ol')),
-    section(benefits.heading, listOf(benefits.items, (i) => esc(i))),
-  ].join('')
+const jefeTilHtml = (node, key = '', dybde = 0) => {
+  if (node == null || JEFE_IKKE_TEKST.has(key)) return ''
+  if (typeof node === 'string') {
+    // Fuera lo que no se lee: vacío, posiciones de imagen («50% 40%»), rutas y URLs sueltas.
+    if (!node.trim() || /^[\d.]+% [\d.]+%$/.test(node) || /^(\/|https?:|#|mailto:|tel:)\S*$/.test(node)) return ''
+    if (key === 'tittel') return dybde <= 1 ? `<h2>${esc(node)}</h2>` : `<h3>${esc(node)}</h3>`
+    return `<p>${esc(node)}</p>`
+  }
+  if (typeof node !== 'object') return ''
+  if (Array.isArray(node)) {
+    if (node.length > 0 && node.every((p) => typeof p === 'string' || isTekstDel(p)) && node.some(isTekstDel)) {
+      return `<p>${tekstDeler(node)}</p>`
+    }
+    return node.map((n) => jefeTilHtml(n, key === 'tittel' ? '' : key, dybde + 1)).join('')
+  }
+  // Un botón o enlace suelto: { href, label }.
+  if (typeof node.href === 'string' && typeof node.label === 'string') {
+    return `<p><a href="${esc(node.href)}">${esc(node.label)}</a></p>`
+  }
+  return Object.entries(node).map(([k, v]) => jefeTilHtml(v, k, dybde + 1)).join('')
+}
+
+/** h1 del hero de una página del jefe: «tittel» + «tittelUthevet». */
+const jefeH1 = (hero) => [hero.tittel, hero.tittelUthevet].filter(Boolean).join(' ')
+
+/** Cuerpo de una página del jefe: el hero sin su título y luego cada bloque. */
+const jefeSider = (modul, utelat = []) => () => {
+  const { HERO, ...resten } = modul
+  const hero = HERO
+    ? jefeTilHtml({ kicker: HERO.kicker, ingress: HERO.ingress, ingressUthevet: HERO.ingressUthevet, knapper: HERO.knapper }, '', 1)
+    : ''
+  return hero + Object.entries(resten)
+    .filter(([navn, verdi]) => !utelat.includes(navn) && typeof verdi === 'object')
+    .map(([, verdi]) => `<section>${jefeTilHtml(verdi, '', 0)}</section>`)
+    .join('')
+    .replace(/<section><\/section>/g, '')
+}
+
+/** El bloque «Kontakt» que cierran todas las páginas del jefe. */
+const jefeKontaktHtml = (k = JEFE_KONTAKT) => {
+  const v = { ...JEFE_KONTAKT, ...k }
+  return `<section><h2>${esc(v.tittel)}</h2><p>${esc(v.tekst)}</p><p>${v.knapper.map((b) => `<a href="${esc(b.href)}">${esc(b.label)}</a>`).join(' · ')}</p><p>${esc(v.firma)}, ${esc(v.adresse)}</p></section>`
 }
 
 // /om-oss: la cita del fundador que pinta <OmOss />, firmada con nombre y
@@ -410,6 +424,9 @@ const omOssFounderHtml = () => {
 
 const ROUTES = {
   '/vr-rekrutteringsmodell': {
+    // Oculta: fuera del menú, del pie y del sitemap (personvern y cookies
+    // siguen en el pie, en letra pequeña). Espejo de seo.js.
+    robots: 'noindex',
     title: 'Slik rekrutterer du helsepersonell fra utlandet | Global Working',
     description: 'Hvordan rekruttere helsepersonell fra utlandet? Se hele prosessen steg for steg: utvelgelse, opptil 650 timer norsk, autorisasjon og oppfølging frem til første arbeidsdag.',
     keywords: 'hvordan rekruttere helsepersonell, internasjonal rekruttering, rekruttering av sykepleiere, arbeidsinnvandring',
@@ -419,7 +436,7 @@ const ROUTES = {
     // «universiteter» que no aparecen en ningún otro sitio de la web.
     bodyExtra: '<h2>Slik fungerer rekrutteringsprosessen</h2><p>Global Workings rekrutteringsmodell er bygd opp i fire faser: utvelgelse av kandidater, språklig og faglig forberedelse på vår egen språkskole, dokumenthåndtering og autorisasjon, og oppfølging etter oppstart i Norge. Kandidatene kommer hovedsakelig fra Spania, Italia og Frankrike. De får opptil 650 undervisningstimer i norsk, må bestå B1-eksamen og kan nå opp mot B2 når rollen krever det. Opplæringen tar 5 måneder fysisk i Alicante, 7 måneder kombinert eller 9 måneder nettbasert.</p><p>Arbeidsgiveren intervjuer så mange kandidater den ønsker, uten forpliktelse, og ansetter kandidaten direkte. Global Working er ikke et vikarbyrå og har ikke arbeidsgiveransvar.</p>',
     sections: rekrutteringSections,
-    related: ['/helse', '/spansk-i-alicante/helsenorsk', '/talentportalen', 'news:hvordan-lykkes', 'news:rekrutteringspartner'],
+    related: ['/vikar-eller-fast-sykepleier', '/sykepleierne', '/talentportalen', 'news:hvordan-lykkes', 'news:rekrutteringspartner'],
     extras: {
       kind: 'service',
       name: 'Rekruttering av helsepersonell fra utlandet',
@@ -428,32 +445,44 @@ const ROUTES = {
       audienceType: 'Norske arbeidsgivere',
     },
   },
-  '/helse': {
-    // Descripción: 82 impresiones y 0 clics en tres meses. Ahora dice lo que nos
-    // separa de un vikarbyrå y nombra dos kommuner reales. Title y descripción
-    // arrancan con «rekruttering av helsepersonell» (Semrush, pos. 20). Espejo de seo.js.
-    title: 'Rekruttering av helsepersonell og sykepleiere | Global Working',
-    description: 'Rekruttering av helsepersonell: sykepleiere med opptil 650 timer norsk, ansatt direkte hos dere – ikke via vikarbyrå. Slik gjorde Vågå og Sør-Fron kommune.',
-    keywords: 'rekruttering sykepleiere, rekruttering helsepersonell, utenlandske sykepleiere i Norge, faste sykepleiere kommune, mangel på sykepleiere',
-    breadcrumbName: 'Helsesektor',
-    // «tett oppfølging det første året» no lo dice ningún texto publicado: el FAQ
-    // habla de la prøveperiode. Los dos casos salen de los artículos de Vågå y
-    // Sør-Fron, con sus cifras.
-    bodyExtra: '<h2>Rekruttering av helsepersonell til Norge</h2><p>Global Working rekrutterer sykepleiere og helsefagarbeidere fra Sør-Europa til faste stillinger i norske kommuner og helseforetak. Før oppstart får kandidatene opptil 650 timer norsk og helsenorsk på vår egen språkskole i Alicante. Vi hjelper med autorisasjon hos Helsedirektoratet, dokumenter og papirarbeid, og følger opp kandidat og arbeidsgiver gjennom prøveperioden. Kommunen ansetter kandidaten direkte – vi er ikke et vikarbyrå.</p><h2>Kommuner som har gjort det</h2><p>Vågå kommune ansatte seks sykepleiere fra Spania som hadde lært norsk i Alicante; alle seks har i dag fast jobb ved helsehjemmet. I Sør-Fron startet samarbeidet med to sykepleiere og endte med fire sykepleiere og to assistenter.</p>',
-    sections: helseSections,
-    related: ['/vr-rekrutteringsmodell', '/spansk-i-alicante/helsenorsk', '/talentportalen', 'news:vaga', 'news:sor-fron-intervju', 'news:hvordan-lykkes', 'news:sommervikarer'],
+  '/vikar-eller-fast-sykepleier': {
+    // Página nueva del diseño del jefe; sustituye a /helse (301 en vercel.json).
+    // Title y descripción: los del <title> y el meta description de
+    // design/jefe/vikar-eller-fast-sykepleier.html. Espejo de seo.js.
+    title: 'Hvorfor fast sykepleier og ikke vikar? – Global Working',
+    description: 'Global Working rekrutterer kun faste sykepleiere, ikke vikarer. Se forskjellen fra innleie via vikarbyrå: kontinuitet for pasientene, mindre belastning på teamet og forutsigbar bemanning.',
+    breadcrumbName: 'Hvorfor fast sykepleier?',
+    h1: jefeH1(jefeVikar.HERO),
+    sections: jefeSider(jefeVikar),
+    kontaktBody: true,
+    related: ['/sykepleierne', '/talentportalen', 'news:vaga', 'news:sor-fron-intervju', 'news:rekrutteringsbyra-eller-bemanningsbyra'],
     extras: {
       kind: 'service',
-      name: 'Rekruttering av sykepleiere og helsefagarbeidere til Norge',
+      name: 'Rekruttering av faste sykepleiere til kommunen',
       serviceType: 'Rekruttering av helsepersonell',
-      summary: 'Vi finner, forbereder og følger opp utenlandske sykepleiere og helsefagarbeidere til norske kommuner og sykehus — med språk, autorisasjon og trygg oppstart.',
-      audienceType: 'Norske kommuner, sykehus og sykehjem',
+      summary: 'Vi velger ut, lærer opp og følger opp sykepleiere fra Spania og Frankrike som kommunen ansetter i fast stilling – ikke vikarer.',
+      audienceType: 'Norske kommuner',
     },
+  },
+  '/sykepleierne': {
+    // Página nueva del diseño del jefe. Title y descripción de
+    // design/jefe/sykepleierne.html. Espejo de seo.js.
+    title: 'Sykepleierne – Global Working',
+    description: 'Møt sykepleierne fra Spania og Frankrike: hvorfor de velger Norge, hvordan de forbereder seg med norsk, helsenorsk og kultur, og hva språknivå B1+ betyr i praksis.',
+    breadcrumbName: 'Sykepleierne',
+    h1: jefeH1(jefeSykepleierne.HERO),
+    sections: jefeSider(jefeSykepleierne),
+    kontaktBody: true,
+    related: ['/vikar-eller-fast-sykepleier', '/talentportalen', 'news:praktisk-norsk', 'news:evaluere-norsk-spraak'],
   },
   '/nyheter': {
     schemaType: 'CollectionPage',
-    title: 'Nyheter & artikler | Global Working Norge',
-    description: 'Følg siste nytt, artikler og oppdateringer fra Global Working om rekruttering, språk og arbeidsliv i Norge.',
+    // Title y descripción de design/jefe/artikler.html. Espejo de seo.js.
+    title: 'Artikler – Global Working',
+    description: 'Artikler, intervjuer og nyheter fra Global Working om rekruttering av faste sykepleiere fra Sør-Europa til norske kommuner.',
+    h1: jefeH1(jefeNyheter.HERO),
+    sections: () => jefeTilHtml({ ingress: jefeNyheter.HERO.ingress }),
+    kontaktBody: true,
     keywords: 'Global Working nyheter, rekruttering nyheter Norge, arbeidsliv Norge',
     breadcrumbName: 'Nyheter',
     // Sin `bodyExtra` a mano: la lista se genera de los .md reales (ver
@@ -466,20 +495,22 @@ const ROUTES = {
     newsIndex: true,
   },
   '/talentportalen': {
-    title: 'Kandidatportal for norske arbeidsgivere | Global Working',
-    description: 'Talentportalen er vår kandidatportal: se tilgjengelige sykepleiere og helsefagarbeidere med dokumentert norsknivå, og inviter til intervju direkte.',
+    // Diseño del jefe: title y descripción de design/jefe/talentportalen.html.
+    // El cuerpo sale de src/data/jefe/talentportalen.js. Espejo de seo.js.
+    title: 'Talentportalen – Global Working',
+    description: 'Talentportalen: se sykepleiere som er klare for fast ansettelse, les profiler med språknivå og video, og inviter til intervju direkte. Gratis for alle kommuner.',
     keywords: 'kandidatportal, kandidatportalen, talentportalen, tilgjengelige sykepleiere, rekrutteringsportal',
     breadcrumbName: 'Talentportalen',
-    bodyExtra: '<h2>Hvordan Talentportalen fungerer</h2><p>Talentportalen gir norske arbeidsgivere direkte tilgang til forhåndsgodkjente kandidater fra Global Workings nettverk. Du kan filtrere etter fagområde, språknivå og tilgjengelighet, lese kandidatprofiler og invitere til intervju — alt på én plattform. Kandidatene er allerede kvalitetssikret gjennom vår rekrutteringsprosess, noe som gjør at du kan gå fra behov til intervju på kort tid.</p>',
-    sections: talentportalenSections,
-    related: ['/helse', '/vr-rekrutteringsmodell', 'news:kandidatportal-lansert'],
-    // Espejo de EXTRAS['/talentportalen'] en seo.js. Sin precio ni condiciones
-    // de acceso: las tiene que confirmar el cliente.
+    h1: jefeH1(jefeTalentportalen.HERO),
+    sections: jefeSider(jefeTalentportalen, ['KONTAKT_TAL']),
+    kontaktBody: jefeTalentportalen.KONTAKT_TAL,
+    related: ['/vikar-eller-fast-sykepleier', '/sykepleierne', 'news:kandidatportal-lansert'],
+    // Espejo de EXTRAS['/talentportalen'] en seo.js.
     extras: {
       kind: 'service',
       name: 'Talentportalen',
       serviceType: 'Kandidatportal for rekruttering av helsepersonell',
-      summary: 'Talentportalen er vår kandidatportal: se tilgjengelige sykepleiere og helsefagarbeidere med dokumentert norsknivå, og inviter til intervju direkte.',
+      summary: 'Talentportalen: se sykepleiere som er klare for fast ansettelse, les profiler med språknivå og video, og inviter til intervju direkte. Gratis for alle kommuner.',
       audienceType: 'Norske arbeidsgivere',
     },
   },
@@ -496,7 +527,7 @@ const ROUTES = {
     // publishedContent: es lo que pinta /om-oss después de JavaScript.
     bodyExtra: '<h2>Hvem er Global Working?</h2><p>Global Working ble grunnlagt i 2014 og har hovedkontor og egen språkskole i Alicante, Spania, og kontor i Oslo. Vi er over 50 ansatte: 25 % av teamet er psykologer som jobber med seleksjon og oppfølging, og 50 % er språklærere. Prosessene våre er ISO 9001:2015-sertifisert av TÜV Nord for språkundervisning og internasjonal rekruttering.</p><p>Vi er et rekrutteringsselskap, ikke et vikarbyrå: virksomheten som ansetter kandidaten blir arbeidsgiver, og målet er faste, langvarige ansettelser.</p>',
     sections: omOssFounderHtml,
-    related: ['/helse', '/vr-rekrutteringsmodell', 'news:pablo-intervju'],
+    related: ['/vikar-eller-fast-sykepleier', '/sykepleierne', 'news:pablo-intervju'],
     // El <FAQ /> de esta página solo existe después de que corra React. Las seis
     // preguntas —incluida «Hva koster det å bruke Global Working?»— son
     // exactamente lo que escribe en el buscador quien tiene que fichar
@@ -522,6 +553,9 @@ const ROUTES = {
     extras: { kind: 'contacts' },
   },
   '/spansk-i-alicante': {
+    // Oculta: fuera del menú, del pie y del sitemap (personvern y cookies
+    // siguen en el pie, en letra pequeña). Espejo de seo.js.
+    robots: 'noindex',
     // `lær spansk i alicante` y `spanski i alicante` esperaban un curso de
     // español; el título viejo lo prometía. Ahora dice qué es. Espejo de seo.js.
     title: 'Spansk i Alicante: bo gratis som samtaleassistent | Global Working',
@@ -531,6 +565,9 @@ const ROUTES = {
     bodyExtra: '<h2>Hva er Spansk i Alicante?</h2><p>Spansk i Alicante er et unikt program der norske deltakere bor gratis i Alicante og fungerer som samtaleassistenter for kandidater som lærer norsk. Du trenger ingen forkunnskaper i spansk — programmet er for deg som vil oppleve Alicante, bidra i et internasjonalt miljø og hjelpe fagfolk med å bli trygge i norsk. Oppholdet inkluderer fri bolig, sosialt fellesskap og mulighet til å lære spansk på fritiden.</p>',
   },
   '/spansk-i-alicante/hvorfor': {
+    // Oculta: fuera del menú, del pie y del sitemap (personvern y cookies
+    // siguen en el pie, en letra pequeña). Espejo de seo.js.
+    robots: 'noindex',
     title: 'Hvorfor finnes Spansk i Alicante? | Global Working Norge',
     description: 'Lær hvorfor Spansk i Alicante er en viktig del av Global Working sin forberedelse av fagfolk til jobb i Norge.',
     keywords: 'hvorfor Spansk i Alicante, språkforberedelse fagfolk, Global Working Alicante',
@@ -539,6 +576,9 @@ const ROUTES = {
     bodyExtra: '<h2>Hvorfor samtaleassistenter?</h2><p>Språkopplæring alene er ikke nok for å bli trygg i norsk. Kandidatene våre trenger daglig praksis med ekte norske samtaler. Samtaleassistentprogrammet gir dem akkurat det — naturlige, uformelle samtaler med nordmenn som bor i Alicante. Dette gjør overgangen til norsk arbeidsliv mye enklere.</p>',
   },
   '/spansk-i-alicante/livet-som-student': {
+    // Oculta: fuera del menú, del pie y del sitemap (personvern y cookies
+    // siguen en el pie, en letra pequeña). Espejo de seo.js.
+    robots: 'noindex',
     title: 'Livet som student i Alicante | Global Working Norge',
     description: 'Slik er hverdagen for kandidatene våre i Alicante: undervisning, helsenorsk, samtaleassistenter og sosialt fellesskap.',
     keywords: 'livet som student Alicante, hverdagen i Alicante, helsenorsk, samtaleassistenter, sosialt fellesskap',
@@ -547,6 +587,9 @@ const ROUTES = {
     bodyExtra: '<h2>Hverdagen i Alicante</h2><p>Kandidatene våre følger et strukturert program med norskundervisning, helsenorsk, samtalegrupper med norske assistenter og sosialt fellesskap. Dagene er en blanding av klasseromsundervisning, praktiske øvelser og kulturelle aktiviteter. Alicante tilbyr et trygt og sosialt miljø med mildt klima, noe som gjør forberedelsesperioden til en positiv opplevelse.</p>',
   },
   '/spansk-i-alicante/helsenorsk': {
+    // Oculta: fuera del menú, del pie y del sitemap (personvern y cookies
+    // siguen en el pie, en letra pequeña). Espejo de seo.js.
+    robots: 'noindex',
     // `helsenorsk`: 165 impresiones, posición 10,9, CTR 3,6 %. El título viejo
     // (71 caracteres) salía cortado. La descripción es también el primer <p> del
     // HTML estático: abre definiendo qué es helsenorsk (Semrush, pos. 17). Espejo de seo.js.
@@ -556,7 +599,7 @@ const ROUTES = {
     breadcrumbName: 'Helsenorsk',
     parent: { name: 'Spansk i Alicante', path: '/spansk-i-alicante' },
     bodyExtra: '<h2>Helsenorsk: yrkesrettet norsk for helsesektoren</h2><p>Helsenorsk er et sentralt spor i Global Workings opplæringsprogram. Som en del av opptil 650 timer norskopplæring bygger sykepleiere og helsefagarbeidere opp et fagspråk knyttet til situasjoner de vil møte i norsk helsetjeneste. Programmet inkluderer simuleringer av realistiske arbeidssituasjoner, og undervises av spanske sykepleiere som selv har gått gjennom Global Working-programmet og jobbet i Norge.</p><p>Alle kandidatene må bestå B1-eksamen i norsk; målet settes ut fra rollen, ofte opp mot B2. Kommunen kan intervjue kandidatene og vurdere språket selv før ansettelse.</p>',
-    related: ['/helse', '/vr-rekrutteringsmodell', 'news:praktisk-norsk', 'news:evaluere-norsk-spraak'],
+    related: ['/sykepleierne', '/vikar-eller-fast-sykepleier', 'news:praktisk-norsk', 'news:evaluere-norsk-spraak'],
     extras: {
       kind: 'course',
       name: 'Helsenorsk – yrkesrettet norsk for helsesektoren',
@@ -569,21 +612,33 @@ const ROUTES = {
     },
   },
   '/personvern': {
+    // Oculta: fuera del menú, del pie y del sitemap (personvern y cookies
+    // siguen en el pie, en letra pequeña). Espejo de seo.js.
+    robots: 'noindex',
     title: 'Personvern | Global Working Norge',
     description: 'Les hvordan Global Working Norge behandler personopplysninger, formål, lagringstid og dine rettigheter.',
     breadcrumbName: 'Personvern',
   },
   '/kvalitetspolicy': {
+    // Oculta: fuera del menú, del pie y del sitemap (personvern y cookies
+    // siguen en el pie, en letra pequeña). Espejo de seo.js.
+    robots: 'noindex',
     title: 'Kvalitetspolicy | Global Working Norge',
     description: 'Kvalitetspolicyen til Global Working: våre forpliktelser overfor kunder og kandidater, og ISO 9001:2015-sertifiseringen fra TÜV NORD CERT.',
     breadcrumbName: 'Kvalitetspolicy',
   },
   '/vilkar': {
+    // Oculta: fuera del menú, del pie y del sitemap (personvern y cookies
+    // siguen en el pie, en letra pequeña). Espejo de seo.js.
+    robots: 'noindex',
     title: 'Vilkår | Global Working Norge',
     description: 'Vilkår for bruk av nettstedet og tjenester fra Global Working Norge, inkludert ansvar og kontaktinformasjon.',
     breadcrumbName: 'Vilkår',
   },
   '/cookies': {
+    // Oculta: fuera del menú, del pie y del sitemap (personvern y cookies
+    // siguen en el pie, en letra pequeña). Espejo de seo.js.
+    robots: 'noindex',
     title: 'Informasjonskapsler | Global Working Norge',
     description: 'Informasjon om hvilke cookies vi bruker, hvorfor vi bruker dem og hvordan du kan administrere samtykke.',
     breadcrumbName: 'Informasjonskapsler',
@@ -610,29 +665,22 @@ const parseFrontmatter = (input) => {
 const escapeHtml = (str) => str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 // ── Navigation links for body skeleton ──────────────────────────────
+// El menú y el pie del diseño del jefe (src/data/jefe/felles.js). Las páginas
+// ocultas (Spansk i Alicante, /vr-rekrutteringsmodell, legales salvo
+// personvern y cookies) no van aquí.
 const NAV_LINKS = [
-  { href: '/', label: 'Hjem' },
-  { href: '/vr-rekrutteringsmodell', label: 'Rekrutteringsmodell' },
-  { href: '/helse', label: 'Helsesektor' },
-  { href: '/spansk-i-alicante', label: 'Spansk i Alicante' },
-  { href: '/spansk-i-alicante/livet-som-student', label: 'Livet som student' },
+  { href: '/', label: 'Forside' },
+  { href: '/vikar-eller-fast-sykepleier', label: 'Hvorfor fast?' },
+  { href: '/sykepleierne', label: 'Sykepleierne' },
   { href: '/talentportalen', label: 'Talentportalen' },
-  { href: '/om-oss', label: 'Om oss' },
-  { href: '/nyheter', label: 'Nyheter' },
+  { href: '/nyheter', label: 'Artikler' },
   { href: '/kontakt', label: 'Kontakt' },
 ]
 
 const FOOTER_LINKS = [
-  { href: '/vr-rekrutteringsmodell', label: 'Rekrutteringsmodell' },
-  { href: '/helse', label: 'Helsesektor' },
-  { href: '/spansk-i-alicante', label: 'Spansk i Alicante' },
-  { href: '/talentportalen', label: 'Talentportalen' },
   { href: '/om-oss', label: 'Om oss' },
   { href: '/kontakt', label: 'Kontakt' },
-  { href: '/nyheter', label: 'Nyheter' },
   { href: '/personvern', label: 'Personvern' },
-  { href: '/kvalitetspolicy', label: 'Kvalitetspolicy' },
-  { href: '/vilkar', label: 'Vilkår' },
   { href: '/cookies', label: 'Informasjonskapsler' },
 ]
 
@@ -784,7 +832,7 @@ const stripLegacyJsonLd = (html) => {
 const RELATED_HEADING = 'Les mer'
 
 /** Desde cualquier artículo, hacia las páginas que se contratan. */
-const ARTICLE_RELATED = ['/helse', '/vr-rekrutteringsmodell', '/talentportalen', '/kontakt']
+const ARTICLE_RELATED = ['/vikar-eller-fast-sykepleier', '/sykepleierne', '/talentportalen', '/kontakt']
 
 const relatedLabel = (ref, articles) => {
   if (ref.startsWith('news:')) {
@@ -818,42 +866,6 @@ const buildFaqBody = () => {
   return `<section>${blocks}</section>`
 }
 
-// ── Vídeos de la portada ────────────────────────────────────────────────────
-// Antes esto estaba PENDIENTE porque src/data/siteContent.js importaba
-// '../assets/images' sin extensión y Node no podía cargarlo. Ya lleva `.js`, así
-// que los VideoObject se arman aquí con los mismos datos que usa seo.js
-// (buildVideoNodes): mismo `@id`, mismos campos. Hasta ahora solo existían en el
-// JavaScript del navegador, invisibles para cualquier rastreador que no lo ejecute.
-const VIDEO_PROVIDERS = {
-  youtube: {
-    thumb: (id) => `https://i.ytimg.com/vi/${id}/oardefault.jpg`,
-    embed: (id) => `https://www.youtube.com/embed/${id}`,
-    watch: (id) => `https://www.youtube.com/watch?v=${id}`,
-  },
-  vimeo: {
-    thumb: () => null,
-    embed: (id) => `https://player.vimeo.com/video/${id}`,
-    watch: (id) => `https://vimeo.com/${id}`,
-  },
-}
-
-const buildVideoNodes = (fallbackDescription) => {
-  const data = content.homeVideos
-  const items = Array.isArray(data?.items) ? data.items.filter((it) => it && it.id) : []
-  if (items.length === 0) return []
-  const builder = VIDEO_PROVIDERS[data.provider] || VIDEO_PROVIDERS.youtube
-  return items.map((item) => ({
-    '@type': 'VideoObject',
-    '@id': `${SITE_URL}/#video-${item.id}`,
-    name: item.title || data.heading || SITE_NAME,
-    description: item.description || data.description || fallbackDescription,
-    thumbnailUrl: [item.poster || builder.thumb(item.id) || DEFAULT_IMAGE],
-    uploadDate: item.uploadDate || '2026-06-17',
-    contentUrl: builder.watch(item.id),
-    embedUrl: builder.embed(item.id),
-    publisher: ORG_REF,
-  }))
-}
 
 /** Las personas de /kontakt, desde `contacts`: nombre, cargo, teléfono y correo. */
 const buildContactsBody = () => {
@@ -919,6 +931,16 @@ const injectMeta = (html, pathname, route, articles) => {
     `<meta name="twitter:description" content="${route.description}" />`,
   )
 
+  // Páginas ocultas: siguen funcionando, pero fuera de Google. Espejo de
+  // `robots` en SECTION_SEO de seo.js.
+  if (route.robots) {
+    result = result.replace(
+      /<meta name="robots" content="[^"]*" \/>/,
+      `<meta name="robots" content="${route.robots}" />`,
+    )
+    if (!result.includes(`content="${route.robots}"`)) throw new Error(`prerender: ${pathname} sin robots ${route.robots}.`)
+  }
+
   result = result.replace(
     /<link rel="canonical" href="[^"]*" \/>/,
     `<link rel="canonical" href="${url}" />`,
@@ -950,13 +972,15 @@ const injectMeta = (html, pathname, route, articles) => {
   )
 
   // Inject body skeleton — gives crawlers real content (nav, H1, description, footer)
-  const h1 = route.title.split(' | ')[0]
+  // Las páginas del jefe declaran su h1 (el del hero); el resto lo saca del title.
+  const h1 = route.h1 || route.title.split(' | ')[0]
   const extraContent = [
     route.bodyExtra || '',
     route.sections ? route.sections() : '',
     route.newsIndex ? buildNewsIndexBody(articles) : '',
     route.faqBody ? buildFaqBody() : '',
     route.contactsBody ? buildContactsBody() : '',
+    route.kontaktBody ? jefeKontaktHtml(route.kontaktBody === true ? undefined : route.kontaktBody) : '',
     buildRelatedNav(route.related, articles),
   ].join('')
   const body = buildBodySkeleton({ h1, description: route.description, breadcrumbs, extraContent })
@@ -1130,16 +1154,12 @@ const LLMS_STATS_MARKER = '<!--LLMS-STATS-->'
 // así que lo que contrata va arriba y el programa de Alicante —que interesa al
 // candidato, no al que ficha— detrás.
 const LLMS_PAGE_ORDER = [
-  '/helse',
-  '/vr-rekrutteringsmodell',
+  '/vikar-eller-fast-sykepleier',
+  '/sykepleierne',
   '/talentportalen',
-  '/spansk-i-alicante/helsenorsk',
   '/om-oss',
   '/kontakt',
   '/nyheter',
-  '/spansk-i-alicante',
-  '/spansk-i-alicante/livet-som-student',
-  '/spansk-i-alicante/hvorfor',
 ]
 
 const writeLlmsTxt = async (articles) => {
@@ -1193,15 +1213,6 @@ const run = async () => {
   // con ellos, y las páginas enlazan a artículos por su título real.
   const articles = await loadArticles()
 
-  // El resumen de la omvisning sale del HTML del propio recorrido. Si un día
-  // cambia la forma de su diccionario y el parser no encuentra capítulos, se
-  // para el build: publicar /talentportalen sin resumen sería volver al
-  // párrafo suelto sin que nadie se entere.
-  tourChapters = parseTourChapters(await readFile(path.resolve('public/tutorial-talent-portal/index.html'), 'utf8'))
-  if (tourChapters.length === 0) {
-    throw new Error('prerender: no se encontraron capítulos en public/tutorial-talent-portal/index.html (DICT.nb).')
-  }
-
   for (const [pathname, route] of Object.entries(ROUTES)) {
     const routeDir = path.join(DIST_DIR, ...pathname.split('/').filter(Boolean))
     await mkdir(routeDir, { recursive: true })
@@ -1222,88 +1233,43 @@ const run = async () => {
   // No está en ROUTES (sale de index.html), así que su título y descripción se
   // repiten aquí. TIENEN que ser los de DEFAULT_SEO en seo.js y los de
   // index.html; check-seo-sync compara esos dos.
-  const HOME_TITLE = 'Global Working Norge – rekruttering med egen språkskole'
-  const HOME_DESCRIPTION = 'Ikke et vikarbyrå: dere ansetter sykepleiere og fagfolk fra Sør-Europa direkte. Egen språkskole i Alicante, ISO 9001:2015-sertifisert, siden 2014.'
+  const HOME_TITLE = 'Faste sykepleiere til kommunen – Global Working'
+  const HOME_DESCRIPTION = 'Global Working velger ut, lærer opp og følger opp sykepleiere fra Spania og Frankrike med norsk på B1+-nivå og helsenorsk. Kommunen ansetter dem i fast stilling. Ikke et vikarbyrå.'
 
-  // Las cifras del hero (año, empleados, candidatos, kommuner) las pinta React
-  // con un contador animado: en el HTML servido no estaba NINGUNA. Para GPTBot,
-  // ClaudeBot o PerplexityBot —que no ejecutan JS— la empresa no tenía tamaño.
-  // Salen de `hero.stats` del contenido fusionado, el mismo array que lee
-  // src/components/Hero.jsx. Si desaparecen, el build falla: es justo el tipo de
-  // dato que se pierde sin que nadie lo note.
-  const heroStats = (Array.isArray(content.hero?.stats) ? content.hero.stats : [])
-    .filter((st) => st && st.value && st.label)
-  if (heroStats.length === 0) {
-    throw new Error('prerender: hero.stats está vacío; la portada estática se quedaría sin cifras.')
-  }
-  const statsHtml = `<h2>Global Working i tall</h2><ul>${heroStats
-    .map((st) => `<li>${escapeHtml(String(st.label))}: ${escapeHtml(String(st.value))}</li>`)
+  // La portada es la del diseño del jefe: su texto sale de
+  // src/data/jefe/forside.js, el mismo archivo que pinta HomePage.jsx. Las
+  // cifras de la banda «i tall» van como lista para que un rastreador sin
+  // JavaScript vea el tamaño de la empresa.
+  const f = jefeForside
+  const tallHtml = `<h2>${esc(f.TALL.label)}</h2><ul>${f.TALL.punkter
+    .map((t) => `<li>${esc(t.tall)} ${esc(t.tekst)}${t.kilde ? ` (${esc(t.kilde)})` : ''}</li>`)
     .join('')}</ul>`
-
-  // Consultas reales en Search Console que esta portada no contestaba:
-  // `hvilke globale kontorer har de i dag?`, `hvor mange?`, `konkrete prosjekter`.
-  // Tienen pinta de venir de respuestas generadas; se contestan con hechos ya
-  // publicados en la web y en los artículos de Vågå y Sør-Fron.
-  const vikar = vikarbyraAnswer()
-  const caseLinks = ['vaga', 'sor-fron-intervju']
-    .map((slug) => articles.find((a) => a.slug === slug))
-    .filter(Boolean)
-    .map((a) => `<li><a href="/nyheter/${a.slug}">${escapeHtml(a.title)}</a></li>`)
-    .join('')
-  // Solo los nombres: la frase ya dice «rådgiverne», y el cargo con teléfono
-  // está en /kontakt.
-  const people = contactPeople()
-    .map((p) => escapeHtml(p.name))
-    .join(' og ')
-
-  // Las secciones de la portada, de las mismas claves que leen HomePage y sus
-  // componentes, en el orden en que se pintan. Antes «Våre tjenester» era una
-  // lista escrita a mano con otras descripciones que las de la web.
-  const hs = content.homeServices || {}
-  const videos = content.homeVideos || {}
-  const hHealth = content.homeHealth || {}
-  const teaser = content.spanskAlicanteTeaser || {}
-  const banner = content.ctaBanner || {}
-  const hContact = content.homeContact || {}
-
+  const kommunerHtml = `<p>${esc(f.KART.svgBeskrivelse)}</p>`
   const homeSkeleton = buildBodySkeleton({
-    h1: 'Rekruttering av helsepersonell og fagfolk til Norge',
+    h1: jefeH1({ tittel: f.HERO.tittelLinje, tittelUthevet: f.HERO.tittelUthevet }),
     description: HOME_DESCRIPTION,
     breadcrumbs: null,
     extraContent: [
-      richTextToHtml(content.hero?.description),
-      statsHtml,
-      section(hs.heading, [
-        richTextToHtml(hs.description),
-        // La pregunta final es el enlace a /kontakt de <HomePage />: el mismo
-        // texto y el mismo destino en el HTML estático que en la web.
-        hs.ctaQuestion ? `<p><a href="/kontakt">${esc(hs.ctaQuestion)}</a></p>` : '',
-        listOf(hs.sections, (s) => `<h3><a href="${esc(s.href)}">${esc(s.title)}</a></h3>${richTextToHtml(s.description)}`),
-      ].join('')),
-      section(videos.heading, [
-        richTextToHtml(videos.description),
-        listOf((videos.items || []).filter((v) => v && v.id), (v) => `<h3>${esc(v.title)}</h3>${richTextToHtml(v.description)}`),
-      ].join('')),
-      // La descripción trae el enlace a helsenorsk (publishedContent.homeHealth).
-      section(hHealth.heading, `${richTextToHtml(hHealth.description)}${hHealth.cta ? `<p><a href="/helse">${esc(hHealth.cta)}</a></p>` : ''}`),
-      '<h2>Rekrutteringsselskap, ikke vikarbyrå</h2>',
-      vikar ? `<p>${escapeHtml(vikar)}</p>` : '',
-      '<p>Global Working ble grunnlagt i 2014 og har hovedkontor og egen språkskole i Alicante, Spania, og kontor i Oslo. Prosessene våre er ISO 9001:2015-sertifisert av TÜV Nord for språkundervisning og internasjonal rekruttering. Kandidatene får opptil 650 timer norskundervisning og må bestå B1-eksamen før oppstart.</p>',
-      caseLinks ? `<h2>Kommuner som har gjort det</h2><ul>${caseLinks}</ul>` : '',
-      section(teaser.heading, `${richTextToHtml(teaser.description)}${teaser.cta ? `<p><a href="/spansk-i-alicante">${esc(teaser.cta)}</a></p>` : ''}`),
-      section(banner.heading, richTextToHtml(banner.description)),
-      `<h2>${esc(hContact.heading || 'Kontakt oss')}</h2>`,
-      richTextToHtml(hContact.description),
-      people ? `<p>Rådgiverne ${people} svarer på spørsmål om rekruttering og samarbeid.</p>` : '',
-      '<p>E-post: kontakt@globalworking.no | Telefon: +47 919 00 649</p>',
-      '<p><a href="/kontakt">Ta kontakt for en uforpliktende samtale</a></p>',
+      jefeTilHtml({ kicker: f.HERO.kicker, ingress: f.HERO.ingress, ingressUthevet: f.HERO.ingressUthevet, chips: f.HERO.chips }, '', 1),
+      tallHtml,
+      `<section>${jefeTilHtml(f.BIDRAG, '', 0)}</section>`,
+      `<section>${jefeTilHtml(f.KART, '', 0)}${kommunerHtml}</section>`,
+      `<section>${jefeTilHtml(f.VIKAR_ELLER_FAST, '', 0)}<ul>${f.VIKAR_ELLER_FAST.rader
+        .map((r) => `<li>${esc(r.omrade)}: ${esc(f.VIKAR_ELLER_FAST.kolonner.vikar)} – ${esc(r.vikar)}. ${esc(f.VIKAR_ELLER_FAST.kolonner.gw)} – ${esc(r.gw)}.</li>`)
+        .join('')}</ul></section>`,
+      `<section>${jefeTilHtml(f.SPORSMAL, '', 0)}</section>`,
+      `<section><h2>${esc(f.MEDIA.tittel)}</h2><p>${esc(f.MEDIA.tekst)}</p><ul>${f.MEDIA.saker
+        .map((m) => `<li><a href="${esc(m.href)}">${esc(m.tittel)}</a> (${esc(m.kommune)}, ${esc(m.dato)}): ${esc(m.tekst)}</li>`)
+        .join('')}</ul></section>`,
+      jefeKontaktHtml(),
       buildNewsIndexBody(articles.slice(0, 4)),
     ].join(''),
   })
 
   // La portada es la única ruta que no pasa por injectMeta, así que su grafo se
-  // arma aquí: las mismas entidades que el resto, su propia WebPage y los
-  // VideoObject del carrusel — el mismo grafo que setDefaultSEO() en seo.js.
+  // arma aquí: las mismas entidades que el resto y su propia WebPage — el mismo
+  // grafo que setDefaultSEO() en seo.js. La portada nueva no tiene el carrusel
+  // de vídeos, así que ya no lleva VideoObject.
   const homeUrl = `${SITE_URL}/`
   const homeGraph = buildGraph([
     ...entityNodes(),
@@ -1318,7 +1284,6 @@ const run = async () => {
       about: ORG_REF,
       primaryImageOfPage: { '@id': `${SITE_URL}/#logo` },
     },
-    ...buildVideoNodes(HOME_DESCRIPTION),
   ])
 
   // La portada conserva el preload: es la única ruta donde el hero se usa.
