@@ -2,7 +2,7 @@ import '../styles/jefe-nyheter.css'
 import { useEffect, useState } from 'react'
 import JefeLayout from '../components/jefe/JefeLayout'
 import MedieKort from '../components/jefe/MedieKort'
-import { VisAlle } from '../components/jefe/Mobil'
+import { EnSetning, VisAlle } from '../components/jefe/Mobil'
 import { useNewsCollection } from '../hooks/useNews'
 import {
   HERO, FILTER, MEDIE, KORT, UTDRAG, TITTEL, MINIATYR, MINIATYR_RESERVE, MINIATYR_COVER,
@@ -88,7 +88,7 @@ export default function NyheterPage() {
             {' '}
             <span>{HERO.tittelUthevet}</span>
           </h1>
-          <p className="ingress">{HERO.ingress}</p>
+          <p className="ingress"><EnSetning tekst={HERO.ingress} /></p>
         </div>
       </section>
 

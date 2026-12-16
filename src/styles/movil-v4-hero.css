@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Heros en móvil (rediseño v4). Todo dentro de @media (max-width:767px):
+   el escritorio no cambia. Importado una vez en JefeLayout.jsx, detrás de
+   jefe.css y jefe-movil.css.
+
+   1 · Portada (.p-home, RammeHero): «inmersivo». La foto real de las tres
+       sykepleiere llena la primera pantalla; abajo, sobre un velo navy, el
+       kicker, el H1, UNA frase, dos botones y las cuatro cifras en su versión
+       corta (`kort` en src/data/jefe/forside.js).
+   2 · Subpáginas: «tarjeta». La foto de cada página a sangre arriba
+       (44 svh, 380 px como mucho) y una tarjeta blanca que la pisa 64 px con
+       kicker, H1, una frase como mucho y los botones (un naranja como mucho).
+       Vale para .sidehero con foto (vikar, om oss, nyheter), .sp-hero
+       (sykepleierne, talentportalen), /kontakt (.kt-hero), el artículo
+       (.art-hero, NewsArticlePage) y PageHero con `kortMobil` (helsenorsk).
+       Las legales y el 404 no tienen foto y siguen con su banda de texto.
+
+   Las frases que sobran en móvil van en <span class="mv-skjul"> (EnSetning,
+   Mobil.jsx) o, en RammeHero/.sp-hero, la entradilla queda solo con su
+   frase destacada. El texto entero sigue en el DOM.
+
+   Especificidad: .gwk.gwk + ámbito, para ganar sin !important a jefe.css §3,
+   §7 y §7.13, a jefe-movil.css y a jefe-kontakt.css (que llega después, en
+   otro chunk). Las páginas de legado (Tailwind) llevan sus propias clases.
+   ========================================================================== */
+
+@media (max-width:767px){
+
+/* Frases de más en la entradilla (EnSetning) */
+.mv-skjul{display:none}
+
+/* ---------- 1 · Portada: inmersivo ----------
+   La sección es una columna que llena la pantalla menos la cabecera: la foto
+   ocupa todo el alto que deja libre el texto (flex:1) y el texto la pisa
+   96 px por abajo, donde el velo ya es navy. Así las caras quedan siempre por
+   encima del texto, en 390 × 844 y en 360 × 740. */
+.gwk.gwk.p-home .sp-hero.hero-ramme{display:flex;flex-direction:column;min-height:calc(100svh - var(--nav-h));background:var(--navy);overflow:hidden}
+.gwk.gwk.p-home .sp-hero.hero-ramme .bg{display:none}
+.gwk.gwk.p-home .sp-hero.hero-ramme > .wrap:not(.sp-tall-wrap){flex:1 0 auto;display:flex;flex-direction:column;padding:0;gap:0}
+.gwk.gwk.p-home .sp-hero.hero-ramme .hero-foto{display:block;order:-1;flex:1 0 auto;position:relative;width:100%;max-width:none;min-height:clamp(260px, 42svh, 420px)}
+.gwk.gwk.p-home .sp-hero.hero-ramme .hero-foto .ramme{position:absolute;inset:0;height:auto;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
+.gwk.gwk.p-home .sp-hero.hero-ramme .hero-foto .ramme img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.gwk.gwk.p-home .sp-hero.hero-ramme .hero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,42,106,0) 0%,rgba(6,42,106,0) calc(100% - 230px),rgba(6,42,106,.72) calc(100% - 110px),#062A6A calc(100% - 20px))}
+.gwk.gwk.p-home .sp-hero.hero-ramme .merke{display:none}
+.gwk.gwk.p-home .sp-hero.hero-ramme .sp-hero-tekst{flex:none;position:relative;z-index:1;margin-top:-96px;padding:0 20px 18px;gap:12px}
+.gwk.gwk.p-home .sp-hero.hero-ramme :is(h1,.kicker){color:#fff}
+.gwk.gwk.p-home .sp-hero.hero-ramme h1{font-size:var(--fs-h1-home);line-height:1.04}
+/* Una sola frase: la destacada («Kommunen ansetter dem i fast stilling.») */
+.gwk.gwk.p-home .sp-hero.hero-ramme .ingress{font-size:0;line-height:0}
+.gwk.gwk.p-home .sp-hero.hero-ramme .ingress br{display:none}
+.gwk.gwk.p-home .sp-hero.hero-ramme .ingress span{font-size:var(--fs-lead);font-weight:600;line-height:1.4;color:var(--lysbla)}
+.gwk.gwk.p-home .sp-hero.hero-ramme .knapper{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.gwk.gwk.p-home .sp-hero.hero-ramme .knapp{padding-inline:12px}
+.gwk.gwk.p-home .sp-hero.hero-ramme .knapp-linje{color:#fff;border-color:rgba(255,255,255,.8)}
+.gwk.gwk.p-home .sp-hero.hero-ramme .knapp-linje:hover{background:#fff;color:var(--navy)}
+.gwk.gwk.p-home .sp-hero.hero-ramme :is(a,button):focus-visible{outline-color:var(--fokus,#9EC0E8)}
+/* Las cuatro cifras en una fila, con su versión corta */
+.gwk.gwk.p-home .sp-hero.hero-ramme .sp-tall-wrap{position:relative;z-index:1;padding:0 20px calc(20px + env(safe-area-inset-bottom))}
+.gwk.gwk.p-home .sp-hero.hero-ramme .sp-tall{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-top:12px;border-top-color:rgba(255,255,255,.22)}
+.gwk.gwk.p-home .sp-hero.hero-ramme .sp-tall li{gap:2px;font-size:12px;line-height:1.3;color:rgba(255,255,255,.82)}
+.gwk.gwk.p-home .sp-hero.hero-ramme .sp-tall strong{font-size:18px;color:#fff;white-space:nowrap}
+.gwk.gwk.p-home .sp-hero.hero-ramme .sp-tall :is(.lang,small){display:none}
+.gwk.gwk.p-home .sp-hero.hero-ramme .sp-tall .tall-kort{display:block}
+
+/* ---------- 2 · Subpáginas: tarjeta sobre la foto ---------- */
+.gwk.gwk.p-sub{--mv-foto-h:min(44svh, 380px)}
+
+/* Tarjeta: la misma en todas */
+.gwk.gwk.p-sub .sp-hero .sp-hero-tekst{flex:none}
+.gwk.gwk.p-sub .sidehero:has(> .bg) > .wrap,
+.gwk.gwk.p-sub .sp-hero .sp-hero-tekst,
+.gwk.gwk.p-sub .kt-hero .kt-intro{position:relative;z-index:1;margin:-64px 14px 0;padding:20px 18px 22px;gap:12px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(6,42,106,.14)}
+.gwk.gwk.p-sub :is(.sidehero:has(> .bg), .sp-hero, .kt-hero) h1{color:var(--navy);font-size:var(--fs-h1-sub);line-height:1.04;max-width:none}
+.gwk.gwk.p-sub :is(.sidehero:has(> .bg), .sp-hero) h1 span{color:var(--oransje);display:inline}
+.gwk.gwk.p-sub :is(.sidehero:has(> .bg), .sp-hero, .kt-hero) .kicker{color:var(--bla)}
+.gwk.gwk.p-sub :is(.sidehero:has(> .bg) p.ingress, .kt-hero .kt-ingress){font-family:"Voces",sans-serif;font-size:var(--fs-lead);line-height:1.45;color:var(--gra);max-width:none}
+.gwk.gwk.p-sub :is(.sidehero:has(> .bg), .sp-hero, .kt-hero) :is(.knapper,.kt-direkte){margin-top:4px}
+.gwk.gwk.p-sub :is(.sidehero:has(> .bg), .sp-hero, .kt-hero) .knapp{min-height:52px;padding-inline:12px;justify-content:center;text-align:center}
+.gwk.gwk.p-sub .kt-hero .knapp-linje{color:var(--navy);border-color:var(--navy);background:none}
+.gwk.gwk.p-sub .kt-hero .knapp-linje:hover{background:var(--kort);color:var(--navy)}
+/* Un solo botón en la tarjeta: el secundario pasa a enlace de texto debajo
+   (en /kontakt, donde no hay naranja, el segundo de los dos). */
+.gwk.gwk.p-sub :is(.sidehero:has(> .bg), .sp-hero) .knapper,
+.gwk.gwk.p-sub .kt-hero .kt-direkte{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+.gwk.gwk.p-sub :is(.sidehero:has(> .bg), .sp-hero) .knapper .knapp-linje,
+.gwk.gwk.p-sub .kt-hero .kt-direkte .knapp + .knapp{align-self:flex-start;min-height:44px;padding:0;border:0;border-radius:0;background:none;color:var(--bla);font-weight:500;text-decoration:underline;text-decoration-color:rgba(33,92,165,.4);text-underline-offset:4px}
+.gwk.gwk.p-sub :is(.sidehero:has(> .bg), .sp-hero) .knapper .knapp-linje:hover,
+.gwk.gwk.p-sub .kt-hero .kt-direkte .knapp + .knapp:hover{background:none;color:var(--navy);text-decoration-color:currentColor}
+
+/* Sección: fondo claro para que la tarjeta se despegue, 24 px bajo ella */
+.gwk.gwk.p-sub .sidehero:has(> .bg),
+.gwk.gwk.p-sub .sp-hero,
+.gwk.gwk.p-sub .kt-hero{background:var(--kort);padding:0 0 24px}
+
+/* Foto a sangre arriba */
+.gwk.gwk.p-sub .sidehero:has(> .bg) .bg{position:relative;inset:auto;height:var(--mv-foto-h)}
+.gwk.gwk.p-sub .sidehero:has(> .bg) .bg::after{content:none}
+.gwk.gwk.p-sub .sidehero:has(> .bg) .bg img{width:100%;height:100%;object-fit:cover}
+.gwk.gwk.p-sub .sp-hero .bg{display:none}
+.gwk.gwk.p-sub .sp-hero > .wrap:not(.sp-tall-wrap){display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;padding:0;gap:0}
+.gwk.gwk.p-sub .sp-hero .hero-foto{display:block;order:-1;flex:none;width:100%;max-width:none}
+.gwk.gwk.p-sub .sp-hero .hero-foto .ramme{height:var(--mv-foto-h);aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
+.gwk.gwk.p-sub .sp-hero .merke{display:none}
+/* /sykepleierne: la cara de la foto está en la mitad baja; el encuadre de
+   escritorio (inline, 50% 40%) enseña techo y deja la cara pegada a la
+   tarjeta. Aquí baja (!important: gana al style inline) y la foto es algo
+   más baja para que las cuatro cifras entren enteras a 390 × 844. */
+.gwk.gwk.p-sub.p-syk{--mv-foto-h:min(38svh, 340px)}
+.gwk.gwk.p-sub.p-syk .sp-hero .hero-foto img{object-position:50% 72% !important}
+
+/* .sp-hero (sykepleierne, talentportalen): una frase, la destacada */
+.gwk.gwk.p-sub .sp-hero .ingress{font-size:0;line-height:0;max-width:none}
+.gwk.gwk.p-sub .sp-hero .ingress br{display:none}
+.gwk.gwk.p-sub .sp-hero .ingress span{font-family:"Voces",sans-serif;font-size:var(--fs-lead);font-weight:600;line-height:1.45;color:var(--navy)}
+
+/* /sykepleierne: las cuatro cifras debajo de la tarjeta, en 2 × 2, sin filete */
+.gwk.gwk.p-sub .sp-hero.hero-ramme .sp-tall-wrap{padding:20px 20px 0}
+.gwk.gwk.p-sub .sp-hero.hero-ramme .sp-tall{border:0;padding:0;gap:16px}
+.gwk.gwk.p-sub .sp-hero.hero-ramme .sp-hero-tekst{padding-bottom:22px}
+
+/* /kontakt: la foto, la tarjeta y el formulario debajo */
+.gwk.gwk.p-sub.p-kt .kt-hero{padding:0}
+.gwk.gwk.p-sub.p-kt .kt-foto img{height:var(--mv-foto-h);aspect-ratio:auto;min-height:0}
+.gwk.gwk.p-sub.p-kt .kt-intro h1{max-width:none}
+.gwk.gwk.p-sub.p-kt .kt-skjema{margin-top:24px}
+
+/* ---------- Artículo (NewsArticlePage, Tailwind) ---------- */
+.art-hero{display:flex;flex-direction:column}
+.art-hero .art-hero-foto{order:-1;margin:0;padding:0;max-width:none}
+.art-hero .art-hero-foto > div{max-width:none;border-radius:0}
+.art-hero .art-hero-foto img{height:min(44svh, 380px)}
+.art-hero .art-hero-tekst{padding-top:0}
+.art-hero .art-hero-kort{position:relative;z-index:1;margin:-64px -6px 0;padding:16px 18px 22px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(6,42,106,.14)}
+.art-hero .art-hero-kort > div{margin-top:12px}
+.art-hero .art-hero-kort h1{margin-top:12px}
+.art-hero .art-hero-ingress{padding-top:2px}
+
+/* ---------- PageHero con `kortMobil` (helsenorsk) ---------- */
+.ph-kortmobil{background:#F1F4FA}
+.ph-kortmobil .ph-rad{display:flex;flex-direction:column;gap:0;padding:0 0 40px}
+.ph-kortmobil .ph-foto{order:-1;margin-inline:calc(50% - 50vw)}
+.ph-kortmobil .ph-foto img{height:min(44svh, 380px);border-radius:0}
+.ph-kortmobil .ph-kort{position:relative;z-index:1;margin:-64px -6px 0;padding:14px 18px 22px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(6,42,106,.14)}
+.ph-kortmobil .ph-kort nav{margin-bottom:10px}
+.ph-kortmobil .ph-kort nav ol{color:#215CA5}
+.ph-kortmobil .ph-kort nav [aria-current]{color:#062A6A}
+.ph-kortmobil .ph-kort nav a:hover{color:#062A6A}
+.ph-kortmobil .ph-kort h1{color:#062A6A !important}
+.ph-kortmobil .ph-tekst > p,.ph-kortmobil .ph-tekst > div:not(.ph-kort){color:#4A5568}
+.ph-kortmobil .ph-tekst a{color:#062A6A}
+}

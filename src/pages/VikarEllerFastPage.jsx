@@ -2,7 +2,7 @@ import JefeLayout from '../components/jefe/JefeLayout'
 import { Hake, Strek, Lenkepil } from '../components/jefe/Ikoner'
 import { KONTAKT } from '../data/jefe/felles'
 import { Tekst } from '../components/jefe/Tekst'
-import { LesMer, SmlBytte } from '../components/jefe/Mobil'
+import { EnSetning, LesMer, SmlBytte } from '../components/jefe/Mobil'
 import {
   HERO, GEVINSTER, BEHOV, SAMMENLIGNING, KONTINUITET, KOSTNAD, DISTRIKT, OPPFOLGING, SPORSMAL,
 } from '../data/jefe/vikar-eller-fast'
@@ -50,7 +50,7 @@ function Hero() {
           {' '}
           <span>{HERO.tittelUthevet}</span>
         </h1>
-        <p className="ingress">{HERO.ingress}</p>
+        <p className="ingress"><EnSetning tekst={HERO.ingress} vis={1} /></p>
         <div className="knapper">
           <a className="knapp knapp-oransje" href={HERO_KNAPP.href}>{HERO_KNAPP.label}</a>
         </div>

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import JefeLayout from '../components/jefe/JefeLayout'
 import { KnappPil, Lenkepil } from '../components/jefe/Ikoner'
 import { Tekst } from '../components/jefe/Tekst'
+import { EnSetning } from '../components/jefe/Mobil'
 import RikTekstJefe from '../components/RikTekstJefe'
 import { IMAGES, img } from '../assets/images'
 import useContent from '../hooks/useContent'
@@ -58,7 +59,7 @@ export default function KontaktPage() {
         <div className="kt-intro">
           <p className="kicker">{hero.h1}</p>
           <h1 id="kontakt-hero-heading">{HERO.tittel}</h1>
-          <p className="kt-ingress">{HERO.ingress}</p>
+          <p className="kt-ingress"><EnSetning tekst={HERO.ingress} /></p>
           <div className="kt-direkte">
             {HERO.knapper.map((b) => (
               <a key={b.href} className="knapp knapp-linje" href={b.href}>{b.label}</a>

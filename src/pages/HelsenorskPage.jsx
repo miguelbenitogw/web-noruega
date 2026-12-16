@@ -43,6 +43,7 @@ export default function HelsenorskPage() {
         title={page.heroTitle}
         titleWidth="18ch"
         description={page.heroSubtitle}
+        kortMobil
         media={(
           <img
             src={img(page.heroImageUrl || IMAGES.enfermeria, 1400)}
