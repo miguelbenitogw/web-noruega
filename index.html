@@ -39,23 +39,23 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- LCP de la Home: el hero lo pinta React despues del bundle, asi que sin
-         este preload el navegador lo descubre tarde. Tiene que coincidir con
-         HERO.bilde en src/data/jefe/forside.js y con el sizes del <img> del hero
-         en src/pages/HomePage.jsx, o se descargan dos variantes distintas.
+    <!-- LCP de la Home: la foto enmarcada del hero la pinta React despues del
+         bundle, asi que sin este preload el navegador la descubre tarde.
+         Tiene que coincidir con HERO.foto en src/data/jefe/forside.js (src,
+         srcSet y sizes), o se descargan dos variantes distintas.
 
          Los marcadores no son decoracion: scripts/prerender-meta.mjs borra
          todo lo que hay entre ellos en las rutas que NO son la portada, donde
-         esta imagen no se usa y el preload seria 128 KB tirados. Si los quitas,
-         el preload vuelve a dispararse en las catorce rutas. -->
+         esta imagen no se usa. Si los quitas, el preload vuelve a dispararse
+         en las catorce rutas. -->
     <!--HOME-PRELOAD-START-->
     <link
       rel="preload"
       as="image"
       type="image/webp"
-      href="/assets/media/gwk-forside-hero-sykehjem-fjord-1800.webp"
-      imagesrcset="/assets/media/gwk-forside-hero-sykehjem-fjord-960.webp 960w, /assets/media/gwk-forside-hero-sykehjem-fjord-1440.webp 1440w, /assets/media/gwk-forside-hero-sykehjem-fjord-1800.webp 1800w"
-      imagesizes="100vw"
+      href="/assets/media/gwk-syk-tre-pa-jobb-525.webp"
+      imagesrcset="/assets/media/gwk-syk-tre-pa-jobb-525.webp 525w"
+      imagesizes="(max-width: 767px) 100vw, 340px"
       fetchpriority="high"
     />
     <!--HOME-PRELOAD-END-->

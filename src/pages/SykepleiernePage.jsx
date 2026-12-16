@@ -2,6 +2,7 @@ import JefeLayout from '../components/jefe/JefeLayout'
 import { Tekst } from '../components/jefe/Tekst'
 import { Fold } from '../components/jefe/Mobil'
 import VideoLightbox from '../components/jefe/VideoLightbox'
+import RammeHero from '../components/jefe/RammeHero'
 import '../styles/jefe-sykepleierne.css'
 import {
   HERO, TALL, HVORFOR, VEIEN, SPRAK, KONTAKT_SYK,
@@ -9,7 +10,8 @@ import {
 
 /**
  * /sykepleierne en cuatro bloques:
- *   1. Hero con las cuatro cifras en una fila al pie.
+ *   1. Hero con las cuatro cifras en una fila al pie (RammeHero, el mismo que
+ *      la portada).
  *   2. «De kommer for å bli» (#hvorfor): el mosaico.
  *   3. «Slik forbereder vi sykepleierne» (#veien): los 7 pasos y, entre
  *      Helsenorsk y Norsk arbeidsliv, el nivel de noruego (#b1): barra A1–C2,
@@ -50,62 +52,19 @@ export default function SykepleiernePage() {
 
 function Hero() {
   return (
-    <section className="sp-hero">
-      <div className="bg">
-        <img className="foto" src={HERO.bilde.src} width={HERO.bilde.width} height={HERO.bilde.height} alt="" />
-      </div>
-      <div className="wrap">
-        <div className="sp-hero-tekst">
-          <h1>
-            {HERO.tittel}
-            {' '}
-            <span>{HERO.tittelUthevet}</span>
-          </h1>
-          <p className="ingress">
-            {HERO.ingress}
-            <br />
-            <span>{HERO.ingressUthevet}</span>
-          </p>
-          <div className="knapper">
-            {HERO.knapper.map((k) => (
-              <a key={k.href} className={`knapp ${k.klasse}`} href={k.href}>{k.label}</a>
-            ))}
-          </div>
-        </div>
-        <div className="hero-foto">
-          <div className="ramme">
-            <img
-              className="foto"
-              src={HERO.foto.src}
-              width={HERO.foto.width}
-              height={HERO.foto.height}
-              alt={HERO.foto.alt}
-              style={pos(HERO.foto.objectPosition)}
-            />
-          </div>
-          <div className="merke">
-            <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-              <circle cx="17" cy="17" r="17" fill="#DB532E" />
-              <path d="M10 17.5l4.5 4.5L24 12.5" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <span>
-              <b>{HERO.merke.tittel}</b>
-              {HERO.merke.tekst}
-            </span>
-          </div>
-        </div>
-      </div>
-      <div className="wrap sp-tall-wrap">
-        <ul className="sp-tall" aria-label={TALL.label}>
-          {TALL.punkter.map((p) => (
-            <li key={p.tittel}>
-              <strong>{p.tittel}</strong>
-              <span>{p.tekst}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <RammeHero
+      bakgrunn={HERO.bilde}
+      tittel={HERO.tittel}
+      tittelUthevet={HERO.tittelUthevet}
+      ingress={HERO.ingress}
+      ingressUthevet={HERO.ingressUthevet}
+      knapper={HERO.knapper.map((k) => (
+        <a key={k.href} className={`knapp ${k.klasse}`} href={k.href}>{k.label}</a>
+      ))}
+      foto={HERO.foto}
+      merke={HERO.merke}
+      tall={TALL}
+    />
   )
 }
 

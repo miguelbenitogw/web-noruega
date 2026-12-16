@@ -62,16 +62,7 @@
    a jefe-movil.css (.gwk.p-sub.p-b2 …) sin !important.
    ========================================================================== */
 
-/* ---------- 1. Hero: las cuatro cifras en una fila al pie ---------- */
-.gwk.p-sub.p-b2.p-syk .sp-hero > .wrap:not(.sp-tall-wrap){padding-bottom:28px}
-.gwk.p-sub.p-b2.p-syk .sp-hero .hero-foto{max-width:340px}
-.gwk.p-sub.p-b2.p-syk .sp-hero .sp-tall-wrap{display:block;padding-top:0;padding-bottom:var(--hero-bottom)}
-.gwk.p-sub.p-b2.p-syk .sp-tall{list-style:none;margin:0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.22);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 28px}
-.gwk.p-sub.p-b2.p-syk .sp-tall li{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-small);line-height:1.45;color:rgba(255,255,255,.85)}
-.gwk.p-sub.p-b2.p-syk .sp-tall strong{font-family:"Poppins",sans-serif;font-weight:600;font-size:clamp(20px, 1rem + .5vw, 24px);line-height:1.15;letter-spacing:-.01em;color:#fff;font-variant-numeric:tabular-nums}
-@media (max-width:1023px){
-  .gwk.p-sub.p-b2.p-syk .sp-tall{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+/* ---------- 1. Hero: es RammeHero, compartido con la portada (jefe.css §7.13) ---------- */
 
 /* ---------- 3. «Slik forbereder vi»: pasos 1–3, el idioma, pasos 4–7 ---------- */
 @media (min-width:768px){
@@ -119,17 +110,6 @@
 
 /* ---------- Móvil (≤ 767 px, como jefe-movil.css) ---------- */
 @media (max-width:767px){
-  /* Hero: foto más baja y las cifras en 2 × 2 para que CTA y cifras entren
-     en la primera pantalla por encima de la barra inferior. */
-  .gwk.p-sub.p-b2.p-syk .sp-hero > .wrap:not(.sp-tall-wrap){padding-bottom:0}
-  .gwk.p-sub.p-b2.p-syk .sp-hero .hero-foto{max-width:none}
-  .gwk.p-sub.p-b2.p-syk .sp-hero .hero-foto .ramme{height:clamp(120px, 34vw, 200px)}
-  .gwk.p-sub.p-b2.p-syk .sp-hero-tekst{padding-bottom:20px}
-  .gwk.p-sub.p-b2.p-syk .sp-hero .sp-tall-wrap{padding:0 20px 28px}
-  .gwk.p-sub.p-b2.p-syk .sp-tall{padding-top:14px;border-top-color:var(--linje);gap:12px 16px}
-  .gwk.p-sub.p-b2.p-syk .sp-tall li{gap:2px;font-size:var(--fs-label);line-height:1.4;color:var(--gra)}
-  .gwk.p-sub.p-b2.p-syk .sp-tall strong{font-size:var(--fs-h3);color:var(--navy)}
-
   /* Escala en vertical: el filete pasa a la izquierda y cada nivel es una fila. */
   .gwk.p-sub.p-b2.p-syk .skala-bar{grid-template-columns:minmax(0,1fr);gap:3px}
   .gwk.p-sub.p-b2.p-syk .skala-bar li{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:0 10px;align-items:baseline;padding:5px 0 5px 12px;border-top:0;border-left:4px solid #DCE6F5}
