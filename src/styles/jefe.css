@@ -815,3 +815,4 @@
 /* I media: cinco piezas → rejilla de 3 columnas (antes 4 en una fila) */
 .gwk:is(.p-home,.p-sub) .medie-rad{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .gwk:is(.p-home,.p-sub) .medie-logo .medie-navn.medie-navn-stor{font-size:var(--fs-h3);line-height:1.1;letter-spacing:-.01em}
+@media (max-width:767px){.gwk.p-sub.p-om .verdier .wrap{row-gap:24px}}
