@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import JefeLayout from '../components/jefe/JefeLayout'
-import { Fold } from '../components/jefe/Mobil'
 import {
   HERO, TALL, TUR, FUNKSJONER, SLIK, FORDELER, KONTAKT_TAL,
 } from '../data/jefe/talentportalen'
+import '../styles/movil-v4-sider.css'
 
 /**
  * /talentportalen: design/jefe/talentportalen.html, sección a sección.
@@ -304,22 +304,22 @@ function Funksjoner() {
           {FUNKSJONER.punkter.map((p) => (
             <div className="grunn" key={p.tittel}>
               <span className="ikon"><svg {...ikonProps}>{IKONER[p.ikon]}</svg></span>
-              {/* En móvil, acordeón: el título es el botón y el resto se pliega. */}
-              <Fold tittel={p.tittel}>
-                <p>{p.tekst}</p>
-                {p.status && (
-                  <div className="statusrad">
-                    {p.status.map((s) => (
-                      <span className="status" key={s.label}><i style={{ background: s.farge }} />{s.label}</span>
-                    ))}
-                  </div>
-                )}
-                {p.trinn && (
-                  <ol className="trinn">
-                    {p.trinn.map((t) => <li key={t}>{t}</li>)}
-                  </ol>
-                )}
-              </Fold>
+              {/* En móvil, tarjeta de un carrusel (movil-v4-sider.css): el
+                  texto se ve sin abrir nada. Mismo DOM que en escritorio. */}
+              <h3>{p.tittel}</h3>
+              <p>{p.tekst}</p>
+              {p.status && (
+                <div className="statusrad">
+                  {p.status.map((s) => (
+                    <span className="status" key={s.label}><i style={{ background: s.farge }} />{s.label}</span>
+                  ))}
+                </div>
+              )}
+              {p.trinn && (
+                <ol className="trinn">
+                  {p.trinn.map((t) => <li key={t}>{t}</li>)}
+                </ol>
+              )}
             </div>
           ))}
         </div>
