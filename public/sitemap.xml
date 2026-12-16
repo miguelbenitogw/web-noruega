@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://globalworking.no/spansk-i-alicante/helsenorsk</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -59,6 +59,12 @@
     <lastmod>2026-11-25</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://globalworking.no/tilgjengelighet</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://globalworking.no/nyheter/autorisasjon-sykepleiere-eu</loc>
