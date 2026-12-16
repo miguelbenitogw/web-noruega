@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { getStoredConsent, setAnalyticsConsent, trackEvent } from '../lib/analytics'
+import { getStoredConsent, setAnalyticsConsent, trackEvent, OPEN_CONSENT_EVENT } from '../lib/analytics'
 import useContent from '../hooks/useContent'
 
 export default function CookieConsent() {
@@ -13,21 +13,25 @@ export default function CookieConsent() {
     return () => clearTimeout(timer)
   }, [])
 
-  // Ya no hace falta arrancar nada aqui: la medicion arranca al cargar la web, denegada.
-  // Esto solo cambia el permiso. La vista de pagina tampoco se reenvia, porque ya se mando
-  // al entrar y `trackPageView` no repite la misma ruta.
+  // «Endre samtykke» en el pie vuelve a abrir el aviso para cambiar o retirar la decisión.
+  useEffect(() => {
+    const open = () => setShow(true)
+    window.addEventListener(OPEN_CONSENT_EVENT, open)
+    return () => window.removeEventListener(OPEN_CONSENT_EVENT, open)
+  }, [])
+
+  // Aceptar carga Analytics (antes no se carga nada) y cuenta la página actual.
   const accept = () => {
     setAnalyticsConsent(true)
     trackEvent('cookie_consent_accept')
     setShow(false)
   }
 
-  // Rechazar deja el permiso denegado de forma EXPLICITA, que no es lo mismo que no haber
-  // decidido. Y ahora este evento si llega: antes se enviaba a un gtag que no existia, asi
-  // que nunca se supo cuanta gente rechazaba.
+  // Rechazar (o retirar un «sí» anterior) deniega la medición y borra las cookies de GA.
+  // El evento solo llega si la medición ya estaba cargada, es decir, al retirar.
   const decline = () => {
-    setAnalyticsConsent(false)
     trackEvent('cookie_consent_decline')
+    setAnalyticsConsent(false)
     setShow(false)
   }
 

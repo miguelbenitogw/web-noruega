@@ -1,45 +1,35 @@
 /**
- * analytics.js — medición con Consent Mode v2.
+ * analytics.js — Google Analytics SOLO con consentimiento.
  *
- * QUÉ PROBLEMA RESUELVE (18-09-2026)
- * Antes, Analytics no arrancaba hasta que alguien pulsaba "Godta" en el aviso de cookies.
- * Era legalmente impecable y prácticamente ciego: en un periodo medido, Google dijo que nos
- * mandó 83 personas desde su buscador y Analytics registró 4. Una de cada veinte.
+ * DECISIÓN (16-12-2026, aprobada por el cliente)
+ * Antes la medición arrancaba siempre con el consentimiento denegado (Consent Mode v2) y
+ * mandaba «cookieless pings» a Google aunque el visitante no hubiera aceptado nada. Ahora:
  *
- * (El dato de Google es fiable porque cuenta el clic en SU propia página de resultados, del
- * lado del servidor: no depende de JavaScript, ni de cookies, ni de que nadie acepte nada.)
+ *   · Sin aceptar → no se carga el script de Google ni se manda NADA. Ni pings anónimos.
+ *   · Al aceptar  → se carga gtag y se concede SOLO analytics_storage. Los permisos de
+ *     publicidad (ad_storage, ad_user_data, ad_personalization) se quedan denegados:
+ *     esta web no hace publicidad.
+ *   · Al retirar  → («Endre samtykke» en el pie) se deniega analytics_storage, se borran
+ *     las cookies _ga y no se vuelve a cargar nada en las siguientes visitas.
  *
- * QUÉ CAMBIA Y QUÉ NO CAMBIA
- * Ahora la medición arranca SIEMPRE, pero arranca con el consentimiento DENEGADO por
- * defecto. Eso significa:
+ * Contrapartida conocida: Analytics vuelve a ver solo a quien acepta, una fracción de las
+ * visitas. Para saber cuánta gente entra de verdad, la fuente es Search Console.
  *
- *   · Sin aceptar → gtag no escribe NINGUNA cookie ni identifica a nadie. Manda señales
- *     anónimas y sin identificador, que es lo que Google llama "cookieless pings".
- *   · Al aceptar  → se le dice a gtag que ya puede, y a partir de ahí mide con normalidad.
- *   · Al rechazar → se queda denegado para siempre en ese navegador.
- *
- * Lo que NO cambia es lo único que la ley protege: sin consentimiento no se guarda nada en
- * el dispositivo de nadie. Este es el mecanismo que el propio Google diseñó para el RGPD, y
- * es la razón por la que existe.
- *
- * EL ORDEN DE ESTE ARCHIVO ES LO ÚNICO QUE IMPORTA DE VERDAD
- * El `consent default` tiene que estar en la cola ANTES de que se cargue el script de
- * Google. Si se pone después, el script ya ha arrancado creyendo que tiene permiso y habrá
- * escrito cookies antes de enterarse de que no lo tenía. Por eso `initAnalytics()` hace las
- * cosas en este orden exacto y hay un comentario en cada paso: es el fallo clásico de esta
- * implementación y no se ve por ningún lado cuando ocurre.
- *
- * HASTA DÓNDE LLEGA ESTO, PARA QUE NADIE ESPERE DE MÁS
- * Las señales anónimas llegan a Google, pero para rellenar el hueco con estimaciones Google
- * exige un volumen mínimo de tráfico que esta web NO tiene. Así que las cifras mejorarán,
- * pero seguirán por debajo de la realidad. Para saber cuánta gente entra de verdad, la
- * fuente buena sigue siendo Search Console.
+ * EL ORDEN DE initAnalytics() IMPORTA: el `consent default` va a la cola ANTES de cargar
+ * el script de Google; si fuera después, el script arrancaría creyendo tener permiso.
  */
 
 const MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID
 
 /** Dónde se recuerda la decisión del visitante. Compartido con CookieConsent.jsx. */
 export const CONSENT_STORAGE_KEY = 'gw-cookies'
+
+/** Evento que vuelve a abrir el aviso de cookies (botón «Endre samtykke» del pie). */
+export const OPEN_CONSENT_EVENT = 'gw:apne-samtykke'
+
+export function openConsentBanner() {
+  window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))
+}
 
 let analyticsInitialized = false
 let lastTrackedPagePath = ''
@@ -105,26 +95,19 @@ function ensureGtagScript() {
 }
 
 /**
- * Arranca la medición. Se puede llamar tantas veces como se quiera: solo hace algo la
- * primera. Devuelve `false` si no hay ID configurado.
- *
- * NO COMPRUEBA EL CONSENTIMIENTO PARA DECIDIR SI ARRANCA, y esa es justo la diferencia con
- * la versión anterior. Arranca siempre y le dice a Google qué tiene permitido hacer.
+ * Arranca la medición, SOLO si el visitante ya aceptó. Se puede llamar tantas veces como
+ * se quiera: solo hace algo la primera. Devuelve `false` si no hay ID configurado o si no
+ * hay consentimiento (y entonces no se carga ni se manda nada).
  */
 export function initAnalytics() {
   if (!isAnalyticsConfigured()) return false
   if (analyticsInitialized) return true
+  if (getStoredConsent() !== 'accepted') return false
 
-  // 1. La cola primero. `gtag` no es más que un `push` a `window.dataLayer`, así que todo
-  //    lo que se encole aquí lo leerá el script de Google en cuanto cargue.
+  // 1. La cola primero: todo lo que se encole aquí lo leerá el script al cargar.
   ensureGtagBootstrap()
 
-  // 2. DENEGADO POR DEFECTO, Y ANTES DE CARGAR NADA. Este es el paso que hace que esto sea
-  //    legal. Si se pusiera después del script, Google ya habría escrito cookies.
-  //
-  //    `wait_for_update` le dice que espere medio segundo por si el visitante ya había
-  //    decidido antes: sin eso, el primer aviso saldría siempre como denegado aunque el
-  //    paso 3 estuviera a punto de conceder el permiso.
+  // 2. Por defecto, todo denegado, y ANTES de cargar el script.
   window.gtag('consent', 'default', {
     ad_storage: 'denied',
     ad_user_data: 'denied',
@@ -132,25 +115,16 @@ export function initAnalytics() {
     analytics_storage: 'denied',
     functionality_storage: 'granted',
     security_storage: 'granted',
-    wait_for_update: 500,
   })
 
-  // 3. Si este visitante ya aceptó en una visita anterior, se le concede ya, sin esperar a
-  //    que vuelva a ver el aviso (que no lo verá, porque ya decidió).
-  if (getStoredConsent() === 'accepted') {
-    window.gtag('consent', 'update', {
-      ad_storage: 'granted',
-      ad_user_data: 'granted',
-      ad_personalization: 'granted',
-      analytics_storage: 'granted',
-    })
-  }
+  // 3. El visitante aceptó: se concede solo la medición. La publicidad sigue denegada.
+  window.gtag('consent', 'update', { analytics_storage: 'granted' })
 
   // 4. Ahora sí, el script.
   ensureGtagScript()
 
-  // 5. `send_page_view: false` porque las vistas se mandan a mano desde `trackPageView`:
-  //    esto es una web de una sola página, y si lo hiciera Google solo contaría la primera.
+  // 5. `send_page_view: false`: las vistas se mandan a mano desde `trackPageView`
+  //    (web de una sola página).
   window.gtag('config', MEASUREMENT_ID, {
     anonymize_ip: true,
     send_page_view: false,
@@ -160,33 +134,40 @@ export function initAnalytics() {
   return true
 }
 
+/** Borra las cookies de Google Analytics (_ga, _ga_XXXX) de este dominio y del padre. */
+function clearAnalyticsCookies() {
+  const names = document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^_ga/.test(n))
+  const host = window.location.hostname
+  const domains = ['', host, `.${host}`, `.${host.split('.').slice(-2).join('.')}`]
+  for (const name of names) {
+    for (const domain of domains) {
+      document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ''}`
+    }
+  }
+}
+
 /**
- * Guarda la decisión del visitante y se la comunica a Google.
- *
- * `granted` a true concede; a false deniega explícitamente. Denegar de forma explícita no
- * es lo mismo que no haber decidido: deja constancia de que dijo que no.
+ * Guarda la decisión del visitante. Aceptar carga Analytics y cuenta la página actual;
+ * rechazar (o retirar un consentimiento anterior) deniega la medición y borra las cookies.
  */
 export function setAnalyticsConsent(granted) {
   storeConsent(granted ? 'accepted' : 'declined')
 
-  // Si por lo que sea aún no se había arrancado, se arranca ahora: `initAnalytics` ya lee
-  // el valor que se acaba de guardar, así que el permiso queda aplicado igual.
-  if (!initAnalytics()) return false
-  if (!window.gtag) return false
+  if (granted) {
+    if (!initAnalytics()) return false
+    trackPageView(getCurrentPagePath())
+    return true
+  }
 
-  const estado = granted ? 'granted' : 'denied'
-  window.gtag('consent', 'update', {
-    ad_storage: estado,
-    ad_user_data: estado,
-    ad_personalization: estado,
-    analytics_storage: estado,
-  })
-
+  if (window.gtag) {
+    window.gtag('consent', 'update', { analytics_storage: 'denied' })
+  }
+  clearAnalyticsCookies()
   return true
 }
 
 export function trackEvent(eventName, params = {}) {
-  if (!window.gtag || !isAnalyticsConfigured()) return
+  if (!analyticsInitialized || !window.gtag || !isAnalyticsConfigured()) return
   const payload = {
     ...getDefaultEventContext(),
     ...params,
@@ -196,7 +177,7 @@ export function trackEvent(eventName, params = {}) {
 }
 
 export function trackPageView(path) {
-  if (!window.gtag || !isAnalyticsConfigured()) return false
+  if (!analyticsInitialized || !window.gtag || !isAnalyticsConfigured()) return false
   if (typeof path !== 'string' || !path.trim()) return false
   // Evita contar dos veces la misma página: el efecto de ruta se dispara más de una vez en
   // React, y sin esto la primera vista de cada visita saldría duplicada.

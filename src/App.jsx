@@ -40,11 +40,8 @@ export default function App() {
   const routeContext = resolveRouteContext(currentPathname)
   const { newsSlug, sectionRoute } = routeContext
 
-  // La medición arranca SIEMPRE, con el consentimiento denegado por defecto
-  // (ver la cabecera de lib/analytics.js). Antes esto solo corría si el
-  // visitante ya había aceptado, y el resultado era que de cada veinte
-  // personas que entraban se contaba una. Sin aceptar no se escribe ninguna
-  // cookie: solo llegan señales anónimas a Google.
+  // Analytics solo arranca si el visitante ya aceptó las cookies (ver la cabecera de
+  // lib/analytics.js); sin aceptar no se carga nada ni se manda nada a Google.
   useEffect(() => {
     if (initAnalytics()) {
       trackPageView(currentPath)
