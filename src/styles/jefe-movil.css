@@ -326,9 +326,9 @@
 .gwk:is(.p-home,.p-sub) .kontakt-tekst{gap:14px}
 .gwk:is(.p-home,.p-sub) .kontakt .knapper{flex-direction:column;margin-top:8px}
 .gwk:is(.p-home,.p-sub) .kontakt .knapp{width:100%}
-.gwk:is(.p-home,.p-sub) .kontakt-info{flex:none;width:100%;background:none;border-radius:0;padding:22px 0 0;gap:0;border-top:1px solid var(--linje-lys);color:rgba(255,255,255,.75);font-size:var(--fs-small)}
-.gwk:is(.p-home,.p-sub) .kontakt-info h3{color:#fff;font-size:var(--fs-body);font-weight:500;letter-spacing:0;margin:0}
-.gwk:is(.p-home,.p-sub) .kontakt-info a{color:#fff;display:inline-flex;align-items:center;min-height:44px;align-self:flex-start}
+/* Tarjeta de visita: a todo el ancho; crece en alto si no cabe en 85/55 y se inclina solo 1° */
+.gwk:is(.p-home,.p-sub) .visittkort-plass{flex:none;width:100%;padding:6px 0 4px}
+.gwk:is(.p-home,.p-sub) .visittkort{max-width:none;transform:rotate(-1deg)}
 
 /* ---------- Pie ---------- */
 .gwk:is(.p-home,.p-sub) .bunn{padding:24px 0 28px}
