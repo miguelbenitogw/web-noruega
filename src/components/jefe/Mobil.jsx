@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { Fragment, useId, useRef, useState } from 'react'
 import { MOBIL } from '../../data/jefe/mobil'
 import useErMobil from '../../hooks/useErMobil'
 
@@ -131,13 +131,20 @@ export function VisAlle({ vis, antall, aktiv = true, as: Tag = 'div', className,
   )
 }
 
-/** Barra inferior fija con «Ring» y «Send oss en e-post». Oculta en escritorio por CSS. */
-export function MobilKontaktbar() {
-  const k = MOBIL.kontaktbar
-  return (
-    <nav className="mv-dock" aria-label={k.label}>
-      <a className="mv-dock-ring" href={k.ring.href} aria-label={k.ring.aria}>{k.ring.label}</a>
-      <a className="mv-dock-epost" href={k.epost.href}>{k.epost.label}</a>
-    </nav>
-  )
+/**
+ * Entradilla del hero con una sola frase en móvil: parte `tekst` en frases y
+ * envuelve todas menos la `vis` (0 = la primera) en <span class="mv-skjul">,
+ * que movil-v4-hero.css oculta por debajo de 768 px. En escritorio el texto
+ * sale entero y seguido, igual que antes; el texto completo sigue en el DOM.
+ */
+export function EnSetning({ tekst, vis = 0 }) {
+  if (typeof tekst !== 'string') return tekst
+  const setninger = tekst.split(/(?<=[.!?])\s+/)
+  if (setninger.length < 2) return tekst
+  return setninger.map((s, i) => (
+    <Fragment key={i}>
+      {i > 0 ? ' ' : null}
+      {i === vis ? s : <span className="mv-skjul">{s}</span>}
+    </Fragment>
+  ))
 }

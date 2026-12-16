@@ -23,12 +23,18 @@
  *   va como sin foto (.ramme-skjult).
  *   Sin `foto`: no hay marco; el fondo es la foto y en móvil se ve
  *   arriba como banda. Clase .uten-foto (jefe.css §7.13).
+ *
+ * Móvil (< 768 px, src/styles/movil-v4-hero.css): en la portada (.p-home) la
+ * foto enmarcada llena la primera pantalla y el texto va encima, abajo, sobre
+ * un velo navy, con una sola frase (`ingressUthevet`) y las cifras en su
+ * versión corta (`kort`). En las subpáginas la foto va a sangre arriba y una
+ * tarjeta blanca la pisa con el H1, la frase y los botones.
  */
 export default function RammeHero({
-  bakgrunn, kicker, tittel, tittelUthevet, ingress, ingressUthevet, knapper, foto, merke, tall, prioritet = false, fotoKunMobil = false, variant = '',
+  bakgrunn, kicker, tittel, tittelUthevet, ingress, ingressUthevet, knapper, foto, merke, tall, prioritet = false, fotoKunMobil = false,
 }) {
   return (
-    <section className={['sp-hero hero-ramme', foto ? '' : 'uten-foto', fotoKunMobil ? 'ramme-skjult' : '', variant].filter(Boolean).join(' ')}>
+    <section className={['sp-hero hero-ramme', foto ? '' : 'uten-foto', fotoKunMobil ? 'ramme-skjult' : ''].filter(Boolean).join(' ')}>
       <div className="bg">
         <img
           className="foto"

@@ -31,6 +31,10 @@ import TrustMarks from './TrustMarks'
  *                   columna derecha. Lo usan las páginas para empleadores.
  *  · `children`   — lo que cuelgue debajo de la bajada (botones, un segundo
  *                   párrafo). Solo lo usa Spansk i Alicante.
+ *  · `kortMobil`  — con foto: en móvil (< 768 px) la foto va a sangre arriba
+ *                   y una tarjeta blanca con la miga y el titular la pisa; la
+ *                   bajada sigue debajo, sobre claro (movil-v4-hero.css). En
+ *                   escritorio no cambia nada. Solo para páginas sin `children`.
  */
 
 /* Literales a propósito: Tailwind lee el código fuente, así que una clase
@@ -91,22 +95,26 @@ export default function PageHero({
   description,
   media,
   trust = false,
+  kortMobil = false,
   children,
 }) {
+  const kort = kortMobil && media
   const body = (
     <>
-      <Breadcrumb trail={trail} current={current} />
+      <div className={kort ? 'ph-kort' : undefined}>
+        <Breadcrumb trail={trail} current={current} />
 
-      <h1
-        id={titleId}
-        className={join(
-          media ? 'text-display-sm sm:text-display' : 'text-display',
-          'font-semibold !text-white break-words max-sm:hyphens-auto',
-          TITLE_WIDTHS[titleWidth],
-        )}
-      >
-        {title}
-      </h1>
+        <h1
+          id={titleId}
+          className={join(
+            media ? 'text-display-sm sm:text-display' : 'text-display',
+            'font-semibold !text-white break-words max-sm:hyphens-auto',
+            TITLE_WIDTHS[titleWidth],
+          )}
+        >
+          {title}
+        </h1>
+      </div>
 
       {/* Antes había dos ramas (texto plano o con enlaces) que pintaban la
           bajada con distinto `whitespace` según la página. Ahora es una. */}
@@ -159,11 +167,11 @@ export default function PageHero({
   }
 
   return (
-    <section className="bg-navy overflow-hidden" aria-labelledby={titleId}>
+    <section className={join('bg-navy overflow-hidden', kort && 'ph-kortmobil')} aria-labelledby={titleId}>
       <div className="container-xl">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center pt-24 sm:pt-32 pb-16 lg:pt-40 lg:pb-20">
-          <div className="lg:col-span-6 animate-riseIn">{body}</div>
-          <div className="lg:col-span-6 animate-settle">{media}</div>
+        <div className="ph-rad grid lg:grid-cols-12 gap-10 lg:gap-14 items-center pt-24 sm:pt-32 pb-16 lg:pt-40 lg:pb-20">
+          <div className="ph-tekst lg:col-span-6 animate-riseIn">{body}</div>
+          <div className="ph-foto lg:col-span-6 animate-settle">{media}</div>
         </div>
       </div>
     </section>

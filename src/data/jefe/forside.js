@@ -8,8 +8,10 @@
 
 // Hero de la portada (RammeHero). Escritorio: fondo de cielo y montaña con
 // velo, sin foto enmarcada, y el hero llena la pantalla menos la cabecera con
-// las cuatro cifras al pie. Móvil: de momento sigue la foto de las tres
-// sykepleiere arriba (fotoKunMobil), a la espera del rediseño móvil.
+// las cuatro cifras al pie. Móvil (movil-v4-hero.css): la foto de las tres
+// sykepleiere (`foto`, real, vertical) llena la primera pantalla y el texto va
+// encima, abajo; `objectPosition` sube el encuadre para que las caras queden
+// por encima del texto.
 export const HERO = {
   bilde: { src: '/assets/media/gwk-sidehero-banner-1536.webp', width: 1536, height: 560 },
   foto: {
@@ -19,7 +21,7 @@ export const HERO = {
     width: 525,
     height: 700,
     alt: 'Tre sykepleiere fra Global Working sammen på jobb',
-    objectPosition: '50% 42%',
+    objectPosition: '50% 18%',
   },
   merke: { tittel: 'Fast ansatt', tekst: 'Kommunen ansetter dem i fast stilling' },
   kicker: 'For helse- og omsorgstjenestene i kommunen',
@@ -82,7 +84,9 @@ export const KART = {
   ],
   topp: [
     { t: 'Flest sykepleiere i ' }, { b: 'Åfjord' }, { t: ' (8), ' }, { b: 'Voss' }, { t: ' (7) og ' }, { b: 'Vågå' },
-    { t: ' (6). Hold musen over et punkt for å se kommunen.' },
+    { t: ' (6).' },
+    // Solo con ratón: en móvil no se enseña (mv-skjul, movil-v4-hero.css).
+    { s: ' Hold musen over et punkt for å se kommunen.', c: 'mv-skjul' },
   ],
   forklaring: 'Jo større punkt, desto flere sykepleiere i kommunen',
   svgTittel: 'Kart over Norge med kommunene der sykepleierne våre jobbet i 2025–26',
