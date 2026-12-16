@@ -73,11 +73,20 @@ export const KONTAKT = {
     { href: 'mailto:kontakt@globalworking.no?subject=Sykepleiere%20til%20kommunen', label: 'Send oss en e-post', stil: 'oransje' },
     { href: 'tel:+4740898448', label: 'Ring +47 408 98 448', stil: 'linje' },
   ],
+}
+
+/**
+ * Tarjeta de visita del bloque «Kontakt» (derecha, sobre navy). Solo datos
+ * oficiales; Alicante va sin código postal porque no consta en el repo.
+ */
+export const VISITTKORT = {
+  // Logo en color (el del fondo claro), con «Work abroad · Live abroad»; lo importa el componente.
+  logoAlt: 'Global Working',
+  telefon: { href: 'tel:+4740898448', label: '+47 408 98 448' },
+  epost: { href: 'mailto:kontakt@globalworking.no', label: 'kontakt@globalworking.no' },
   firma: 'Global Working Norway AS',
-  adresse: 'Oscars gate 27, 0352 Oslo',
-  infoLenker: [
-    { href: 'tel:+4740898448', label: '+47 408 98 448' },
-    { href: 'mailto:kontakt@globalworking.no', label: 'kontakt@globalworking.no' },
-    { href: '/', label: 'globalworking.no' },
-  ],
+  orgnr: 'Org.nr. 918 941 851',
+  adresse: ['Oscars gate 27', '0352 Oslo'],
+  nettside: 'globalworking.no',
+  kontor2: { sted: 'Alicante', adresse: 'Avenida de la Albufereta 44' },
 }
