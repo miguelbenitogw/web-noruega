@@ -247,12 +247,30 @@
 .gwk.p-sub.p-b2 .tp .wrap{flex-direction:column;align-items:stretch;gap:20px}
 .gwk.p-sub.p-b2 .tp .knapp{width:100%}
 
+/* ---------- Vikar eller fast ---------- */
+/* La tarjeta navy de «behov» va a sangre y cierra la sección: sin padding
+   debajo, la banda toca el borde (antes quedaban 103 px bajo su último texto y
+   159 hasta la sección siguiente). */
+.gwk.p-sub.p-vik section.behov{padding-bottom:0}
+.gwk.p-sub.p-vik .behov-kort.gw{padding-block:28px}
+/* «Kilde» de la cifra: el enlace va solo en su línea, a 16 px de alto. El
+   padding de un elemento inline agranda la zona táctil a 44 px sin mover el
+   texto de alrededor. */
+.gwk.p-sub.p-vik .faktum small a{padding-block:14px}
+
 /* ---------- Talentportalen ---------- */
+/* El marco reserva el alto de la omvisning YA cargada (escenario 1280/632 +
+   narración + los 12 px del reproductor), no el de la captura: así el iframe
+   entra sin mover nada (CLS 0). A 350 px de ancho eso es 10/11; por debajo de
+   375 la narración baja a más líneas y hace falta 10/12, o el reproductor se
+   estrecha y deja bandas navy a los lados. Si se cambia la reserva del iframe,
+   cambiar --tur-forhold aquí, no el aspect-ratio. */
 .gwk.p-b2.p-tal .tur-ramme{--tur-forhold:10/11;border:0;border-radius:var(--radius-md);box-shadow:0 16px 32px -20px rgba(6,42,106,.6)}
 .gwk.p-b2.p-tal .tur-rad{gap:24px}
 .gwk.p-b2.p-tal .tur-tekst{gap:20px}
 .gwk.p-b2.p-tal .tur-tekst .knapp{width:100%;justify-content:center}
 .gwk.p-b2.p-tal .tur-dialog{padding:8px}
+@media (max-width:374px){.gwk.p-b2.p-tal .tur-ramme{--tur-forhold:10/12}}
 .gwk.p-b2.p-tal .tp-funk{display:block;border-top:1px solid var(--linje)}
 .gwk.p-b2.p-tal .tp-funk .grunn p{font-size:var(--fs-body)}
 .gwk.p-b2.p-tal .statusrad{margin-top:10px;gap:4px 14px}
@@ -333,6 +351,12 @@
 .gwk .mv-dock .mv-dock-epost:hover{background:var(--oransje-knapp-hover);color:#fff}
 /* Con el menú abierto la barra no estorba: el panel ya trae «Kontakt». */
 html.gwk-meny-apen .mv-dock{visibility:hidden}
+/* Un solo naranja por pantalla: mientras un botón naranja de la página está a
+   la vista (el CTA del hero, «Start omvisningen», el del bloque de contacto…)
+   la barra baja fuera de pantalla (MobilKontaktbar, Mobil.jsx). visibility
+   la saca también del orden de tabulación. */
+.gwk .mv-dock{transition:transform .25s var(--ease),visibility 0s}
+.gwk .mv-dock[data-skjult]{transform:translateY(100%);visibility:hidden;transition:transform .25s var(--ease),visibility 0s .25s}
 
 /* ---------- Listas largas recortadas (VisAlle, Mobil.jsx) ---------- */
 .gwk:is(.p-home,.p-sub) .mv-avkortet[data-mv-vis="3"]>:nth-child(n+4),
@@ -368,7 +392,17 @@ html.gwk-meny-apen .mv-dock{visibility:hidden}
 .gwk.p-b2.p-om .video-rad{gap:20px}
 }
 
+/* Talentportalen: mientras el iframe no pinta, la captura llena el marco
+   (cover, desde la esquina de arriba a la izquierda) en lugar de quedarse
+   arriba a su proporción (179 px de 385) con un bloque navy vacío debajo.
+   Con movimiento reducido no hay iframe y manda la regla de jefe.css (el
+   marco a la proporción de la captura). */
+@media (max-width:767px) and (prefers-reduced-motion:no-preference){
+  .gwk.p-b2.p-tal .tur-ramme img{inset:0;height:100%;object-fit:cover;object-position:0 0}
+}
+
 @media (max-width:767px) and (prefers-reduced-motion:reduce){
   .gwk:is(.p-home,.p-sub) .mv-chev,.gwk:is(.p-home,.p-sub) .spm summary::after,.gwk .mv-dock a,.gwk:is(.p-home,.p-sub) .mv-seg button{transition:none}
   .gwk.p-sub.p-b2 .stegrute{scroll-behavior:auto}
+  .gwk .mv-dock,.gwk .mv-dock[data-skjult]{transition:none}
 }

@@ -126,4 +126,14 @@
   .gwk.p-sub.p-b2.p-syk .sp-video .vl-knapp{flex-direction:row;align-items:center;gap:16px}
   .gwk.p-sub.p-b2.p-syk .sp-video .vl-bilde{flex:0 0 88px;width:88px}
   .gwk.p-sub.p-b2.p-syk .sp-video .vl-tekst{flex:1 1 auto;min-width:0}
+
+  /* «Slik forbereder vi» pasa a navy en móvil (jefe-movil.css). Los enlaces del
+     texto de los pasos («Timer per nivå», «Autorisasjon…», «Talentportalen»)
+     llevaban el azul de siempre: 2,03:1 sobre navy. En lysbla, 7,2:1. */
+  .gwk.p-sub.p-b2.p-syk .vei:has(.stegrute) .st p a{color:var(--lysbla)}
+
+  /* #hvorfor acaba en el carrusel de fotos y #veien empieza en navy: el cambio
+     de fondo ya separa. Con el padding entero quedaban 80 px propios bajo el
+     texto de las tarjetas (136 px hasta el texto de #veien). */
+  .gwk.p-sub.p-b2.p-syk #hvorfor{padding-bottom:20px}
 }

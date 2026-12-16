@@ -24,7 +24,7 @@ const kortBg = { background: 'var(--kort)' }
 
 export default function VikarEllerFastPage() {
   return (
-    <JefeLayout scope="p-sub" aktiv="/vikar-eller-fast-sykepleier">
+    <JefeLayout scope="p-sub p-vik" aktiv="/vikar-eller-fast-sykepleier">
       <Hero />
       <Gevinster />
       <Behov />

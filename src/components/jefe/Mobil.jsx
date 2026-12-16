@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { MOBIL } from '../../data/jefe/mobil'
 import useErMobil from '../../hooks/useErMobil'
 
@@ -131,11 +131,57 @@ export function VisAlle({ vis, antall, aktiv = true, as: Tag = 'div', className,
   )
 }
 
-/** Barra inferior fija con «Ring» y «Send oss en e-post». Oculta en escritorio por CSS. */
+/**
+ * Barra inferior fija con «Ring» y «Send oss en e-post». Oculta en escritorio por CSS.
+ *
+ * Un solo naranja por pantalla: mientras algún botón naranja del <main> (el CTA
+ * del hero, «Start omvisningen», el del bloque de contacto…) está a la vista,
+ * la barra se esconde; cuando no queda ninguno, vuelve. Se esconde en vez de
+ * pasar los CTA a contorno porque así vale para todas las páginas, la portada
+ * incluida, sin tocar sus heros, y quita también el «Send oss en e-post»
+ * repetido (hero de vikar y bloque de contacto). Nace oculta para que no
+ * asome y se vaya al cargar; sin IntersectionObserver se queda visible.
+ */
 export function MobilKontaktbar() {
   const k = MOBIL.kontaktbar
+  const ref = useRef(null)
+
+  // El atributo se cambia a mano, sin estado de React: el scroll no re-renderiza.
+  useEffect(() => {
+    const nav = ref.current
+    const main = nav?.closest('.gwk')?.querySelector('main')
+    if (!nav) return undefined
+    if (!main || !('IntersectionObserver' in window)) {
+      nav.removeAttribute('data-skjult')
+      return undefined
+    }
+    const synlige = new Set()
+    const oppdater = () => {
+      synlige.forEach((el) => { if (!el.isConnected) synlige.delete(el) })
+      nav.toggleAttribute('data-skjult', synlige.size > 0)
+    }
+    // El margen de arriba es la cabecera fija: un botón tapado por ella no cuenta.
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? synlige.add(e.target) : synlige.delete(e.target)))
+      oppdater()
+    }, { rootMargin: '-64px 0px 0px 0px' })
+    const observer = () => {
+      const knapper = main.querySelectorAll('.knapp-oransje')
+      knapper.forEach((el) => io.observe(el))
+      if (!knapper.length) oppdater()
+    }
+    observer()
+    // Las piezas móviles (Fold, LesMer…) se vuelven a pintar tras montar.
+    const mo = new MutationObserver(observer)
+    mo.observe(main, { childList: true, subtree: true })
+    return () => {
+      io.disconnect()
+      mo.disconnect()
+    }
+  }, [])
+
   return (
-    <nav className="mv-dock" aria-label={k.label}>
+    <nav ref={ref} className="mv-dock" aria-label={k.label} data-skjult="">
       <a className="mv-dock-ring" href={k.ring.href} aria-label={k.ring.aria}>{k.ring.label}</a>
       <a className="mv-dock-epost" href={k.epost.href}>{k.epost.label}</a>
     </nav>
