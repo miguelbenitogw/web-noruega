@@ -33,7 +33,7 @@
 .gwk.p-om .team-rutenett p{font-size:var(--fs-small)}
 
 .gwk.p-om .video-tittel{font-size:var(--fs-h2);line-height:1.15;max-width:14ch}
-/* Vídeo: título y miniatura juntos (VideoLightbox, estilos en jefe-video.css) */
+/* Vídeo: título y miniatura juntos (VideoLightbox, estilos en video-lightbox.css) */
 .gwk.p-om .video-rad{justify-content:flex-start;align-items:center}
 .gwk.p-om .video-rad .tema-tekst{flex:0 1 auto}
 

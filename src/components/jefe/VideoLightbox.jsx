@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import '../../styles/jefe-video.css'
+import '../../styles/video-lightbox.css'
 
 /**
  * Miniatura vertical de un YouTube Short que abre el vídeo en un modal.
@@ -12,7 +12,8 @@ import '../../styles/jefe-video.css'
  * queda inerte (el foco no sale del diálogo), Escape lo cierra (evento cancel)
  * y el foco vuelve al botón de la miniatura. También cierra al pulsar el fondo.
  *
- * Estilos: src/styles/jefe-video.css (clases vl-*), con los tokens de .gwk.
+ * Estilos: src/styles/video-lightbox.css (clases vl-*). Sirve dentro y fuera
+ * de las páginas del jefe: los tokens de .gwk llevan valor de respaldo.
  */
 
 const miniatyr = (id) => `https://i.ytimg.com/vi/${id}/oardefault.jpg`
@@ -40,7 +41,7 @@ function Kryss() {
  * @param {string} etikett   Rótulo corto sobre la miniatura («Se video»).
  * @param {string} [tekst]   Título corto visible bajo el rótulo.
  * @param {string} [lukk]    Texto accesible del botón de cerrar.
- * @param {string} [className]
+ * @param {string} [className] Clases extra (p. ej. `vl-mork` sobre fondo oscuro).
  */
 export default function VideoLightbox({ id, tittel, etikett = 'Se video', tekst, lukk = 'Lukk video', className = '' }) {
   const [apen, setApen] = useState(false)
