@@ -333,6 +333,39 @@
 .gwk .mv-dock .mv-dock-epost:hover{background:var(--oransje-knapp-hover);color:#fff}
 /* Con el menú abierto la barra no estorba: el panel ya trae «Kontakt». */
 html.gwk-meny-apen .mv-dock{visibility:hidden}
+
+/* ---------- Listas largas recortadas (VisAlle, Mobil.jsx) ---------- */
+.gwk:is(.p-home,.p-sub) .mv-avkortet[data-mv-vis="3"]>:nth-child(n+4),
+.gwk:is(.p-home,.p-sub) .mv-avkortet[data-mv-vis="6"]>:nth-child(n+7){display:none}
+.gwk:is(.p-home,.p-sub) .mv-visalle{margin-top:-8px}
+
+/* ---------- Prensa: cada pieza es un solo toque ----------
+   El titular ya es el enlace: se estira a toda la pieza y la fila «Les saken»
+   (repetida) sobra. La flecha en diagonal queda al final del titular. */
+.gwk:is(.p-home,.p-sub) .medie-kort{position:relative;padding:16px 0 14px}
+.gwk:is(.p-home,.p-sub) .medie-kort h3 a{min-height:0;padding-block:2px}
+.gwk:is(.p-home,.p-sub) .medie-kort h3 a::before{content:"";position:absolute;inset:0}
+.gwk:is(.p-home,.p-sub) .medie-kort h3 a::after{content:"\2197";display:inline-block;margin-left:6px;font-family:system-ui,sans-serif;font-weight:400;font-size:.85em;color:var(--bla)}
+.gwk:is(.p-home,.p-sub) .medie-kort h3 a:focus-visible{outline:none}
+.gwk:is(.p-home,.p-sub) .medie-kort:has(h3 a:focus-visible){outline:2px solid var(--bla);outline-offset:4px;border-radius:2px}
+.gwk:is(.p-home,.p-sub) .medie-kort .lenkepil{display:none}
+
+/* ---------- Talentportalen: la omvisning y luego el botón (pulgar) ---------- */
+.gwk.p-b2.p-tal .tur-tekst{display:contents}
+.gwk.p-b2.p-tal .tur-ramme{order:1}
+.gwk.p-b2.p-tal .tur-tekst .knapper{order:2;margin-top:-4px}
+/* Funciones: acordeón de filetes (Fold); el título es el botón. */
+.gwk.p-b2.p-tal .tp-funk .grunn{padding:0}
+.gwk.p-b2.p-tal .tp-funk .mv-fold-inn{padding-bottom:16px}
+.gwk.p-b2.p-tal .tp-funk .mv-fold-inn p{margin-top:0}
+
+/* ---------- Om oss ---------- */
+/* La foto del edificio pequeña junto a su ficha, como en escritorio. */
+.gwk.p-b2.p-om .kontor-rad{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px;align-items:center}
+.gwk.p-b2.p-om .kontor-rad img{aspect-ratio:4/3}
+/* La misma fachada vuelve en «Våre kontorer»: aquí, más baja. */
+.gwk.p-b2.p-om [aria-labelledby="om-oss-offices-heading"] .tema-bilde{aspect-ratio:16/9}
+.gwk.p-b2.p-om .video-rad{gap:20px}
 }
 
 @media (max-width:767px) and (prefers-reduced-motion:reduce){

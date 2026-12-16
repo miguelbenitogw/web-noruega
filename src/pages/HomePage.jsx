@@ -4,7 +4,7 @@ import JefeLayout from '../components/jefe/JefeLayout'
 import MedieLogo from '../components/jefe/MedieLogo'
 import { KnappPil, Lenkepil, Hake, Strek } from '../components/jefe/Ikoner'
 import { Tekst } from '../components/jefe/Tekst'
-import { LesMer, SmlBytte } from '../components/jefe/Mobil'
+import { LesMer, SmlBytte, VisAlle } from '../components/jefe/Mobil'
 import { HERO, TALL, BIDRAG, KART, VIKAR_ELLER_FAST, SPORSMAL, SPORSMAL_KNAPP, MEDIA } from '../data/jefe/forside'
 import '../styles/jefe-sporsmal.css'
 import '../styles/jefe-kart.css'
@@ -377,7 +377,7 @@ function Media() {
           <h2>{MEDIA.tittel}</h2>
           <p>{MEDIA.tekst}</p>
         </div>
-        <div className="medie-rad">
+        <VisAlle className="medie-rad" vis={3} antall={MEDIA.saker.length}>
           {MEDIA.saker.map((s) => (
             <article key={s.href} className="medie-kort">
               <div className="medie-topp">
@@ -399,7 +399,7 @@ function Media() {
               <Lenkepil href={s.href} target="_blank" rel="noopener">{s.lenketekst}</Lenkepil>
             </article>
           ))}
-        </div>
+        </VisAlle>
       </div>
     </section>
   )
