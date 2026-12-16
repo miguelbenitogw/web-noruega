@@ -11,23 +11,25 @@ export function KnappPil({ stroke = '#fff' }) {
   )
 }
 
-/** Círculo naranja con flecha de los enlaces .lenkepil. */
+/**
+ * Flecha simple de los enlaces .lenkepil, en el color del texto. Antes era un
+ * círculo naranja con la flecha dentro (gesto de plantilla): ahora es una
+ * flecha en línea detrás del texto.
+ */
 export function Pil() {
   return (
-    <span className="pil">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M5 12h14M13 6l6 6-6 6" />
-      </svg>
-    </span>
+    <svg className="pil" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
   )
 }
 
-/** Enlace con flecha (.lenkepil). */
+/** Enlace con flecha (.lenkepil): texto y, detrás, la flecha. */
 export function Lenkepil({ href, children, className = '', ...rest }) {
   return (
     <a className={`lenkepil ${className}`.trim()} href={href} {...rest}>
-      <Pil />
       {children}
+      <Pil />
     </a>
   )
 }

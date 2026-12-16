@@ -314,41 +314,6 @@
   .gwk:is(.p-home,.p-sub) td:first-child{white-space:normal}
 }
 
-/* Tekststørrelser tilpasset globalworking.net */
-.gwk.p-home{font-size:15px;line-height:1.6}
-.gwk.p-home h2{font-size:clamp(24px,2.8vw,32px)}
-.gwk.p-home h3{font-size:17px}
-.gwk.p-home .hode p,.gwk.p-home .sml-intro p,.gwk.p-home .problem-tekst p,.gwk.p-home .kart-tekst > p,.gwk.p-home .tema-tekst p,.gwk.p-home .delt-tekst p{font-size:16px}
-.gwk.p-home .problem-tekst p.bidrag{font-size:18px}
-.gwk.p-home .hero .ingress{font-size:clamp(16px,1.6vw,19px)}
-.gwk.p-home .tall strong{font-size:30px}
-.gwk.p-home .tall li{font-size:14.5px}
-.gwk.p-home .tall small{font-size:11.5px}
-.gwk.p-home .faktum{padding:20px 24px;font-size:14.5px}
-.gwk.p-home .faktum b{font-size:20px}
-.gwk.p-home .faktum small{font-size:12px}
-.gwk.p-home .kart-tall b{font-size:26px}
-.gwk.p-home .kart-tall span,.gwk.p-home .kart-topp{font-size:14.5px}
-.gwk.p-home .forklaring{font-size:13px}
-.gwk.p-home table.sml{font-size:14.5px}
-.gwk.p-home table.sml thead th{font-size:14px}
-.gwk.p-home table.sml tbody th{font-size:14px}
-.gwk.p-home .bek-kort h3{font-size:17.5px}
-.gwk.p-home .bek-kort p{font-size:14.5px}
-.gwk.p-home .bek-kort .lenkepil,.gwk.p-home .medie-kort .lenkepil{font-size:14px}
-.gwk.p-home .medie-kort h3{font-size:16.5px}
-.gwk.p-home .medie-kort > p:not(.medie-meta){font-size:14.5px}
-.gwk.p-home .medie-meta{font-size:13px}
-.gwk.p-home .kontakt-tekst p{font-size:16.5px}
-.gwk.p-home .kontakt-info{font-size:15px}
-.gwk.p-home .knapp{font-size:15px}
-.gwk.p-home .meny a{font-size:14.5px}
-.gwk.p-home .sidehero h1{font-size:clamp(32px,4vw,52px)}
-.gwk.p-home .sidehero p.ingress{font-size:clamp(16px,1.6vw,19px)}
-.gwk.p-home .gevinster strong{font-size:19px}
-.gwk.p-home .behov-kort li,.gwk.p-home .kort p,.gwk.p-home details p{font-size:14.5px}
-.gwk.p-home summary{font-size:15px}
-
 /* ==========================================================================
    2. Subpáginas: solo lo que cambia respecto a la portada (el resto vive
       en el bloque 1, con el ámbito compartido .gwk:is(.p-home,.p-sub)).
@@ -384,41 +349,6 @@
 .gwk.p-sub .eksempler{display:flex;flex-wrap:wrap;gap:10px}
 .gwk.p-sub .eksempler span{background:var(--kort);border-radius:999px;padding:8px 16px;font-family:"Poppins",sans-serif;font-weight:500;font-size:14px;color:var(--navy)}
 .gwk.p-sub .gevinster strong{font-size:22px;line-height:1.25;margin-bottom:8px}
-
-/* Tekststørrelser tilpasset globalworking.net */
-.gwk.p-sub{font-size:15px;line-height:1.6}
-.gwk.p-sub h2{font-size:clamp(24px,2.8vw,32px)}
-.gwk.p-sub h3{font-size:17px}
-.gwk.p-sub .hode p,.gwk.p-sub .sml-intro p,.gwk.p-sub .problem-tekst p,.gwk.p-sub .kart-tekst > p,.gwk.p-sub .tema-tekst p,.gwk.p-sub .delt-tekst p{font-size:16px}
-.gwk.p-sub .problem-tekst p.bidrag{font-size:18px}
-.gwk.p-sub .hero .ingress{font-size:clamp(16px,1.6vw,19px)}
-.gwk.p-sub .tall strong{font-size:30px}
-.gwk.p-sub .tall li{font-size:14.5px}
-.gwk.p-sub .tall small{font-size:11.5px}
-.gwk.p-sub .faktum{padding:20px 24px;font-size:14.5px}
-.gwk.p-sub .faktum b{font-size:20px}
-.gwk.p-sub .faktum small{font-size:12px}
-.gwk.p-sub .kart-tall b{font-size:26px}
-.gwk.p-sub .kart-tall span,.gwk.p-sub .kart-topp{font-size:14.5px}
-.gwk.p-sub .forklaring{font-size:13px}
-.gwk.p-sub table.sml{font-size:14.5px}
-.gwk.p-sub table.sml thead th{font-size:14px}
-.gwk.p-sub table.sml tbody th{font-size:14px}
-.gwk.p-sub .bek-kort h3{font-size:17.5px}
-.gwk.p-sub .bek-kort p{font-size:14.5px}
-.gwk.p-sub .bek-kort .lenkepil,.gwk.p-sub .medie-kort .lenkepil{font-size:14px}
-.gwk.p-sub .medie-kort h3{font-size:16.5px}
-.gwk.p-sub .medie-kort > p:not(.medie-meta){font-size:14.5px}
-.gwk.p-sub .medie-meta{font-size:13px}
-.gwk.p-sub .kontakt-tekst p{font-size:16.5px}
-.gwk.p-sub .kontakt-info{font-size:15px}
-.gwk.p-sub .knapp{font-size:15px}
-.gwk.p-sub .meny a{font-size:14.5px}
-.gwk.p-sub .sidehero h1{font-size:clamp(32px,4vw,52px)}
-.gwk.p-sub .sidehero p.ingress{font-size:clamp(16px,1.6vw,19px)}
-.gwk.p-sub .gevinster strong{font-size:19px}
-.gwk.p-sub .behov-kort li,.gwk.p-sub .kort p,.gwk.p-sub details p{font-size:14.5px}
-.gwk.p-sub summary{font-size:15px}
 
 /* ==========================================================================
    3. Bloque compartido por sykepleierne, talentportalen y artikler (sp-hero…)
@@ -612,3 +542,271 @@
 /* «Endre samtykke» en el pie: un botón que se ve como los enlaces de al lado. */
 .gwk .bunn .tekstknapp{background:none;border:0;padding:0;margin:0;font:inherit;color:var(--gra);text-decoration:underline;cursor:pointer}
 .gwk .bunn .tekstknapp:hover{color:var(--navy)}
+
+/* ==========================================================================
+   7. Acabado (DESIGN.md + plan de acabado)
+   Todo lo de aquí corrige el diseño del jefe sin cambiar su identidad:
+   navy + naranja, Poppins + Voces, fotos reales. Las reglas repiten el
+   selector original (o lo superan en especificidad) y van al final, así que
+   ganan sin tocar los bloques portados.
+   P = .gwk:is(.p-home,.p-sub)  → toda página del jefe y el marco de las antiguas.
+   ========================================================================== */
+
+/* ---------- 7.0 Tokens (DESIGN.md §1). Una sola fuente de verdad ---------- */
+.gwk{
+  --navy:#062A6A;--bla:#215CA5;--oransje:#DB532E;--oransje-mork:#B8431F;--lysbla:#9EC0E8;
+  --gra:#666666;--tekst:#666666;--kort:#F1F4FA;--gw-celle:#F5F8FD;--hvit:#fff;
+  --linje:#E4EAF4;--linje-sterk:#CBD7EA;
+  --oransje-knapp:#C44A24;          /* relleno del botón: blanco encima 4,83:1 (con #DB532E era 3,97:1) */
+  --oransje-knapp-hover:#A83D1C;
+  --meta:#5F6B80;                   /* fechas y metadatos: 5,38:1 */
+  --fokus:#9EC0E8;
+  /* Escalera tipográfica: 8 peldaños */
+  --fs-label:12px;--fs-small:14px;--fs-body:16px;
+  --fs-lead:clamp(17px, .9rem + .45vw, 19px);
+  --fs-h3:18px;
+  --fs-stat:clamp(26px, 1.2rem + 1vw, 32px);
+  --fs-h2:clamp(26px, 1.1rem + 1.6vw, 36px);
+  --fs-h1-sub:clamp(34px, 1.4rem + 3vw, 56px);
+  --fs-h1-home:clamp(36px, min(4.6vw, 7.4vh), 64px);
+  /* Espaciado */
+  --section-y:clamp(56px, 4vw + 32px, 88px);
+  --section-y-band:clamp(24px, 2vw + 16px, 32px);
+  --hero-top:clamp(48px, 9vh, 96px);
+  --hero-bottom:clamp(32px, 5vh, 48px);
+  --gap-kol:clamp(24px, 3.5vw + 8px, 56px);
+  --gutter:clamp(20px, 4vw, 28px);
+  --text-max:65ch;
+  --nav-h:70px;
+  /* Radios por rol: nunca el mismo en botón, tarjeta e imagen */
+  --radius-sm:8px;--radius-knapp:10px;--radius-md:12px;--radius-lg:16px;--radius-xl:20px;--radius-pill:999px;
+  /* Sombras de dos capas teñidas de navy */
+  --shadow-card:0 1px 2px rgba(6,42,106,.06), 0 1px 1px rgba(6,42,106,.04);
+  --shadow-card-hover:0 2px 6px rgba(6,42,106,.08), 0 14px 32px rgba(6,42,106,.12);
+  --shadow-float:0 4px 12px rgba(6,42,106,.12), 0 20px 44px rgba(6,42,106,.18);
+  --shadow-hero-frame:0 6px 16px rgba(0,0,0,.18), 0 24px 60px rgba(0,0,0,.30);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+/* ---------- 7.1 Tipografía: escala de 8 tamaños (sustituye al antiguo
+   bloque «Tekststørrelser tilpasset globalworking.net») ---------- */
+.gwk:is(.p-home,.p-sub){font-size:var(--fs-body);line-height:1.6}
+.gwk:is(.p-home,.p-sub) :is(h1,h2,h3){text-wrap:balance}
+.gwk:is(.p-home,.p-sub) :is(p,li,blockquote,figcaption){text-wrap:pretty}
+.gwk:is(.p-home,.p-sub) h2{font-size:var(--fs-h2);line-height:1.15;letter-spacing:-.01em}
+.gwk:is(.p-home,.p-sub) :is(h3, .medie-kort h3, .bek-kort h3, .art-kort h3, .art-kort.stor h3, .team-rutenett h3, .faktum.adresse b){font-size:var(--fs-h3)}
+/* Titulares en tipo frase (antes, el H1 de portada iba en VERSALES): tracking ajustado */
+.gwk:is(.p-home,.p-sub) :is(.hero h1, .sidehero h1, .sp-hero h1, .art-hero h1){text-transform:none;letter-spacing:-.02em;line-height:1.04}
+.gwk:is(.p-home,.p-sub) .hero h1{font-size:var(--fs-h1-home)}
+.gwk:is(.p-home,.p-sub) :is(.sidehero h1, .sp-hero h1, .art-hero h1){font-size:var(--fs-h1-sub)}
+/* lead: entradillas del hero y textos destacados en Poppins */
+.gwk:is(.p-home,.p-sub) :is(.hero .ingress, .sidehero p.ingress, .sp-hero .ingress, .art-hero .ingress, .faktum b, .kontor-rad .faktum b, .utsagn, .case-tekst h3, .skjema-topp h3, .skjema-takk h3, .tema-tekst blockquote.sitat p, .art-feat h2){font-size:var(--fs-lead)}
+/* cifras */
+.gwk:is(.p-home,.p-sub) :is(.tall strong, .kart-tall b, .steg4 .tall-nr, .team-rutenett .initialer){font-size:var(--fs-stat);font-variant-numeric:tabular-nums}
+.gwk:is(.p-home,.p-sub) .video-tittel{font-size:var(--fs-h2)}
+/* títulos de la franja de beneficios (vikar): peldaño h3 */
+.gwk:is(.p-home,.p-sub) :is(.gevinster strong, .problem-tekst p.bidrag, .garanti p){font-size:var(--fs-h3)}
+/* cuerpo: 16 */
+.gwk:is(.p-home,.p-sub) :is(.hode p, .sml-intro p, .problem-tekst p, .kart-tekst > p, .tema-tekst p, .delt-tekst p, .kontakt-tekst p, .kontakt-info, .bek-kort p, .medie-kort > p:not(.medie-meta), .art-feat p, details p, summary, .knapp, .steg li, .case-tekst blockquote, .case-tekst a, .tp p, .kontakt-venstre .hode p, .felt input, .felt textarea, .spill, .merke b, .spm .spm-ingress){font-size:var(--fs-body)}
+.gwk:is(.p-home,.p-sub) .problem-tekst p.bidrag{font-size:var(--fs-h3)}
+/* small: 14 */
+.gwk:is(.p-home,.p-sub) :is(.meny a, .meny .knapp, .brodsmule, .chip, .tall li, .faktum, .kart-tall span, .kart-topp, .forklaring, table.sml, table.sml thead th, table.sml tbody th, .bek-kort .lenkepil, .medie-kort .lenkepil, .medie-meta, .medie-kommune, .verktoy span, .eksempler span, .merke, .behov-kort li, .kort p, .grunn p, .tp-funk .grunn p, .stegrute .st p, .stegrute .cta-kort p, .stegrute .cta-kort .knapp, .liste-kort li, .merknad, .video p, .kortvideo figcaption, .steg-kort .t p, .steg4 p, .trinn li, .tur-lenke, .art-kort p, .art-meta, .les, .filter, .bunn, .sitat footer, .tema-tekst .lenkepil, .team-rutenett p, .person .rolle, .person a, .skjema-topp p, .felt label, .felt .feil, .varsel, .stegrute .sb .nr){font-size:var(--fs-small)}
+.gwk.p-art .art-meta{font-size:var(--fs-small) !important}
+/* label: 12 */
+.gwk:is(.p-home,.p-sub) :is(.kicker, .tall small, .faktum small, .bek-tag, .niva, .medie-merke, .medie-navn, .bunn .lema, .fotokreditt, thead th, .skala small, .skala .dobbel small, .skala .timer, .skala-kilde, .natur-rad figcaption, .merkelapp, .stegrute .merkelapp, .steg-kort .merkelapp, .status, .tag){font-size:var(--fs-label)}
+.gwk.p-tal .trinn li::before,.gwk:is(.p-home,.p-sub) table.sml td::before{font-size:var(--fs-label)}
+.gwk:is(.p-home,.p-sub) :is(.skala b, .skala .dobbel b, .tidslinje .nr){font-size:var(--fs-h3)}
+.gwk:is(.p-home,.p-sub) .kicker{letter-spacing:.12em}
+@media (max-width:767px){
+  .gwk:is(.p-home,.p-sub) .hero .kicker{letter-spacing:.1em}
+  .gwk:is(.p-home,.p-sub) .stegrute .sb .nr{font-size:var(--fs-small)}
+}
+
+/* ---------- 7.2 Medida: párrafos a 65ch ---------- */
+.gwk:is(.p-home,.p-sub) :is(.problem-tekst, .delt-tekst, .kart-tekst, .hode, .sml-intro, .kontakt-tekst, .kontakt-venstre .hode, .spm) > p,
+.gwk:is(.p-home,.p-sub) .tema-tekst p,
+.gwk:is(.p-home,.p-sub) :is(details p, .merknad, .tema-tekst li){max-width:var(--text-max)}
+
+/* ---------- 7.3 Ritmo vertical ---------- */
+.gwk:is(.p-home,.p-sub) section{padding-block:var(--section-y)}
+.gwk:is(.p-home,.p-sub) :is(.tall, .tall.gevinster){padding-block:var(--section-y-band)}
+.gwk:is(.p-home,.p-sub) :is(.hero, .sidehero, .sp-hero, .art-hero){padding:0}
+/* entre columnas: 56 en escritorio, 24 en móvil (la sección siempre ≥ 2× el hueco interno) */
+.gwk:is(.p-home,.p-sub) :is(.problem .wrap, .trygghet .wrap, .kontakt .wrap, .tema .wrap, .delt, .kart .wrap, .kontakt-side .wrap, .fordeler){gap:var(--gap-kol)}
+.gwk.p-home .kart .wrap{gap:var(--gap-kol)}
+.gwk.p-b2 .sp-hero .wrap{gap:var(--gap-kol)}
+.gwk:is(.p-home,.p-sub) :is(.arenaer .wrap, .sammenligning .wrap, .prosess .wrap, .ansvar .wrap, .sprak .wrap, .caser .wrap, .bekymringer .wrap, .media .wrap, .behov .wrap){gap:24px}
+.gwk:is(.p-home,.p-sub) .full .wrap{gap:32px}
+.gwk.p-home .sml-wrap{display:flex;flex-direction:column;gap:32px}
+@media (max-width:767px){
+  .gwk:is(.p-home,.p-sub) :is(.full .wrap, .sml-wrap, .stack, .sprak-grid, .arenaer .wrap, .sammenligning .wrap, .bekymringer .wrap, .media .wrap, .behov .wrap){gap:24px}
+}
+.gwk:is(.p-home,.p-sub) .wrap{padding-inline:var(--gutter)}
+
+/* ---------- 7.4 Hero de portada: sin hueco; hero + franja de cifras caben a 1440×900 ---------- */
+.gwk:is(.p-home,.p-sub) .hero .wrap{min-height:0;justify-content:center;padding-top:var(--hero-top);padding-bottom:var(--hero-bottom);gap:24px}
+.gwk:is(.p-home,.p-sub) .hero-tekst{gap:22px}
+.gwk:is(.p-home,.p-sub) .chips{margin-top:0;padding-top:20px;gap:10px 28px}
+/* Ámbitos del hero: texto con icono, sin píldora */
+.gwk:is(.p-home,.p-sub) .chip{padding:0;border:0;border-radius:0;color:rgba(255,255,255,.92)}
+.gwk:is(.p-home,.p-sub) .tall ul{gap:24px 28px}
+@media (max-width:767px){
+  .gwk:is(.p-home,.p-sub) .hero .wrap{padding-top:32px;padding-bottom:32px}
+  .gwk:is(.p-home,.p-sub) .hero .knapper .knapp{flex:1 1 100%;justify-content:center}
+  .gwk:is(.p-home,.p-sub) .tall ul{gap:16px}
+  .gwk:is(.p-home,.p-sub) .tall li{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.3);padding-top:14px}
+  .gwk:is(.p-home,.p-sub) .tall li:first-child{border-top:0;padding-top:0}
+}
+
+/* ---------- 7.5 Heros interiores: sin el padding duplicado; la foto se ve ---------- */
+.gwk:is(.p-home,.p-sub) .sidehero .wrap{padding-top:var(--hero-top);padding-bottom:var(--hero-bottom)}
+/* sp-hero (sykepleierne, talentportalen): texto alineado arriba con la foto, sin el aire extra del centrado */
+.gwk.p-b2 .sp-hero .wrap{align-items:flex-start;padding-top:clamp(40px,6vh,64px);padding-bottom:var(--hero-bottom)}
+/* Velo más ligero a la derecha: el texto queda sobre ≥ .75 de navy, la foto manda en el resto */
+.gwk:is(.p-home,.p-sub) .sidehero .bg::after{background:linear-gradient(90deg,rgba(6,42,106,.92) 0%,rgba(6,42,106,.86) 40%,rgba(6,42,106,.72) 58%,rgba(6,42,106,.3) 82%,rgba(6,42,106,.15) 100%)}
+.gwk.p-b2 .sp-hero .bg::after{background:linear-gradient(90deg,rgba(6,42,106,.92) 0%,rgba(6,42,106,.84) 42%,rgba(6,42,106,.55) 72%,rgba(6,42,106,.35) 100%)}
+@media (max-width:767px){
+  .gwk:is(.p-home,.p-sub) .sidehero .wrap{padding-top:28px;padding-bottom:36px;gap:16px}
+  .gwk:is(.p-home,.p-sub) .sidehero .bg::after{background:linear-gradient(180deg,rgba(6,42,106,.78) 0%,rgba(6,42,106,.9) 70%)}
+  .gwk.p-b2 .sp-hero .wrap{padding-top:28px}
+  .gwk.p-b2 .sp-hero .bg::after{background:linear-gradient(180deg,rgba(6,42,106,.82) 0%,rgba(6,42,106,.92) 60%)}
+}
+
+/* ---------- 7.6 Cabecera: zonas táctiles, Kontakt en contorno, menú plegable ---------- */
+.gwk:is(.p-home,.p-sub) .topp .wrap{padding-top:13px;padding-bottom:13px}
+.gwk:is(.p-home,.p-sub) .logo{display:flex;align-items:center;min-height:44px}
+.gwk:is(.p-home,.p-sub) .meny a{display:inline-flex;align-items:center;min-height:44px}
+.gwk:is(.p-home,.p-sub) .meny a[aria-current="page"]:not(.knapp){color:var(--lysbla);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.gwk:is(.p-home,.p-sub) .meny .knapp{min-height:44px;padding:10px 20px}
+.gwk:is(.p-home,.p-sub) .meny .knapp-linje:hover,.gwk:is(.p-home,.p-sub) .meny .knapp-linje[aria-current="page"]{background:#fff;color:var(--navy)}
+.gwk .meny-knapp{display:none}
+@media (min-width:768px) and (max-width:1100px){
+  .gwk:is(.p-home,.p-sub) .meny{gap:4px 18px}
+}
+@media (max-width:767px){
+  .gwk:is(.p-home,.p-sub) .topp .wrap{flex-wrap:nowrap;min-height:64px;padding-top:10px;padding-bottom:10px}
+  .gwk:is(.p-home,.p-sub) .logo img{height:32px}
+  .gwk .meny-knapp{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;padding:0;border:0;border-radius:var(--radius-sm);background:transparent;color:#fff;cursor:pointer}
+  .gwk:is(.p-home,.p-sub) .meny{display:none}
+  .gwk:is(.p-home,.p-sub) .meny.apen{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;position:fixed;inset:64px 0 0 0;z-index:30;overflow-y:auto;overscroll-behavior:contain;background:var(--navy);padding:12px var(--gutter) 32px}
+  .gwk:is(.p-home,.p-sub) .meny.apen a:not(.knapp){min-height:52px;font-size:var(--fs-h3);border-bottom:1px solid rgba(255,255,255,.12)}
+  .gwk:is(.p-home,.p-sub) .meny.apen .knapp{margin-top:24px;justify-content:center;min-height:48px;font-size:var(--fs-body)}
+  html.gwk-meny-apen{overflow:hidden}
+}
+
+/* ---------- 7.7 Botones: relleno accesible, radio moderado ---------- */
+.gwk:is(.p-home,.p-sub) .knapp{border-radius:var(--radius-knapp);transition:background-color .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}
+.gwk:is(.p-home,.p-sub) .knapp:active{transform:scale(.98)}
+.gwk:is(.p-home,.p-sub) .knapp-oransje{background:var(--oransje-knapp)}
+.gwk:is(.p-home,.p-sub) .knapp-oransje:hover{background:var(--oransje-knapp-hover)}
+.gwk.p-tal .spill{background:var(--oransje-knapp);border-radius:var(--radius-knapp);box-shadow:var(--shadow-float)}
+.gwk.p-tal .tur-ramme:hover .spill{background:var(--oransje-knapp-hover)}
+
+/* Enlaces con flecha: texto + flecha simple en línea (sin círculo naranja) */
+.gwk:is(.p-home,.p-sub) .lenkepil{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--navy);font-family:"Poppins",sans-serif;font-weight:500;text-decoration:none}
+.gwk:is(.p-home,.p-sub) .lenkepil:hover{color:var(--bla);text-decoration:underline;text-underline-offset:4px}
+.gwk:is(.p-home,.p-sub) .pil{width:16px;height:16px;border-radius:0;background:none;flex:none;transition:transform .15s var(--ease)}
+.gwk:is(.p-home,.p-sub) .lenkepil:hover .pil{transform:translateX(3px)}
+.gwk:is(.p-home,.p-sub) .case-tekst .lenkepil{color:#fff}
+
+/* ---------- 7.8 Marcas de plantilla fuera ---------- */
+/* Etiquetas sin caja: texto pequeño, sin píldora */
+.gwk:is(.p-home,.p-sub) .medie-merke{background:none;padding:0;border-radius:0;color:var(--meta);letter-spacing:.08em}
+.gwk.p-art .tag,.gwk.p-art .art-kort .tag{background:none;padding:0;border-radius:0;letter-spacing:.1em}
+.gwk.p-tal .status{background:none;padding:0;border-radius:0}
+.gwk:is(.p-home,.p-sub) .bek-tag{letter-spacing:.1em}
+/* Iconos sin baldosa: el icono va suelto junto a la etiqueta */
+.gwk:is(.p-home,.p-sub) .bek-ikon,.gwk.p-home .bekymringer .bek-ikon{width:auto;height:auto;background:none;border-radius:0}
+.gwk:is(.p-home,.p-sub) .bek-ikon svg{width:22px;height:22px}
+.gwk:is(.p-home,.p-sub) .bek-topp{gap:10px}
+.gwk.p-b2 .grunn{grid-template-columns:28px minmax(0,1fr);column-gap:12px}
+.gwk.p-b2 .grunn .ikon{width:28px;height:28px;background:none;border-radius:0;justify-content:flex-start}
+/* Radios por rol */
+.gwk:is(.p-home,.p-sub) :is(.verktoy span, .eksempler span){border-radius:var(--radius-sm)}
+.gwk.p-art .filter{border-radius:var(--radius-sm);min-height:44px;border-color:var(--linje-sterk)}
+.gwk.p-b2 .skala div{border-radius:var(--radius-sm)}
+.gwk:is(.p-home,.p-sub) details{border-radius:var(--radius-lg)}
+.gwk:is(.p-home,.p-sub) .merke{border-radius:var(--radius-md);box-shadow:var(--shadow-float)}
+.gwk:is(.p-home,.p-sub) .hero-foto .ramme{border-radius:var(--radius-xl);box-shadow:var(--shadow-hero-frame)}
+.gwk:is(.p-home,.p-sub) :is(.tema-bilde, .delt-bilde, .team-bilde, .trygghet-bilde){border-radius:var(--radius-md)}
+.gwk.p-b2 :is(.natur-rad figure, .galleri figure){border-radius:var(--radius-md)}
+.gwk.p-b2 .kortvideo-ramme{border-radius:var(--radius-xl);box-shadow:var(--shadow-float)}
+.gwk.p-tal .tur-ramme{border-radius:var(--radius-xl);box-shadow:var(--shadow-float)}
+.gwk.p-tal .fordeler .bilde{border-radius:var(--radius-md);box-shadow:var(--shadow-float);border-color:var(--linje)}
+.gwk.p-art .art-kort{border-color:var(--linje)}
+.gwk.p-art .art-kort:hover,.gwk.p-art .art-feat:hover{box-shadow:var(--shadow-card-hover)}
+/* Un solo gris de borde */
+.gwk:is(.p-home,.p-sub) :is(.medie-kort, #vikar-eller-fast .sml-boks){border-color:var(--linje)}
+.gwk:is(.p-home,.p-sub) .medie-topp{border-bottom-color:var(--linje)}
+.gwk:is(.p-home,.p-sub) thead th{border-bottom-color:var(--linje)}
+.gwk:is(.p-home,.p-sub) tbody tr+tr td{border-top-color:var(--linje)}
+.gwk:is(.p-home,.p-sub) table.sml :is(th,td){border-bottom-color:var(--linje)}
+.gwk:is(.p-home,.p-sub) .sml-boks{box-shadow:none;border:1px solid var(--linje)}
+@media (max-width:760px){.gwk:is(.p-home,.p-sub) .sml-boks{border:0}}
+
+/* ---------- 7.9 Contraste ---------- */
+.gwk.p-art .art-meta{color:var(--meta)}
+.gwk:is(.p-home,.p-sub) table.sml td::before{color:var(--meta)}
+.gwk.p-kontakt .felt :is(input,textarea)::placeholder{color:var(--meta)}
+.gwk.p-b2 .natur-rad figcaption{background:rgba(6,42,106,.92)}
+/* Escala B1: la celda destacada en navy (el naranja era relleno informativo y daba 3,97:1) */
+.gwk.p-b2 .skala .her{background:var(--navy);color:#fff}
+.gwk.p-b2 .skala .her b{color:#fff}
+.gwk.p-b2 .skala .dobbel{box-shadow:0 8px 20px rgba(6,42,106,.25)}
+
+/* ---------- 7.10 Zonas táctiles ≥ 44 px ---------- */
+.gwk:is(.p-home,.p-sub) .kontakt-info a{display:flex;align-items:center;min-height:44px}
+.gwk.p-kontakt .person a{min-height:44px}
+.gwk.p-tal .tur-lenke{display:inline-flex;align-items:center;min-height:44px}
+.gwk:is(.p-home,.p-sub) .medie-kort h3 a{display:block;padding-block:4px;min-height:44px}
+.gwk:is(.p-home,.p-sub) .bunn a,.gwk .bunn .tekstknapp{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+.gwk:is(.p-home,.p-sub) .bunn .wrap{row-gap:0;column-gap:24px}
+.gwk.p-b2 .stegrute .cta-kort .knapp{min-height:44px}
+
+/* ---------- 7.11 Foco visible y movimiento reducido ---------- */
+.gwk :is(a,button,summary,input,textarea,select,[tabindex]):focus-visible{outline:2px solid var(--bla);outline-offset:3px;border-radius:2px}
+.gwk :is(.topp,.hero,.sidehero,.sp-hero,.art-hero,.tall,.prosess,.kontakt,.tp,.liste-kort.gw,.cta-kort,.behov-kort.gw,.kolonne.gw) :is(a,button,summary):focus-visible{outline-color:var(--fokus)}
+.gwk .knapp:focus-visible{border-radius:var(--radius-knapp)}
+@media (prefers-reduced-motion:reduce){
+  .gwk *,.gwk *::before,.gwk *::after{transition-duration:.01ms !important;animation-duration:.01ms !important;scroll-behavior:auto !important}
+  .gwk .art-kort:hover,.gwk .art-feat:hover,.gwk .tur-ramme:hover img,.gwk .lenkepil:hover .pil,.gwk .knapp:active{transform:none}
+}
+
+/* ---------- 7.12 Composición por página ---------- */
+/* Vikar: Kostnad en espejo (el dato a la izquierda) */
+@media (min-width:768px){
+  .gwk.p-sub .tema-speil .wrap{flex-direction:row-reverse}
+}
+/* Vikar: Oppfølging con la foto como banda ancha 21:9 encima del texto */
+.gwk.p-sub .tema-band .wrap{flex-direction:column;align-items:stretch;gap:32px}
+.gwk.p-sub .tema-band .tema-bilde{order:-1;flex:none;width:100%;max-width:none;aspect-ratio:21/9;border-radius:var(--radius-xl)}
+.gwk.p-sub .tema-band .tema-tekst{flex:none}
+@media (min-width:900px){
+  .gwk.p-sub .tema-band ul.hake{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 40px;max-width:none}
+}
+@media (max-width:767px){.gwk.p-sub .tema-band .tema-bilde{aspect-ratio:16/9}.gwk.p-sub .tema-band .wrap,.gwk.p-sub.p-om .verdier .wrap{gap:24px}}
+.gwk.p-sub .sidehero .knapper{margin-top:4px}
+/* Sykepleierne: la segunda mitad de Språk (listas + vídeo) en dos columnas */
+@media (min-width:980px){
+  .gwk.p-b2 .sprak-del .sprak-grid{flex-direction:row;align-items:center;gap:var(--gap-kol)}
+  .gwk.p-b2 .sprak-del .sprak-hoved{flex:1 1 0;min-width:0}
+  .gwk.p-b2 .sprak-del .kortvideo{flex:0 0 300px;margin:0}
+}
+.gwk.p-b2 .sprak-del .liste-kort:not(.gw){background:#fff}
+.gwk.p-b2 .skala-kilde{margin-top:0}
+/* Talentportalen: el tour sobre claro, para cortar la serie navy → azul → navy */
+.gwk.p-tal .tur{background:var(--kort)}
+.gwk.p-tal .tur .hode h2{color:var(--navy)}
+.gwk.p-tal .tur .hode p{color:var(--gra)}
+.gwk.p-tal .tur .kicker{color:var(--bla)}
+.gwk.p-tal .tur-ramme{border-color:#fff}
+.gwk.p-tal .tur-lenke{color:var(--bla)}
+/* Artikler: filtros en una fila con scroll en móvil */
+@media (max-width:767px){
+  .gwk.p-art .filtre{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--gutter) * -1);padding:2px var(--gutter) 6px;scrollbar-width:none}
+  .gwk.p-art .filtre::-webkit-scrollbar{display:none}
+  .gwk.p-art .filter{flex:none;scroll-snap-align:start}
+}
+/* Om oss: los bloques que se apilan (valores, equipo) no pasan de la mitad del ritmo de sección */
+.gwk.p-sub.p-om .verdier .wrap{row-gap:32px}
+@media (max-width:767px){.gwk.p-sub.p-om .team{gap:24px}}

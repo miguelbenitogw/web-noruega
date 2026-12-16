@@ -12,14 +12,14 @@
 .gwk.p-om .kontor-rad{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:stretch}
 .gwk.p-om .kontor-rad img{width:100%;height:100%;min-height:120px;object-fit:cover;border-radius:16px;display:block}
 .gwk.p-om .kontor-rad .faktum{display:flex;flex-direction:column;justify-content:center;margin:0}
-.gwk.p-om .kontor-rad .faktum b{font-size:22px;margin-bottom:2px}
+.gwk.p-om .kontor-rad .faktum b{font-size:var(--fs-lead);margin-bottom:2px}
 .gwk.p-om .faktum.adresse{align-self:flex-start;margin-top:6px;background:#fff}
-.gwk.p-om .faktum.adresse b{font-size:17px}
+.gwk.p-om .faktum.adresse b{font-size:var(--fs-h3)}
 
 .gwk.p-om .tema-tekst blockquote.sitat{padding-left:18px;border-left:3px solid var(--oransje);display:flex;flex-direction:column;gap:8px}
-.gwk.p-om .tema-tekst blockquote.sitat p{font-family:"Poppins",sans-serif;font-weight:500;font-size:17px;line-height:1.5;color:var(--navy)}
-.gwk.p-om .sitat footer{font-size:14px}
-.gwk.p-om .tema-tekst .lenkepil{align-self:flex-start;font-family:"Poppins",sans-serif;font-weight:500;font-size:14.5px;color:var(--navy)}
+.gwk.p-om .tema-tekst blockquote.sitat p{font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-lead);line-height:1.5;color:var(--navy)}
+.gwk.p-om .sitat footer{font-size:var(--fs-small)}
+.gwk.p-om .tema-tekst .lenkepil{align-self:flex-start;font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-small);color:var(--navy)}
 
 .gwk.p-om .verdier-rad{flex-basis:100%;margin-top:12px}
 .gwk.p-om .verdier .kort{background:var(--kort)}
@@ -28,11 +28,11 @@
 .gwk.p-om .team-rutenett{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .gwk.p-om .team-rutenett li{display:flex;flex-direction:column;gap:4px}
 .gwk.p-om .team-rutenett img,.gwk.p-om .team-rutenett .initialer{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;display:block;margin-bottom:8px}
-.gwk.p-om .team-rutenett .initialer{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Poppins",sans-serif;font-weight:600;font-size:30px}
-.gwk.p-om .team-rutenett h3{font-size:17px}
-.gwk.p-om .team-rutenett p{font-size:14.5px}
+.gwk.p-om .team-rutenett .initialer{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-stat)}
+.gwk.p-om .team-rutenett h3{font-size:var(--fs-h3)}
+.gwk.p-om .team-rutenett p{font-size:var(--fs-small)}
 
-.gwk.p-om .video-tittel{font-size:clamp(28px,3.4vw,42px);line-height:1.15;max-width:14ch}
+.gwk.p-om .video-tittel{font-size:var(--fs-h2);line-height:1.15;max-width:14ch}
 .gwk.p-om .tema-side.video-side{flex:0 1 340px;max-width:340px;align-items:center}
 .gwk.p-om .video{position:relative;width:100%;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--navy)}
 .gwk.p-om .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
@@ -48,39 +48,38 @@
 }
 
 /* ---------- /kontakt ---------- */
-.gwk.p-kontakt .kontakt-side .wrap{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
+.gwk.p-kontakt .kontakt-side .wrap{display:flex;flex-wrap:wrap;gap:var(--gap-kol);align-items:flex-start}
 .gwk.p-kontakt .kontakt-venstre{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:28px}
 .gwk.p-kontakt .kontakt-venstre .hode p{font-size:16px}
 .gwk.p-kontakt .personer{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .gwk.p-kontakt .person{background:var(--kort);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .gwk.p-kontakt .person img,.gwk.p-kontakt .person .initialer{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:50% 20%;display:block;margin-bottom:12px}
-.gwk.p-kontakt .person .initialer{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Poppins",sans-serif;font-weight:600;font-size:26px}
-.gwk.p-kontakt .person .rolle{font-size:14px;margin-bottom:8px}
-.gwk.p-kontakt .person a{display:flex;align-items:center;min-height:36px;font-size:14.5px;overflow-wrap:anywhere}
+.gwk.p-kontakt .person .initialer{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-stat)}
+.gwk.p-kontakt .person .rolle{font-size:var(--fs-small);margin-bottom:8px}
+.gwk.p-kontakt .person a{display:flex;align-items:center;min-height:44px;font-size:var(--fs-small);overflow-wrap:anywhere}
 
 .gwk.p-kontakt .skjema-panel{flex:1 1 440px;min-width:0;background:var(--kort);border-radius:16px;padding:34px}
 .gwk.p-kontakt .skjema-panel form{display:flex;flex-direction:column;gap:18px;position:relative}
-.gwk.p-kontakt .skjema-topp{padding-bottom:16px;border-bottom:1px solid #dde4f0}
-.gwk.p-kontakt .skjema-topp h3{font-size:21px}
-.gwk.p-kontakt .skjema-topp p{font-size:14.5px;margin-top:4px}
-.gwk.p-kontakt .felt label{display:block;font-family:"Poppins",sans-serif;font-weight:600;font-size:14px;color:var(--navy);margin-bottom:6px}
-.gwk.p-kontakt .felt input,.gwk.p-kontakt .felt textarea{display:block;width:100%;font-family:"Voces",sans-serif;font-size:15.5px;line-height:1.4;color:#1f2933;background:#fff;border:1.5px solid #cfd9ea;border-radius:12px;padding:13px 16px;transition:border-color .2s,box-shadow .2s}
+.gwk.p-kontakt .skjema-topp{padding-bottom:16px;border-bottom:1px solid var(--linje)}
+.gwk.p-kontakt .skjema-topp h3{font-size:var(--fs-lead)}
+.gwk.p-kontakt .skjema-topp p{font-size:var(--fs-small);margin-top:4px}
+.gwk.p-kontakt .felt label{display:block;font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-small);color:var(--navy);margin-bottom:6px}
+.gwk.p-kontakt .felt input,.gwk.p-kontakt .felt textarea{display:block;width:100%;font-family:"Voces",sans-serif;font-size:var(--fs-body);line-height:1.4;color:#1f2933;background:#fff;border:1.5px solid var(--linje-sterk);border-radius:var(--radius-sm);padding:13px 16px;transition:border-color .2s,box-shadow .2s}
 .gwk.p-kontakt .felt textarea{min-height:130px;resize:vertical}
-.gwk.p-kontakt .felt input::placeholder,.gwk.p-kontakt .felt textarea::placeholder{color:#8A94A6}
+.gwk.p-kontakt .felt input::placeholder,.gwk.p-kontakt .felt textarea::placeholder{color:var(--meta)}
 .gwk.p-kontakt .felt input:focus,.gwk.p-kontakt .felt textarea:focus{outline:none;border-color:var(--bla);box-shadow:0 0 0 3px rgba(33,92,165,.18)}
 .gwk.p-kontakt .felt [aria-invalid="true"]{border-color:var(--oransje-mork);background:#fff8f5}
-.gwk.p-kontakt .felt .feil{margin-top:6px;font-size:13.5px;color:var(--oransje-mork)}
-.gwk.p-kontakt .varsel{font-size:14.5px;color:var(--oransje-mork);background:#fff;border:1.5px solid var(--oransje-mork);border-radius:12px;padding:12px 16px}
+.gwk.p-kontakt .felt .feil{margin-top:6px;font-size:var(--fs-small);color:var(--oransje-mork)}
+.gwk.p-kontakt .varsel{font-size:var(--fs-small);color:var(--oransje-mork);background:#fff;border:1.5px solid var(--oransje-mork);border-radius:12px;padding:12px 16px}
 .gwk.p-kontakt .varsel-gul{color:var(--navy);border-color:var(--bla)}
 .gwk.p-kontakt .honning{position:absolute;left:-9999px;opacity:0;pointer-events:none;width:1px;height:1px}
 .gwk.p-kontakt .skjema-panel .knapp{align-self:flex-start;border:0;cursor:pointer}
 .gwk.p-kontakt .skjema-panel .knapp:disabled{opacity:.6;cursor:not-allowed}
-.gwk.p-kontakt .knapp:focus-visible,.gwk.p-om .knapp:focus-visible{outline:3px solid var(--lysbla);outline-offset:3px}
 .gwk.p-kontakt .skjema-takk{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:12px 0}
-.gwk.p-kontakt .skjema-takk h3{font-size:22px}
+.gwk.p-kontakt .skjema-takk h3{font-size:var(--fs-lead)}
 .gwk.p-kontakt .skjema-takk .knapp{margin-top:8px;border:0;cursor:pointer}
 
-.gwk.p-kontakt .tema-tekst .lenkepil{align-self:flex-start;font-family:"Poppins",sans-serif;font-weight:500;font-size:14.5px;color:var(--navy)}
+.gwk.p-kontakt .tema-tekst .lenkepil{align-self:flex-start;font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-small);color:var(--navy)}
 
 @media (max-width:760px){
   .gwk.p-kontakt .skjema-panel{padding:24px 20px}
