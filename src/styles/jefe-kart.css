@@ -1,0 +1,33 @@
+/* ==========================================================================
+   Portada · mapa «Fra Berlevåg i nord til Åmli i sør»: entrada de los puntos.
+
+   Solo visual. HomePage.jsx pone .kart-vent (puntos y etiquetas ocultos) si
+   puede animar, y .kart-spill cuando la sección entra en pantalla. Cada punto
+   lleva su retardo en --d (25 ms por puesto, de norte a sur); las etiquetas,
+   el de su punto + 300 ms. Sin JS, sin IntersectionObserver o con
+   prefers-reduced-motion no se pone ninguna clase: todo visible desde el inicio.
+   Solo transform y opacity: no mueve nada de la maqueta (sin CLS).
+   ========================================================================== */
+
+/* Las cifras van en dos span (el que cuenta, aria-hidden, y el final para lectores):
+   que no hereden el tamaño de la leyenda (.kart-tall span, que en jefe.css va
+   dentro de un :is() muy específico: de ahí el #kart) */
+.gwk.p-home #kart .kart-tall b > span{font-size:inherit;color:inherit}
+
+.gwk.p-home .kart-punkt{transform-box:fill-box;transform-origin:center}
+.gwk.p-home .kart-vent :is(.kart-punkt,.kart-lapp){opacity:0}
+.gwk.p-home .kart-spill .kart-punkt{animation:kart-punkt .42s cubic-bezier(.34,1.56,.64,1) var(--d,0ms) both}
+.gwk.p-home .kart-spill .kart-lapp{animation:kart-lapp .32s cubic-bezier(.16,1,.3,1) var(--d,0ms) both}
+
+@keyframes kart-punkt{
+  from{opacity:0;transform:scale(0)}
+  to{opacity:1;transform:scale(1)}
+}
+@keyframes kart-lapp{
+  from{opacity:0;transform:translateY(4px)}
+  to{opacity:1;transform:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .gwk.p-home :is(.kart-vent,.kart-spill) :is(.kart-punkt,.kart-lapp){opacity:1;animation:none;transform:none}
+}

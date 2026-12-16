@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import JefeLayout from '../components/jefe/JefeLayout'
 import MedieLogo from '../components/jefe/MedieLogo'
@@ -7,6 +7,7 @@ import { Tekst } from '../components/jefe/Tekst'
 import { LesMer, SmlBytte } from '../components/jefe/Mobil'
 import { HERO, TALL, BIDRAG, KART, VIKAR_ELLER_FAST, SPORSMAL, SPORSMAL_KNAPP, MEDIA } from '../data/jefe/forside'
 import '../styles/jefe-sporsmal.css'
+import '../styles/jefe-kart.css'
 import { KART_OMRISS, KART_KOMMUNER, KART_NAVNELAPPER } from '../data/jefe/kart'
 
 /**
@@ -133,16 +134,82 @@ function Bidrag() {
   )
 }
 
-function Kart() {
+/*
+ * Animación del mapa: los puntos aparecen de norte a sur (por cy) cuando la
+ * sección entra en pantalla, una sola vez; las etiquetas, después de su punto;
+ * las cifras cuentan de 0 a su valor a la vez. Es solo visual (clases y CSS en
+ * src/styles/jefe-kart.css): el DOM tiene siempre los puntos y las cifras
+ * finales, y con prefers-reduced-motion (o sin IntersectionObserver) no se anima.
+ */
+const KART_STEG_MS = 25
+const KART_RANG = new Map(
+  [...KART_KOMMUNER].sort((a, b) => a.cy - b.cy).map((k, i) => [k.navn, i]),
+)
+const kartForsinkelse = (navn, y) => {
+  if (KART_RANG.has(navn)) return KART_RANG.get(navn) * KART_STEG_MS
+  // Etiqueta sin punto del mismo nombre: la del punto más cercano en altura.
+  const naermest = KART_KOMMUNER.reduce((a, b) => (Math.abs(b.cy - y) < Math.abs(a.cy - y) ? b : a))
+  return KART_RANG.get(naermest.navn) * KART_STEG_MS
+}
+const KART_TOTAL_MS = (KART_KOMMUNER.length - 1) * KART_STEG_MS + 420
+
+const kanAnimere = () =>
+  typeof window !== 'undefined' &&
+  'IntersectionObserver' in window &&
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function Teller({ verdi, start }) {
+  const maal = Number.parseInt(verdi, 10)
+  const [vist, setVist] = useState(() => (kanAnimere() && Number.isFinite(maal) ? 0 : maal))
+  useEffect(() => {
+    if (!start || !Number.isFinite(maal)) return undefined
+    let raf
+    const t0 = performance.now()
+    const steg = (t) => {
+      const p = Math.min(1, (t - t0) / KART_TOTAL_MS)
+      setVist(Math.round(maal * (1 - (1 - p) ** 3)))
+      if (p < 1) raf = requestAnimationFrame(steg)
+    }
+    raf = requestAnimationFrame(steg)
+    return () => cancelAnimationFrame(raf)
+  }, [start, maal])
+  if (!Number.isFinite(maal)) return verdi
   return (
-    <section className="kart" id="kart">
+    <>
+      <span aria-hidden="true">{vist}</span>
+      <span className="sr-only">{verdi}</span>
+    </>
+  )
+}
+
+function Kart() {
+  const ref = useRef(null)
+  // 'vent' = esperando a entrar en pantalla (puntos ocultos), 'spill' = animando, 'ferdig'/null = todo visible
+  const [fase, setFase] = useState(() => (kanAnimere() ? 'vent' : null))
+
+  useEffect(() => {
+    if (fase !== 'vent' || !ref.current) return undefined
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        io.disconnect()
+        setFase('spill')
+      }
+    }, { threshold: 0.3 })
+    io.observe(ref.current)
+    return () => io.disconnect()
+  }, [fase])
+
+  const klasse = fase === 'vent' ? ' kart-vent' : fase === 'spill' ? ' kart-spill' : ''
+
+  return (
+    <section className={`kart${klasse}`} id="kart" ref={ref}>
       <div className="wrap">
         <div className="kart-tekst">
           <h2>{KART.tittel}</h2>
           <p>{KART.tekst}</p>
           <div className="kart-tall">
             {KART.tall.map((t) => (
-              <div key={t.tall}><b>{t.tall}</b><span>{t.tekst}</span></div>
+              <div key={t.tall}><b><Teller verdi={t.tall} start={fase === 'spill'} /></b><span>{t.tekst}</span></div>
             ))}
           </div>
           <p className="kart-topp"><Tekst deler={KART.topp} /></p>
@@ -159,12 +226,12 @@ function Kart() {
             <desc id="kart-desc">{KART.svgBeskrivelse}</desc>
             <path d={KART_OMRISS} fill="#CFDBEE" stroke="#FFFFFF" strokeWidth="1.2" strokeLinejoin="round" />
             {KART_KOMMUNER.map((k) => (
-              <circle key={k.navn} cx={k.cx} cy={k.cy} r={k.r} fill="#DB532E" fillOpacity=".82" stroke="#FFFFFF" strokeWidth="1.5">
+              <circle key={k.navn} className="kart-punkt" cx={k.cx} cy={k.cy} r={k.r} fill="#DB532E" fillOpacity=".82" stroke="#FFFFFF" strokeWidth="1.5" style={{ '--d': `${KART_RANG.get(k.navn) * KART_STEG_MS}ms` }}>
                 <title>{`${k.navn}: ${k.antall} ${k.antall === 1 ? 'sykepleier' : 'sykepleiere'}`}</title>
               </circle>
             ))}
             {KART_NAVNELAPPER.map((n) => (
-              <g key={n.navn}>
+              <g key={n.navn} className="kart-lapp" style={{ '--d': `${kartForsinkelse(n.navn, n.y) + 300}ms` }}>
                 <text x={n.x} y={n.y} textAnchor={n.anchor} fontFamily="Poppins, sans-serif" fontSize="13" fontWeight="600" fill="none" stroke="#FFFFFF" strokeWidth="3.5" strokeLinejoin="round" aria-hidden="true">{n.navn}</text>
                 <text x={n.x} y={n.y} textAnchor={n.anchor} fontFamily="Poppins, sans-serif" fontSize="13" fontWeight="600" fill="#062A6A">{n.navn}</text>
               </g>
