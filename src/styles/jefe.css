@@ -309,7 +309,8 @@
 .gwk.p-home .bek-kort .pil{width:30px;height:30px}
 .gwk.p-home .trygghet-bilde{flex:1 1 400px;max-width:520px;aspect-ratio:4/3;border-radius:16px;overflow:hidden}
 
-.gwk.p-home #vikar-eller-fast{background:#fff}
+/* Va después de las preguntas (blancas): banda --kort para alternar kart → spm → tabla → media */
+.gwk.p-home #vikar-eller-fast{background:var(--kort)}
 .gwk.p-home #vikar-eller-fast .sml-boks{border:1px solid #E4EAF4}
 .gwk.p-home .bekymringer{background:var(--kort)}
 .gwk.p-home .bekymringer .bek-kort{background:#fff}
