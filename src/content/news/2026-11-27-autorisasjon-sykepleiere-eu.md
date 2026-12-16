@@ -87,7 +87,7 @@ Global Working er et rekrutteringsselskap, ikke et vikarbyrå. Kommunen ansetter
 
 Kandidatene lærer norsk før de kommer til Norge. De gjennomfører opptil 650 undervisningstimer i norsk, inkludert helsenorsk med fagterminologi og pasientkommunikasjon. Alle kandidater må bestå B1-eksamen, og de kommer med norsk på B1+-nivå og helsenorsk på B1- og B2-nivå.
 
-Vi tar oss av søknaden om autorisasjon hos Helsedirektoratet som en del av forberedelsene, slik at kommunen slipper å vente på den. Fra kommunen har valgt sykepleier til sykepleieren er på plass, går det fra noen dager til noen få uker. Vi følger også opp gjennom prøveperioden. Les mer om [rekruttering av sykepleiere](/helse), eller [ta kontakt](/kontakt) hvis dere vil vite mer.
+Vi tar oss av søknaden om autorisasjon hos Helsedirektoratet som en del av forberedelsene, slik at kommunen slipper å vente på den. Fra kommunen har valgt sykepleier til sykepleieren er på plass, går det fra noen dager til noen få uker. Vi følger også opp gjennom prøveperioden. Les mer om [rekruttering av sykepleiere](/), eller [ta kontakt](/kontakt) hvis dere vil vite mer.
 
 ## Ofte stilte spørsmål
 

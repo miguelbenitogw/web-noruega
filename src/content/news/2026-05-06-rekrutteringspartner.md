@@ -20,7 +20,7 @@ Mange kommuner opplever at det er krevende å rekruttere sykepleiere som ønsker
 
 Global Working finner og rekrutterer sykepleiere med solid kompetanse fra Sør-Europa – kandidater som kan være vanskelig for arbeidsgiver å oppdage og vurdere på egen hånd. 
 
-Vi håndterer hele prosessen: [fra rekruttering og opptak, gjennom et intensivt språk- og kulturprogram](/helse), til kandidatene er klare for intervju og jobb i Norge.
+Vi håndterer hele prosessen: [fra rekruttering og opptak, gjennom et intensivt språk- og kulturprogram](/), til kandidatene er klare for intervju og jobb i Norge.
 
 Kandidatene vi tar inn er motiverte, faglig dyktige, klare for et intensivt språkkurs og har et genuint ønske om å flytte til Norge. Mange av dem har lyst til å flytte mer landlige steder, og motiveres av god natur, mer tid til pasienter og faglig utvikling.
 

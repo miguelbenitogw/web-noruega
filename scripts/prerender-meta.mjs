@@ -467,7 +467,7 @@ const ROUTES = {
     },
   },
   '/vikar-eller-fast-sykepleier': {
-    // Página nueva del diseño del jefe; sustituye a /helse (301 en vercel.json).
+    // Página nueva del diseño del jefe (/helse redirige a la portada, no aquí).
     // Title y descripción: los del <title> y el meta description de
     // design/jefe/vikar-eller-fast-sykepleier.html. Espejo de seo.js.
     title: 'Hvorfor fast sykepleier og ikke vikar? – Global Working',
@@ -1242,8 +1242,8 @@ const run = async () => {
   // No está en ROUTES (sale de index.html), así que su título y descripción se
   // repiten aquí. TIENEN que ser los de DEFAULT_SEO en seo.js y los de
   // index.html; check-seo-sync compara esos dos.
-  const HOME_TITLE = 'Faste sykepleiere til kommunen – Global Working'
-  const HOME_DESCRIPTION = 'Global Working velger ut, lærer opp og følger opp sykepleiere fra Spania og Frankrike med norsk på B1+-nivå og helsenorsk. Kommunen ansetter dem i fast stilling. Ikke et vikarbyrå.'
+  const HOME_TITLE = 'Rekruttering av helsepersonell – faste sykepleiere | Global Working'
+  const HOME_DESCRIPTION = 'Rekruttering av helsepersonell til kommunen: Global Working velger ut, lærer opp og følger opp sykepleiere fra Spania og Frankrike. Kommunen ansetter dem fast. Ikke et vikarbyrå.'
 
   // La portada es la del diseño del jefe: su texto sale de
   // src/data/jefe/forside.js, el mismo archivo que pinta HomePage.jsx. Las

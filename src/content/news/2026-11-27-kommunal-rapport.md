@@ -35,4 +35,4 @@ Les mer i [artikkelen om Vågå](/nyheter/vaga).
 
 ## Les artikkelen
 
-Hele artikkelen ligger hos [Kommunal Rapport](https://annonse.kommunal-rapport.no/annonse/flere-kommuner-tenker-nytt-om-rekruttering-av-helsepersonell/881815). Vil dere vite hvordan dette kan fungere i deres kommune, kan dere lese om [rekruttering av helsepersonell](/helse) eller [ta kontakt](/kontakt).
+Hele artikkelen ligger hos [Kommunal Rapport](https://annonse.kommunal-rapport.no/annonse/flere-kommuner-tenker-nytt-om-rekruttering-av-helsepersonell/881815). Vil dere vite hvordan dette kan fungere i deres kommune, kan dere lese om [rekruttering av helsepersonell](/) eller [ta kontakt](/kontakt).

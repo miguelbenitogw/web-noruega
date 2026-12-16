@@ -319,11 +319,13 @@ const DEFAULT_SEO = {
   // Dos páginas peleando por la misma frase se reparten la señal y ninguna sube.
   // La portada se queda con lo que busca quien ya nos nombra (la empresa y la
   // escuela propia) y /helse con «rekruttering av sykepleiere».
-  // Portada nueva (diseño del jefe): title y descripción de
-  // design/jefe/global-working-kommuner_7.html.
-  title: 'Faste sykepleiere til kommunen – Global Working',
+  // Portada nueva (diseño del jefe). Base: el <title> y la descripción de
+  // design/jefe/global-working-kommuner_7.html, con «rekruttering av
+  // helsepersonell» delante: /helse redirige aquí (301) y esa es la consulta
+  // que traía.
+  title: 'Rekruttering av helsepersonell – faste sykepleiere | Global Working',
   description:
-    'Global Working velger ut, lærer opp og følger opp sykepleiere fra Spania og Frankrike med norsk på B1+-nivå og helsenorsk. Kommunen ansetter dem i fast stilling. Ikke et vikarbyrå.',
+    'Rekruttering av helsepersonell til kommunen: Global Working velger ut, lærer opp og følger opp sykepleiere fra Spania og Frankrike. Kommunen ansetter dem fast. Ikke et vikarbyrå.',
   pathname: '/',
   image: DEFAULT_IMAGE,
   type: 'website',
@@ -343,7 +345,7 @@ const SECTION_SEO = {
     keywords: 'hvordan rekruttere helsepersonell, internasjonal rekruttering, rekruttering av sykepleiere, arbeidsinnvandring',
   },
   'vikar-eller-fast': {
-    // Página nueva del diseño del jefe; sustituye a /helse (301 en vercel.json).
+    // Página nueva del diseño del jefe (/helse redirige a la portada, no aquí).
     // Title y descripción de design/jefe/vikar-eller-fast-sykepleier.html.
     title: 'Hvorfor fast sykepleier og ikke vikar? – Global Working',
     description:

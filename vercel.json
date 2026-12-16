@@ -61,7 +61,7 @@
   "redirects": [
     {
       "source": "/helse",
-      "destination": "/vikar-eller-fast-sykepleier",
+      "destination": "/",
       "permanent": true
     },
     {

@@ -74,7 +74,7 @@ Global Working er ikke et bemanningsbyrå. Vi forbereder kandidatene gjennom str
 
 Virksomheten som ansetter kandidaten blir arbeidsgiver, og vi har ikke arbeidsgiveransvar. [Vågå kommune](/nyheter/vaga) ansatte seks sykepleiere fra Spania som hadde lært norsk i Alicante. Alle seks har i dag fast jobb ved helsehjemmet.
 
-Les mer om [rekruttering av helsepersonell](/helse), eller [ta kontakt med oss](/kontakt).
+Les mer om [rekruttering av helsepersonell](/), eller [ta kontakt med oss](/kontakt).
 
 ## Spørsmål og svar
 

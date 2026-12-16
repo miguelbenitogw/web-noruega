@@ -18,7 +18,7 @@ seoDescription: "Hva skal til for at sykepleiere fra Sør-Europa blir værende? 
 
 Å rekruttere sykepleiere fra Sør-Europa er én ting. Å få dem til å bli, trives og bli en del av lokalsamfunnet er noe annet. For kommuner som lykkes, handler det ikke bare om å fylle en stilling, men om å legge til rette for et liv.
 
-Gjennom Global Working får [sykepleiere fra Sør-Europa grundig forberedelse](/helse) før de kommer til Norge. De lærer språk, helsefaglig norsk og får innføring i kultur og arbeidsliv.
+Gjennom Global Working får [sykepleiere fra Sør-Europa grundig forberedelse](/) før de kommer til Norge. De lærer språk, helsefaglig norsk og får innføring i kultur og arbeidsliv.
 
 Samtidig legger kandidatene selv ned en betydelig innsats. De investerer tid, energi og ofte flere måneder i språkopplæring med mål om å bygge en fremtid i Norge. 
 

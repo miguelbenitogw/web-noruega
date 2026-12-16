@@ -46,7 +46,7 @@ const siteContent = {
     readMoreLabel: 'Les mer',
     sections: [
       { title: 'Vår rekrutteringsmodell', description: 'Vi finner, forbereder og følger opp fagfolk fra Sør-Europa til trygg oppstart i Norge. Opptil 650 timer norskopplæring.', href: '/vr-rekrutteringsmodell' },
-      { title: 'Helsesektor', description: 'Norges største leverandør av sykepleiere utenfra Skandinavia. Spesialisert helsefaglig forberedelse siden 2014.', href: '/helse' },
+      { title: 'Helsesektor', description: 'Norges største leverandør av sykepleiere utenfra Skandinavia. Spesialisert helsefaglig forberedelse siden 2014.', href: '/' },
       { title: 'Talentportalen', description: 'Se tilgjengelige kandidater for fast ansettelse direkte i vår nye kandidatportal.', href: '/talentportalen' },
       { title: 'Om Global Working', description: 'Grunnlagt i 2014. 50+ ansatte. ISO 9001:2015-sertifisert av TÜV Nord. Hovedkontor i Alicante med kontor i Oslo.', href: '/om-oss' },
     ],
@@ -599,7 +599,7 @@ const siteContent = {
   navbar: {
     links: [
       { label: 'Rekruttering', href: '/vr-rekrutteringsmodell' },
-      { label: 'Helsesektor', href: '/helse' },
+      { label: 'Helsesektor', href: '/' },
       { label: 'Spansk i Alicante', href: '/spansk-i-alicante' },
       { label: 'Livet som student', href: '/spansk-i-alicante/livet-som-student' },
       { label: 'Helsenorsk', href: '/spansk-i-alicante/helsenorsk' },
@@ -628,7 +628,7 @@ const siteContent = {
     links: {
       Tjenester: [
         { label: 'Rekruttering', href: '/vr-rekrutteringsmodell' },
-        { label: 'Helsesektor', href: '/helse' },
+        { label: 'Helsesektor', href: '/' },
         { label: 'Spansk i Alicante', href: '/spansk-i-alicante' },
         { label: 'Talentportalen', href: '/talentportalen' },
         { label: 'Kontakt', href: '/kontakt' },
@@ -809,7 +809,7 @@ const siteContent = {
     contactLabel: 'Kontakt oss',
     sections: [
       { label: 'Rekrutteringsmodell', href: '/vr-rekrutteringsmodell' },
-      { label: 'Helsesektor', href: '/helse' },
+      { label: 'Helsesektor', href: '/' },
       { label: 'Nyheter og Artikler', href: '/nyheter' },
       { label: 'Talentportalen', href: '/talentportalen' },
       { label: 'Om oss', href: '/om-oss' },
