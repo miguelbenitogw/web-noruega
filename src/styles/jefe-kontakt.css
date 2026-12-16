@@ -131,8 +131,6 @@
 .gwk.p-kt .kt-folk img,.gwk.p-kt .kt-initial{width:96px;height:120px;border-radius:var(--radius-md);object-fit:cover;object-position:50% 28%;background:var(--kort)}
 .gwk.p-kt .kt-initial{display:flex;align-items:center;justify-content:center;font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-stat);color:var(--navy)}
 .gwk.p-kt .kt-rolle{font-size:var(--fs-small);color:var(--meta);margin-bottom:4px}
-/* Móvil: la dirección de correo en una línea (a 390 px; más estrecho, sigue pudiendo partirse). */
-@media (max-width:767px){ .gwk.p-kt .kt-folk a[href^="mailto:"]{font-size:var(--fs-small)} }
 @media (min-width:768px){
   .gwk.p-kt .kt-folk{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;border-top:0}
   .gwk.p-kt .kt-folk li{display:flex;flex-direction:column;gap:16px;padding:0;border-bottom:0}
@@ -140,6 +138,30 @@
 }
 @media (min-width:1024px){
   .gwk.p-kt .kt-personer .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap-kol);align-items:start}
+}
+
+/* ---------- El equipo de detrás («Teamet bak») ----------
+   Retratos redondos con nombre y cargo; sin contacto. Sigue a .kt-personer,
+   que también es blanca: sin padding arriba, la separación la da el propio
+   ritmo de la sección anterior. Móvil: 2 columnas y 6 personas + «Vis alle»
+   (VisAlle, Mobil.jsx); 4 columnas desde 768 y 6 desde 1024. */
+.gwk.p-kt .kt-team{padding-top:0}
+.gwk.p-kt .kt-team .wrap{display:flex;flex-direction:column;gap:28px}
+.gwk.p-kt .kt-team-hode{display:flex;flex-direction:column;gap:12px}
+.gwk.p-kt .kt-team-hode p{max-width:52ch}
+.gwk.p-kt .kt-team-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px;width:100%}
+.gwk.p-kt .kt-team-liste li{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.gwk.p-kt .kt-team-liste img{width:96px;height:96px;border-radius:50%;object-fit:cover;background:var(--kort);margin-bottom:12px}
+.gwk.p-kt .kt-team-liste h3{font-size:var(--fs-body);line-height:1.3}
+.gwk.p-kt .kt-team-liste p{font-size:var(--fs-small);line-height:1.4;color:var(--meta);margin-top:2px;overflow-wrap:break-word;hyphens:auto}
+@media (min-width:768px){
+  .gwk.p-kt .kt-team-liste{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px}
+  .gwk.p-kt .kt-team-liste img{width:128px;height:128px}
+}
+@media (min-width:1024px){
+  .gwk.p-kt .kt-team .wrap{gap:40px}
+  .gwk.p-kt .kt-team-liste{grid-template-columns:repeat(6,minmax(0,1fr));gap:44px 24px}
+  .gwk.p-kt .kt-team-liste img{width:136px;height:136px}
 }
 
 /* ---------- Preguntas ---------- */
@@ -168,6 +190,24 @@
 @media (min-width:560px){ .gwk.p-kt .kt-adresser{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (min-width:1024px){
   .gwk.p-kt .kt-kontor .wrap{grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--gap-kol)}
+}
+
+/* ---------- Móvil (verificador): escala, separaciones y huecos ----------
+   Solo por debajo de 768 px; el escritorio no cambia. */
+@media (max-width:767px){
+  /* El título del formulario en el peldaño h2 del resto; el subtítulo, a cuerpo. */
+  .gwk.p-kt .kt-skjema-topp h2{font-size:var(--fs-h2);line-height:1.15}
+  .gwk.p-kt .kt-skjema-topp p{font-size:var(--fs-body);margin-top:6px}
+  /* Correo y teléfono (y los dos artículos) con 8 px entre zonas táctiles. */
+  .gwk.p-kt .kt-generell,.gwk.p-kt .kt-folk li > div,.gwk.p-kt .kt-artikler{gap:8px}
+  .gwk.p-kt .kt-rolle{margin-bottom:0}
+  /* Los correos a 14 px: si no caben, se parten solo por la @ (<wbr>), no a media palabra. */
+  .gwk.p-kt :is(.kt-generell, .kt-folk) a{font-size:var(--fs-small);overflow-wrap:break-word}
+  /* Huecos: fuera el relleno propio que se sumaba al de la sección. */
+  .gwk.p-kt .kt-bevis dl > div:last-child{padding-bottom:0}
+  .gwk.p-kt .kt-personer{padding-bottom:calc(var(--section-y) - 21px)}
+  /* FAQ: la respuesta no arranca pegada a la pregunta. */
+  .gwk.p-kt .kt-spm details > p{padding-top:8px}
 }
 
 @media (prefers-reduced-motion:reduce){

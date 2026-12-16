@@ -85,6 +85,51 @@ export const SPORSMAL = {
   punkter: VIKAR_SPORSMAL.punkter.slice(0, 3),
 }
 
+/**
+ * «Teamet bak»: el equipo que publica la propia empresa en
+ * globalworking.net/quienes-somos/ (nombre y cargo tal como salen allí, en el
+ * mismo orden: dirección, selección, profesorado y marketing/administración).
+ * Miriam y Gro no se repiten: ya salen arriba con su contacto. Solo nombre y
+ * cargo: sin correos ni teléfonos. Fotos: public/assets/media/gwk-team-*.
+ * Cargos traducidos al bokmål (original en el comentario de cada línea).
+ */
+const t = (slug, navn, rolle) => ({ slug, navn, rolle, src: `${M}gwk-team-${slug}-160.webp`, srcSet: `${M}gwk-team-${slug}-160.webp 160w, ${M}gwk-team-${slug}-320.webp 320w` })
+
+export const TEAM = {
+  tittel: 'Teamet bak', // NY
+  ingress: 'Rekrutterere, norsklærere og administrasjon: de som finner, forbereder og følger opp sykepleierne dere ansetter.', // NY
+  folk: [
+    t('pablo', 'Pablo Lanza', 'Grunnlegger og daglig leder'),                  // Fundador y Director General
+    t('francisco', 'Francisco', 'Leder for rekruttering og talentutvikling'),  // Director de Selección y Desarrollo del Talento
+    t('lorena', 'Lorena', 'Rekrutteringsrådgiver'),                            // Especialista en Selección y Desarrollo del Talento
+    t('amalia', 'Amalia', 'Rekrutteringsrådgiver'),                            // ídem
+    t('carlos', 'Carlos', 'Rekrutteringsrådgiver'),                            // ídem
+    t('amanda', 'Amanda', 'Rekrutteringsrådgiver'),                            // ídem
+    t('lidia', 'Lidia', 'Rekrutteringskonsulent'),                             // Técnico en Selección y Desarrollo del Talento
+    t('frida', 'Frida', 'Rådgiver for det norske markedet'),                   // Consultora del mercado noruego
+    t('laura', 'Laura', 'Rekrutteringsrådgiver'),                              // Especialista en Selección y Desarrollo del Talento
+    t('francesco', 'Francesco', 'Rekrutteringsrådgiver'),                      // ídem
+    t('delphine', 'Delphine', 'Rekrutteringsrådgiver'),                        // ídem
+    t('jagna', 'Jagna', 'Norsklærer'),                                         // Profesora de noruego
+    t('claudio', 'Claudio', 'Norsklærer'),                                     // Profesor de noruego
+    t('danai', 'Danai', 'Norsklærer'),                                         // Profesora de noruego
+    t('miriam', 'Miriam', 'Norsklærer'),                                       // Profesora de noruego
+    t('carina', 'Carina', 'Norsklærer'),                                       // Profesora de noruego
+    t('carina-jacobsen', 'Carina Jacobsen', 'Rådgiver for det norske markedet'), // Consultora del mercado noruego
+    t('nicola', 'Nicola', 'Norsklærer'),                                       // Profesor de noruego
+    t('matteo', 'Matteo', 'Norsklærer'),                                       // Profesor de noruego
+    t('johannes', 'Johannes', 'Tysklærer'),                                    // Profesor de alemán
+    t('mani', 'Mani', 'Tysklærer'),                                            // Profesor de alemán
+    t('rebeca', 'Rebeca', 'Tysklærer'),                                        // Profesora de alemán
+    t('elsa', 'Elsa', 'Norsklærer'),                                           // Profesora de noruego
+    t('lara', 'Lara', 'Rådgiver for markedsføring og kommunikasjon'),          // Especialista en Marketing y Comunicación
+    t('youssef', 'Youssef', 'Rådgiver for markedsføring og kommunikasjon'),    // Especialista en Marketing y Comunicación
+    t('miguel', 'Miguel', 'Spesialist i prosessautomatisering og KI'),         // Especialista en automatización de procesos e integración de IA
+    t('cristina', 'Cristina', 'Administrasjon'),                               // Administración
+    t('lourdes', 'Lourdes', 'Administrasjon'),                                 // Administración
+  ],
+}
+
 export const GENERELL = {
   telefon: { href: 'tel:+4740898448', label: '+47 408 98 448' },
   epost: { href: 'mailto:kontakt@globalworking.no', label: 'kontakt@globalworking.no' },

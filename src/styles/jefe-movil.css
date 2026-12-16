@@ -300,6 +300,8 @@
 .gwk.p-b2.p-om .faktum.adresse b{font-size:var(--fs-h3);letter-spacing:-.01em}
 .gwk.p-b2.p-om .verdier-rad{display:block;border-top:1px solid var(--linje)}
 .gwk.p-b2.p-om .verdier .kort{background:none;border-radius:0;padding:14px 0;gap:2px;border-bottom:1px solid var(--linje)}
+/* El último valor ya trae 14 px de relleno y su filete: la sección los descuenta para no sumar hueco. */
+.gwk.p-b2.p-om section.verdier{padding-bottom:calc(var(--section-y) - 15px)}
 .gwk.p-b2.p-om .team{gap:24px}
 .gwk.p-b2.p-om .team-rutenett{gap:20px 12px}
 .gwk.p-b2.p-om .team-rutenett img,.gwk.p-b2.p-om .team-rutenett .initialer{border-radius:var(--radius-sm)}
@@ -316,11 +318,18 @@
 /* Tarjeta de visita: a todo el ancho; crece en alto si no cabe en 85/55 y se inclina solo 1° */
 .gwk:is(.p-home,.p-sub) .visittkort-plass{flex:none;width:100%;padding:6px 0 4px}
 .gwk:is(.p-home,.p-sub) .visittkort{max-width:none;transform:rotate(-1deg)}
+/* Pie de la tarjeta a 14 px (antes 12-13): firma, dirección y la oficina de Alicante. */
+.gwk:is(.p-home,.p-sub) .vk-fot{font-size:var(--fs-small);line-height:1.5}
+.gwk:is(.p-home,.p-sub) .vk-kontor2{font-size:var(--fs-small);line-height:1.5}
 
 /* ---------- Pie ---------- */
 .gwk:is(.p-home,.p-sub) .bunn{padding:24px 0 28px}
-.gwk:is(.p-home,.p-sub) .bunn .wrap{flex-direction:column;gap:6px}
+.gwk:is(.p-home,.p-sub) .bunn .wrap{flex-direction:column;gap:8px}
 .gwk:is(.p-home,.p-sub) .bunn a,.gwk:is(.p-home,.p-sub) .bunn .tekstknapp{display:inline-flex;align-items:center;min-height:44px}
+/* Lema y letra pequeña a 14 px; los enlaces seguidos, con 8 px entre zonas táctiles de 44. */
+.gwk:is(.p-home,.p-sub) .bunn .wrap > :is(.lema, .fotokreditt){font-size:var(--fs-small)}
+.gwk:is(.p-home,.p-sub) .bunn :is(.bunn-lenker, .fotokreditt){display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.gwk:is(.p-home,.p-sub) .bunn :is(.bunn-lenker, .fotokreditt) > span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .gwk:is(.p-home,.p-sub) .fotokreditt{line-height:1.6}
 
 /* ---------- Barra inferior fija de contacto ---------- */

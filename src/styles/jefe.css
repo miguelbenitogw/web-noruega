@@ -228,7 +228,7 @@
   .gwk:is(.p-home,.p-sub) .visittkort:hover{transform:rotate(0) translateY(-3px);box-shadow:0 4px 8px rgba(2,14,40,.28), 0 32px 60px -12px rgba(2,14,40,.6)}
 }
 .gwk:is(.p-home,.p-sub) .visittkort:focus-within{transform:rotate(0)}
-.gwk:is(.p-home,.p-sub) .vk-logo{display:block;width:clamp(150px, 44cqi, 204px);height:auto}
+.gwk:is(.p-home,.p-sub) .vk-logo{display:block;width:clamp(150px, 44cqi, 204px);height:auto;object-fit:contain}
 .gwk:is(.p-home,.p-sub) .vk-kanaler{display:flex;flex-direction:column;align-items:flex-start;margin-block:auto}
 .gwk:is(.p-home,.p-sub) .visittkort a{display:inline-flex;align-items:center;gap:10px;min-height:44px;max-width:100%;text-decoration:none;font-family:"Poppins",sans-serif;color:var(--navy);transition:color .15s ease-out}
 .gwk:is(.p-home,.p-sub) .visittkort a svg{flex:none;color:var(--meta);display:block}
