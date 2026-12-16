@@ -391,23 +391,24 @@
 .gwk.p-sub .gevinster strong{font-size:22px;line-height:1.25;margin-bottom:8px}
 
 /* ==========================================================================
-   3. Bloque compartido por sykepleierne, talentportalen y artikler (sp-hero…)
+   3. Bloque compartido por sykepleierne, talentportalen y artikler (sp-hero…);
+      el sp-hero también lo usa la portada (RammeHero, ver §7.12)
    ========================================================================== */
 /* Sykepleierne */
-.gwk.p-b2 .sp-hero{background:linear-gradient(135deg,#062A6A 0%,#0B3A85 55%,#215CA5 100%);color:#fff;padding:0}
-.gwk.p-b2 .sp-hero{position:relative;overflow:hidden}
-.gwk.p-b2 .sp-hero .bg{position:absolute;inset:0}
-.gwk.p-b2 .sp-hero .bg img{object-position:50% 50%}
-.gwk.p-b2 .sp-hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,42,106,.93) 0%,rgba(6,42,106,.86) 45%,rgba(6,42,106,.62) 75%,rgba(6,42,106,.5) 100%)}
-.gwk.p-b2 .sp-hero .wrap{position:relative}
-.gwk.p-b2 .sp-hero .wrap{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:64px;padding-bottom:64px}
-.gwk.p-b2 .sp-hero-tekst{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:22px}
-.gwk.p-b2 .sp-hero h1{color:#fff;font-weight:700;font-size:clamp(32px,4vw,52px);line-height:1.05}
-.gwk.p-b2 .sp-hero h1 span{color:var(--oransje);display:block}
-.gwk.p-b2 .sp-hero .kicker{color:#fff}
-.gwk.p-b2 .sp-hero .ingress{font-family:"Poppins",sans-serif;font-size:clamp(16px,1.6vw,19px);line-height:1.5;color:#fff;max-width:600px}
-.gwk.p-b2 .sp-hero .ingress span{color:var(--lysbla)}
-.gwk.p-b2 .sp-hero .hero-foto{max-width:400px}
+.gwk:is(.p-b2,.p-home) .sp-hero{background:linear-gradient(135deg,#062A6A 0%,#0B3A85 55%,#215CA5 100%);color:#fff;padding:0}
+.gwk:is(.p-b2,.p-home) .sp-hero{position:relative;overflow:hidden}
+.gwk:is(.p-b2,.p-home) .sp-hero .bg{position:absolute;inset:0}
+.gwk:is(.p-b2,.p-home) .sp-hero .bg img{object-position:50% 50%}
+.gwk:is(.p-b2,.p-home) .sp-hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,42,106,.93) 0%,rgba(6,42,106,.86) 45%,rgba(6,42,106,.62) 75%,rgba(6,42,106,.5) 100%)}
+.gwk:is(.p-b2,.p-home) .sp-hero .wrap{position:relative}
+.gwk:is(.p-b2,.p-home) .sp-hero .wrap{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:64px;padding-bottom:64px}
+.gwk:is(.p-b2,.p-home) .sp-hero-tekst{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.gwk:is(.p-b2,.p-home) .sp-hero h1{color:#fff;font-weight:700;font-size:clamp(32px,4vw,52px);line-height:1.05}
+.gwk:is(.p-b2,.p-home) .sp-hero h1 span{color:var(--oransje);display:block}
+.gwk:is(.p-b2,.p-home) .sp-hero .kicker{color:#fff}
+.gwk:is(.p-b2,.p-home) .sp-hero .ingress{font-family:"Poppins",sans-serif;font-size:clamp(16px,1.6vw,19px);line-height:1.5;color:#fff;max-width:600px}
+.gwk:is(.p-b2,.p-home) .sp-hero .ingress span{color:var(--lysbla)}
+.gwk:is(.p-b2,.p-home) .sp-hero .hero-foto{max-width:400px}
 .gwk.p-b2 .grunner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .gwk.p-b2 .grunn{background:var(--kort);border-radius:16px;padding:22px 24px 24px;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:10px;align-content:start;align-items:center}
 .gwk.p-b2 .grunn .ikon{width:44px;height:44px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center}
@@ -495,9 +496,9 @@
   .gwk.p-b2 .tidslinje>li{grid-template-columns:40px 1fr;gap:12px}
   .gwk.p-b2 .tidslinje .nr{width:40px;height:40px;font-size:15px}
   .gwk.p-b2 .tidslinje>li::before{left:19px;top:40px}
-  .gwk.p-b2 .sp-hero .wrap{padding-top:40px;padding-bottom:44px;gap:32px}
+  .gwk:is(.p-b2,.p-home) .sp-hero .wrap{padding-top:40px;padding-bottom:44px;gap:32px}
   .gwk.p-b2 .steg-kort .b{max-width:none}
-  .gwk.p-b2 .sp-hero .bg::after{background:linear-gradient(180deg,rgba(6,42,106,.82) 0%,rgba(6,42,106,.92) 60%)}
+  .gwk:is(.p-b2,.p-home) .sp-hero .bg::after{background:linear-gradient(180deg,rgba(6,42,106,.82) 0%,rgba(6,42,106,.92) 60%)}
 }
 
 /* ==========================================================================
@@ -672,7 +673,7 @@
 /* entre columnas: 56 en escritorio, 24 en móvil (la sección siempre ≥ 2× el hueco interno) */
 .gwk:is(.p-home,.p-sub) :is(.problem .wrap, .trygghet .wrap, .kontakt .wrap, .tema .wrap, .delt, .kart .wrap, .kontakt-side .wrap, .fordeler){gap:var(--gap-kol)}
 .gwk.p-home .kart .wrap{gap:var(--gap-kol)}
-.gwk.p-b2 .sp-hero .wrap{gap:var(--gap-kol)}
+.gwk:is(.p-b2,.p-home) .sp-hero .wrap{gap:var(--gap-kol)}
 .gwk:is(.p-home,.p-sub) :is(.arenaer .wrap, .sammenligning .wrap, .prosess .wrap, .ansvar .wrap, .sprak .wrap, .caser .wrap, .bekymringer .wrap, .media .wrap, .behov .wrap){gap:24px}
 .gwk:is(.p-home,.p-sub) .full .wrap{gap:32px}
 .gwk.p-home .sml-wrap{display:flex;flex-direction:column;gap:32px}
@@ -699,15 +700,15 @@
 /* ---------- 7.5 Heros interiores: sin el padding duplicado; la foto se ve ---------- */
 .gwk:is(.p-home,.p-sub) .sidehero .wrap{padding-top:var(--hero-top);padding-bottom:var(--hero-bottom)}
 /* sp-hero (sykepleierne, talentportalen): texto alineado arriba con la foto, sin el aire extra del centrado */
-.gwk.p-b2 .sp-hero .wrap{align-items:flex-start;padding-top:clamp(40px,6vh,64px);padding-bottom:var(--hero-bottom)}
+.gwk:is(.p-b2,.p-home) .sp-hero .wrap{align-items:flex-start;padding-top:clamp(40px,6vh,64px);padding-bottom:var(--hero-bottom)}
 /* Velo más ligero a la derecha: el texto queda sobre ≥ .75 de navy, la foto manda en el resto */
 .gwk:is(.p-home,.p-sub) .sidehero .bg::after{background:linear-gradient(90deg,rgba(6,42,106,.92) 0%,rgba(6,42,106,.86) 40%,rgba(6,42,106,.72) 58%,rgba(6,42,106,.3) 82%,rgba(6,42,106,.15) 100%)}
-.gwk.p-b2 .sp-hero .bg::after{background:linear-gradient(90deg,rgba(6,42,106,.92) 0%,rgba(6,42,106,.84) 42%,rgba(6,42,106,.55) 72%,rgba(6,42,106,.35) 100%)}
+.gwk:is(.p-b2,.p-home) .sp-hero .bg::after{background:linear-gradient(90deg,rgba(6,42,106,.92) 0%,rgba(6,42,106,.84) 42%,rgba(6,42,106,.55) 72%,rgba(6,42,106,.35) 100%)}
 @media (max-width:767px){
   .gwk:is(.p-home,.p-sub) .sidehero .wrap{padding-top:28px;padding-bottom:36px;gap:16px}
   .gwk:is(.p-home,.p-sub) .sidehero .bg::after{background:linear-gradient(180deg,rgba(6,42,106,.78) 0%,rgba(6,42,106,.9) 70%)}
-  .gwk.p-b2 .sp-hero .wrap{padding-top:28px}
-  .gwk.p-b2 .sp-hero .bg::after{background:linear-gradient(180deg,rgba(6,42,106,.82) 0%,rgba(6,42,106,.92) 60%)}
+  .gwk:is(.p-b2,.p-home) .sp-hero .wrap{padding-top:28px}
+  .gwk:is(.p-b2,.p-home) .sp-hero .bg::after{background:linear-gradient(180deg,rgba(6,42,106,.82) 0%,rgba(6,42,106,.92) 60%)}
 }
 
 /* ---------- 7.6 Cabecera: zonas táctiles, Kontakt en contorno, menú plegable ---------- */
@@ -907,3 +908,39 @@
 .gwk:is(.p-home,.p-sub) .medie-rad{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .gwk:is(.p-home,.p-sub) .medie-logo .medie-navn.medie-navn-stor{font-size:var(--fs-h3);line-height:1.1;letter-spacing:-.01em}
 @media (max-width:767px){.gwk.p-sub.p-om .verdier .wrap{row-gap:24px}}
+
+/* ---------- 7.13 Hero con marco (RammeHero): portada y /sykepleierne ----------
+   Un solo patrón para los dos: el sp-hero de §3 + la foto enmarcada con su
+   tarjeta y las cuatro cifras en una fila al pie, dentro del hero. La
+   entradilla lleva el mismo cuerpo que el texto de las cifras (14 px, blanco
+   al 85 %), así que ocupa menos líneas; la frase destacada solo cambia de
+   color. Los selectores llevan .sp-hero.hero-ramme para ganar a §7.5 y a
+   jefe-movil.css (.gwk:is(.p-home,.p-sub) .sp-hero …) sin !important. */
+.gwk:is(.p-home,.p-sub) .sp-hero.hero-ramme > .wrap:not(.sp-tall-wrap){padding-bottom:28px}
+.gwk:is(.p-home,.p-sub) .sp-hero.hero-ramme .hero-foto{max-width:340px}
+.gwk:is(.p-home,.p-sub) .sp-hero.hero-ramme .ingress{font-family:inherit;font-size:var(--fs-small);line-height:1.45;color:rgba(255,255,255,.85);max-width:540px}
+.gwk:is(.p-home,.p-sub) .sp-hero.hero-ramme .ingress span{color:var(--lysbla);font-weight:400}
+.gwk:is(.p-home,.p-sub) .sp-hero.hero-ramme .sp-tall-wrap{display:block;padding-top:0;padding-bottom:var(--hero-bottom)}
+.gwk:is(.p-home,.p-sub) .sp-hero.hero-ramme .sp-tall{list-style:none;margin:0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.22);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 28px}
+.gwk:is(.p-home,.p-sub) .sp-hero.hero-ramme .sp-tall li{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-small);line-height:1.45;color:rgba(255,255,255,.85)}
+.gwk:is(.p-home,.p-sub) .sp-hero.hero-ramme .sp-tall strong{font-family:"Poppins",sans-serif;font-weight:600;font-size:clamp(20px, 1rem + .5vw, 24px);line-height:1.15;letter-spacing:-.01em;color:#fff;font-variant-numeric:tabular-nums}
+/* «Kilde»: letra pequeña bajo el texto de su cifra */
+.gwk:is(.p-home,.p-sub) .sp-hero.hero-ramme .sp-tall small{font-size:var(--fs-label);line-height:1.4;color:rgba(255,255,255,.72)}
+@media (max-width:1023px){
+  .gwk:is(.p-home,.p-sub) .sp-hero.hero-ramme .sp-tall{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Móvil (≤ 767 px, como jefe-movil.css): foto más baja y las cifras en 2 × 2
+   para que el CTA entre en la primera pantalla. La entradilla vuelve a 16 px. */
+@media (max-width:767px){
+  .gwk:is(.p-home,.p-sub) .sp-hero.hero-ramme > .wrap:not(.sp-tall-wrap){padding-bottom:0}
+  .gwk:is(.p-home,.p-sub) .sp-hero.hero-ramme .hero-foto{max-width:none}
+  .gwk:is(.p-home,.p-sub) .sp-hero.hero-ramme .hero-foto .ramme{height:clamp(120px, 34vw, 200px)}
+  .gwk:is(.p-home,.p-sub) .hero-ramme .sp-hero-tekst{padding-bottom:20px}
+  .gwk:is(.p-home,.p-sub) .sp-hero.hero-ramme .ingress{font-size:var(--fs-body);line-height:1.5;color:var(--gra);max-width:none}
+  .gwk:is(.p-home,.p-sub) .sp-hero.hero-ramme .ingress span{color:var(--navy)}
+  .gwk:is(.p-home,.p-sub) .sp-hero.hero-ramme .sp-tall-wrap{padding:0 20px 28px}
+  .gwk:is(.p-home,.p-sub) .sp-hero.hero-ramme .sp-tall{padding-top:14px;border-top-color:var(--linje);gap:12px 16px}
+  .gwk:is(.p-home,.p-sub) .sp-hero.hero-ramme .sp-tall li{gap:2px;font-size:var(--fs-label);line-height:1.4;color:var(--gra)}
+  .gwk:is(.p-home,.p-sub) .sp-hero.hero-ramme .sp-tall strong{font-size:var(--fs-h3);color:var(--navy)}
+  .gwk:is(.p-home,.p-sub) .sp-hero.hero-ramme .sp-tall small{color:var(--gra)}
+}

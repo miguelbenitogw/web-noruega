@@ -1016,10 +1016,11 @@ const run = async () => {
 
   // La portada es la del diseño del jefe: su texto sale de
   // src/data/jefe/forside.js, el mismo archivo que pinta HomePage.jsx. Las
-  // cifras de la banda «i tall» van como lista para que un rastreador sin
+  // cuatro cifras van dentro del hero (ya no hay franja «i tall» aparte), así
+  // que aquí siguen al texto del hero, como lista, para que un rastreador sin
   // JavaScript vea el tamaño de la empresa.
   const f = jefeForside
-  const tallHtml = `<h2>${esc(f.TALL.label)}</h2><ul>${f.TALL.punkter
+  const tallHtml = `<ul aria-label="${esc(f.TALL.label)}">${f.TALL.punkter
     .map((t) => `<li>${esc(t.tall)} ${esc(t.tekst)}${t.kilde ? ` (${esc(t.kilde)})` : ''}</li>`)
     .join('')}</ul>`
   const kommunerHtml = `<p>${esc(f.KART.svgBeskrivelse)}</p>`
