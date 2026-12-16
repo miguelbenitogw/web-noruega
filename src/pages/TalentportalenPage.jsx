@@ -67,7 +67,6 @@ function Hero() {
             {' › '}
             {HERO.brodsmule.aktuell}
           </p>
-          <p className="kicker">{HERO.kicker}</p>
           <h1>
             {HERO.tittel}
             {' '}
@@ -156,7 +155,6 @@ function Funksjoner() {
     <section id="funksjoner">
       <div className="wrap stack">
         <div className="hode">
-          <p className="kicker">{FUNKSJONER.kicker}</p>
           <h2>{FUNKSJONER.tittel}</h2>
         </div>
         <div className="tp-funk">
@@ -190,7 +188,6 @@ function Slik() {
     <section className="vei" id="slik">
       <div className="wrap stack">
         <div className="hode">
-          <p className="kicker">{SLIK.kicker}</p>
           <h2>{SLIK.tittel}</h2>
         </div>
         <ol className="steg4">
@@ -213,7 +210,6 @@ function Fordeler() {
       <div className="wrap fordeler">
         <div className="tekst">
           <div className="hode">
-            <p className="kicker">{FORDELER.kicker}</p>
             <h2>{FORDELER.tittel}</h2>
           </div>
           <ul className="hake">

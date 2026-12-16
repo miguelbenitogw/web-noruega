@@ -11,7 +11,6 @@ export const TUR_URL = '/tutorial-talent-portal/index.html'
 export const HERO = {
   bilde: { src: '/assets/media/gwk-sidehero-banner-1536.webp', width: 1536, height: 560 },
   brodsmule: { lenke: { href: '/', label: 'Forside' }, aktuell: 'Talentportalen' },
-  kicker: 'Talentportalen',
   tittel: 'Velg sykepleieren selv',
   tittelUthevet: '– i Talentportalen',
   ingress: 'Se hvilke sykepleiere som er klare for fast ansettelse, les profilene og inviter dem til intervju direkte.',
@@ -55,7 +54,6 @@ export const TUR = {
 }
 
 export const FUNKSJONER = {
-  kicker: 'Funksjoner',
   tittel: 'Alt kommunen trenger for å velge riktig sykepleier',
   // ikon: nøkkel til SVG-ikonet i siden
   punkter: [
@@ -80,7 +78,6 @@ export const FUNKSJONER = {
 }
 
 export const SLIK = {
-  kicker: 'Steg for steg',
   tittel: 'Slik bruker kommunen portalen',
   steg: [
     { nr: '01', tittel: 'Få tilgang', tekst: 'Ta kontakt med oss, så oppretter vi en personlig konto til kommunen.' },
@@ -91,7 +88,6 @@ export const SLIK = {
 }
 
 export const FORDELER = {
-  kicker: 'Hvorfor portalen',
   tittel: 'Oversikt i sanntid – og kort vei til oss',
   punkter: [
     'Sanntidsoversikt over sykepleiere som er klare for fast ansettelse',

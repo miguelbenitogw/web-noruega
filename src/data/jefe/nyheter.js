@@ -9,7 +9,6 @@
 export const HERO = {
   bilde: { src: '/assets/media/gwk-sidehero-banner-1536.webp', width: 1536, height: 560, objectPosition: '50% 50%' },
   brodsmule: { lenke: { href: '/', label: 'Forside' }, aktuell: 'Artikler' },
-  kicker: 'Artikler',
   tittel: 'Nyheter og',
   tittelUthevet: 'artikler',
   ingress: 'Erfaringer fra kommunene, intervjuer og nytt om rekruttering, språkopplæring og regelverk – skrevet av oss i Global Working.',

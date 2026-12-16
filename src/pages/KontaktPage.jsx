@@ -46,7 +46,6 @@ export default function KontaktPage() {
             {' › '}
             {hero.breadcrumb}
           </p>
-          <p className="kicker">{K.kicker}</p>
           <h1 id="kontakt-hero-heading">
             {ord.length > 0 && `${ord.join(' ')} `}
             <span>{siste}</span>

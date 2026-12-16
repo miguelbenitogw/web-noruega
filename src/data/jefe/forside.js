@@ -64,7 +64,6 @@ export const BIDRAG = {
 }
 
 export const KART = {
-  kicker: 'Over hele landet',
   tittel: 'Fra Berlevåg i nord til Åmli i sør',
   tekst: 'I sesongen 2025–26 begynte sykepleierne våre å jobbe i 52 kommuner – i byene og i distriktene, fra Finnmark til Agder.',
   tall: [
@@ -81,7 +80,6 @@ export const KART = {
 }
 
 export const VIKAR_ELLER_FAST = {
-  kicker: 'Fast, ikke vikar',
   tittel: 'Vi rekrutterer kun faste sykepleiere',
   tekst: 'Global Working er ikke et vikarbyrå. Sykepleierne vi rekrutterer, ansettes fast i kommunen. Slik skiller det seg fra å leie inn vikarer:',
   kolonner: { omrade: 'Område', vikar: 'Vikar via byrå', gw: 'Fast sykepleier via Global Working', gwKort: 'Fast via Global Working' },
@@ -94,12 +92,11 @@ export const VIKAR_ELLER_FAST = {
 }
 
 export const SPORSMAL = {
-  kicker: 'Det kommunene lurer på',
   tittel: 'Seks spørsmål vi ofte får – og svarene',
   kort: [
     {
       ikon: 'klode',
-      tag: '1 · Etikk',
+      tag: 'Etikk',
       tittel: 'Er det riktig å hente sykepleiere fra et annet land?',
       tekst: [
         { t: 'Vi rekrutterer kun fra EU/EØS-land, og ingen av dem står på ' },
@@ -109,35 +106,35 @@ export const SPORSMAL = {
     },
     {
       ikon: 'boble',
-      tag: '2 · Språk',
+      tag: 'Språk',
       tittel: 'Snakker de godt nok norsk?',
       tekst: [{ t: 'Opptil 650 timer norsk og kurs i helsenorsk på B1 og B2 før første vakt. De kjenner ISBAR, NEWS2 og Felleskatalogen – verktøyene teamet allerede bruker.' }],
       lenke: { href: '/spansk-i-alicante/helsenorsk', label: 'Les om helsenorsk' },
     },
     {
       ikon: 'hus',
-      tag: '3 · Varighet',
+      tag: 'Varighet',
       tittel: 'Blir de, eller reiser de hjem?',
       tekst: [{ t: 'Ifølge våre anslag blir rundt 80 % av sykepleierne i Norge i mer enn to år. Sykepleieren har egen koordinator, en norsktalende rådgiver og kontakt med andre sykepleiere i området. Slutter en sykepleier i starten, skaffer vi en ny uten ekstra kostnad.' }],
       lenke: { href: '/vikar-eller-fast-sykepleier#oppfolging', label: 'Se hvordan vi følger opp' },
     },
     {
       ikon: 'mynt',
-      tag: '4 · Pris',
+      tag: 'Pris',
       tittel: 'Blir det like dyrt som vikarbyrå?',
       tekst: [{ t: 'Nei, modellen er en annen. Kommunen betaler per sykepleier – månedlig eller samlet – og sykepleieren får vanlig lønn som egen ansatt. Det er ingen løpende innleiekostnad. I mange tilfeller koster det mindre enn en tidel av et bemanningsbyrå.' }],
       lenke: { href: '/vikar-eller-fast-sykepleier#kostnad', label: 'Se hva fast ansettelse betyr for økonomien' },
     },
     {
       ikon: 'dokument',
-      tag: '5 · Anskaffelse',
+      tag: 'Anskaffelse',
       tittel: 'Blir det mye ekstra arbeid for kommunen?',
       tekst: [{ t: 'Fra 1. juli 2026 er terskelen for offentlige anskaffelser 500 000 kroner eks. mva. Under terskelen kan kommunen kjøpe uten full konkurranse. Rekruttering er en annen tjeneste enn innleie, så en rammeavtale for vikarer dekker ikke nødvendigvis dette. Vi er også med i enkelte rammeavtaler.' }],
       lenke: { href: '/nyheter/innkjopsgrense-juli-2026', label: 'Les mer om den nye terskelen' },
     },
     {
       ikon: 'klokke',
-      tag: '6 · Tid',
+      tag: 'Tid',
       tittel: 'Hvor raskt kan vi få en sykepleier?',
       tekst: [{ t: 'Vi har sykepleiere klare til å reise nær sagt hele året. Kommunen logger inn i Talentportalen, ser CV-ene, velger ut favoritter, intervjuer dem og ansetter den som passer best. Når valget er tatt, kan sykepleieren være på plass i løpet av 2–6 uker.' }],
       lenke: { href: '/talentportalen', label: 'Se ledige profiler i Talentportalen' },
@@ -146,7 +143,6 @@ export const SPORSMAL = {
 }
 
 export const MEDIA = {
-  kicker: 'I media',
   tittel: 'Kommunene og sykepleierne våre i media',
   tekst: 'Lokale og nasjonale medier har fortalt om sykepleierne våre og kommunene de jobber i.',
   saker: [

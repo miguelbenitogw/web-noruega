@@ -141,7 +141,6 @@ function Kart() {
     <section className="kart" id="kart">
       <div className="wrap">
         <div className="kart-tekst">
-          <p className="kicker">{KART.kicker}</p>
           <h2>{KART.tittel}</h2>
           <p>{KART.tekst}</p>
           <div className="kart-tall">
@@ -184,9 +183,8 @@ function VikarEllerFast() {
   const v = VIKAR_ELLER_FAST
   return (
     <section className="sammenligning" id="vikar-eller-fast">
-      <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
+      <div className="wrap sml-wrap">
         <div className="sml-intro">
-          <p className="kicker">{v.kicker}</p>
           <h2>{v.tittel}</h2>
           <p>{v.tekst}</p>
         </div>
@@ -227,7 +225,6 @@ function Sporsmal() {
     <section className="bekymringer" id="spm">
       <div className="wrap">
         <div className="hode">
-          <p className="kicker">{SPORSMAL.kicker}</p>
           <h2>{SPORSMAL.tittel}</h2>
         </div>
         <div className="bek-rad">
@@ -253,7 +250,6 @@ function Media() {
     <section className="media" id="media">
       <div className="wrap">
         <div className="hode">
-          <p className="kicker">{MEDIA.kicker}</p>
           <h2>{MEDIA.tittel}</h2>
           <p>{MEDIA.tekst}</p>
         </div>

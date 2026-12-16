@@ -33,6 +33,7 @@ export default function SykepleiernePage() {
       <Hvorfor />
       <Veien />
       <Sprak />
+      <SprakHverdag />
       <Hverdag />
       <Talentportal />
     </JefeLayout>
@@ -52,7 +53,6 @@ function Hero() {
             {' › '}
             {HERO.brodsmule.aktuell}
           </p>
-          <p className="kicker">{HERO.kicker}</p>
           <h1>
             {HERO.tittel}
             {' '}
@@ -116,7 +116,7 @@ function Tall() {
 function Hode({ d }) {
   return (
     <div className="hode">
-      <p className="kicker">{d.kicker}</p>
+      {d.kicker ? <p className="kicker">{d.kicker}</p> : null}
       <h2>{d.tittel}</h2>
       <p><Tekst deler={d.ingress} /></p>
     </div>
@@ -184,23 +184,37 @@ function Veien() {
   )
 }
 
+/**
+ * Språk va en dos secciones (antes era un bloque de 1500 px con escala,
+ * listas, nota y vídeo): primero la escala B1/B2 con su fuente; después, sobre
+ * `kort`, las dos listas y la nota a la izquierda y el vídeo a la derecha.
+ */
 function Sprak() {
+  return (
+    <section id={SPRAK.id} className="sprak-skala">
+      <div className="wrap stack">
+        <Hode d={SPRAK} />
+        <div className="skala" role="img" aria-label={SPRAK.skalaLabel}>
+          {SPRAK.skala.map((n) => (
+            <div key={n.nivaa} className={n.her ? 'her dobbel' : undefined}>
+              <b>{n.nivaa}</b>
+              <small>{n.tekst}</small>
+              <em className="timer">{n.timer}</em>
+            </div>
+          ))}
+        </div>
+        <p className="skala-kilde"><Tekst deler={SPRAK.kilde} /></p>
+      </div>
+    </section>
+  )
+}
+
+function SprakHverdag() {
   const v = SPRAK.video
   return (
-    <section id={SPRAK.id}>
+    <section className="vei sprak-del">
       <div className="wrap sprak-grid">
         <div className="stack sprak-hoved">
-          <Hode d={SPRAK} />
-          <div className="skala" role="img" aria-label={SPRAK.skalaLabel}>
-            {SPRAK.skala.map((n) => (
-              <div key={n.nivaa} className={n.her ? 'her dobbel' : undefined}>
-                <b>{n.nivaa}</b>
-                <small>{n.tekst}</small>
-                <em className="timer">{n.timer}</em>
-              </div>
-            ))}
-          </div>
-          <p className="skala-kilde"><Tekst deler={SPRAK.kilde} /></p>
           <div className="to-kol">
             <div className="liste-kort gw">
               <h3>{SPRAK.klarer.tittel}</h3>
@@ -255,7 +269,7 @@ function Sprak() {
 
 function Hverdag() {
   return (
-    <section className="vei" id={HVERDAG.id}>
+    <section id={HVERDAG.id}>
       <div className="wrap stack">
         <Hode d={HVERDAG} />
         <div className="galleri">

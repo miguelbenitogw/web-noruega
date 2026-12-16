@@ -1,5 +1,6 @@
 import JefeLayout from '../components/jefe/JefeLayout'
-import { Hake, Strek } from '../components/jefe/Ikoner'
+import { Hake, Strek, Lenkepil } from '../components/jefe/Ikoner'
+import { KONTAKT } from '../data/jefe/felles'
 import { Tekst } from '../components/jefe/Tekst'
 import {
   HERO, GEVINSTER, BEHOV, SAMMENLIGNING, KONTINUITET, KOSTNAD, DISTRIKT, OPPFOLGING, SPORSMAL,
@@ -8,7 +9,14 @@ import {
 /**
  * /vikar-eller-fast-sykepleier: design/jefe/vikar-eller-fast-sykepleier.html,
  * sección a sección. Los textos viven en src/data/jefe/vikar-eller-fast.js.
+ *
+ * Acabado: el hero lleva el CTA principal de la página («Send oss en e-post»,
+ * el mismo del bloque de contacto, sin texto nuevo) y la serie de cuatro
+ * bloques texto + imagen se rompe: Kostnad va en espejo (tema-speil) y
+ * Oppfølging con la foto como banda ancha encima (tema-band).
  */
+
+const HERO_KNAPP = KONTAKT.knapper[0]
 
 const hakeStil = { flex: 'none', marginTop: 3 }
 const kortBg = { background: 'var(--kort)' }
@@ -41,13 +49,15 @@ function Hero() {
           {' › '}
           {HERO.brodsmule.aktuell}
         </p>
-        <p className="kicker">{HERO.kicker}</p>
         <h1>
           {HERO.tittel}
           {' '}
           <span>{HERO.tittelUthevet}</span>
         </h1>
         <p className="ingress">{HERO.ingress}</p>
+        <div className="knapper">
+          <a className="knapp knapp-oransje" href={HERO_KNAPP.href}>{HERO_KNAPP.label}</a>
+        </div>
       </div>
     </section>
   )
@@ -102,7 +112,6 @@ function Sammenligning() {
     <section className="full sammenligning">
       <div className="wrap">
         <div className="sml-intro">
-          <p className="kicker">{SAMMENLIGNING.kicker}</p>
           <h2>{SAMMENLIGNING.tittel}</h2>
         </div>
         <div className="sml-boks">
@@ -146,7 +155,6 @@ function Kontinuitet() {
     <section className="tema">
       <div className="wrap">
         <div className="tema-tekst">
-          <p className="kicker">{KONTINUITET.kicker}</p>
           <h2>{KONTINUITET.tittel}</h2>
           {KONTINUITET.avsnitt.map((a) => <p key={a}>{a}</p>)}
         </div>
@@ -165,10 +173,9 @@ function Kontinuitet() {
 function Kostnad() {
   const f = KOSTNAD.faktum
   return (
-    <section className="tema" id={KOSTNAD.id} style={kortBg}>
+    <section className="tema tema-speil" id={KOSTNAD.id} style={kortBg}>
       <div className="wrap">
         <div className="tema-tekst">
-          <p className="kicker">{KOSTNAD.kicker}</p>
           <h2>{KOSTNAD.tittel}</h2>
           {KOSTNAD.avsnitt.map((a) => <p key={a}>{a}</p>)}
           <p><strong>{KOSTNAD.uthevet}</strong></p>
@@ -190,20 +197,12 @@ function Distrikt() {
     <section className="tema">
       <div className="wrap">
         <div className="tema-tekst">
-          <p className="kicker">{DISTRIKT.kicker}</p>
           <h2>{DISTRIKT.tittel}</h2>
           {DISTRIKT.avsnitt.map((a) => <p key={a}>{a}</p>)}
           <div className="eksempler">
             {DISTRIKT.kommuner.map((k) => <span key={k}>{k}</span>)}
           </div>
-          <a className="lenkepil" href={DISTRIKT.lenke.href} style={{ fontFamily: 'Poppins,sans-serif', fontWeight: 500, color: 'var(--navy)' }}>
-            <span className="pil">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </span>
-            {DISTRIKT.lenke.label}
-          </a>
+          <Lenkepil href={DISTRIKT.lenke.href}>{DISTRIKT.lenke.label}</Lenkepil>
         </div>
         <div className="tema-bilde">
           <img className="foto" src={DISTRIKT.bilde.src} width={1200} height={630} alt={DISTRIKT.bilde.alt} loading="lazy" />
@@ -215,10 +214,9 @@ function Distrikt() {
 
 function Oppfolging() {
   return (
-    <section className="tema" id={OPPFOLGING.id} style={kortBg}>
+    <section className="tema tema-band" id={OPPFOLGING.id} style={kortBg}>
       <div className="wrap">
         <div className="tema-tekst">
-          <p className="kicker">{OPPFOLGING.kicker}</p>
           <h2>{OPPFOLGING.tittel}</h2>
           <p>{OPPFOLGING.ingress}</p>
           <ul className="hake">
@@ -250,7 +248,6 @@ function Sporsmal() {
     <section className="trygghet">
       <div className="wrap">
         <div className="spm" style={{ flexBasis: '100%' }}>
-          <p className="kicker">{SPORSMAL.kicker}</p>
           <h2 style={{ marginBottom: 12 }}>{SPORSMAL.tittel}</h2>
           {SPORSMAL.punkter.map((p) => (
             <details key={p.sp}>

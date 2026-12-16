@@ -59,7 +59,6 @@ export default function OmOssPage() {
             {' › '}
             {hero.breadcrumb}
           </p>
-          <p className="kicker">{OM_OSS.kicker}</p>
           <h1 id="om-oss-hero-heading"><Tittel tekst={hero.h1} /></h1>
           <p className="ingress">{hero.description}</p>
         </div>
@@ -83,7 +82,6 @@ export default function OmOssPage() {
       <section className="tema verdier" id="om-oss" aria-labelledby="om-oss-heading">
         <div className="wrap">
           <div className="tema-tekst">
-            <p className="kicker">{om.label}</p>
             <h2 id="om-oss-heading">{om.heading}</h2>
             <RikTekstJefe value={om.p1} />
             <RikTekstJefe value={om.p2} />
@@ -175,7 +173,6 @@ export default function OmOssPage() {
       <section className="tema" style={kortBg} aria-labelledby="om-oss-offices-heading">
         <div className="wrap">
           <div className="tema-tekst">
-            <p className="kicker">{kontor.label}</p>
             <h2 id="om-oss-offices-heading">{kontor.heading}</h2>
             <RikTekstJefe value={kontor.description} />
             <div className="faktum adresse">
@@ -202,7 +199,6 @@ export default function OmOssPage() {
       <section className="trygghet" id="om-oss-faq" aria-labelledby="faq-heading">
         <div className="wrap">
           <div className="spm" style={{ flexBasis: '100%' }}>
-            <p className="kicker">{faq.label}</p>
             <h2 id="faq-heading">{faq.heading}</h2>
             <p className="spm-ingress">{faq.description}</p>
             {(faq.items || []).map((p, i) => (

@@ -4,10 +4,11 @@
  * nuevo (los que antes estaban metidos en el JSX de los componentes).
  */
 
+// Los heros de /om-oss y /kontakt usan fotos del equipo (antes, el banner de
+// cielo y montaña bajo un velo navy casi opaco: se leía como un fondo liso).
 export const OM_OSS = {
-  bilde: { src: '/assets/media/gwk-sidehero-banner-1536.webp', objectPosition: '50% 40%' },
+  bilde: { src: '/assets/media/nc-equipo-completo-1440.webp', objectPosition: '50% 38%' },
   brodsmule: { lenke: { href: '/', label: 'Forside' } },
-  kicker: 'Global Working',
   intervjuLenke: { href: '/nyheter/pablo-intervju', label: 'Les hele intervjuet med Pablo her' },
   videoTittel: 'Møt teamet i Global Working',
   videoSrc: 'https://www.youtube.com/embed/KC5OgaAj_VM',
@@ -16,9 +17,8 @@ export const OM_OSS = {
 }
 
 export const KONTAKT_SIDE = {
-  bilde: { src: '/assets/media/gwk-sidehero-banner-1536.webp', objectPosition: '50% 40%' },
+  bilde: { src: '/assets/media/team-hero-1600.webp', objectPosition: '50% 40%' },
   brodsmule: { lenke: { href: '/', label: 'Forside' } },
-  kicker: 'Global Working',
   mapsHref: 'https://maps.google.com/?q=Avenida+de+la+Albufereta+44+Alicante',
   skjema: {
     navn: { label: 'Fullt navn *', placeholder: 'Ola Nordmann' },

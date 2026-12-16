@@ -47,7 +47,6 @@ export default function NyheterPage() {
             {' › '}
             {HERO.brodsmule.aktuell}
           </p>
-          <p className="kicker">{HERO.kicker}</p>
           <h1>
             {HERO.tittel}
             {' '}

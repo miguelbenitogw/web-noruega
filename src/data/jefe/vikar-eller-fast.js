@@ -13,7 +13,6 @@ export const HERO = {
     objectPosition: '30% 35%',
   },
   brodsmule: { lenke: { href: '/', label: 'Forside' }, aktuell: 'Hvorfor fast sykepleier?' },
-  kicker: 'Hvorfor fast sykepleier?',
   tittel: 'Faste sykepleiere –',
   tittelUthevet: 'ikke vikarer',
   ingress: 'Mange kommuner har dekket ledige stillinger med vikarer. Vi tilbyr noe annet: sykepleiere som kommunen ansetter fast. Her ser du hva det betyr for pasientene, teamet og økonomien.',
@@ -42,7 +41,6 @@ export const BEHOV = {
 }
 
 export const SAMMENLIGNING = {
-  kicker: 'Sammenligning',
   tittel: 'Fast sykepleier eller vikar – forskjellen punkt for punkt',
   kolOmrade: 'Område',
   kolVikar: 'Vikar via byrå',
@@ -66,7 +64,6 @@ export const SAMMENLIGNING = {
 }
 
 export const KONTINUITET = {
-  kicker: 'Pasientene og teamet',
   tittel: 'Kontinuitet gir trygghet',
   avsnitt: [
     'Når de samme sykepleierne går vaktene, kjenner de pasientene, journalene og rutinene. Det gir færre overleveringer mellom personer som ikke kjenner hverandre, og tryggere pleie.',
@@ -85,7 +82,6 @@ export const KONTINUITET = {
 
 export const KOSTNAD = {
   id: 'kostnad',
-  kicker: 'Kostnad over tid',
   tittel: 'Hva koster det å ikke ha faste sykepleiere?',
   avsnitt: [
     'Innleie er en løpende kostnad så lenge behovet varer. En fast sykepleier er en vanlig ansatt i kommunen, med vanlig lønn. I mange tilfeller koster vår løsning mindre enn en tidel av et bemanningsbyrå.',
@@ -100,7 +96,6 @@ export const KOSTNAD = {
 }
 
 export const DISTRIKT = {
-  kicker: 'Små kommuner og distrikter',
   tittel: 'En sykepleier som bor i kommunen',
   avsnitt: [
     'En fast sykepleier flytter til kommunen og blir en del av lokalsamfunnet. Det betyr mye i kommuner der det er langt til nærmeste by, og der vikarer ofte må reise inn til vaktene.',
@@ -113,7 +108,6 @@ export const DISTRIKT = {
 
 export const OPPFOLGING = {
   id: 'oppfolging',
-  kicker: 'Oppfølging',
   tittel: 'Vi slipper ikke taket etter oppstart',
   ingress: 'Ifølge våre anslag blir rundt 80 % av sykepleierne i Norge i mer enn to år. Oppfølgingen er en viktig grunn til det:',
   punkter: [
@@ -131,7 +125,6 @@ export const OPPFOLGING = {
 }
 
 export const SPORSMAL = {
-  kicker: 'Vanlige spørsmål',
   tittel: 'Det kommunene spør om',
   punkter: [
     { sp: 'Tilbyr dere vikarer?', svar: 'Nei. Vi rekrutterer kun sykepleiere som kommunen ansetter fast. Mange kommuner bruker fortsatt vikarbyrå til kortvarige behov, og våre sykepleiere til stillinger som skal besettes over tid.' },

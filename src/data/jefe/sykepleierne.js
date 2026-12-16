@@ -12,7 +12,6 @@ const CAMBRIDGE = 'https://support.cambridgeenglish.org/hc/en-gb/articles/202838
 export const HERO = {
   bilde: { src: `${M}gwk-sidehero-banner-1536.webp`, width: 1536, height: 560 },
   brodsmule: { lenke: { href: '/', label: 'Forside' }, aktuell: 'Sykepleierne' },
-  kicker: 'Sykepleierne',
   tittel: 'Møt sykepleierne',
   tittelUthevet: 'som har valgt Norge',
   ingress: 'Utdannede sykepleiere fra Spania og Frankrike. De lærer norsk og helsenorsk før de reiser, og har norsk autorisasjon fra Helsedirektoratet.',
@@ -44,7 +43,6 @@ export const TALL = {
 // Cada «grunn» lleva el trazado del icono (viewBox 24x24) como lista de `d`.
 export const HVORFOR = {
   id: 'hvorfor',
-  kicker: 'Hvorfor Norge?',
   tittel: 'De kommer for å bli – ikke for en sesong',
   ingress: 'Sykepleierne våre har gjort et bevisst valg. De bruker måneder på å lære et nytt språk før de reiser. Dette er grunnene de oftest nevner.',
   grunner: [
@@ -147,7 +145,6 @@ export const VEIEN = {
 
 export const SPRAK = {
   id: 'b1',
-  kicker: 'Språk',
   tittel: 'Hva betyr B1+/B2 i praksis?',
   ingress: [
     { t: 'Språknivå måles på en felles europeisk skala fra A1 (nybegynner) til C2 (nær morsmål). Sykepleierne våre når ' },
@@ -203,7 +200,6 @@ export const SPRAK = {
 
 export const HVERDAG = {
   id: 'hverdag',
-  kicker: 'Fra hverdagen',
   tittel: 'Sykepleierne våre i Norge',
   ingress: 'Bilder sykepleierne selv har delt fra jobb og fritid i norske kommuner.',
   bilder: [
