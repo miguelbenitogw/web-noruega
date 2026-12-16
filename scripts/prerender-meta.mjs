@@ -14,299 +14,68 @@ import * as jefeTalentportalen from '../src/data/jefe/talentportalen.js'
 import * as jefeNyheter from '../src/data/jefe/nyheter.js'
 import { KONTAKT as JEFE_KONTAKT } from '../src/data/jefe/felles.js'
 import { HERO as KONTAKT_HERO } from '../src/data/jefe/kontakt.js'
+// Los nodos JSON-LD salen del mismo módulo que usa src/lib/seo.js: una sola
+// fuente para el grafo que lee Google y el que pone el navegador.
+import {
+  SITE_URL,
+  DEFAULT_IMAGE,
+  ORG_ID,
+  WEBSITE_ID,
+  FOUNDER_NAME,
+  FOUNDER_TITLE,
+  buildEntityNodes,
+  buildServiceNode,
+  buildCourseNode,
+  buildFaqNode,
+  faqFromPublished,
+  faqFromForside,
+  faqFromVikar,
+  buildContactNodes,
+  buildVideoNode,
+  buildBreadcrumbNode,
+  buildWebPageNode as buildWebPageNodeShared,
+  buildArticleNode,
+  buildGraphObject,
+  withSuffix,
+  MAX_TITLE,
+} from '../src/lib/schemaGraph.js'
 
 const DIST_DIR = path.resolve('dist')
 const INDEX_PATH = path.join(DIST_DIR, 'index.html')
 const NEWS_DIR = path.resolve('src/content/news')
-const SITE_URL = 'https://globalworking.no'
-const DEFAULT_IMAGE = 'https://globalworking.no/assets/media/og-default.jpg'
-const SITE_NAME = 'Global Working Norge'
-
-// El MISMO contenido que pinta la web: siteContent con publishedContent encima,
-// con la misma función que usa src/hooks/useContent.js. Las cifras del hero, los
-// contactos y los vídeos salen de aquí, no de copias escritas a mano en este
-// script: si alguien cambia «2500+» en publishedContent, el HTML estático cambia
-// con él. Antes la portada estática decía «over 50 norske arbeidsgivere» —una
-// lectura equivocada de «50+ ansatte»— mientras la web decía otra cosa.
 const content = deepMergeContent(siteContent, publishedContent)
 
-// ── Identidad de la entidad ──────────────────────────────────────────────────
-// UNA empresa, UN nodo, UN identificador. Antes `index.html` declaraba tres
-// bloques JSON-LD sueltos (EmploymentAgency, WebSite, LocalBusiness) y cada
-// ruta añadía un cuarto con un `WebSite` anónimo dentro de `isPartOf`. Para un
-// buscador eso no es «una empresa descrita cuatro veces»: son cuatro cosas sin
-// relación, porque nada dice que sean la misma. Con `@id` sí lo dice, y todo lo
-// demás (la página, el servicio, el curso, el artículo) puede apuntar al mismo
-// identificador en vez de repetir los datos y arriesgarse a contradecirlos.
-const ORG_ID = `${SITE_URL}/#organization`
-const WEBSITE_ID = `${SITE_URL}/#website`
-const ALICANTE_ID = `${SITE_URL}/#alicante`
-// Global Working Norway AS (org.nr. 918941851) es la Organization principal (ORG_ID);
-// Global Working Recruitment S.L. va aparte, como su parentOrganization.
-const RECRUITMENT_ID = `${SITE_URL}/#global-working-recruitment`
-const ORG_REF = { '@id': ORG_ID }
-
-const NORWAY = { '@type': 'Country', name: 'Norway' }
-
-// Los datos salen de los tres bloques que había en index.html, sin perder nada:
-// este grafo los sustituye en el HTML servido (ver stripLegacyJsonLd).
-// La certificación es el dato que más pesa para quien firma en una kommune, y
-// hasta ahora solo existía como texto suelto en /om-oss. Espejo de seo.js.
-// Sin `about` (el alcance del certificado): no está confirmado por el cliente,
-// y un alcance publicado que no coincide con el real es justo lo que un
-// comprador de una kommune puede comprobar.
-// Datos copiados del certificado (CERT_9001_NOR.pdf, Nextcloud de Global
-// Working), publicados con autorización expresa del cliente el 24/11/2026.
-// El alcance es el texto literal del certificado: no se resume ni se adorna,
-// porque un kommune puede pedir el certificado y comparar palabra por palabra.
-// Si el certificado se renueva (caduca el 07/01/2028), hay que actualizar
-// número y fechas aquí y en el espejo (src/lib/seo.js ↔ scripts/prerender-meta.mjs).
-const ISO_CERTIFICATION = {
-  '@type': 'Certification',
-  name: 'ISO 9001:2015',
-  description: 'Utvelgelse av personell for internasjonal rekruttering. Opplæring i språk og kultur som hjelpemiddel til internasjonal rekruttering.',
-  certificationIdentification: '4410015510134',
-  validFrom: '2025-02-06',
-  expires: '2028-01-07',
-  issuedBy: { '@type': 'Organization', name: 'TÜV NORD CERT GmbH', url: 'https://www.tuev-nord-cert.com' },
-}
-
-// El fundador como entidad, con el `founder` de la Organization apuntando a
-// él. Sin esto Pablo Lanza no existía en ningún grafo ni en ningún HTML
-// estático. La foto es la misma que pinta /om-oss. Espejo de seo.js.
-const FOUNDER_ID = `${SITE_URL}/#pablo-lanza`
-const FOUNDER_NAME = 'Pablo Lanza'
-const FOUNDER_TITLE = 'CEO og grunnlegger'
-
-const buildFounderNode = () => ({
-  '@type': 'Person',
-  '@id': FOUNDER_ID,
-  name: FOUNDER_NAME,
-  jobTitle: FOUNDER_TITLE,
-  worksFor: ORG_REF,
-  image: 'https://globalworking.no/assets/media/nc-pablo-lanza-1024.webp',
-})
-
-const buildOrganizationNode = () => ({
-  // `Organization`, ya no `EmploymentAgency`: en schema.org ese tipo es la
-  // agencia de colocación/ETT —el bemanningsbyrå con el que NO queremos que nos
-  // confundan— y además cuelga de LocalBusiness. Lo que somos lo dicen
-  // `description`, `knowsAbout` y la certificación. Espejo de seo.js.
-  '@type': 'Organization',
-  '@id': ORG_ID,
-  name: SITE_NAME,
-  // `global working` es la consulta que trae el 39 % de los clics.
-  alternateName: 'Global Working',
-  legalName: 'Global Working Norway AS',
-  // Org.nr. verificado en Brønnøysundregistrene (24/11/2026); daglig leder Pablo
-  // Lanza Garcia. Antes el nombre legal decía «Global Working Norge AS», que no existe.
-  identifier: { '@type': 'PropertyValue', propertyID: 'Organisasjonsnummer', value: '918941851' },
-  url: SITE_URL,
-  logo: { '@type': 'ImageObject', '@id': `${SITE_URL}/#logo`, url: 'https://globalworking.no/assets/media/logo-512.jpg' },
-  image: { '@id': `${SITE_URL}/#logo` },
-  description: 'Rekrutteringsselskap med egen språkskole i Alicante. Vi rekrutterer og lærer opp sykepleiere og andre fagfolk fra Sør-Europa til faste stillinger hos norske arbeidsgivere, som ansetter kandidaten direkte. Vi er ikke et vikarbyrå.',
-  parentOrganization: { '@id': RECRUITMENT_ID },
-  knowsAbout: [
-    'Rekruttering av sykepleiere',
-    'Rekruttering av helsepersonell fra utlandet',
-    'Helsenorsk',
-    'Norskopplæring for fagfolk',
-  ],
-  foundingDate: '2014',
-  founder: { '@id': FOUNDER_ID },
-  numberOfEmployees: { '@type': 'QuantitativeValue', minValue: 50 },
-  areaServed: NORWAY,
-  knowsLanguage: ['nb-NO', 'es-ES', 'en'],
-  email: 'kontakt@globalworking.no',
-  telephone: '+47 408 98 448',
-  contactPoint: {
-    '@type': 'ContactPoint',
-    contactType: 'kundeservice',
-    email: 'kontakt@globalworking.no',
-    telephone: '+47 408 98 448',
-    availableLanguage: ['nb-NO', 'es-ES'],
-  },
-  address: [
-    { '@type': 'PostalAddress', streetAddress: 'Oscars gate 27', postalCode: '0352', addressLocality: 'Oslo', addressCountry: 'NO' },
-    {
-      '@type': 'PostalAddress',
-      streetAddress: 'Avenida de la Albufereta 44',
-      addressLocality: 'Alicante',
-      addressCountry: 'ES',
-    },
-  ],
-  sameAs: [
-    'https://www.linkedin.com/company/globalworking-norge',
-    'https://www.instagram.com/globalworkingnorge',
-    'https://www.youtube.com/@GlobalWorkingNorge',
-  ],
-})
-
-const buildWebSiteNode = () => ({
-  '@type': 'WebSite',
-  '@id': WEBSITE_ID,
-  name: SITE_NAME,
-  url: SITE_URL,
-  inLanguage: 'nb-NO',
-  publisher: ORG_REF,
-})
-
-const buildAlicanteNode = () => ({
-  // Alicante es también la escuela donde se dan las 650 horas. Que sea propia es
-  // lo que nos separa de un bemanningsbyrå: el tipo lo declara.
-  '@type': ['LocalBusiness', 'EducationalOrganization'],
-  '@id': ALICANTE_ID,
-  name: 'Global Working – Alicante',
-  url: SITE_URL,
-  image: { '@id': `${SITE_URL}/#logo` },
-  description: 'Global Workings hovedkontor og egen språkskole i Alicante, der kandidatene får opptil 650 timer norskundervisning før oppstart i Norge.',
-  parentOrganization: ORG_REF,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Avenida de la Albufereta 44',
-    addressLocality: 'Alicante',
-    addressRegion: 'Comunitat Valenciana',
-    addressCountry: 'ES',
-  },
-  telephone: '+47 408 98 448',
-  openingHours: 'Mo-Fr 09:00-17:00',
-  priceRange: '$$',
-})
-
-/** Nodos de entidad que van en TODAS las rutas. Lo demás apunta a sus `@id`. */
-const buildRecruitmentNode = () => ({
-  // Sociedad española del grupo (Alicante). Es la que tiene la certificación
-  // ISO 9001:2015, así que `hasCertification` va aquí y no en la empresa noruega.
-  // Sin identificador fiscal: no lo tenemos. Espejo exacto entre seo.js y el prerender.
-  '@type': 'Organization',
-  '@id': RECRUITMENT_ID,
-  name: 'Global Working Recruitment S.L.',
-  alternateName: 'Global Working',
-  url: SITE_URL,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Avenida de la Albufereta 44',
-    addressLocality: 'Alicante',
-    addressCountry: 'ES',
-  },
-  hasCertification: ISO_CERTIFICATION,
-})
-
-const entityNodes = () => [buildRecruitmentNode(), buildOrganizationNode(), buildWebSiteNode(), buildAlicanteNode(), buildFounderNode()]
-
 // ── Nodos por ruta ───────────────────────────────────────────────────────────
-// `Service` para lo que se contrata, `Course` para lo que se enseña. El que
-// decide en una kommune no busca «helsesektor»: busca un servicio con un
-// alcance y un destinatario. Decirlo en el grafo es lo que permite que la
-// página se entienda como oferta y no como folleto.
-const buildServiceNode = (extras, url) => ({
-  '@type': 'Service',
-  '@id': `${url}#service`,
-  name: extras.name,
-  serviceType: extras.serviceType,
-  description: extras.summary,
-  provider: ORG_REF,
-  areaServed: NORWAY,
-  availableChannel: {
-    '@type': 'ServiceChannel',
-    serviceUrl: url,
-    servicePhone: '+47 408 98 448',
-    serviceLocation: { '@id': ALICANTE_ID },
-  },
-  audience: { '@type': 'Audience', audienceType: extras.audienceType },
-})
+// `extras` de cada ruta: `kind` (service, course, contacts), `faq` (de dónde
+// salen las preguntas VISIBLES de esa página) y `video` (Short con VideoLightbox).
+// Espejo de EXTRAS en src/lib/seo.js.
+const entityNodes = buildEntityNodes
 
-const buildCourseNode = (extras, url) => ({
-  '@type': 'Course',
-  '@id': `${url}#course`,
-  name: extras.name,
-  description: extras.summary,
-  provider: ORG_REF,
-  inLanguage: 'nb-NO',
-  teaches: extras.teaches,
-  timeRequired: extras.timeRequired,
-  audience: { '@type': 'Audience', audienceType: extras.audienceType },
-  // Google pide `hasCourseInstance` para que un `Course` sea elegible: sin una
-  // instancia con modalidad y carga horaria es solo una descripción.
-  hasCourseInstance: {
-    '@type': 'CourseInstance',
-    courseMode: extras.courseMode,
-    courseWorkload: extras.timeRequired,
-    location: { '@id': ALICANTE_ID },
-    inLanguage: 'nb-NO',
-  },
-})
-
-/**
- * FAQPage a partir de las preguntas que YA están publicadas en
- * `src/data/publishedContent.js` — las mismas que pinta `<FAQ />` en /om-oss.
- * No se inventa ni se traduce nada: si el texto cambia ahí, cambia aquí.
- *
- * Las respuestas vienen en markdown (enlaces, saltos dobles). Se aplanan a
- * texto porque `acceptedAnswer.text` no es sitio para sintaxis de markdown:
- * un `[texto](url)` ahí se lee literal, con los corchetes incluidos.
- */
-const flattenAnswer = (raw) => String(raw ?? '')
-  .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-  .replace(/[*_`#>]/g, '')
-  .split(/\s*\n+\s*/)
-  .map((line) => line.trim())
-  .filter(Boolean)
-  .join(' ')
-  .replace(/\s{2,}/g, ' ')
-  .trim()
-
-const faqItems = () => {
-  const items = publishedContent?.faq?.items
-  if (!Array.isArray(items)) return []
-  return items
-    .map((item) => ({ q: String(item?.q ?? '').trim(), a: flattenAnswer(item?.a) }))
-    .filter((item) => item.q && item.a)
+const FAQ_SOURCES = {
+  published: () => faqFromPublished(publishedContent?.faq),
+  forside: () => faqFromForside(jefeForside.SPORSMAL),
+  vikar: () => faqFromVikar(jefeVikar.SPORSMAL),
 }
-
-const buildFaqNode = (url) => {
-  const items = faqItems()
-  if (items.length === 0) return null
-  return {
-    '@type': 'FAQPage',
-    '@id': `${url}#faq`,
-    mainEntity: items.map((item) => ({
-      '@type': 'Question',
-      name: item.q,
-      acceptedAnswer: { '@type': 'Answer', text: item.a },
-    })),
-  }
-}
-
-// Personas con nombre: `anette nordskog` ya aparece como consulta en Search
-// Console (posición 1). Un rådgiver con nombre, cargo y teléfono es la prueba más
-// barata de que detrás hay una empresa y no un formulario. Salen de `contacts`,
-// los mismos que pinta /kontakt. Espejo de buildContactNodes en seo.js.
-const slugify = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 const contactPeople = () => (Array.isArray(content.contacts) ? content.contacts : []).filter((p) => p && p.name)
 
-const buildContactNodes = (url) => contactPeople().map((p) => ({
-  '@type': 'Person',
-  '@id': `${url}#${slugify(p.name)}`,
-  name: p.name,
-  ...(p.role ? { jobTitle: p.role } : {}),
-  ...(p.email ? { email: p.email } : {}),
-  ...(p.phone ? { telephone: p.phone } : {}),
-  worksFor: ORG_REF,
-}))
+/** Preguntas en texto plano para la FAQPage (y para el HTML de /om-oss). */
+const faqItems = () => FAQ_SOURCES.published().filter((i) => i.q && i.a)
 
 const buildExtraNodes = (route, url) => {
   const extras = route.extras
   if (!extras) return []
-  if (extras.kind === 'service') return [buildServiceNode(extras, url)]
-  if (extras.kind === 'course') return [buildCourseNode(extras, url)]
-  if (extras.kind === 'faq') {
-    const faq = buildFaqNode(url)
-    return faq ? [faq] : []
+  const nodes = []
+  if (extras.kind === 'service') nodes.push(buildServiceNode(extras, url))
+  if (extras.kind === 'course') nodes.push(buildCourseNode(extras, url))
+  if (extras.kind === 'contacts') nodes.push(...buildContactNodes(url, contactPeople()))
+  if (extras.faq) nodes.push(buildFaqNode(url, FAQ_SOURCES[extras.faq]()))
+  if (extras.video) {
+    const video = buildVideoNode(url, { id: extras.video.id, name: extras.video.title })
+    if (!video) throw new Error(`prerender: el vídeo ${extras.video.id} de ${url} no tiene uploadDate en siteContent.homeVideos.`)
+    nodes.push(video)
   }
-  if (extras.kind === 'contacts') return buildContactNodes(url)
-  return []
+  return nodes.filter(Boolean)
 }
 
 // ── Cuerpo completo de las páginas de servicio ──────────────────────────────
@@ -441,6 +210,12 @@ const omOssFounderHtml = () => {
     : `<p>${esc(signature)}</p>`
 }
 
+// ── Portada ──────────────────────────────────────────────────────────────────
+// No está en ROUTES (sale de index.html). TIENEN que ser los de DEFAULT_SEO en
+// seo.js y los de index.html; check-seo-sync compara los tres.
+const HOME_TITLE = 'Rekruttering av helsepersonell til kommunen | Global Working'
+const HOME_DESCRIPTION = 'Global Working rekrutterer faste sykepleiere fra Spania og Frankrike med norsk, helsenorsk og autorisasjon. Kommunen ansetter dem. Ikke et vikarbyrå.'
+
 const ROUTES = {
   '/vr-rekrutteringsmodell': {
     // Oculta (noindex): fuera del menú y del sitemap. Espejo de seo.js.
@@ -467,8 +242,8 @@ const ROUTES = {
     // Página nueva del diseño del jefe (/helse redirige a la portada, no aquí).
     // Title y descripción: los del <title> y el meta description de
     // design/jefe/vikar-eller-fast-sykepleier.html. Espejo de seo.js.
-    title: 'Hvorfor fast sykepleier og ikke vikar? – Global Working',
-    description: 'Global Working rekrutterer kun faste sykepleiere, ikke vikarer. Se forskjellen fra innleie via vikarbyrå: kontinuitet for pasientene, mindre belastning på teamet og forutsigbar bemanning.',
+    title: 'Vikar eller fast sykepleier? Se forskjellen | Global Working',
+    description: 'En fast sykepleier ansettes av kommunen og blir – en vikar leies inn fra et bemanningsbyrå for en periode. Se forskjellen for pasienter, team og økonomi.',
     breadcrumbName: 'Hvorfor fast sykepleier?',
     h1: jefeH1(jefeVikar.HERO),
     sections: jefeSider(jefeVikar),
@@ -480,26 +255,30 @@ const ROUTES = {
       serviceType: 'Rekruttering av helsepersonell',
       summary: 'Vi velger ut, lærer opp og følger opp sykepleiere fra Spania og Frankrike som kommunen ansetter i fast stilling – ikke vikarer.',
       audienceType: 'Norske kommuner',
+      // Las cinco preguntas visibles de «Det kommunene spør om».
+      faq: 'vikar',
     },
   },
   '/sykepleierne': {
     // Página nueva del diseño del jefe. Title y descripción de
     // design/jefe/sykepleierne.html. Espejo de seo.js.
-    title: 'Sykepleierne – Global Working',
-    description: 'Møt sykepleierne fra Spania og Frankrike: hvorfor de velger Norge, hvordan de forbereder seg med norsk, helsenorsk og kultur, og hva språknivå B1+ betyr i praksis.',
+    title: 'Sykepleierne: språknivå og autorisasjon | Global Working',
+    description: 'Sykepleiere fra Spania og Frankrike med norsk, helsenorsk og norsk autorisasjon fra Helsedirektoratet. Se hvorfor de velger Norge og hva språknivået betyr.',
     breadcrumbName: 'Sykepleierne',
     h1: jefeH1(jefeSykepleierne.HERO),
     sections: jefeSider(jefeSykepleierne, ['KONTAKT_SYK']),
     // El cierre de la página es la variante del bloque «Kontakt» (con la
     // Talentportalen dentro): se escribe una vez, como en /talentportalen.
     kontaktBody: jefeSykepleierne.KONTAKT_SYK,
-    related: ['/vikar-eller-fast-sykepleier', '/talentportalen', 'news:praktisk-norsk', 'news:evaluere-norsk-spraak'],
+    related: ['/vikar-eller-fast-sykepleier', '/talentportalen', 'news:autorisasjon-sykepleiere-eu', 'news:praktisk-norsk', 'news:evaluere-norsk-spraak'],
+    // El Short de la profesora de noruego (sección #b1, VideoLightbox).
+    extras: { video: jefeSykepleierne.SPRAK.video },
   },
   '/nyheter': {
     schemaType: 'CollectionPage',
     // Artículos y prensa en una sola página (filtro «I media»). Espejo de seo.js.
-    title: 'Artikler og medieomtale – Global Working',
-    description: 'Artikler, intervjuer og nyheter fra Global Working om rekruttering av faste sykepleiere fra Sør-Europa til norske kommuner, og hva mediene har skrevet om dem.',
+    title: 'Artikler og medieomtale om rekruttering | Global Working',
+    description: 'Artikler fra Global Working om rekruttering av sykepleiere, autorisasjon, språknivå og anskaffelser – og hva mediene skriver om sykepleierne våre.',
     h1: jefeH1(jefeNyheter.HERO),
     // La prensa va como enlaces rastreables, de la misma lista MEDIA que pinta
     // React (src/data/jefe/forside.js), con su etiqueta de pago o de anunciante.
@@ -519,8 +298,8 @@ const ROUTES = {
   '/talentportalen': {
     // Diseño del jefe: title y descripción de design/jefe/talentportalen.html.
     // El cuerpo sale de src/data/jefe/talentportalen.js. Espejo de seo.js.
-    title: 'Talentportalen – Global Working',
-    description: 'Talentportalen: se sykepleiere som er klare for fast ansettelse, les profiler med språknivå og video, og inviter til intervju direkte. Gratis for alle kommuner.',
+    title: 'Talentportalen: kandidatportal for kommuner | Global Working',
+    description: 'I Talentportalen ser kommunen sykepleiere som er klare for fast ansettelse – CV, språknivå og video – og inviterer til intervju direkte. Gratis tilgang.',
     keywords: 'kandidatportal, kandidatportalen, talentportalen, tilgjengelige sykepleiere, rekrutteringsportal',
     breadcrumbName: 'Talentportalen',
     h1: jefeH1(jefeTalentportalen.HERO),
@@ -542,7 +321,7 @@ const ROUTES = {
     // lo que buscaban, que es saber si la empresa es seria. «byrå» fuera: suena a
     // bemanningsbyrå. Espejo de seo.js.
     title: 'Om Global Working – rekruttering og språkskole siden 2014',
-    description: 'Ikke et vikarbyrå: dere ansetter kandidaten direkte. Grunnlagt 2014, egen språkskole i Alicante, kontor i Oslo, 50+ ansatte og ISO 9001:2015-sertifisert av TÜV Nord.',
+    description: 'Global Working rekrutterer sykepleiere fra Sør-Europa og lærer dem norsk på egen språkskole i Alicante. Kontor i Oslo, ISO 9001:2015. Ikke et vikarbyrå.',
     keywords: 'om Global Working, rekrutteringsselskap helsepersonell, ISO 9001 rekruttering, språkskole Alicante, internasjonal rekruttering',
     breadcrumbName: 'Om oss',
     // Los porcentajes del equipo y la certificación salen de omOssComp en
@@ -559,14 +338,18 @@ const ROUTES = {
     // como FAQPage. El texto es el mismo que pinta la web: sale de
     // src/data/publishedContent.js, no se reescribe aquí.
     faqBody: true,
-    extras: { kind: 'faq' },
+    // El h1 que pinta OmOssPage (omOssHero.h1), no el title.
+    h1: content.omOssHero?.h1,
+    // El vídeo de esta página (KC5OgaAj_VM) no tiene fecha de subida
+    // confirmada: sin uploadDate no se declara como VideoObject.
+    extras: { faq: 'published' },
   },
   '/kontakt': {
     schemaType: 'ContactPage',
     // La gente llega buscando nombres (`anette nordskog`): la descripción nombra
     // a quien contesta. Espejo de seo.js; si cambia `contacts`, cambiar esto.
-    title: 'Kontakt oss om rekruttering av helsepersonell | Global Working',
-    description: 'Snakk med rådgiverne Miriam Svendsen og Gro Anette Nordskog om rekruttering av sykepleiere og helsefagarbeidere. Uforpliktende samtale, svar innen én virkedag.',
+    title: 'Kontakt oss om faste sykepleiere | Global Working',
+    description: 'Snakk med rådgiverne Miriam Svendsen og Gro Anette Nordskog om faste sykepleiere til kommunen. Uforpliktende samtale – svar innen én virkedag.',
     keywords: 'kontakt Global Working, rekruttering kontakt, samarbeid Norge',
     breadcrumbName: 'Kontakt',
     // El h1 del hero rediseñado (src/data/jefe/kontakt.js), el mismo que pinta React.
@@ -612,10 +395,13 @@ const ROUTES = {
     // (71 caracteres) salía cortado. La descripción es también el primer <p> del
     // HTML estático: abre definiendo qué es helsenorsk (Semrush, pos. 17). Espejo de seo.js.
     title: 'Helsenorsk – norskkurs for helsepersonell | Global Working',
-    description: 'Helsenorsk er norsk for helsepersonell, undervist av sykepleiere som har jobbet i Norge. Inngår i opptil 650 timer norskopplæring på vår språkskole i Alicante.',
+    description: 'Helsenorsk er norsk for helsepersonell, undervist av sykepleiere som har jobbet i Norge. Inngår i opptil 650 timer norsk på vår språkskole i Alicante.',
     keywords: 'helsenorsk, helsenorsk kurs, norskkurs for helsepersonell, norsk for helsepersonell, norskkurs for helseassistenter, helsenorsk Alicante',
     breadcrumbName: 'Helsenorsk',
+    // Las migas visibles de la página (PageHero) pasan por Spansk i Alicante.
     parent: { name: 'Spansk i Alicante', path: '/spansk-i-alicante' },
+    // El h1 que pinta HelsenorskPage (helsenorsk.heroTitle), no el title.
+    h1: content.helsenorsk?.heroTitle,
     bodyExtra: '<h2>Helsenorsk: yrkesrettet norsk for helsesektoren</h2><p>Helsenorsk er et sentralt spor i Global Workings opplæringsprogram. Som en del av opptil 650 timer norskopplæring bygger sykepleiere og helsefagarbeidere opp et fagspråk knyttet til situasjoner de vil møte i norsk helsetjeneste. Programmet inkluderer simuleringer av realistiske arbeidssituasjoner, og undervises av spanske sykepleiere som selv har gått gjennom Global Working-programmet og jobbet i Norge.</p><p>Alle kandidatene må bestå B1-eksamen i norsk; målet settes ut fra rollen, ofte opp mot B2. Kommunen kan intervjue kandidatene og vurdere språket selv før ansettelse.</p>',
     related: ['/sykepleierne', '/vikar-eller-fast-sykepleier', 'news:praktisk-norsk', 'news:evaluere-norsk-spraak'],
     extras: {
@@ -627,6 +413,8 @@ const ROUTES = {
       timeRequired: 'PT650H',
       courseMode: 'blended',
       audienceType: 'Sykepleiere og helsefagarbeidere',
+      // El mismo Short que /sykepleierne (HELSENORSK_VIDEO en HelsenorskPage).
+      video: jefeSykepleierne.SPRAK.video,
     },
   },
   '/personvern': {
@@ -652,6 +440,11 @@ const ROUTES = {
     title: 'Informasjonskapsler | Global Working Norge',
     description: 'Informasjon om hvilke cookies vi bruker, hvorfor vi bruker dem og hvordan du kan administrere samtykke.',
     breadcrumbName: 'Informasjonskapsler',
+  },
+  '/tilgjengelighet': {
+    title: 'Tilgjengelighetserklæring | Global Working Norge',
+    description: 'Slik jobber Global Working med universell utforming av globalworking.no: hva vi har gjort, kjente begrensninger og hvordan du sier fra.',
+    breadcrumbName: 'Tilgjengelighet',
   },
 }
 
@@ -694,6 +487,7 @@ const FOOTER_LINKS = [
   { href: '/cookies', label: 'Informasjonskapsler' },
   { href: '/vilkar', label: 'Vilkår' },
   { href: '/kvalitetspolicy', label: 'Kvalitetspolicy' },
+  { href: '/tilgjengelighet', label: 'Tilgjengelighet' },
 ]
 
 /**
@@ -741,78 +535,18 @@ const buildBodySkeleton = ({ h1, description, breadcrumbs, extraContent }) => {
   return `<header><a href="/" aria-label="Global Working Norge – hjem">Global Working Norge</a><nav aria-label="Hovedmeny">${nav}</nav></header><main id="main-content">${crumbs}<h1>${h1}</h1><p>${description}</p>${extraContent || ''}</main><footer><p>© ${new Date().getFullYear()} Global Working Norway AS · Org.nr. 918 941 851</p><p>ISO 9001:2015-sertifisert: Global Working Recruitment S.L.</p><p>E-post: kontakt@globalworking.no | Telefon: +47 408 98 448</p><nav aria-label="Bunntekst">${footer}</nav></footer>`
 }
 
-// `Article`, no `NewsArticle`: eso último es para medios de comunicación.
-// Global Working es una reclutadora que publica notas y entrevistas; fuera de
-// Google News (donde no está dada de alta) declararse medio no aporta nada y
-// sí abre un desajuste entre lo declarado y lo que hay. `Article` es el padre
-// de ambos y describe lo que es sin afirmar nada falso.
-//
-// Tiene que coincidir con buildArticleSchema en src/lib/seo.js. Google lee
-// ESTE, el estático; el de seo.js solo se inyecta después, por JS.
-const buildArticleNode = (article, url) => ({
-  '@type': 'Article',
-  '@id': `${url}#article`,
-  headline: article.title,
-  description: article.description,
-  datePublished: article.publishAt || `${article.date}T08:00:00Z`,
-  // `dateModified` explícito: `updatedAt` del frontmatter si el artículo se
-  // editó, y si no la fecha de publicación (la última versión ES la
-  // publicada). Ausente, buscadores y LLM lo leen como «fecha desconocida».
-  // Al editar un .md, añadirle `updatedAt`. Espejo de setArticleSEO en seo.js.
-  dateModified: article.updatedAt || article.publishAt || `${article.date}T08:00:00Z`,
-  // `author` y `publisher` apuntan al MISMO nodo que el resto del sitio, en vez
-  // de repetir una Organization anónima por artículo. Antes había diez copias
-  // sueltas de «Global Working» que para un buscador podían ser diez empresas.
-  author: ORG_REF,
-  publisher: ORG_REF,
-  // Un objeto, no una cadena: `mainEntityOfPage` espera una entidad, y una URL
-  // pelada obliga al consumidor a inferir de qué tipo es.
-  mainEntityOfPage: { '@id': `${url}#webpage` },
-  isPartOf: { '@id': `${url}#webpage` },
-  inLanguage: 'nb-NO',
-  image: [article.image || DEFAULT_IMAGE],
-})
-
-const buildWebPageNode = (route, url, breadcrumbs, extraNodes) => {
-  const faq = extraNodes.find((n) => n['@type'] === 'FAQPage')
-  const subject = extraNodes.find((n) => n['@type'] === 'Service' || n['@type'] === 'Course')
-  return {
-    // Afinado por ruta: AboutPage, ContactPage o CollectionPage donde aplica.
-    // Mismo criterio que SECTION_SEO en src/lib/seo.js.
-    '@type': route.schemaType || 'WebPage',
-    '@id': `${url}#webpage`,
-    name: route.title,
-    description: route.description,
-    url,
-    inLanguage: 'nb-NO',
-    isPartOf: { '@id': WEBSITE_ID },
-    about: ORG_REF,
-    primaryImageOfPage: { '@id': `${SITE_URL}/#logo` },
-    ...(breadcrumbs ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
-    // `mainEntity` dice DE QUÉ va la página, no qué hay dentro. En /om-oss es
-    // el bloque de preguntas; en /helse y /vr-rekrutteringsmodell, el servicio.
-    ...(faq ? { mainEntity: { '@id': faq['@id'] } }
-      : subject ? { mainEntity: { '@id': subject['@id'] } }
-        : {}),
-  }
-}
-
-const buildBreadcrumbNode = (items, url) => ({
-  '@type': 'BreadcrumbList',
-  '@id': `${url}#breadcrumb`,
-  itemListElement: items.map((item, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    name: item.name,
-    item: item.url,
-  })),
+const buildWebPageNode = (route, url, breadcrumbs, extraNodes) => buildWebPageNodeShared({
+  // Afinado por ruta: AboutPage, ContactPage o CollectionPage donde aplica.
+  title: route.title,
+  description: route.description,
+  url,
+  type: route.schemaType || 'WebPage',
+  hasBreadcrumb: Boolean(breadcrumbs),
+  extraNodes,
 })
 
 /** Un solo <script> por página con todos los nodos y sus relaciones. */
-const buildGraph = (nodes) => JSON.stringify({
-  '@context': 'https://schema.org',
-  '@graph': nodes.filter(Boolean),
-})
+const buildGraph = (nodes) => JSON.stringify(buildGraphObject(nodes))
 
 // ── Limpieza de los bloques sueltos de index.html ────────────────────────────
 // `index.html` trae tres JSON-LD de nivel superior sin `@id`. Si se dejan,
@@ -1018,7 +752,9 @@ const injectMeta = (html, pathname, route, articles) => {
 const injectArticleMeta = (html, article) => {
   const pathname = `/nyheter/${article.slug}`
   const url = `${SITE_URL}${pathname}`
-  const title = escapeHtml(article.seoTitle || article.title)
+  // Sufijo « | Global Working» solo si el title completo cabe en 60
+  // caracteres (withSuffix). Antes 9 de los 15 pasaban de 60 y Google los cortaba.
+  const title = escapeHtml(withSuffix(article.seoTitle || article.title))
   const description = escapeHtml(article.seoDescription || article.excerpt)
   // Una ruta que empieza por / sirve como <img> en cualquier entorno, pero no
   // como og:image: las redes exigen URL absoluta y descartan la relativa en
@@ -1027,13 +763,13 @@ const injectArticleMeta = (html, article) => {
   const image = rawImage.startsWith('/') ? `${SITE_URL}${rawImage}` : rawImage
   let result = html
 
-  result = result.replace(/<title>[^<]*<\/title>/, `<title>${title} | Global Working</title>`)
+  result = result.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
   result = result.replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${description}" />`)
   result = result.replace(/<meta property="og:type" content="[^"]*" \/>/, '<meta property="og:type" content="article" />')
   result = result.replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`)
-  result = result.replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${title} | Global Working" />`)
+  result = result.replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${title}" />`)
   result = result.replace(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${description}" />`)
-  result = result.replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${title} | Global Working" />`)
+  result = result.replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${title}" />`)
   result = result.replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${description}" />`)
   result = result.replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`)
 
@@ -1052,7 +788,7 @@ const injectArticleMeta = (html, article) => {
     {
       '@type': 'WebPage',
       '@id': `${url}#webpage`,
-      name: `${article.seoTitle || article.title} | Global Working`,
+      name: withSuffix(article.seoTitle || article.title),
       description,
       url,
       inLanguage: 'nb-NO',
@@ -1061,7 +797,8 @@ const injectArticleMeta = (html, article) => {
       primaryImageOfPage: { '@type': 'ImageObject', url: image },
       mainEntity: { '@id': `${url}#article` },
     },
-    buildArticleNode({ ...article, description, image }, url),
+    // Autor: el fundador (Person) si el frontmatter dice «Pablo Lanza».
+    buildArticleNode({ article, url, description, image }),
     buildBreadcrumbNode(crumbs, url),
   ])
 
@@ -1176,17 +913,21 @@ const LLMS_NEWS_MARKER = '<!--LLMS-NEWS-->'
 const LLMS_STATS_MARKER = '<!--LLMS-STATS-->'
 
 // El orden importa: quien paga es el responsable de personal de una kommune,
-// así que lo que contrata va arriba y el programa de Alicante —que interesa al
-// candidato, no al que ficha— detrás.
+// así que lo que contrata va arriba. Solo rutas indexables: mandar a un LLM a
+// una página con noindex sería incoherente con lo que indexa Google.
 const LLMS_PAGE_ORDER = [
   '/vikar-eller-fast-sykepleier',
   '/sykepleierne',
   '/talentportalen',
+  '/spansk-i-alicante/helsenorsk',
+  '/nyheter',
   '/om-oss',
   '/kontakt',
-  '/nyheter',
-  '/spansk-i-alicante/helsenorsk',
+  '/kvalitetspolicy',
 ]
+
+/** Title sin la marca: «Sykepleierne: språknivå og autorisasjon | Global Working» → «Sykepleierne: …». */
+const utenMerke = (title) => String(title).replace(/\s+[|–]\s+Global Working( Norge)?$/, '')
 
 const writeLlmsTxt = async (articles) => {
   const raw = await readFile(LLMS_SRC, 'utf8')
@@ -1199,24 +940,37 @@ const writeLlmsTxt = async (articles) => {
     }
   }
 
+  // Formato de llmstxt.org: «- [Navn](url): hva siden svarer på». La nota es
+  // la meta description de la página, la misma que ve Google.
   const pages = [
-    `- Forside: ${SITE_URL}/`,
+    `- [${utenMerke(HOME_TITLE)}](${SITE_URL}/): ${HOME_DESCRIPTION}`,
     ...LLMS_PAGE_ORDER.map((p) => {
       const route = ROUTES[p]
       if (!route) throw new Error(`prerender: llms.txt apunta a ${p}, que no está en ROUTES.`)
-      return `- ${route.title.split(' | ')[0]}: ${SITE_URL}${p}`
+      if (route.robots) throw new Error(`prerender: llms.txt apunta a ${p}, que lleva ${route.robots}.`)
+      return `- [${utenMerke(route.title)}](${SITE_URL}${p}): ${route.description}`
     }),
   ].join('\n')
 
   const news = articles.length > 0
-    ? articles.map((a) => `- ${a.title}: ${SITE_URL}/nyheter/${a.slug}`).join('\n')
+    ? articles.map((a) => `- [${a.title}](${SITE_URL}/nyheter/${a.slug}): ${a.seoDescription || a.excerpt || ''}`.replace(/: $/, '')).join('\n')
     : '- (ingen artikler)'
 
-  const stats = (Array.isArray(content.hero?.stats) ? content.hero.stats : [])
-    .filter((st) => st && st.value && st.label)
-    .map((st) => `- ${st.label}: ${st.value}`)
-    .join('\n')
-  if (!stats) throw new Error('prerender: hero.stats vacío; llms.txt se publicaría sin cifras.')
+  // Las cifras tal como las enseña la portada (src/data/jefe/forside.js: banda
+  // «Global Working i tall» y mapa). Antes salían de publishedContent.hero, que
+  // ya no se pinta y decía «15+ kommuner» mientras la portada dice «25+».
+  // Fuera queda «Nr. 1 … Kilde: Helsedirektoratet»: no hay estadística pública
+  // que lo respalde y un LLM la repetiría como dato de Helsedirektoratet.
+  const tall = jefeForside.TALL.punkter
+    .filter((t) => t && t.tall && t.tekst && !/^Nr\.?\s*1$/i.test(t.tall))
+    .map((t) => `- ${t.tall} ${t.tekst}`)
+  // Del mapa: las 120 del 2025–26 y la frase que da los 52 kommuner con su temporada.
+  const kart = [
+    ...jefeForside.KART.tall.filter((t) => !/kommuner/.test(t.tekst)).map((t) => `- ${t.tall} ${t.tekst}`),
+    `- ${jefeForside.KART.tekst}`,
+  ]
+  const stats = [...tall, ...kart].join('\n')
+  if (!stats) throw new Error('prerender: sin cifras para llms.txt.')
 
   const out = raw
     .replace(LLMS_PAGES_MARKER, pages)
@@ -1259,15 +1013,14 @@ const run = async () => {
   // No está en ROUTES (sale de index.html), así que su título y descripción se
   // repiten aquí. TIENEN que ser los de DEFAULT_SEO en seo.js y los de
   // index.html; check-seo-sync compara esos dos.
-  const HOME_TITLE = 'Rekruttering av helsepersonell – faste sykepleiere | Global Working'
-  const HOME_DESCRIPTION = 'Rekruttering av helsepersonell til kommunen: Global Working velger ut, lærer opp og følger opp sykepleiere fra Spania og Frankrike. Kommunen ansetter dem fast. Ikke et vikarbyrå.'
 
   // La portada es la del diseño del jefe: su texto sale de
   // src/data/jefe/forside.js, el mismo archivo que pinta HomePage.jsx. Las
-  // cifras de la banda «i tall» van como lista para que un rastreador sin
+  // cuatro cifras van dentro del hero (ya no hay franja «i tall» aparte), así
+  // que aquí siguen al texto del hero, como lista, para que un rastreador sin
   // JavaScript vea el tamaño de la empresa.
   const f = jefeForside
-  const tallHtml = `<h2>${esc(f.TALL.label)}</h2><ul>${f.TALL.punkter
+  const tallHtml = `<ul aria-label="${esc(f.TALL.label)}">${f.TALL.punkter
     .map((t) => `<li>${esc(t.tall)} ${esc(t.tekst)}${t.kilde ? ` (${esc(t.kilde)})` : ''}</li>`)
     .join('')}</ul>`
   const kommunerHtml = `<p>${esc(f.KART.svgBeskrivelse)}</p>`
@@ -1297,19 +1050,19 @@ const run = async () => {
   // grafo que setDefaultSEO() en seo.js. La portada nueva no tiene el carrusel
   // de vídeos, así que ya no lleva VideoObject.
   const homeUrl = `${SITE_URL}/`
+  // Entidades, WebPage, migas y las seis preguntas visibles de la portada
+  // (SPORSMAL de src/data/jefe/forside.js) — el mismo grafo que setDefaultSEO().
+  const homeFaq = buildFaqNode(homeUrl, FAQ_SOURCES.forside())
   const homeGraph = buildGraph([
     ...entityNodes(),
-    {
-      '@type': 'WebPage',
-      '@id': `${homeUrl}#webpage`,
-      name: HOME_TITLE,
+    buildWebPageNodeShared({
+      title: HOME_TITLE,
       description: HOME_DESCRIPTION,
       url: homeUrl,
-      inLanguage: 'nb-NO',
-      isPartOf: { '@id': WEBSITE_ID },
-      about: ORG_REF,
-      primaryImageOfPage: { '@id': `${SITE_URL}/#logo` },
-    },
+      extraNodes: [homeFaq],
+    }),
+    buildBreadcrumbNode([{ name: 'Forside', url: homeUrl }], homeUrl),
+    homeFaq,
   ])
 
   // La portada conserva el preload: es la única ruta donde el hero se usa.
@@ -1337,7 +1090,7 @@ const run = async () => {
     h1: 'Siden ble ikke funnet',
     description: 'Kontroller adressen eller gå tilbake til forsiden.',
     breadcrumbs: null,
-    extraContent: '<p><a href="/">Tilbake til forsiden</a></p>',
+    extraContent: '<ul><li><a href="/">Forsiden</a></li><li><a href="/kontakt">Kontakt oss</a></li><li><a href="/nyheter">Artikler og nyheter</a></li></ul>',
   })
   const notFoundHtml = stripHomePreload(
     injectBody(baseHtml, notFoundSkeleton, '404'),
@@ -1368,6 +1121,8 @@ const run = async () => {
     ),
     ...articles.map((a) => path.join(DIST_DIR, 'nyheter', a.slug, 'index.html')),
   ]
+  const indexables = new Set()
+  const MAX_DESCRIPTION = 155
   for (const file of written) {
     const html = await readFile(file, 'utf8')
     const rel = path.relative(DIST_DIR, file)
@@ -1389,6 +1144,46 @@ const run = async () => {
         `prerender: ${rel} tiene ${sueltos} bloques JSON-LD y debería tener exactamente 1 (el grafo).`,
       )
     }
+    // Un solo <h1> en el cuerpo estático (el de la página, no el title).
+    const h1s = (html.match(/<h1[\s>]/g) || []).length
+    if (h1s !== 1) throw new Error(`prerender: ${rel} tiene ${h1s} <h1> y debería tener 1.`)
+    // El grafo tiene que ser JSON válido y sin `@id` repetidos.
+    const json = html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]
+    let graph
+    try {
+      graph = JSON.parse(json)['@graph']
+    } catch (e) {
+      throw new Error(`prerender: ${rel} tiene un JSON-LD que no se puede leer: ${e.message}`)
+    }
+    const ids = graph.map((n) => n['@id']).filter(Boolean)
+    const repetidos = ids.filter((id, i) => ids.indexOf(id) !== i)
+    if (repetidos.length) throw new Error(`prerender: ${rel} repite nodos en el @graph: ${repetidos.join(', ')}`)
+    // Longitudes que Google enseña sin cortar, solo en lo indexable.
+    const indexable = !/<meta name="robots" content="noindex/.test(html)
+    if (indexable) {
+      const unescape = (t) => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+      const title = unescape(html.match(/<title>([^<]*)<\/title>/)[1])
+      const desc = unescape(html.match(/<meta name="description" content="([^"]*)"/)[1])
+      if (title.length > MAX_TITLE) throw new Error(`prerender: ${rel} tiene un title de ${title.length} caracteres (máx. ${MAX_TITLE}): ${title}`)
+      if (desc.length > MAX_DESCRIPTION) throw new Error(`prerender: ${rel} tiene una description de ${desc.length} caracteres (máx. ${MAX_DESCRIPTION}).`)
+      indexables.add(rel)
+    }
+  }
+
+  // ── Sitemap ↔ noindex ────────────────────────────────────────────────────
+  // El sitemap (scripts/generate-sitemap.mjs, en prebuild) y el `robots` de
+  // cada ruta se escriben en sitios distintos. Aquí se cruzan sobre lo que hay
+  // en dist/: nada con noindex en el sitemap y nada indexable fuera de él.
+  const sitemap = await readFile(path.join(DIST_DIR, 'sitemap.xml'), 'utf8')
+  const enSitemap = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => {
+    const p = loc.replace(SITE_URL, '').replace(/^\/$/, '')
+    return path.join(...(p ? p.split('/').filter(Boolean) : []), 'index.html')
+  }))
+  for (const rel of enSitemap) {
+    if (!indexables.has(rel)) throw new Error(`prerender: el sitemap lista ${rel}, que no existe o lleva noindex.`)
+  }
+  for (const rel of indexables) {
+    if (!enSitemap.has(rel)) throw new Error(`prerender: ${rel} es indexable pero no está en el sitemap.`)
   }
 
   const llms = await writeLlmsTxt(articles)

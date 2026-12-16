@@ -7,6 +7,7 @@ tag: "Nyhet"
 readTime: "3 min"
 coverImage: ""
 featured: false
+updatedAt: "2026-12-16T08:00:00.000+00:00"
 status: "published"
 publishAt: "2026-04-21T13:14:47.382+00:00"
 author: "Global Working"
@@ -16,7 +17,7 @@ seoDescription: "Kommunen ansetter sykepleieren selv – ikke via vikarbyrå. Sy
 
 Hver sommer søker norske kommuner etter kvalifiserte sykepleiere til å dekke ferieavvikling. Mangel på kapasitet ender ofte med kortsiktige og kostbare løsninger. 
 
-Global Working har sykepleiere som er har fullført vårt språkprogram og ønsker seg jobb i Norge – mange av dem er åpne for å starte med et sommervikariat. Kommunen ansetter selv, og vi sørger for at kandidatene er språklig og faglig forberedt før oppstart.
+Global Working har [sykepleiere](/sykepleierne) som er har fullført vårt språkprogram og ønsker seg jobb i Norge – mange av dem er åpne for å starte med et sommervikariat. Kommunen ansetter selv, og vi sørger for at kandidatene er språklig og faglig forberedt før oppstart.
 
 Gjennom Global Working kan dere med andre ord intervjue sykepleiere som ønsker å jobbe i Norge i sommer. 
 

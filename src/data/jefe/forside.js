@@ -6,14 +6,21 @@
  * { a: 'texto del enlace', href: '…' }.
  */
 
+// Hero con marco, el mismo patrón que /sykepleierne (RammeHero):
+// `bilde` es el fondo de cielo y montaña con velo (el mismo de /sykepleierne),
+// `foto` la foto real enmarcada y `merke` la tarjeta sobre la foto.
 export const HERO = {
-  bilde: {
-    srcSet: '/assets/media/gwk-forside-hero-sykehjem-fjord-960.webp 960w, /assets/media/gwk-forside-hero-sykehjem-fjord-1440.webp 1440w, /assets/media/gwk-forside-hero-sykehjem-fjord-1800.webp 1800w',
-    src: '/assets/media/gwk-forside-hero-sykehjem-fjord-1800.webp',
-    width: 1800,
-    height: 1013,
-    alt: 'Sykepleier prater med smilende beboere i en lys stue på et sykehjem, med terrasse og utsikt mot fjord og snødekte fjell',
+  bilde: { src: '/assets/media/gwk-sidehero-banner-1536.webp', width: 1536, height: 560 },
+  foto: {
+    src: '/assets/media/gwk-syk-tre-pa-jobb-525.webp',
+    srcSet: '/assets/media/gwk-syk-tre-pa-jobb-525.webp 525w',
+    sizes: '(max-width: 767px) 100vw, 340px',
+    width: 525,
+    height: 700,
+    alt: 'Tre sykepleiere fra Global Working sammen på jobb',
+    objectPosition: '50% 42%',
   },
+  merke: { tittel: 'Fast ansatt', tekst: 'Kommunen ansetter dem i fast stilling' },
   kicker: 'For helse- og omsorgstjenestene i kommunen',
   tittelLinje: 'En fast sykepleier',
   tittelUthevet: '– ikke en vikar',
@@ -25,6 +32,7 @@ export const HERO = {
   chips: ['Sykehjem', 'Hjemmetjeneste', 'Helsehus og korttid', 'Små kommuner og distrikter'],
 }
 
+// Las cuatro cifras van dentro del hero, en una fila al pie (ya no es una franja aparte).
 export const TALL = {
   label: 'Global Working i tall',
   punkter: [
@@ -107,7 +115,9 @@ export const SPORSMAL = {
       tekst: [
         { t: 'Vi rekrutterer kun fra EU/EØS-land, og ingen av dem står på ' },
         { a: 'WHOs liste', href: 'https://www.who.int/publications/i/item/9789240069787' },
-        { t: ' over land med kritisk mangel på helsepersonell. Mange sykepleiere i Spania jobber på korte, midlertidige kontrakter. Vi tilbyr dem det de ikke får hjemme: en fast stilling.' },
+        { t: ' over land med kritisk mangel på helsepersonell. ' },
+        { a: 'Mange sykepleiere i Spania jobber på korte, midlertidige kontrakter', href: '/nyheter/spania-og-sykepleiere' },
+        { t: '. Vi tilbyr dem det de ikke får hjemme: en fast stilling.' },
       ],
     },
     {

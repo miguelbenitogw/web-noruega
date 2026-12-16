@@ -11,7 +11,7 @@ status: "published"
 publishAt: "2026-05-06T12:31:24.125+00:00"
 author: "Global Working"
 seoTitle: "Global Working som rekrutteringspartner"
-seoDescription: "Global Working rekrutterer og forbereder kvalifiserte sykepleiere fra Sør-Europa – og følger dere gjennom hele prosessen, fra rekruttering til første arbeidsdag."
+seoDescription: "Global Working rekrutterer og forbereder sykepleiere fra Sør-Europa – og følger dere gjennom hele prosessen, fra rekruttering til første arbeidsdag."
 ---
 
 Mange kommuner opplever at det er krevende å rekruttere sykepleiere som ønsker å bli over tid. Mangel på helsepersonell krever varige løsninger. Global Working kombinerer rekruttering, intensiv språktrening og tett oppfølging for å kunne gi dere tilgang til et nettverk av motiverte og kvalifiserte kandidater.

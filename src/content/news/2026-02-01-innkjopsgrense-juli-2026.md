@@ -7,6 +7,7 @@ tag: "Lovgivning"
 readTime: "6 min"
 coverImage: ""
 featured: false
+updatedAt: "2026-12-16T08:00:00.000+00:00"
 status: "published"
 publishAt: "2026-02-01T08:00:00+00:00"
 author: "Global Working"
@@ -18,7 +19,7 @@ Fra 1. juli 2026 øker terskelverdien – hva betyr det for kommunene?
 
 Denne sommeren skjer det en viktig endring i regelverket for offentlige anskaffelser. Terskelverdien for når anskaffelsesregelverket slår inn, økes fra 100 000 til 500 000 kroner ekskl. mva.
 
-For kommuner som vurderer å styrke fast bemanning, kan dette også gjøre det enklere å ta i bruk rekrutteringstjenester som et supplement til eksisterende avtaler. Eksempelvis gjennom aktører som Global Working, som jobber med å rekruttere og språkutdanne sykepleiere med mål om faste ansettelser i norske kommuner.
+For kommuner som vurderer å styrke fast bemanning, kan dette også gjøre det enklere å ta i bruk rekrutteringstjenester som et supplement til eksisterende avtaler. Eksempelvis gjennom aktører som Global Working, som jobber med å rekruttere og språkutdanne sykepleiere med mål om [faste ansettelser](/vikar-eller-fast-sykepleier) i norske kommuner.
 
 Endringen er vedtatt for å gjøre mindre anskaffelser enklere å gjennomføre og redusere unødvendig byråkrati. Målet er å gi kommunene og andre offentlige virksomheter større handlingsrom i situasjoner der behovet er avgrenset.
 

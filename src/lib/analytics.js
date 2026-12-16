@@ -27,6 +27,9 @@ export const CONSENT_STORAGE_KEY = 'gw-cookies'
 /** Evento que vuelve a abrir el aviso de cookies (botón «Endre samtykke» del pie). */
 export const OPEN_CONSENT_EVENT = 'gw:apne-samtykke'
 
+/** Evento que avisa de que la decisión ha cambiado (lo escucha /cookies para mostrar el estado). */
+export const CONSENT_CHANGED_EVENT = 'gw:samtykke-endret'
+
 export function openConsentBanner() {
   window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))
 }
@@ -152,6 +155,7 @@ function clearAnalyticsCookies() {
  */
 export function setAnalyticsConsent(granted) {
   storeConsent(granted ? 'accepted' : 'declined')
+  window.dispatchEvent(new Event(CONSENT_CHANGED_EVENT))
 
   if (granted) {
     if (!initAnalytics()) return false
@@ -162,6 +166,11 @@ export function setAnalyticsConsent(granted) {
   if (window.gtag) {
     window.gtag('consent', 'update', { analytics_storage: 'denied' })
   }
+  // Retirar el «sí» en mitad de la visita: el script ya cargado se queda en la página,
+  // pero desde aquí no se le manda ni un evento más (sin esto, trackEvent seguiría
+  // enviando pings sin cookies hasta que el visitante recargara).
+  analyticsInitialized = false
+  lastTrackedPagePath = ''
   clearAnalyticsCookies()
   return true
 }

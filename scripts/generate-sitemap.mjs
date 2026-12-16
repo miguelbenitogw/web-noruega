@@ -106,7 +106,10 @@ const newestDate = (dates) => {
 
 /* ─── frontmatter ────────────────────────────────────────────────────────── */
 
-const parseFrontmatter = (raw) => {
+const parseFrontmatter = (input) => {
+  // Igual que el prerender: sin BOM y aceptando CRLF. Con `^---\n` a secas un
+  // checkout en CRLF dejaba los artículos fuera del sitemap sin avisar.
+  const raw = input.replace(/^\uFEFF/, '').split('\r\n').join('\n')
   const match = raw.match(/^---\n([\s\S]*?)\n---\n?/)
   if (!match) return {}
 
@@ -176,6 +179,7 @@ const PAGE_SOURCES = {
   '/spansk-i-alicante/helsenorsk': ['src/pages/HelsenorskPage.jsx'],
   '/personvern': ['src/pages/PersonvernPage.jsx'],
   '/kvalitetspolicy': ['src/pages/KvalitetspolicyPage.jsx'],
+  '/tilgjengelighet': ['src/pages/TilgjengelighetPage.jsx'],
 }
 
 /** Rutas que listan noticias: publicar un artículo también las cambia a ellas. */
@@ -255,6 +259,7 @@ const run = async () => {
     { pathname: '/spansk-i-alicante/helsenorsk',         changefreq: 'monthly', priority: '0.7' },
     { pathname: '/personvern',                           changefreq: 'yearly',  priority: '0.5' },
     { pathname: '/kvalitetspolicy',                      changefreq: 'yearly',  priority: '0.5' },
+    { pathname: '/tilgjengelighet',                      changefreq: 'yearly',  priority: '0.4' },
   ].map(({ pathname, changefreq, priority }) => ({
     loc: pathname === '/' ? `${SITE_URL}/` : `${SITE_URL}${pathname}`,
     lastmod: resolveLastmod(pathname),

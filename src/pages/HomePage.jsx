@@ -5,6 +5,7 @@ import MedieLogo from '../components/jefe/MedieLogo'
 import { KnappPil, Lenkepil, Hake, Strek } from '../components/jefe/Ikoner'
 import { Tekst } from '../components/jefe/Tekst'
 import { LesMer, SmlBytte, VisAlle } from '../components/jefe/Mobil'
+import RammeHero from '../components/jefe/RammeHero'
 import { HERO, TALL, BIDRAG, KART, VIKAR_ELLER_FAST, SPORSMAL, SPORSMAL_KNAPP, MEDIA } from '../data/jefe/forside'
 import '../styles/jefe-sporsmal.css'
 import '../styles/jefe-kart.css'
@@ -21,7 +22,6 @@ export default function HomePage() {
   return (
     <JefeLayout scope="p-home" forside>
       <Hero />
-      <Tall />
       <Bidrag />
       <Kart />
       <Sporsmal />
@@ -31,65 +31,29 @@ export default function HomePage() {
   )
 }
 
+// Mismo hero que /sykepleierne (RammeHero): texto a la izquierda, foto real
+// enmarcada a la derecha y las cuatro cifras de TALL al pie, dentro del hero.
 function Hero() {
   return (
-    <section className="hero">
-      <div className="hero-bilde">
-        <img
-          className="foto"
-          src={HERO.bilde.src}
-          srcSet={HERO.bilde.srcSet}
-          // En móvil el hero es vertical y la foto 16:9 se recorta a lo alto:
-          // el ancho pintado equivale a ~1,7 veces la altura de la pantalla.
-          sizes="(max-width: 767px) 170vh, 100vw"
-          width={HERO.bilde.width}
-          height={HERO.bilde.height}
-          alt={HERO.bilde.alt}
-          fetchPriority="high"
-        />
-      </div>
-      <div className="wrap">
-        <div className="hero-rad">
-          <div className="hero-tekst">
-            <p className="kicker">{HERO.kicker}</p>
-            <h1>
-              <span className="linje" style={{ color: '#fff', display: 'inline' }}>{HERO.tittelLinje}</span>{' '}
-              <span>{HERO.tittelUthevet}</span>
-            </h1>
-            <p className="ingress">
-              {HERO.ingress}
-              <br />
-              <span>{HERO.ingressUthevet}</span>
-            </p>
-            <div className="knapper">
-              <a className="knapp knapp-oransje" href={HERO.knappHoved.href}>
-                {HERO.knappHoved.label}
-                <KnappPil />
-              </a>
-              <a className="knapp knapp-linje" href={HERO.knappLinje.href}>{HERO.knappLinje.label}</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Tall() {
-  return (
-    <section className="tall" aria-label={TALL.label}>
-      <div className="wrap">
-        <ul>
-          {TALL.punkter.map((p) => (
-            <li key={p.tall}>
-              <strong>{p.tall}</strong>
-              {p.tekst}
-              {p.kilde ? <small>{p.kilde}</small> : null}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <RammeHero
+      bakgrunn={HERO.bilde}
+      kicker={HERO.kicker}
+      tittel={HERO.tittelLinje}
+      tittelUthevet={HERO.tittelUthevet}
+      ingress={HERO.ingress}
+      ingressUthevet={HERO.ingressUthevet}
+      knapper={[
+        <a key="hoved" className="knapp knapp-oransje" href={HERO.knappHoved.href}>
+          {HERO.knappHoved.label}
+          <KnappPil />
+        </a>,
+        <a key="linje" className="knapp knapp-linje" href={HERO.knappLinje.href}>{HERO.knappLinje.label}</a>,
+      ]}
+      foto={HERO.foto}
+      merke={HERO.merke}
+      tall={{ label: TALL.label, punkter: TALL.punkter.map((p) => ({ tittel: p.tall, tekst: p.tekst, kilde: p.kilde })) }}
+      prioritet
+    />
   )
 }
 

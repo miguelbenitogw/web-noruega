@@ -25,12 +25,18 @@ const PersonvernPage = React.lazy(() => import('./pages/PersonvernPage'))
 const KvalitetspolicyPage = React.lazy(() => import('./pages/KvalitetspolicyPage'))
 const VilkarPage = React.lazy(() => import('./pages/VilkarPage'))
 const CookiesPage = React.lazy(() => import('./pages/CookiesPage'))
+const TilgjengelighetPage = React.lazy(() => import('./pages/TilgjengelighetPage'))
+const IkkeFunnetPage = React.lazy(() => import('./pages/IkkeFunnetPage'))
 const NewsArticlePage = React.lazy(() => import('./pages/NewsArticlePage'))
 
 // Páginas con el diseño del jefe: pintan su propio marco (JefeLayout) con
-// cabecera, contacto y pie. El resto —artículos, Spansk i Alicante, legales—
-// lleva solo la cabecera y el pie nuevos alrededor de su contenido de siempre.
-const JEFE_ROUTES = new Set(['home', 'vikar-eller-fast', 'sykepleierne', 'talentportalen', 'nyheter', 'om-oss', 'kontakt'])
+// cabecera, contacto y pie. Las legales también (LegalDocument), y la 404.
+// El resto —artículos, Spansk i Alicante— lleva solo la cabecera y el pie
+// nuevos alrededor de su contenido de siempre.
+const JEFE_ROUTES = new Set([
+  'home', 'vikar-eller-fast', 'sykepleierne', 'talentportalen', 'nyheter', 'om-oss', 'kontakt',
+  'personvern', 'kvalitetspolicy', 'vilkar', 'cookies', 'tilgjengelighet',
+])
 
 const getCurrentPath = () => `${window.location.pathname}${window.location.search}`
 
@@ -90,18 +96,8 @@ export default function App() {
       case 'kvalitetspolicy':                      return <KvalitetspolicyPage />
       case 'vilkar':                               return <VilkarPage />
       case 'cookies':                              return <CookiesPage />
-      default:
-        return (
-          <section className="py-32 bg-white">
-            <div className="container-xl">
-              <h1 className="text-display-sm font-semibold text-navy mb-4">Siden ble ikke funnet</h1>
-              <p className="text-ink-muted mb-8 gw-measure">
-                Kontroller adressen eller gå tilbake til forsiden.
-              </p>
-              <a href="/" className="gw-btn gw-btn-ink">Tilbake til forsiden</a>
-            </div>
-          </section>
-        )
+      case 'tilgjengelighet':                      return <TilgjengelighetPage />
+      default:                                     return <IkkeFunnetPage />
     }
   }
 
@@ -114,7 +110,7 @@ export default function App() {
         Hopp til hovedinnhold
       </a>
       <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
-        {JEFE_ROUTES.has(sectionRoute) && !newsSlug
+        {(JEFE_ROUTES.has(sectionRoute) || !sectionRoute) && !newsSlug
           ? renderPage()
           : <JefeRamme>{renderPage()}</JefeRamme>}
       </Suspense>
