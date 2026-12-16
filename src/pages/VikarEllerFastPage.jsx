@@ -2,6 +2,7 @@ import JefeLayout from '../components/jefe/JefeLayout'
 import { Hake, Strek, Lenkepil } from '../components/jefe/Ikoner'
 import { KONTAKT } from '../data/jefe/felles'
 import { Tekst } from '../components/jefe/Tekst'
+import { LesMer, SmlBytte } from '../components/jefe/Mobil'
 import {
   HERO, GEVINSTER, BEHOV, SAMMENLIGNING, KONTINUITET, KOSTNAD, DISTRIKT, OPPFOLGING, SPORSMAL,
 } from '../data/jefe/vikar-eller-fast'
@@ -114,6 +115,7 @@ function Sammenligning() {
         <div className="sml-intro">
           <h2>{SAMMENLIGNING.tittel}</h2>
         </div>
+        <SmlBytte gw={SAMMENLIGNING.etikettGw} vikar={SAMMENLIGNING.etikettVikar} vis={5} antall={SAMMENLIGNING.rader.length}>
         <div className="sml-boks">
           <table className="sml">
             <thead>
@@ -144,6 +146,7 @@ function Sammenligning() {
             </tbody>
           </table>
         </div>
+        </SmlBytte>
       </div>
     </section>
   )
@@ -156,7 +159,9 @@ function Kontinuitet() {
       <div className="wrap">
         <div className="tema-tekst">
           <h2>{KONTINUITET.tittel}</h2>
-          {KONTINUITET.avsnitt.map((a) => <p key={a}>{a}</p>)}
+          <LesMer>
+            {KONTINUITET.avsnitt.map((a) => <p key={a}>{a}</p>)}
+          </LesMer>
         </div>
         <div className="tema-side">
           <div className="faktum">
@@ -177,8 +182,10 @@ function Kostnad() {
       <div className="wrap">
         <div className="tema-tekst">
           <h2>{KOSTNAD.tittel}</h2>
-          {KOSTNAD.avsnitt.map((a) => <p key={a}>{a}</p>)}
-          <p><strong>{KOSTNAD.uthevet}</strong></p>
+          <LesMer>
+            {KOSTNAD.avsnitt.map((a) => <p key={a}>{a}</p>)}
+            <p><strong>{KOSTNAD.uthevet}</strong></p>
+          </LesMer>
         </div>
         <div className="tema-side">
           <div className="faktum" style={{ background: '#fff' }}>
@@ -198,7 +205,9 @@ function Distrikt() {
       <div className="wrap">
         <div className="tema-tekst">
           <h2>{DISTRIKT.tittel}</h2>
-          {DISTRIKT.avsnitt.map((a) => <p key={a}>{a}</p>)}
+          <LesMer>
+            {DISTRIKT.avsnitt.map((a) => <p key={a}>{a}</p>)}
+          </LesMer>
           <div className="eksempler">
             {DISTRIKT.kommuner.map((k) => <span key={k}>{k}</span>)}
           </div>

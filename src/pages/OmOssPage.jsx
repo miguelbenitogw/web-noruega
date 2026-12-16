@@ -1,6 +1,7 @@
 import JefeLayout from '../components/jefe/JefeLayout'
 import { Lenkepil } from '../components/jefe/Ikoner'
 import RikTekstJefe from '../components/RikTekstJefe'
+import { LesMer } from '../components/jefe/Mobil'
 import { IMAGES, img, srcSet } from '../assets/images'
 import useContent from '../hooks/useContent'
 import { OM_OSS } from '../data/jefe/om-oss'
@@ -83,8 +84,10 @@ export default function OmOssPage() {
         <div className="wrap">
           <div className="tema-tekst">
             <h2 id="om-oss-heading">{om.heading}</h2>
-            <RikTekstJefe value={om.p1} />
-            <RikTekstJefe value={om.p2} />
+            <LesMer>
+              <RikTekstJefe value={om.p1} />
+              <RikTekstJefe value={om.p2} />
+            </LesMer>
             {om.blockquote && (
               <blockquote className="sitat">
                 <p>{om.blockquote.text}</p>

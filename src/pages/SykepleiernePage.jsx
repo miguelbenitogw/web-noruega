@@ -1,5 +1,6 @@
 import JefeLayout from '../components/jefe/JefeLayout'
 import { Tekst } from '../components/jefe/Tekst'
+import { Fold } from '../components/jefe/Mobil'
 import {
   HERO, TALL, HVORFOR, VEIEN, SPRAK, HVERDAG, TP,
 } from '../data/jefe/sykepleierne'
@@ -219,7 +220,7 @@ function SprakHverdag() {
         <div className="stack sprak-hoved">
           <div className="to-kol">
             <div className="liste-kort gw">
-              <h3>{SPRAK.klarer.tittel}</h3>
+              <Fold tittel={SPRAK.klarer.tittel} apen>
               <ul>
                 {SPRAK.klarer.punkter.map((p) => (
                   <li key={p}>
@@ -231,9 +232,10 @@ function SprakHverdag() {
                   </li>
                 ))}
               </ul>
+              </Fold>
             </div>
             <div className="liste-kort">
-              <h3>{SPRAK.tarTid.tittel}</h3>
+              <Fold tittel={SPRAK.tarTid.tittel}>
               <ul>
                 {SPRAK.tarTid.punkter.map((p) => (
                   <li key={p}>
@@ -245,6 +247,7 @@ function SprakHverdag() {
                   </li>
                 ))}
               </ul>
+              </Fold>
             </div>
           </div>
           <p className="merknad">{SPRAK.merknad}</p>
