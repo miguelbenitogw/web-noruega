@@ -6,6 +6,8 @@
  * { a: 'texto del enlace', href: '…' }.
  */
 
+import { KONTAKT } from './felles.js'
+
 const M = '/assets/media/'
 const CAMBRIDGE = 'https://support.cambridgeenglish.org/hc/en-gb/articles/202838506-Guided-learning-hours'
 
@@ -30,6 +32,7 @@ export const HERO = {
   merke: { tittel: 'Norsk autorisasjon', tekst: 'Norsk B1+/B2 og helsenorsk' },
 }
 
+// Las cuatro cifras van dentro del hero, en una fila al pie (ya no es una franja aparte).
 export const TALL = {
   label: 'Sykepleierne i tall',
   punkter: [
@@ -139,22 +142,19 @@ export const VEIEN = {
       tekst: 'Egen koordinator, norsktalende rådgiver og jevnlige møter med sykepleieren og kommunen.',
     },
   ],
-  cta: {
-    tittel: 'Klar til å møte kandidatene?',
-    tekst: 'Se hvem som er klare til å reise nå.',
-    knapp: { href: '/talentportalen', label: 'Gå til Talentportalen' },
-  },
 }
 
 export const SPRAK = {
   id: 'b1',
   tittel: 'Hva betyr B1+/B2 i praksis?',
+  // Dos líneas, con frases del texto anterior. Lo demás vive ya en la barra
+  // (A1 nybegynner … C2 nær morsmål), en las listas y en la nota de fuentes.
   ingress: [
-    { t: 'Språknivå måles på en felles europeisk skala fra A1 (nybegynner) til C2 (nær morsmål). Sykepleierne våre når ' },
+    { t: 'Sykepleierne våre når ' },
     { b: 'B1+/B2' },
     { t: ' før de reiser – nivået for en ' },
     { b: 'selvstendig språkbruker' },
-    { t: '. De klarer seg på norsk i hverdagen og på jobb, og har helsenorsk i tillegg. B2 er nivået Helsedirektoratet anbefaler for helsepersonell. Til sammenligning kreves B1 muntlig for å få norsk statsborgerskap.' },
+    { t: '. B2 er nivået Helsedirektoratet anbefaler for helsepersonell.' },
   ],
   skalaLabel: 'Språkskala fra A1 til C2 med omtrentlige undervisningstimer. Sykepleierne når B1+/B2 etter over 650 timer.',
   skala: [
@@ -166,6 +166,7 @@ export const SPRAK = {
     { nivaa: 'C2', tekst: 'Nær morsmål', timer: 'ca. 1 000–1 200 t' },
   ],
   kilde: [
+    { t: 'Til sammenligning kreves B1 muntlig for å få norsk statsborgerskap. ' },
     { t: 'Nivåene følger Det felles europeiske rammeverket for språk, slik de brukes i Norskprøven: ' },
     { a: 'HK-dir, Språknivåer', href: 'https://prove.hkdir.no/spraknivaer' },
     { t: '. Timetallene er veiledende og gjelder språkopplæring generelt – norske myndigheter oppgir ikke timer per nivå. B2 krever normalt 500–600 timer (' },
@@ -202,8 +203,15 @@ export const SPRAK = {
   },
 }
 
-export const TP = {
-  tittel: 'Vil du se hvem som er klare nå?',
-  tekst: 'I Talentportalen ser kommunen CV-ene til sykepleierne, velger ut favoritter og avtaler intervjuer.',
-  knapp: { href: '/talentportalen', label: 'Gå til Talentportalen' },
+// Cierre único de la página: el bloque «Kontakt» común con el texto que antes
+// llevaba la banda «Vil du se hvem som er klare nå?» y dos botones: el CTA de
+// contacto de siempre y, como secundario, la Talentportalen. El teléfono sigue
+// en la tarjeta de visita y en la barra inferior del móvil.
+export const KONTAKT_SYK = {
+  ...KONTAKT,
+  tekst: `${KONTAKT.tekst} I Talentportalen ser kommunen CV-ene til sykepleierne, velger ut favoritter og avtaler intervjuer.`,
+  knapper: [
+    KONTAKT.knapper[0],
+    { href: '/talentportalen', label: 'Se kandidatene i Talentportalen', stil: 'linje' },
+  ],
 }
