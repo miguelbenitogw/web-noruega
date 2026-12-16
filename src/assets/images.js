@@ -79,6 +79,7 @@ const LOCAL_VARIANTS = {
   'nc-pablo-lanza': [480, 640, 1024],
   'nc-helse-equipo-noruega': [640, 1024, 1440],
   'nc-equipo-sede': [640, 1024, 1440, 2048],
+  'equipo-gw-2025': [640, 1024, 1440],
   'nc-oficina-abierta': [640, 1024, 1440],
   'nc-clase-noruego-aula': [640, 1024, 1440],
   'nc-sede-fachada': [640, 1024, 1440, 1920],
@@ -222,6 +223,9 @@ export const IMAGES = {
   helseEquipoNoruega:       variantUrl('nc-helse-equipo-noruega', 1024),
   // Rediseño: el equipo delante de la sede de Albufereta es el nuevo LCP de la Home.
   equipoSede:               variantUrl('nc-equipo-sede', 1024),
+  // Foto de equipo 2025 (el grupo completo delante de un muro con plantas). Es
+  // la que usan el hero de la Home, GodeGrunner y la tarjeta «Teamet».
+  equipoGw2025:             variantUrl('equipo-gw-2025', 1024),
   oficinaAbierta:           variantUrl('nc-oficina-abierta', 1024),
   claseNoruegoAula:         variantUrl('nc-clase-noruego-aula', 1024),
   sedeFachada:              variantUrl('nc-sede-fachada', 1440),
@@ -240,9 +244,9 @@ export const IMAGES = {
  * dos variantes distintas.
  */
 export const HOME_HERO_PRELOAD = {
-  href: variantUrl('nc-equipo-sede', 1024),
-  imageSrcSet: LOCAL_VARIANTS['nc-equipo-sede']
-    .map((w) => `${variantUrl('nc-equipo-sede', w)} ${w}w`)
+  href: variantUrl('equipo-gw-2025', 1024),
+  imageSrcSet: LOCAL_VARIANTS['equipo-gw-2025']
+    .map((w) => `${variantUrl('equipo-gw-2025', w)} ${w}w`)
     .join(', '),
   imageSizes: '(max-width: 1023px) 100vw, 40vw',
 }

@@ -166,52 +166,16 @@ const readPreviousLastmods = async () => {
  * habla /personvern, y si entrasen aquí volveríamos a mover las 14 fechas a la vez.
  */
 const PAGE_SOURCES = {
-  '/': [
-    'src/pages/HomePage.jsx',
-    'src/components/Hero.jsx',
-    'src/components/VideoCarousel.jsx',
-    'src/components/CTABanner.jsx',
-    'src/components/SpanskAlicanteTeaser.jsx',
-  ],
-  '/vr-rekrutteringsmodell': [
-    'src/pages/RekrutteringPage.jsx',
-    'src/components/HvaGjor.jsx',
-    'src/components/Rekruttering.jsx',
-    'src/components/GodeGrunner.jsx',
-  ],
-  '/helse': [
-    'src/pages/HelsePage.jsx',
-    'src/components/Helsesektor.jsx',
-    'src/components/GodeGrunner.jsx',
-  ],
-  '/nyheter': [
-    'src/pages/NyheterPage.jsx',
-    'src/components/Nyheter.jsx',
-  ],
-  '/talentportalen': [
-    'src/pages/TalentportalenPage.jsx',
-    'src/components/Talentportalen.jsx',
-  ],
-  '/om-oss': [
-    'src/pages/OmOssPage.jsx',
-    'src/components/OmOss.jsx',
-    'src/components/FAQ.jsx',
-  ],
-  '/kontakt': [
-    'src/pages/KontaktPage.jsx',
-    'src/components/Kontakt.jsx',
-  ],
-  '/spansk-i-alicante': [
-    'src/pages/SpanskAlicantePage.jsx',
-    'src/components/KandidatKontakt.jsx',
-  ],
-  '/spansk-i-alicante/hvorfor': ['src/pages/SpanskAlicanteHvorforPage.jsx'],
-  '/spansk-i-alicante/livet-som-student': ['src/pages/LivetSomStudentPage.jsx'],
+  '/': ['src/pages/HomePage.jsx', 'src/data/jefe/forside.js', 'src/data/jefe/kart.js'],
+  '/vikar-eller-fast-sykepleier': ['src/pages/VikarEllerFastPage.jsx', 'src/data/jefe/vikar-eller-fast.js'],
+  '/sykepleierne': ['src/pages/SykepleiernePage.jsx', 'src/data/jefe/sykepleierne.js'],
+  '/nyheter': ['src/pages/NyheterPage.jsx', 'src/data/jefe/nyheter.js'],
+  '/talentportalen': ['src/pages/TalentportalenPage.jsx', 'src/data/jefe/talentportalen.js'],
+  '/om-oss': ['src/pages/OmOssPage.jsx', 'src/data/jefe/om-oss.js'],
+  '/kontakt': ['src/pages/KontaktPage.jsx', 'src/data/jefe/kontakt.js', 'src/hooks/useKontaktSkjema.js'],
   '/spansk-i-alicante/helsenorsk': ['src/pages/HelsenorskPage.jsx'],
   '/personvern': ['src/pages/PersonvernPage.jsx'],
   '/kvalitetspolicy': ['src/pages/KvalitetspolicyPage.jsx'],
-  '/vilkar': ['src/pages/VilkarPage.jsx'],
-  '/cookies': ['src/pages/CookiesPage.jsx'],
 }
 
 /** Rutas que listan noticias: publicar un artículo también las cambia a ellas. */
@@ -276,22 +240,21 @@ const run = async () => {
     return null
   }
 
+  // Las páginas visibles del menú y el pie nuevos, más helsenorsk (fuera del
+  // menú pero indexable: posiciona para «helsenorsk»). Las ocultas (resto de
+  // Spansk i Alicante, /vr-rekrutteringsmodell, vilkår, cookies) llevan noindex
+  // y no van aquí; /helse es un 301 a la portada.
   const mainPages = [
     { pathname: '/',                                     changefreq: 'weekly',  priority: '1.0' },
-    { pathname: '/vr-rekrutteringsmodell',               changefreq: 'monthly', priority: '0.9' },
-    { pathname: '/helse',                                changefreq: 'monthly', priority: '0.9' },
-    { pathname: '/nyheter',                              changefreq: 'weekly',  priority: '0.9' },
+    { pathname: '/vikar-eller-fast-sykepleier',          changefreq: 'monthly', priority: '0.9' },
+    { pathname: '/sykepleierne',                         changefreq: 'monthly', priority: '0.9' },
     { pathname: '/talentportalen',                       changefreq: 'monthly', priority: '0.8' },
+    { pathname: '/nyheter',                              changefreq: 'weekly',  priority: '0.9' },
     { pathname: '/om-oss',                               changefreq: 'monthly', priority: '0.8' },
     { pathname: '/kontakt',                              changefreq: 'monthly', priority: '0.8' },
-    { pathname: '/spansk-i-alicante',                    changefreq: 'weekly',  priority: '0.8' },
-    { pathname: '/spansk-i-alicante/hvorfor',            changefreq: 'monthly', priority: '0.7' },
-    { pathname: '/spansk-i-alicante/livet-som-student',  changefreq: 'monthly', priority: '0.7' },
     { pathname: '/spansk-i-alicante/helsenorsk',         changefreq: 'monthly', priority: '0.7' },
     { pathname: '/personvern',                           changefreq: 'yearly',  priority: '0.5' },
     { pathname: '/kvalitetspolicy',                      changefreq: 'yearly',  priority: '0.5' },
-    { pathname: '/vilkar',                               changefreq: 'yearly',  priority: '0.5' },
-    { pathname: '/cookies',                              changefreq: 'yearly',  priority: '0.5' },
   ].map(({ pathname, changefreq, priority }) => ({
     loc: pathname === '/' ? `${SITE_URL}/` : `${SITE_URL}${pathname}`,
     lastmod: resolveLastmod(pathname),

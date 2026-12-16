@@ -17,7 +17,7 @@ const siteContent = {
     items: [
       'ISO 9001:2015-sertifisert av TÜV Nord',
       'Egen språkskole i Alicante',
-      'Kontor i Oslo',
+      'Over 2 000 sykepleiere har startet i Norge',
       'Ikke et vikarbyrå: dere ansetter kandidaten direkte',
     ],
   },
@@ -26,15 +26,15 @@ const siteContent = {
     h1First: 'Har dere behov for',
     h1Highlight: 'arbeidskraft?',
     description: 'Global Working er verdens største språkskole som underviser i norsk utenfor Skandinavia. Vi spesialiserer oss på norsk språk- og kulturopplæring for søreuropeiske fagfolk, og kobler dem med arbeidsgivere i Norge. Vi følger kandidatene fra første norsktime til trygg oppstart i jobb.',
-    imageUrl: IMAGES.equipoSede,
-    imageAlt: 'Ansatte i Global Working stående og sittende foran hovedkontoret i Alicante',
-    imageCaption: 'Teamet foran hovedkontoret vårt i Alicante.',
+    imageUrl: IMAGES.equipoGw2025,
+    imageAlt: 'Rundt 30 ansatte i Global Working smiler og vinker foran en mur med planter og blomster',
+    imageCaption: 'Teamet i Global Working.',
     cta1: 'Slik jobber vi',
     cta2: 'Kontakt oss',
     stats: [
       { value: '2014', label: 'Grunnlagt', animate: false },
       { value: '50+', label: 'Ansatte', animate: true },
-      { value: '2500+', label: 'Kandidater utdannet og formidlet', animate: true },
+      { value: '2000+', label: 'Sykepleiere som har startet i Norge', animate: true },
       { value: '95%', label: 'Retensjonsgrad', animate: true },
     ],
   },
@@ -46,14 +46,14 @@ const siteContent = {
     readMoreLabel: 'Les mer',
     sections: [
       { title: 'Vår rekrutteringsmodell', description: 'Vi finner, forbereder og følger opp fagfolk fra Sør-Europa til trygg oppstart i Norge. Opptil 650 timer norskopplæring.', href: '/vr-rekrutteringsmodell' },
-      { title: 'Helsesektor', description: 'Norges største leverandør av sykepleiere utenfra Skandinavia. Spesialisert helsefaglig forberedelse siden 2014.', href: '/helse' },
+      { title: 'Helsesektor', description: 'Norges største leverandør av sykepleiere utenfra Skandinavia. Spesialisert helsefaglig forberedelse siden 2014.', href: '/' },
       { title: 'Talentportalen', description: 'Se tilgjengelige kandidater for fast ansettelse direkte i vår nye kandidatportal.', href: '/talentportalen' },
       { title: 'Om Global Working', description: 'Grunnlagt i 2014. 50+ ansatte. ISO 9001:2015-sertifisert av TÜV Nord. Hovedkontor i Alicante med kontor i Oslo.', href: '/om-oss' },
     ],
   },
 
   homeStats: [
-    { value: '2500+', label: 'Kandidater utdannet og formidlet' },
+    { value: '2000+', label: 'Sykepleiere som har startet i Norge' },
     { value: '95%', label: 'Retensjonsgrad' },
     { value: '25 000+', label: 'Undervisningstimer i norsk' },
   ],
@@ -244,8 +244,8 @@ const siteContent = {
 
   helseHero: {
     breadcrumb: 'Helsesektor',
-    h1: 'Tjenester for helseinstitusjoner',
-    description: 'Vi forbereder helsepersonell for den norske helsesektoren – fra språkopplæring til trygg oppstart i jobb.',
+    h1: 'Rekruttering av helsepersonell',
+    description: 'Vår rekruttering av helsepersonell dekker hele prosessen – fra utvelgelse og språkopplæring til trygg oppstart i norske kommuner og helseforetak.',
     imageUrl: IMAGES.enfermeria,
     imageAlt: 'Helsepersonell i opplæring gjennom Global Working',
   },
@@ -253,7 +253,7 @@ const siteContent = {
   helsePhases: {
     label: 'Rekrutteringsprosessen',
     heading: 'Slik rekrutterer vi sykepleiere til Norge',
-    description: 'Prosessen vår er delt inn i tre tydelige faser, slik at kandidatene er godt forberedt før oppstart i jobb.',
+    description: 'Prosessen vår er delt inn i tydelige faser, fra språkopplæring til oppfølging i jobb, slik at både kandidat og arbeidsgiver får en trygg start.',
     phases: [
       {
         number: '01',
@@ -268,7 +268,7 @@ const siteContent = {
       {
         number: '02',
         title: 'Strukturert overgang til jobb',
-        description: '1–4 uker etter avsluttet opplæring gjennomføres intervju med arbeidsgiver. Vi koordinerer oppstart og avreisedato med begge parter.',
+        description: 'Mot slutten av opplæringen gjennomføres intervju med arbeidsgiver, og oppstart og avreisedato avtales med begge parter. Kandidatene reiser til Norge når kurset er fullført.',
         formats: null,
       },
       {
@@ -342,7 +342,7 @@ const siteContent = {
   helsenorsk: {
     breadcrumb: 'Helsenorsk',
     heroTitle: 'Helsenorsk',
-    heroSubtitle: 'Yrkesrettet norsk for arbeid i helsesektoren. 650 timer med språkopplæring tilpasset hverdagen i norsk helsetjeneste.',
+    heroSubtitle: 'Helsenorsk er yrkesrettet norsk for helsepersonell: fagterminologi og pasientkommunikasjon for jobb i norsk helsetjeneste. Helsenorsk inngår i opptil 650 timer norskopplæring på vår egen språkskole i Alicante, og undervises av sykepleiere som har jobbet i Norge.',
     heroImageUrl: IMAGES.enfermeria,
     heroImageAlt: 'Helsenorsk undervisning i Alicante',
     introTitle: 'Helsenorsk: yrkesrettet norsk for arbeid i helsesektoren',
@@ -489,7 +489,7 @@ const siteContent = {
     steps: [
       { title: 'Rekrutterer kompetansen du trenger', description: 'Vi kartlegger kompetanse, motivasjon og ønsker før kandidatene presenteres for arbeidsgiver.' },
       { title: 'Språk og faglig forberedelse', description: 'Alle kandidater følger et strukturert løp med opptil 650 timer norsk, bransjeterminologi og arbeidskultur.' },
-      { title: 'Strukturert overgang', description: '1–4 uker etter opplæring gjennomføres intervju med arbeidsgivere, og oppstart og avreisedato avtales.' },
+      { title: 'Strukturert overgang', description: 'Mot slutten av opplæringen gjennomføres intervju med arbeidsgivere, og oppstart og avreisedato avtales. Kandidatene reiser når kurset er fullført.' },
       { title: 'Ekstra oppfølging ved behov', description: 'Ved behov tilrettelegger vi individuelt opplegg med ekstra språktrening før eller etter avreise.' },
     ],
   },
@@ -508,7 +508,7 @@ const siteContent = {
     features: [
       { title: 'Språk og faglig forberedelse før ansettelse', description: 'Kandidatene får opptil 650 undervisningstimer i norsk, helseterminologi og praktisk språkbruk i kliniske situasjoner.' },
       { title: 'Tre opplæringsmodeller', description: 'Fysisk i Alicante (5 måneder), kombinasjon fysisk og nett (7 måneder), eller full nettbasert opplæring (9 måneder).' },
-      { title: 'Strukturert overgang til arbeidsgiver', description: 'Intervju skjer 1–4 uker etter avsluttet opplæring. Vi koordinerer oppstart og avreisedato med begge parter.' },
+      { title: 'Strukturert overgang til arbeidsgiver', description: 'Intervjuene skjer mot slutten av opplæringen. Vi koordinerer oppstart og avreisedato med begge parter, og kandidatene reiser når kurset er fullført.' },
       { title: 'Ekstra oppfølging ved behov', description: 'Vi kan tilrettelegge individuell språktrening før og etter avreise for å redusere usikkerhet i oppstarten.' },
     ],
     groupsValue: '17–20',
@@ -559,8 +559,8 @@ const siteContent = {
     label: 'Gode grunner til å samarbeide med oss',
     heading: 'Kommuner som lykkes med langsiktig rekruttering',
     description: 'Mangel på helsepersonell krever varige løsninger. Vi kombinerer rekruttering, språk og tett oppfølging slik at både arbeidsgiver og kandidat får en trygg start.',
-    imageUrl: IMAGES.equipoSede,
-    imageAlt: 'Ansatte i Global Working stående og sittende foran hovedkontoret i Alicante',
+    imageUrl: IMAGES.equipoGw2025,
+    imageAlt: 'Rundt 30 ansatte i Global Working smiler og vinker foran en mur med planter og blomster',
     articleLink: '/om-oss',
     articleLinkLabel: 'Les mer om oss',
     // Aquí había tres testimonios de kommuner («Karin, Åmot kommune»,
@@ -599,7 +599,7 @@ const siteContent = {
   navbar: {
     links: [
       { label: 'Rekruttering', href: '/vr-rekrutteringsmodell' },
-      { label: 'Helsesektor', href: '/helse' },
+      { label: 'Helsesektor', href: '/' },
       { label: 'Spansk i Alicante', href: '/spansk-i-alicante' },
       { label: 'Livet som student', href: '/spansk-i-alicante/livet-som-student' },
       { label: 'Helsenorsk', href: '/spansk-i-alicante/helsenorsk' },
@@ -628,7 +628,7 @@ const siteContent = {
     links: {
       Tjenester: [
         { label: 'Rekruttering', href: '/vr-rekrutteringsmodell' },
-        { label: 'Helsesektor', href: '/helse' },
+        { label: 'Helsesektor', href: '/' },
         { label: 'Spansk i Alicante', href: '/spansk-i-alicante' },
         { label: 'Talentportalen', href: '/talentportalen' },
         { label: 'Kontakt', href: '/kontakt' },
@@ -642,7 +642,7 @@ const siteContent = {
       ],
       Kontakt: [
         { label: 'Miriam.Svendsen@globalworking.net', href: 'mailto:Miriam.Svendsen@globalworking.net' },
-        { label: '+47 919 00 649', href: 'tel:+4791900649' },
+        { label: '+47 408 98 448', href: 'tel:+4740898448' },
         { label: 'Gro.anette@globalworking.net', href: 'mailto:Gro.anette@globalworking.net' },
         { label: '+47 408 98 448', href: 'tel:+4740898448' },
       ],
@@ -809,7 +809,7 @@ const siteContent = {
     contactLabel: 'Kontakt oss',
     sections: [
       { label: 'Rekrutteringsmodell', href: '/vr-rekrutteringsmodell' },
-      { label: 'Helsesektor', href: '/helse' },
+      { label: 'Helsesektor', href: '/' },
       { label: 'Nyheter og Artikler', href: '/nyheter' },
       { label: 'Talentportalen', href: '/talentportalen' },
       { label: 'Om oss', href: '/om-oss' },

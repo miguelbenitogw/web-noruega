@@ -1,0 +1,10 @@
+/* /nyheter: el diseño usaba <button> con line-height del navegador (normal);
+   el reset de .gwk lo hereda, así que se fija aquí sin tocar jefe.css. */
+.gwk.p-art .filter{line-height:normal}
+
+/* Prensa dentro de /nyheter (filtro «I media»): las tarjetas son las de la
+   portada (.medie-kort, jefe.css); aquí solo el bloque que las agrupa. */
+.gwk.p-art .medie-blokk{display:flex;flex-direction:column;gap:22px;margin-top:clamp(24px,4vw,48px)}
+.gwk.p-art .art-rutenett[hidden] + .medie-blokk{margin-top:0}
+/* El ancla #media deja la fila de filtros a la vista bajo la cabecera fija. */
+.gwk.p-art #media{scroll-margin-top:96px}

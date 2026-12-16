@@ -1,184 +1,388 @@
-import Talentportalen from '../components/Talentportalen'
-import PageEndNav from '../components/PageEndNav'
-import PageHero from '../components/ui/PageHero'
-import RuleGrid from '../components/ui/RuleGrid'
-import useContent from '../hooks/useContent'
-import RichText from '../components/ui/RichText'
-// Capítulos y narración del recorrido, extraídos en build del HTML del propio
-// iframe (ver el plugin `talent-tour` en vite.config.js): lo que dice la
-// omvisning es lo que dice el resumen, sin una segunda copia a mano.
-import TOUR_CHAPTERS from 'virtual:talent-tour'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import JefeLayout from '../components/jefe/JefeLayout'
+import {
+  HERO, TALL, TUR, FUNKSJONER, SLIK, FORDELER, KONTAKT_TAL,
+} from '../data/jefe/talentportalen'
 
 /**
- * Talentportalen
- *
- * El hero y la «Omvisning» (el recorrido real del portal en un iframe) ya
- * estaban rediseñados. Lo que seguía debajo era el kit por defecto: cuatro
- * tarjetas centradas con `hover:shadow-lg`, un icono genérico dentro de un
- * cuadrado azul y el número del paso en un 5xl casi transparente de adorno; y
- * después cuatro beneficios en tarjetas blancas con su palomita.
- *
- * El 01–04 acá es un orden real —son instrucciones, se hacen una detrás de
- * otra—, así que el número pasa a ser el ancla de cada fila en vez de
- * decoración, y los iconos genéricos se van: no aportaban nada que el título
- * no dijera ya.
+ * /talentportalen: design/jefe/talentportalen.html, sección a sección.
+ * Los textos viven en src/data/jefe/talentportalen.js.
  */
+
+const ikonProps = {
+  width: 24,
+  height: 24,
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: '#215CA5',
+  strokeWidth: 1.8,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': 'true',
+}
+
+const IKONER = {
+  sok: (<><circle cx="11" cy="11" r="6" /><path d="M20 20l-4.5-4.5" /></>),
+  kalender: (<><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></>),
+  kort: (<><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="11" r="2.2" /><path d="M6 16c.6-1.3 1.7-2 3-2s2.4.7 3 2M14 10h4M14 13h3" /></>),
+  profil: (<><circle cx="12" cy="8" r="3.5" /><path d="M5 20c1-3.5 3.8-5 7-5s6 1.5 7 5" /></>),
+  hjerte: (<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />),
+  chat: (<><path d="M4 5h16v10H9l-5 4z" /><path d="M8 9h8M8 12h5" /></>),
+  graf: (<><path d="M4 19h16" /><path d="M7 15l4-4 3 3 5-6" /><path d="M15 8h4v4" /></>),
+  las: (<><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>),
+}
+
 export default function TalentportalenPage() {
-  const hero = useContent('talentportalenHero')
-  const stepsSection = useContent('talentportalenSteps')
-  const benefitsSection = useContent('talentportalenBenefits')
-
   return (
-    <>
-      <PageHero
-        current={hero.breadcrumb}
-        title={hero.h1}
-        titleId="talentportalen-hero-heading"
-        trust
-        titleWidth="18ch"
-        description={hero.description}
-      />
+    <JefeLayout scope="p-sub p-b2 p-tal" aktiv="/talentportalen" kontakt={KONTAKT_TAL}>
+      <Hero />
+      <Tall />
+      <Tur />
+      <Funksjoner />
+      <Slik />
+      <Fordeler />
+    </JefeLayout>
+  )
+}
 
-      {/* Omvisning — el recorrido interactivo del portal.
-          Es una página autocontenida en /public, así que entra en un iframe
-          del mismo origen. Si esto deja de cargar, revisá `X-Frame-Options`
-          y `frame-src` en vercel.json: tienen que permitir 'self'. */}
-      <section className="bg-navy-deep pb-16 lg:pb-24" aria-labelledby="omvisning-heading">
-        <div className="container-xl">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6">
-            <div>
-              <span className="gw-label text-white">Omvisning</span>
-              <h2 id="omvisning-heading" className="mt-4 font-heading text-2xl font-semibold text-white">
-                Se Talent Portal i praksis
-              </h2>
-            </div>
-            <a
-              href="/tutorial-talent-portal/index.html"
-              target="_blank"
-              rel="noopener"
-              className="gw-tap shrink-0 inline-flex items-center gap-2 font-ui text-sm font-semibold text-primary-200 hover:text-white transition-colors"
-            >
-              Åpne i fullskjerm
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
-                <path d="M7 17L17 7M9 7h8v8" />
-              </svg>
-            </a>
-          </div>
+function Knapper({ liste }) {
+  return (
+    <div className="knapper">
+      {liste.map((b) => (
+        <a key={b.label} className={`knapp knapp-${b.stil}`} href={b.href}>{b.label}</a>
+      ))}
+    </div>
+  )
+}
 
-          <div className="rounded-panel overflow-hidden border border-white/15 bg-navy">
-            <iframe
-              src="/tutorial-talent-portal/index.html"
-              title="Produktomvisning av Talent Portal"
-              loading="lazy"
-              className="block w-full h-[560px] sm:h-[620px] lg:h-[720px] border-0"
+function Hero() {
+  return (
+    <section className="sp-hero">
+      <div className="bg">
+        <img className="foto" src={HERO.bilde.src} width={HERO.bilde.width} height={HERO.bilde.height} alt="" />
+      </div>
+      <div className="wrap">
+        <div className="sp-hero-tekst">
+          <h1>
+            {HERO.tittel}
+            {' '}
+            <span>{HERO.tittelUthevet}</span>
+          </h1>
+          <p className="ingress">
+            {HERO.ingress}
+            <br />
+            <span>{HERO.ingressUthevet}</span>
+          </p>
+          <Knapper liste={HERO.knapper} />
+        </div>
+        <div className="hero-foto">
+          <div className="ramme">
+            <img
+              className="foto"
+              src={HERO.foto.src}
+              width={HERO.foto.width}
+              height={HERO.foto.height}
+              alt={HERO.foto.alt}
+              style={{ objectPosition: HERO.foto.objectPosition }}
             />
           </div>
-
-          {/* La omvisning en texto. El iframe se anima solo y quien no lo
-              mira entero —o un buscador, que no lo mira nunca— se quedaba sin
-              saber qué hace el portal. Mismos títulos y narración que el
-              recorrido (ver src/lib/talentTour.js). Filetes y no tarjetas:
-              son capítulos de una misma secuencia. */}
-          {TOUR_CHAPTERS.length > 0 && (
-            <ol className="mt-10 lg:mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 border-t border-white/15">
-              {TOUR_CHAPTERS.map((chapter) => (
-                <li key={chapter.number} className="py-7 border-b border-white/15">
-                  <h3 className="font-heading text-body-lg font-semibold text-white leading-snug">
-                    {chapter.title}
-                  </h3>
-                  <dl className="mt-4 space-y-3">
-                    {chapter.steps.map((step) => (
-                      <div key={step.t}>
-                        <dt className="font-ui text-body-sm font-semibold text-primary-100">{step.t}</dt>
-                        <dd className="mt-0.5 text-body-sm text-primary-200 leading-relaxed">{step.d}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </li>
-              ))}
-            </ol>
-          )}
-        </div>
-      </section>
-
-      <Talentportalen />
-
-      {/* ── Paso a paso ───────────────────────────────────────────────────
-          Cuatro instrucciones que se hacen una detrás de otra. El número deja
-          de ser un 5xl de adorno detrás del icono y pasa a ser el ancla de la
-          fila: el ojo salta 01 → 02 → 03 → 04 por los filetes. */}
-      <section className="py-20 lg:py-28 bg-white" aria-labelledby="how-it-works-heading">
-        <div className="container-xl">
-          <div className="max-w-2xl">
-            <span className="gw-label text-primary-600">{stepsSection.label}</span>
-            <h2 id="how-it-works-heading" className="mt-5 text-display-sm font-semibold text-navy">
-              {stepsSection.heading}
-            </h2>
+          <div className="merke">
+            <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+              <circle cx="17" cy="17" r="17" fill="#DB532E" />
+              <path d="M10 17.5l4.5 4.5L24 12.5" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span>
+              <b>{HERO.merkeTittel}</b>
+              {HERO.merkeTekst}
+            </span>
           </div>
+        </div>
+      </div>
+    </section>
+  )
+}
 
-          <RuleGrid cols="sm2" as="ol" className="mt-12 lg:mt-16 border-t border-line">
-            {(stepsSection.steps || []).map((step, i) => (
-              <RuleGrid.Cell
-                as="li"
-                key={step.number || i}
-                className="flex gap-5 py-7 sm:px-8 sm:odd:pl-0"
-              >
-                <span className="gw-step shrink-0 pt-1 text-primary-600" aria-hidden="true">
-                  {step.number || String(i + 1).padStart(2, '0')}
-                </span>
+function Tall() {
+  return (
+    <section className="tall" aria-label={TALL.label}>
+      <div className="wrap">
+        <ul>
+          {TALL.punkter.map((p) => (
+            <li key={p.tittel}>
+              <strong>{p.tittel}</strong>
+              {p.tekst}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
 
-                <div>
-                  <h3 className="font-heading text-body font-semibold text-navy leading-snug">
-                    {step.title}
-                  </h3>
-                  <RichText
-                    value={step.desc}
-                    className="mt-2 text-body-sm text-ink-muted leading-relaxed"
-                  />
+// La omvisning es una página HTML animada que se reproduce sola
+// (public/tutorial-talent-portal/index.html). Se incrusta en un iframe del mismo
+// origen: frame-src 'self' en la CSP de vercel.json.
+const reduserBevegelse = () => typeof window !== 'undefined'
+  && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+function Kryss() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+      <path d="M5 5l10 10M15 5L5 15" />
+    </svg>
+  )
+}
+
+function Tur() {
+  // Con movimiento reducido no arranca sola: queda la captura y el botón.
+  const [redusert] = useState(reduserBevegelse)
+  const [naer, setNaer] = useState(false) // la sección está a ≤ 200 px: se monta el iframe
+  const [lastet, setLastet] = useState(false) // el iframe ya pintó: se retira la captura
+  const [apen, setApen] = useState(false)
+  const rammeRef = useRef(null)
+  const innebygdRef = useRef(null)
+  const dialogRef = useRef(null)
+  const knappRef = useRef(null)
+  const lukkRef = useRef(null)
+  const tittelId = useId()
+
+  useEffect(() => {
+    if (redusert || naer) return undefined
+    const el = rammeRef.current
+    if (!el || !('IntersectionObserver' in window)) return undefined
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) {
+        setNaer(true)
+        io.disconnect()
+      }
+    }, { rootMargin: '200px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [redusert, naer])
+
+  // Modal abierto: la pequeña se pausa (no corren dos a la vez) y el scroll de
+  // la página se bloquea. Al cerrar, vuelve a correr la pequeña.
+  useEffect(() => {
+    const d = dialogRef.current
+    if (!d) return undefined
+    const melding = (m) => innebygdRef.current?.contentWindow?.postMessage(m, window.location.origin)
+    if (!apen) return undefined
+    if (!d.open) d.showModal()
+    lukkRef.current?.focus()
+    melding('gw-tur:pause')
+    const html = document.documentElement
+    const forrige = html.style.overflow
+    html.style.overflow = 'hidden'
+    return () => {
+      html.style.overflow = forrige
+      melding('gw-tur:play')
+    }
+  }, [apen])
+
+  const lukkDialog = useCallback(() => dialogRef.current?.close(), [])
+  // `close` llega del botón, de Escape (cancel → close) y del clic en el fondo.
+  const vedLukk = () => {
+    setApen(false)
+    knappRef.current?.focus()
+  }
+  const vedKlikk = (e) => {
+    if (e.target === dialogRef.current) lukkDialog()
+  }
+  // La omvisning es del mismo origen: sus teclas no suben a la página, así que
+  // se escuchan dentro. Escape cierra; Tab desde su último control (o Mayús+Tab
+  // desde el primero) vuelve al botón de cerrar, sin escaparse del diálogo.
+  const vedStorLastet = (e) => {
+    const doc = e.currentTarget.contentDocument
+    if (!doc) return
+    doc.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') {
+        ev.preventDefault()
+        lukkDialog()
+        return
+      }
+      if (ev.key !== 'Tab') return
+      const kontroller = [...doc.querySelectorAll('a[href], button, [tabindex]:not([tabindex="-1"])')]
+        .filter((el) => !el.disabled && el.getClientRects().length)
+      const forste = kontroller[0]
+      const siste = kontroller[kontroller.length - 1]
+      if ((ev.shiftKey && doc.activeElement === forste) || (!ev.shiftKey && doc.activeElement === siste)) {
+        ev.preventDefault()
+        lukkRef.current?.focus()
+      }
+    })
+  }
+  // Foco atrapado entre el botón de cerrar y el iframe.
+  const vedTast = (e) => {
+    if (e.key !== 'Tab') return
+    const fokuserbare = [...(dialogRef.current?.querySelectorAll('button, iframe') || [])]
+    e.preventDefault()
+    if (fokuserbare.length < 2) return
+    const i = fokuserbare.indexOf(document.activeElement)
+    const neste = e.shiftKey ? i - 1 : i + 1
+    fokuserbare[(neste + fokuserbare.length) % fokuserbare.length].focus()
+  }
+
+  return (
+    <section className="tur" id="omvisning">
+      {/* Dos columnas en escritorio (omvisning a la izquierda, texto a la
+          derecha); en móvil, primero el texto y debajo la omvisning. El orden
+          del DOM es el de móvil: el marco se adelanta con `order` en escritorio. */}
+      <div className="wrap tur-rad">
+        <div className="tur-tekst">
+          <div className="hode">
+            <p className="kicker">{TUR.kicker}</p>
+            <h2>{TUR.tittel}</h2>
+            <p>{TUR.tekst}</p>
+          </div>
+          <div className="knapper">
+            <button
+              ref={knappRef}
+              type="button"
+              className="knapp knapp-oransje"
+              aria-haspopup="dialog"
+              onClick={() => setApen(true)}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+              {TUR.knapp}
+            </button>
+          </div>
+        </div>
+        {/* La omvisning corre sola aquí, a este tamaño. Hasta que el iframe
+            pinta se ve la captura del portal, en el mismo sitio. */}
+        <div ref={rammeRef} className={`tur-ramme${lastet ? ' lastet' : ''}`}>
+          <img
+            src={TUR.bilde.src}
+            width={TUR.bilde.width}
+            height={TUR.bilde.height}
+            alt={TUR.bilde.alt}
+            loading="lazy"
+          />
+          {naer && !redusert ? (
+            <iframe
+              ref={innebygdRef}
+              src={TUR.href}
+              title={TUR.tittel}
+              onLoad={() => setLastet(true)}
+            />
+          ) : null}
+        </div>
+      </div>
+
+      <dialog
+        ref={dialogRef}
+        className="tur-dialog"
+        aria-labelledby={tittelId}
+        onClose={vedLukk}
+        onClick={vedKlikk}
+        onKeyDown={vedTast}
+      >
+        <div className="tur-boks">
+          <div className="tur-topp">
+            <h2 id={tittelId}>{TUR.tittel}</h2>
+            <button ref={lukkRef} type="button" className="tur-lukk" onClick={lukkDialog} aria-label={TUR.lukk}>
+              <Kryss />
+            </button>
+          </div>
+          <div className="tur-stor">
+            {apen ? <iframe src={TUR.href} title={TUR.tittel} allow="fullscreen" onLoad={vedStorLastet} /> : null}
+          </div>
+        </div>
+      </dialog>
+    </section>
+  )
+}
+
+function Funksjoner() {
+  return (
+    <section id="funksjoner">
+      <div className="wrap stack">
+        <div className="hode">
+          <h2>{FUNKSJONER.tittel}</h2>
+        </div>
+        <div className="tp-funk">
+          {FUNKSJONER.punkter.map((p) => (
+            <div className="grunn" key={p.tittel}>
+              <span className="ikon"><svg {...ikonProps}>{IKONER[p.ikon]}</svg></span>
+              <h3>{p.tittel}</h3>
+              <p>{p.tekst}</p>
+              {p.status && (
+                <div className="statusrad">
+                  {p.status.map((s) => (
+                    <span className="status" key={s.label}><i style={{ background: s.farge }} />{s.label}</span>
+                  ))}
                 </div>
-              </RuleGrid.Cell>
-            ))}
-          </RuleGrid>
-        </div>
-      </section>
-
-      {/* ── Por qué el portal ─────────────────────────────────────────────
-          Cuatro afirmaciones sueltas. No son pasos ni merecen tarjeta: son
-          cuatro líneas de una misma lista, y el filete ya las separa. El
-          título se va a la izquierda para que la lista arranque siempre en
-          el mismo punto del ojo. */}
-      <section className="py-20 lg:py-28 bg-surface" aria-labelledby="benefits-heading">
-        <div className="container-xl">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-            {/* Cinco columnas y no cuatro: «kandidatportalen» es una sola
-                palabra de 400 px en display-sm y la columna de 4/12 medía
-                385 a 1440, así que el titular se salía de su caja. */}
-            <div className="lg:col-span-5">
-              <span className="gw-label text-primary-600">{benefitsSection.label}</span>
-              <h2 id="benefits-heading" className="mt-5 text-display-sm font-semibold text-navy">
-                {benefitsSection.heading}
-              </h2>
+              )}
+              {p.trinn && (
+                <ol className="trinn">
+                  {p.trinn.map((t) => <li key={t}>{t}</li>)}
+                </ol>
+              )}
             </div>
-
-            <ul className="lg:col-span-7 lg:col-start-6 border-t border-line" role="list">
-              {(benefitsSection.items || []).map((benefit, i) => (
-                <li key={i} className="flex items-start gap-4 py-5 border-b border-line">
-                  <svg
-                    width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
-                    className="shrink-0 mt-1.5 text-primary-600"
-                  >
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                  <span className="text-body text-navy leading-[1.6]">{benefit}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          ))}
         </div>
-      </section>
+      </div>
+    </section>
+  )
+}
 
-      <PageEndNav current="/talentportalen" />
-    </>
+function Slik() {
+  return (
+    <section className="vei" id="slik">
+      <div className="wrap stack">
+        <div className="hode">
+          <h2>{SLIK.tittel}</h2>
+        </div>
+        <ol className="steg4">
+          {SLIK.steg.map((s) => (
+            <li key={s.nr}>
+              <span className="tall-nr">{s.nr}</span>
+              <h3>{s.tittel}</h3>
+              <p>{s.tekst}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+function Fordeler() {
+  return (
+    <section>
+      <div className="wrap fordeler">
+        <div className="tekst">
+          <div className="hode">
+            <h2>{FORDELER.tittel}</h2>
+          </div>
+          <ul className="hake">
+            {FORDELER.punkter.map((p) => (
+              <li key={p}>
+                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                  <circle cx="9" cy="9" r="9" fill="#215CA5" />
+                  <path d="M5 9.3l2.6 2.6L13 6.5" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                {p}
+              </li>
+            ))}
+          </ul>
+          <p className="gratis">{FORDELER.gratis}</p>
+        </div>
+        {/* Captura y, debajo, los dos botones: equilibra las columnas. En móvil
+            queda texto → captura → botones, el orden del DOM. */}
+        <div className="media">
+          <div className="bilde">
+          <img
+            src={FORDELER.bilde.src}
+            width={FORDELER.bilde.width}
+            height={FORDELER.bilde.height}
+            alt={FORDELER.bilde.alt}
+            loading="lazy"
+            style={{ display: 'block', width: '100%', height: 'auto' }}
+          />
+          </div>
+          <Knapper liste={FORDELER.knapper} />
+        </div>
+      </div>
+    </section>
   )
 }

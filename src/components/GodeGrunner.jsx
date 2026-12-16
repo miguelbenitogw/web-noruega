@@ -26,23 +26,24 @@ export default function GodeGrunner() {
       aria-labelledby="gode-grunner-heading"
     >
       <div className="container-xl">
-        {/* La banda es ahora el equipo delante de la sede. Con 400 px de alto
-            el recorte panorámico cortaba las cabezas de la fila de pie; con
-            460 y el foco al 66 % vertical entra el grupo entero y el edificio
-            queda de fondo. El pie la convierte en prueba: es nuestra gente. */}
+        {/* La banda es la foto de equipo 2025 (el grupo entero delante de un
+            muro con plantas). Con 460 px de alto y el foco al 45 % vertical
+            entran las manos levantadas de la fila de atrás y la fila de
+            delante hasta las rodillas. El pie la convierte en prueba: es
+            nuestra gente. */}
         <figure>
           <img
-            src={img(c.imageUrl || IMAGES.equipoSede, 1440)}
-            srcSet={srcSet(c.imageUrl || IMAGES.equipoSede)}
+            src={img(c.imageUrl || IMAGES.equipoGw2025, 1440)}
+            srcSet={srcSet(c.imageUrl || IMAGES.equipoGw2025)}
             sizes="(min-width: 1280px) 1216px, 100vw"
-            alt={c.imageAlt || 'Ansatte i Global Working foran hovedkontoret i Alicante'}
-            className="gw-photo w-full h-[260px] sm:h-[340px] lg:h-[460px] object-[50%_66%]"
+            alt={c.imageAlt || 'Rundt 30 ansatte i Global Working smiler og vinker foran en mur med planter og blomster'}
+            className="gw-photo w-full h-[260px] sm:h-[340px] lg:h-[460px] object-[50%_45%]"
             loading="lazy"
             width="1280"
             height="460"
             decoding="async"
           />
-          <figcaption className="gw-caption">Teamet foran hovedkontoret vårt i Alicante.</figcaption>
+          <figcaption className="gw-caption">Teamet i Global Working.</figcaption>
         </figure>
 
         <div className="mt-12 lg:mt-16 grid lg:grid-cols-12 gap-10 lg:gap-16">

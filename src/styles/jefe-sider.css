@@ -1,0 +1,48 @@
+/* ==========================================================================
+   /om-oss con el diseño del jefe (/kontakt tiene su propia hoja:
+   jefe-kontakt.css). Estas páginas no tenían HTML de diseño: se montan con las piezas del
+   diseño (sidehero, .tall, .tema, .kort, .faktum, details…, de jefe.css) y
+   aquí solo va lo que falta. Todo bajo .gwk.p-om; usa las
+   variables de color de .gwk (--navy, --bla, --oransje, --kort…).
+   ========================================================================== */
+
+/* ---------- /om-oss ---------- */
+.gwk.p-om .tema-side.om-side{max-width:480px;gap:16px}
+.gwk.p-om .tema-side .tema-bilde{flex:none;max-width:none;width:100%}
+.gwk.p-om .kontor-rad{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:stretch}
+.gwk.p-om .kontor-rad img{width:100%;height:100%;min-height:120px;object-fit:cover;border-radius:16px;display:block}
+.gwk.p-om .kontor-rad .faktum{display:flex;flex-direction:column;justify-content:center;margin:0}
+.gwk.p-om .kontor-rad .faktum b{font-size:var(--fs-lead);margin-bottom:2px}
+.gwk.p-om .faktum.adresse{align-self:flex-start;margin-top:6px;background:#fff}
+.gwk.p-om .faktum.adresse b{font-size:var(--fs-h3)}
+
+.gwk.p-om .tema-tekst blockquote.sitat{padding-left:18px;border-left:3px solid var(--oransje);display:flex;flex-direction:column;gap:8px}
+.gwk.p-om .tema-tekst blockquote.sitat p{font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-lead);line-height:1.5;color:var(--navy)}
+.gwk.p-om .sitat footer{font-size:var(--fs-small)}
+.gwk.p-om .tema-tekst .lenkepil{align-self:flex-start;font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-small);color:var(--navy)}
+
+.gwk.p-om .verdier-rad{flex-basis:100%;margin-top:12px}
+.gwk.p-om .verdier .kort{background:var(--kort)}
+
+.gwk.p-om .team{display:flex;flex-direction:column;gap:32px}
+.gwk.p-om .team-rutenett{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.gwk.p-om .team-rutenett li{display:flex;flex-direction:column;gap:4px}
+.gwk.p-om .team-rutenett img,.gwk.p-om .team-rutenett .initialer{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;display:block;margin-bottom:8px}
+.gwk.p-om .team-rutenett .initialer{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-stat)}
+.gwk.p-om .team-rutenett h3{font-size:var(--fs-h3)}
+.gwk.p-om .team-rutenett p{font-size:var(--fs-small)}
+
+.gwk.p-om .video-tittel{font-size:var(--fs-h2);line-height:1.15;max-width:14ch}
+/* Vídeo: título y miniatura juntos (VideoLightbox, estilos en video-lightbox.css) */
+.gwk.p-om .video-rad{justify-content:flex-start;align-items:center}
+.gwk.p-om .video-rad .tema-tekst{flex:0 1 auto}
+
+.gwk.p-om .spm .spm-ingress{font-size:16px;max-width:660px;margin-bottom:6px}
+.gwk.p-om .spm details p+p{margin-top:-8px}
+.gwk.p-om .spm .knapper{margin-top:10px}
+.gwk.p-om .spm details a{color:var(--bla)}
+
+@media (max-width:760px){
+  .gwk.p-om .team-rutenett{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .gwk.p-om .tema-side.om-side{max-width:none}
+}

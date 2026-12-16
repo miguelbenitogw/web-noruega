@@ -94,6 +94,10 @@ const CRITICAL_IMAGES = [
   // es 2048 y no 2560: withoutEnlargement no inventa píxeles.
   // Hero de la Home (~560 px a 1440, a ancho completo en móvil) y tarjeta «Teamet» de Om oss.
   { slug: 'nc-equipo-sede', source: 'src/assets/nextcloud/equipo-sede-albufereta.jpg', widths: [640, 1024, 1440, 2048] },
+  // Foto de equipo 2025 (30-11-2026): sustituye a nc-equipo-sede en el hero de la
+  // Home, GodeGrunner y la tarjeta «Teamet» de Om oss. El original mide 1500 px,
+  // así que el tope es 1440: withoutEnlargement no inventa píxeles.
+  { slug: 'equipo-gw-2025', source: 'src/assets/nextcloud/equipo-gw-2025.webp', widths: [640, 1024, 1440] },
   // Om oss, «Hvem er Global Working?» (~560 px).
   { slug: 'nc-oficina-abierta', source: 'src/assets/nextcloud/oficina-abierta-albufereta.jpg', widths: [640, 1024, 1440] },
   // /helse y /vr-rekrutteringsmodell, banda «Slik samarbeider vi med dere» (~600 px).
@@ -102,6 +106,16 @@ const CRITICAL_IMAGES = [
   // (~700 px, sangra a la derecha). El master va recortado abajo para dejar fuera
   // las matrículas de los coches aparcados.
   { slug: 'nc-sede-fachada', source: 'src/assets/nextcloud/sede-albufereta-fachada.jpg', widths: [640, 1024, 1440, 1920] },
+
+  // Pasada de acabado (16-12-2026): fotos a sangre de las páginas nuevas que se
+  // pintaban más grandes que su archivo (medido con DPR 2). Slug nuevo para no
+  // tocar las variantes que ya usan otras páginas.
+  // /vikar-eller-fast-sykepleier, banda 21:9 de «Oppfølging» (~1124 px a 1440).
+  { slug: 'gwk-vikar-oppfolging-team', source: 'src/assets/nextcloud/helse-equipo-noruega.jpg', widths: [1024, 1440, 1920, 2560] },
+  // /om-oss, foto del hero a sangre (1440 px de ancho).
+  { slug: 'gwk-omoss-hero-team', source: 'src/assets/nextcloud/equipo-completo.jpg', widths: [1024, 1440, 1920, 2560] },
+  // /kontakt, foto del hero a sangre (1440 px de ancho). El original mide 3088 px.
+  { slug: 'gwk-kontakt-hero-team', source: 'src/assets/team-hero.jpg', widths: [1024, 1600, 2400, 2880] },
 ]
 
 const kb = (bytes) => `${(bytes / 1024).toFixed(0)} KB`

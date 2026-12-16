@@ -5,7 +5,7 @@ excerpt: "Da Sør-Fron kommune sto i en krevende bemanningssituasjon, valgte de 
 date: "2026-04-21"
 tag: "Intervju"
 readTime: "3 min"
-coverImage: "/assets/media/og-sykepleier-bilde.jpg"
+coverImage: "/assets/media/og-nyhet-tre-pa-jobb.jpg"
 featured: true
 status: "published"
 publishAt: "2026-04-21T10:18:23.184+00:00"
@@ -22,7 +22,7 @@ Da Sør-Fron kommune sto i en krevende bemanningssituasjon, valgte de å satse p
 
 – Som mange andre kommuner trengte vi flere sykepleiere. Jeg hadde allerede erfaring med å rekruttere gjennom Global Working, så da jeg fikk en e-post fra dem, tenkte jeg at dette måtte vi se nærmere på. 
 
-Rekrutteringen skjedde gjennom Global Working, som [språkutdanner og forbereder søreuropeiske sykepleiere](/helse) før de starter i jobb i norske kommuner. Sykepleierne får opplæring i norsk språk, kultur og helsefaglig terminologi før oppstart, samt hjelp til å få faste ansettelser i Norge.
+Rekrutteringen skjedde gjennom Global Working, som [språkutdanner og forbereder søreuropeiske sykepleiere](/sykepleierne) før de starter i jobb i norske kommuner. Sykepleierne får opplæring i norsk språk, kultur og helsefaglig terminologi før oppstart, samt hjelp til å få faste ansettelser i Norge.
 
 Vaagen hadde erfaring med internasjonal rekruttering fra før. Likevel var det ikke en beslutning hun tok alene.
 
@@ -112,7 +112,7 @@ Rekrutteringen har også satt spor utenfor arbeidsplassen.
 
 – Men du må være villig til å satse – både økonomisk og menneskelig. Gjør du det, er dette en løsning som virkelig fungerer.
 
-For kommunen handlet samarbeidet om å finne kvalifiserte sykepleiere som kunne bli værende over tid. For kandidatene handlet det om språk, trygghet og en strukturert vei inn i et nytt liv i Norge. Der har Global Working en sentral rolle, ved å [følge kandidatene fra språkopplæring og papirarbeid til oppstart i kommunen](/helse).
+For kommunen handlet samarbeidet om å finne kvalifiserte sykepleiere som kunne bli værende over tid. For kandidatene handlet det om språk, trygghet og en strukturert vei inn i et nytt liv i Norge. Der har Global Working en sentral rolle, ved å [følge kandidatene fra språkopplæring og papirarbeid til oppstart i kommunen](/vikar-eller-fast-sykepleier#oppfolging).
 
 ### «Da jeg hørte ‘kaku med rauost’, tenkte jeg: dette går ikke»
 

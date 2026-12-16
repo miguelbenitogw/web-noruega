@@ -1,194 +1,246 @@
+import JefeLayout from '../components/jefe/JefeLayout'
+import { Lenkepil } from '../components/jefe/Ikoner'
+import RikTekstJefe from '../components/RikTekstJefe'
+import { LesMer } from '../components/jefe/Mobil'
 import { IMAGES, img, srcSet } from '../assets/images'
-import OmOss from '../components/OmOss'
-import FAQ from '../components/FAQ'
-import PageEndNav from '../components/PageEndNav'
-import PageHero from '../components/ui/PageHero'
 import useContent from '../hooks/useContent'
-import RichText from '../components/ui/RichText'
-const miriamPhoto = IMAGES.contactMiriam
-const groPhoto = IMAGES.contactGro
+import { OM_OSS } from '../data/jefe/om-oss'
+import VideoLightbox from '../components/jefe/VideoLightbox'
+import '../styles/jefe-sider.css'
 
 /**
- * Ficha de equipo.
- *
- * Antes: avatar de 96 px con `ring-4` azul dentro de una tarjeta blanca con
- * `shadow-sm hover:shadow-md`, todo centrado. Cuatro medallones idénticos.
- *
- * Si la promesa de la empresa es «detrás hay personas», la persona tiene que
- * verse: retrato vertical a toda la columna, nombre y rol debajo. Sin caja.
+ * /om-oss con el diseño del jefe. Los textos salen de useContent
+ * (omOssHero, omOssComp, omOssTeam, omOssOffices, faq, homeContact); lo que es
+ * solo del diseño está en src/data/jefe/om-oss.js. Estilos propios de la
+ * página: src/styles/jefe-sider.css (.gwk.p-om).
  */
-function TeamMember({ member }) {
-  const normalizedName = (member.name || '').toLowerCase()
-  let portrait = member.imageUrl || null
 
-  if (!portrait && normalizedName.includes('miriam')) portrait = miriamPhoto
-  else if (!portrait && normalizedName.includes('gro')) portrait = groPhoto
-  else if (!portrait && member.hasImage) portrait = IMAGES.pabloLanza
+const kortBg = { background: 'var(--kort)' }
 
-  // La ficha «Teamet» lleva la foto de grupo, no un retrato: centrada en un 4:5 se
-  // queda con la mitad del grupo y parte por el borde a quien caiga justo ahí.
-  // Alineada a la izquierda el corte cae sobre la pared, sin cortar caras.
-  // La foto nueva (el equipo delante de la sede) se centra un poco a la
-  // derecha: ahí está el grueso del grupo y el corte cae entre dos personas.
-  const isGroupPhoto = /team-hero|nc-equipo-sede/.test(portrait || '')
-
+/** «Om oss» → «Om» + «oss» en naranja, como los h1 del resto de subpáginas. */
+function Tittel({ tekst }) {
+  const ord = String(tekst || '').trim().split(/\s+/)
+  const siste = ord.pop()
   return (
-    <div>
-      {portrait ? (
-        <img
-          src={img(portrait, 640)}
-          srcSet={srcSet(portrait)}
-          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-          alt={member.imageAlt || member.name}
-          className={`gw-photo w-full aspect-[4/5] ${isGroupPhoto ? 'object-[55%_50%]' : 'object-top'}`}
-          loading="lazy"
-          decoding="async"
-        />
-      ) : (
-        <div className="w-full aspect-[4/5] rounded-panel bg-navy flex items-center justify-center">
-          <span className="font-heading text-3xl font-semibold text-white">
-            {member.initials}
-          </span>
-        </div>
-      )}
-
-      <h3 className="mt-4 font-heading text-body font-semibold text-navy leading-snug">{member.name}</h3>
-      <p className="mt-1 gw-meta leading-snug">{member.role}</p>
-    </div>
+    <>
+      {ord.length > 0 && `${ord.join(' ')} `}
+      <span>{siste}</span>
+    </>
   )
 }
 
 export default function OmOssPage() {
   const hero = useContent('omOssHero')
-  const teamSection = useContent('omOssTeam')
-  const offices = useContent('omOssOffices')
+  const om = useContent('omOssComp')
+  const team = useContent('omOssTeam')
+  const kontor = useContent('omOssOffices')
+  const faq = useContent('faq')
+  const kontaktTekst = useContent('homeContact')
 
   return (
-    <>
-      <PageHero
-        current={hero.breadcrumb}
-        title={hero.h1}
-        titleId="om-oss-hero-heading"
-        trust
-        description={hero.description}
-      />
-
-      <OmOss />
-
-      {/* ── Equipo ───────────────────────────────────────────────────────
-          Cabecera a dos columnas: el texto largo centrado en serif obliga al
-          ojo a buscar el arranque de cada línea. */}
-      <section className="py-20 lg:py-28 bg-surface" aria-labelledby="om-oss-team-heading">
-        <div className="container-xl">
-          {/* Mismo criterio que «Vårt tilbud» en la portada: las dos columnas
-              de una cabecera arrancan en la misma línea. Con `items-end` la
-              bajada quedaba 90 px por debajo de la etiqueta, colgando del pie
-              del titular, y cada cabecera de la web se alineaba distinto. */}
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-12 lg:mb-14">
-            <div className="lg:col-span-6">
-              <span className="gw-label text-primary-600">{teamSection.label}</span>
-              <h2 id="om-oss-team-heading" className="mt-5 text-display-sm font-semibold text-navy">
-                {teamSection.heading}
-              </h2>
-            </div>
-            <div className="lg:col-span-5 lg:col-start-8">
-              <RichText
-                value={teamSection.description}
-                className="text-ink-muted text-body leading-[1.6]"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
-            {(teamSection.members || []).map((member) => (
-              <TeamMember key={member.name} member={member} />
-            ))}
-          </div>
+    <JefeLayout
+      scope="p-sub p-b2 p-om"
+      aktiv="/om-oss"
+      kontakt={{
+        kicker: 'Kontakt',
+        tittel: kontaktTekst.heading,
+        tekst: kontaktTekst.description,
+        knapper: [
+          { href: '/kontakt', label: 'Kontakt oss', stil: 'oransje' },
+          { href: 'tel:+4740898448', label: 'Ring +47 408 98 448', stil: 'linje' },
+        ],
+      }}
+    >
+      <section className="sidehero">
+        <div className="bg">
+          <img className="foto" src={OM_OSS.bilde.src} srcSet={OM_OSS.bilde.srcSet} sizes="100vw" alt="" style={{ objectPosition: OM_OSS.bilde.objectPosition }} />
+        </div>
+        <div className="wrap">
+          <h1 id="om-oss-hero-heading"><Tittel tekst={hero.h1} /></h1>
+          <p className="ingress">{hero.description}</p>
         </div>
       </section>
 
-      {/* ── El vídeo del despacho ────────────────────────────────────────
-          El vertical de 9:16 vivía centrado dentro de una caja con
-          `shadow-lg`. Ahora es una columna más de la retícula. */}
-      <section className="py-20 lg:py-28 bg-white" aria-labelledby="om-oss-video-heading">
-        <div className="container-xl">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            <div className="lg:col-span-6">
-              {/* El titular solo, a escala de display: con el tamaño de sección
-                  quedaba una línea perdida en media pantalla vacía junto al
-                  vídeo. Grande, ocupa la columna como un titular de revista
-                  y hace de pie del vídeo. */}
-              <h2 id="om-oss-video-heading" className="text-display font-semibold text-navy max-w-[14ch]">
-                {teamSection.videoHeading || 'Møt teamet i Global Working'}
-              </h2>
-            </div>
-
-            <div className="lg:col-span-4 lg:col-start-9">
-              <div
-                className="relative rounded-panel overflow-hidden bg-navy mx-auto lg:mx-0"
-                style={{ width: 'min(340px, 100%)', aspectRatio: '9/16' }}
-              >
-                <iframe
-                  src="https://www.youtube.com/embed/KC5OgaAj_VM"
-                  title="Møt teamet i Global Working"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  loading="lazy"
-                  className="absolute inset-0 w-full h-full"
-                />
-              </div>
-            </div>
+      {(om.stats || []).length > 0 && (
+        <section className="tall" aria-label={om.heading}>
+          <div className="wrap">
+            <ul>
+              {om.stats.map((s) => (
+                <li key={s.label}>
+                  <strong>{s.value}</strong>
+                  {s.label}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* ── Sedes ────────────────────────────────────────────────────────
-          Antes: `rounded-3xl`, `shadow-2xl` y un degradado navy encima de la
-          foto para poder escribir la dirección. La dirección es un dato: va
-          en texto, con filete, y la foto se ve entera. */}
-      <section
-        className="bg-surface overflow-hidden"
-        aria-labelledby="om-oss-offices-heading"
-      >
-        <div className="container-xl">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            <div className="lg:col-span-5 pt-20 lg:py-28">
-              <span className="gw-label text-primary-600">{offices.label}</span>
-              <h2 id="om-oss-offices-heading" className="mt-5 text-display-sm font-semibold text-navy">
-                {offices.heading}
-              </h2>
-              <RichText
-                value={offices.description}
-                className="mt-6 text-ink-muted text-body leading-[1.6]"
-              />
-
-              <div className="mt-8 pt-6 border-t border-line">
-                <h3 className="font-heading text-body font-semibold text-navy">{offices.officeName}</h3>
-                <p className="mt-1.5 font-ui text-sm text-ink-muted leading-relaxed">
-                  {offices.officeAddress}
-                </p>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 lg:col-start-7 pb-16 lg:py-24">
+      <section className="tema verdier" id="om-oss" aria-labelledby="om-oss-heading">
+        <div className="wrap">
+          <div className="tema-tekst">
+            <h2 id="om-oss-heading">{om.heading}</h2>
+            <LesMer>
+              <RikTekstJefe value={om.p1} />
+              <RikTekstJefe value={om.p2} />
+            </LesMer>
+            {om.blockquote && (
+              <blockquote className="sitat">
+                <p>{om.blockquote.text}</p>
+                <footer>{om.blockquote.author}</footer>
+              </blockquote>
+            )}
+            <Lenkepil href={OM_OSS.intervjuLenke.href}>{OM_OSS.intervjuLenke.label}</Lenkepil>
+          </div>
+          <div className="tema-side om-side">
+            <div className="tema-bilde">
               <img
-                src={img(offices.imageUrl || IMAGES.sedeFachada, 1440)}
-                srcSet={srcSet(offices.imageUrl || IMAGES.sedeFachada)}
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                alt={offices.imageAlt || 'Global Working kontorer i Alicante'}
-                className="gw-photo w-full h-[300px] lg:h-[500px] object-[30%_55%]"
+                className="foto"
+                src={img(om.teamImageUrl || IMAGES.teamGroup, 1024)}
+                srcSet={srcSet(om.teamImageUrl || IMAGES.teamGroup, [640, 1024])}
+                sizes="(min-width: 1024px) 460px, 100vw"
+                width={1024}
+                height={683}
+                alt={om.teamImageAlt || 'Global Working-teamet'}
                 loading="lazy"
-                decoding="async"
               />
             </div>
+            <div className="kontor-rad">
+              <img
+                src={img(om.officeImageUrl || IMAGES.oficina, 640)}
+                width={640}
+                height={427}
+                alt={om.officeImageAlt || 'Global Working-kontor'}
+                loading="lazy"
+              />
+              <div className="faktum">
+                <b>{om.locationLabel}</b>
+                {om.locationSub}
+              </div>
+            </div>
+          </div>
+
+          {(om.values || []).length > 0 && (
+            <div className="rutenett verdier-rad">
+              {om.values.map((v) => (
+                <div className="kort" key={v.title}>
+                  <h3>{v.title}</h3>
+                  <p>{v.desc}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section style={kortBg} aria-labelledby="om-oss-team-heading">
+        <div className="wrap team">
+          <div className="hode">
+            <p className="kicker">{team.label}</p>
+            <h2 id="om-oss-team-heading">{team.heading}</h2>
+            <p>{team.description}</p>
+          </div>
+          <ul className="team-rutenett">
+            {(team.members || []).map((m) => (
+              <Medlem key={m.name} medlem={m} />
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="tema" aria-labelledby="om-oss-video-heading">
+        <div className="wrap video-rad">
+          <div className="tema-tekst">
+            <h2 id="om-oss-video-heading" className="video-tittel">
+              {team.videoHeading || OM_OSS.videoTittel}
+            </h2>
+          </div>
+          <VideoLightbox
+            className="video-side"
+            id={OM_OSS.videoId}
+            tittel={team.videoHeading || OM_OSS.videoTittel}
+            tekst={OM_OSS.videoTittel}
+          />
+        </div>
+      </section>
+
+      <section className="tema" style={kortBg} aria-labelledby="om-oss-offices-heading">
+        <div className="wrap">
+          <div className="tema-tekst">
+            <h2 id="om-oss-offices-heading">{kontor.heading}</h2>
+            <RikTekstJefe value={kontor.description} />
+            <div className="faktum adresse">
+              <b>{kontor.officeName}</b>
+              {kontor.officeAddress}
+            </div>
+          </div>
+          <div className="tema-bilde">
+            <img
+              className="foto"
+              src={img(kontor.imageUrl || IMAGES.sedeFachada, 1024)}
+              srcSet={srcSet(kontor.imageUrl || IMAGES.sedeFachada, [640, 1024])}
+              sizes="(min-width: 1024px) 460px, 100vw"
+              width={1024}
+              height={683}
+              style={{ objectPosition: '30% 55%' }}
+              alt={kontor.imageAlt || 'Global Working kontorer i Alicante'}
+              loading="lazy"
+            />
           </div>
         </div>
       </section>
 
-      <section id="om-oss-faq">
-        <FAQ />
+      <section className="trygghet" id="om-oss-faq" aria-labelledby="faq-heading">
+        <div className="wrap">
+          <div className="spm" style={{ flexBasis: '100%' }}>
+            <h2 id="faq-heading">{faq.heading}</h2>
+            <p className="spm-ingress">{faq.description}</p>
+            {(faq.items || []).map((p, i) => (
+              <details key={p.q} open={i === 0}>
+                <summary>{p.q}</summary>
+                <RikTekstJefe value={p.a} />
+              </details>
+            ))}
+            <div className="knapper">
+              <a className="knapp knapp-navy" href={OM_OSS.spmKnapp.href}>{faq.ctaText}</a>
+            </div>
+          </div>
+        </div>
       </section>
-      <PageEndNav current="/om-oss" />
-    </>
+    </JefeLayout>
+  )
+}
+
+function Medlem({ medlem }) {
+  const navn = (medlem.name || '').toLowerCase()
+  let portrett = medlem.imageUrl || null
+  if (!portrett && navn.includes('miriam')) portrett = IMAGES.contactMiriam
+  else if (!portrett && navn.includes('gro')) portrett = IMAGES.contactGro
+  else if (!portrett && medlem.hasImage) portrett = IMAGES.pabloLanza
+
+  // La ficha «Teamet» lleva una foto de grupo: se alinea para no cortar caras.
+  const gruppe = /team-hero|nc-equipo-sede|equipo-gw-2025/.test(portrett || '')
+
+  return (
+    <li>
+      {portrett ? (
+        <img
+          src={img(portrett, 640)}
+          srcSet={srcSet(portrett)}
+          // Una foto de grupo apaisada en una ficha vertical se recorta a lo alto:
+          // pide una variante el doble de ancha para no verse pixelada.
+          sizes={gruppe ? '(min-width: 1024px) 540px, 100vw' : '(min-width: 1024px) 270px, 50vw'}
+          width={640}
+          height={800}
+          alt={medlem.imageAlt || medlem.name}
+          style={{ objectPosition: gruppe ? '55% 50%' : '50% 0%' }}
+          loading="lazy"
+        />
+      ) : (
+        <span className="initialer">{medlem.initials}</span>
+      )}
+      <h3>{medlem.name}</h3>
+      <p>{medlem.role}</p>
+    </li>
   )
 }

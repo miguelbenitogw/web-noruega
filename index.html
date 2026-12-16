@@ -2,18 +2,18 @@
 <html lang="nb">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-    <title>Global Working Norge – rekruttering med egen språkskole</title>
-    <meta name="description" content="Ikke et vikarbyrå: dere ansetter sykepleiere og fagfolk fra Sør-Europa direkte. Egen språkskole i Alicante, ISO 9001:2015-sertifisert, siden 2014." />
+    <title>Rekruttering av helsepersonell – faste sykepleiere | Global Working</title>
+    <meta name="description" content="Rekruttering av helsepersonell til kommunen: Global Working velger ut, lærer opp og følger opp sykepleiere fra Spania og Frankrike. Kommunen ansetter dem fast. Ikke et vikarbyrå." />
     <meta name="keywords" content="Global Working, rekrutteringsselskap, rekruttering sykepleiere, helsenorsk, språkskole Alicante" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="author" content="Global Working Norway AS" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://globalworking.no" />
-    <meta property="og:title" content="Global Working Norge – rekruttering med egen språkskole" />
-    <meta property="og:description" content="Ikke et vikarbyrå: dere ansetter sykepleiere og fagfolk fra Sør-Europa direkte. Egen språkskole i Alicante, ISO 9001:2015-sertifisert, siden 2014." />
+    <meta property="og:title" content="Rekruttering av helsepersonell – faste sykepleiere | Global Working" />
+    <meta property="og:description" content="Rekruttering av helsepersonell til kommunen: Global Working velger ut, lærer opp og følger opp sykepleiere fra Spania og Frankrike. Kommunen ansetter dem fast. Ikke et vikarbyrå." />
     <meta property="og:locale" content="nb_NO" />
     <meta property="og:site_name" content="Global Working Norge" />
     <meta property="og:image" content="https://globalworking.no/assets/media/og-default.jpg" />
@@ -22,8 +22,8 @@
     <meta property="og:image:alt" content="Global Working Norge – Rekruttering av fagfolk til Norge" />
 
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Global Working Norge – rekruttering med egen språkskole" />
-    <meta name="twitter:description" content="Ikke et vikarbyrå: dere ansetter sykepleiere og fagfolk fra Sør-Europa direkte. Egen språkskole i Alicante, ISO 9001:2015-sertifisert, siden 2014." />
+    <meta name="twitter:title" content="Rekruttering av helsepersonell – faste sykepleiere | Global Working" />
+    <meta name="twitter:description" content="Rekruttering av helsepersonell til kommunen: Global Working velger ut, lærer opp og følger opp sykepleiere fra Spania og Frankrike. Kommunen ansetter dem fast. Ikke et vikarbyrå." />
     <meta name="twitter:image" content="https://globalworking.no/assets/media/og-default.jpg" />
 
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -41,8 +41,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- LCP de la Home: el hero lo pinta React despues del bundle, asi que sin
          este preload el navegador lo descubre tarde. Tiene que coincidir con
-         HOME_HERO_PRELOAD en src/assets/images.js y con el sizes del <img> en
-         src/components/Hero.jsx, o se descargan dos variantes distintas.
+         HERO.bilde en src/data/jefe/forside.js y con el sizes del <img> del hero
+         en src/pages/HomePage.jsx, o se descargan dos variantes distintas.
 
          Los marcadores no son decoracion: scripts/prerender-meta.mjs borra
          todo lo que hay entre ellos en las rutas que NO son la portada, donde
@@ -53,9 +53,9 @@
       rel="preload"
       as="image"
       type="image/webp"
-      href="/assets/media/nc-equipo-sede-1024.webp"
-      imagesrcset="/assets/media/nc-equipo-sede-640.webp 640w, /assets/media/nc-equipo-sede-1024.webp 1024w, /assets/media/nc-equipo-sede-1440.webp 1440w, /assets/media/nc-equipo-sede-2048.webp 2048w"
-      imagesizes="(max-width: 1023px) 100vw, 40vw"
+      href="/assets/media/gwk-forside-hero-sykehjem-fjord-1800.webp"
+      imagesrcset="/assets/media/gwk-forside-hero-sykehjem-fjord-960.webp 960w, /assets/media/gwk-forside-hero-sykehjem-fjord-1440.webp 1440w, /assets/media/gwk-forside-hero-sykehjem-fjord-1800.webp 1800w"
+      imagesizes="100vw"
       fetchpriority="high"
     />
     <!--HOME-PRELOAD-END-->
@@ -63,13 +63,13 @@
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Voces&display=swap"
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript>
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Voces&display=swap"
       />
     </noscript>
     <meta name="theme-color" content="#062A6A" />
@@ -95,12 +95,12 @@
       },
       "knowsLanguage": ["nb-NO", "es-ES", "en"],
       "email": "kontakt@globalworking.no",
-      "telephone": "+47 919 00 649",
+      "telephone": "+47 408 98 448",
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "kundeservice",
         "email": "kontakt@globalworking.no",
-        "telephone": "+47 919 00 649",
+        "telephone": "+47 408 98 448",
         "availableLanguage": ["nb-NO", "es-ES"]
       },
       "address": [
@@ -111,8 +111,7 @@
         },
         {
           "@type": "PostalAddress",
-          "streetAddress": "Carrer de Periodista Pirula Arderius, 4",
-          "postalCode": "03001",
+          "streetAddress": "Avenida de la Albufereta 44",
           "addressLocality": "Alicante",
           "addressCountry": "ES"
         }
@@ -149,18 +148,12 @@
       "description": "Global Workings hovedkontor og egen språkskole i Alicante, der kandidatene får opptil 650 timer norskundervisning før oppstart i Norge.",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Carrer de Periodista Pirula Arderius, 4",
-        "postalCode": "03001",
+        "streetAddress": "Avenida de la Albufereta 44",
         "addressLocality": "Alicante",
         "addressRegion": "Comunitat Valenciana",
         "addressCountry": "ES"
       },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 38.3452,
-        "longitude": -0.4810
-      },
-      "telephone": "+47 919 00 649",
+      "telephone": "+47 408 98 448",
       "openingHours": "Mo-Fr 09:00-17:00",
       "priceRange": "$$"
     }

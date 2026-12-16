@@ -1,30 +1,150 @@
-﻿import Nyheter from '../components/Nyheter'
-import PageEndNav from '../components/PageEndNav'
-import PageHero from '../components/ui/PageHero'
-import useContent from '../hooks/useContent'
+import '../styles/jefe-nyheter.css'
+import { useEffect, useState } from 'react'
+import JefeLayout from '../components/jefe/JefeLayout'
+import MedieKort from '../components/jefe/MedieKort'
+import { useNewsCollection } from '../hooks/useNews'
+import {
+  HERO, FILTER, MEDIE, KORT, UTDRAG, TITTEL, MINIATYR, MINIATYR_RESERVE, MINIATYR_COVER,
+} from '../data/jefe/nyheter'
+import { MEDIA } from '../data/jefe/forside'
 
 /**
- * NyheterPage — la cabecera de la sección de prensa.
+ * /nyheter: design/jefe/artikler.html. Las tarjetas salen de los .md
+ * (useNewsCollection, ya ordenados); los textos fijos, de src/data/jefe/nyheter.js.
  *
- * Cambios: fuera el `AnimateIn` (el titular de una página no tiene por qué
- * aparecer con retardo), las migas en `font-ui` como el resto de las internas,
- * y la bajada a la medida de lectura en lugar de `max-w-2xl`.
+ * Artículos y prensa en una sola página: el filtro «I media» (la etiqueta que
+ * ya llevan los .md de prensa) muestra esos artículos y, debajo, las piezas de
+ * los medios (MEDIA de la portada). En «Alle» se ve todo. /nyheter#media abre
+ * la página con ese filtro puesto; elegir otro filtro quita el ancla.
  */
+
+const erMedieAnker = () => window.location.hash === `#${MEDIE.anker}`
+
+const miniatyr = (artikkel) => {
+  if (MINIATYR[artikkel.slug]) return MINIATYR[artikkel.slug]
+  if (artikkel.coverImage && artikkel.coverImage.startsWith('/')) {
+    return { src: artikkel.coverImage, ...MINIATYR_COVER }
+  }
+  return MINIATYR_RESERVE
+}
+
 export default function NyheterPage() {
-  const hero = useContent('nyheterHero')
+  const { articles } = useNewsCollection()
+  const [valgt, setValgt] = useState(() => (
+    typeof window !== 'undefined' && erMedieAnker() ? MEDIE.filter : FILTER.alle
+  ))
+
+  // Un clic en «I media» del menú estando ya en /nyheter solo cambia el hash.
+  useEffect(() => {
+    const onHash = () => { if (erMedieAnker()) setValgt(MEDIE.filter) }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  // En móvil la fila de filtros se desplaza en horizontal: al llegar con
+  // #media, «I media» quedaría fuera de la vista aunque esté marcado.
+  useEffect(() => {
+    const rad = document.querySelector('.p-art .filtre')
+    const knapp = rad?.querySelector('.filter.aktiv')
+    if (!rad || !knapp || rad.scrollWidth <= rad.clientWidth) return
+    const venstre = knapp.offsetLeft - rad.offsetLeft
+    if (venstre < rad.scrollLeft || venstre + knapp.offsetWidth > rad.scrollLeft + rad.clientWidth) {
+      rad.scrollLeft = venstre - 20
+    }
+  }, [valgt])
+
+  const velg = (kat) => {
+    setValgt(kat)
+    const { pathname, search } = window.location
+    const hash = kat === MEDIE.filter ? `#${MEDIE.anker}` : ''
+    window.history.replaceState(window.history.state, '', `${pathname}${search}${hash}`)
+  }
+
+  const ekstra = articles
+    .map((a) => a.tag)
+    .filter((tag, i, liste) => tag && tag !== MEDIE.filter && !FILTER.kategorier.includes(tag) && liste.indexOf(tag) === i)
+  // «I media» siempre está (hay prensa aunque no haya ningún .md con esa etiqueta).
+  const kategorier = [FILTER.alle, ...FILTER.kategorier, MEDIE.filter, ...ekstra]
+  const visMedia = valgt === FILTER.alle || valgt === MEDIE.filter
+  const ingenArtikler = !articles.some((a) => valgt === FILTER.alle || a.tag === valgt)
 
   return (
-    <>
-      <PageHero
-        current={hero.breadcrumb}
-        title={hero.h1}
-        titleId="nyheter-hero-heading"
-        titleWidth="20ch"
-        description={hero.description}
-      />
+    <JefeLayout scope="p-sub p-b2 p-art" aktiv="/nyheter">
+      <section className="sidehero">
+        <div className="bg">
+          <img
+            className="foto"
+            src={HERO.bilde.src}
+            width={HERO.bilde.width}
+            height={HERO.bilde.height}
+            alt=""
+            style={{ objectPosition: HERO.bilde.objectPosition }}
+          />
+        </div>
+        <div className="wrap">
+          <h1>
+            {HERO.tittel}
+            {' '}
+            <span>{HERO.tittelUthevet}</span>
+          </h1>
+          <p className="ingress">{HERO.ingress}</p>
+        </div>
+      </section>
 
-      <Nyheter />
-      <PageEndNav current="/nyheter" />
-    </>
+      <section>
+        <div className="wrap stack" id="media">
+          <div className="filtre" role="group" aria-label={FILTER.label}>
+            {kategorier.map((kat) => (
+              <button
+                key={kat}
+                type="button"
+                className={valgt === kat ? 'filter aktiv' : 'filter'}
+                data-kat={kat}
+                aria-pressed={valgt === kat}
+                onClick={() => velg(kat)}
+              >
+                {kat}
+              </button>
+            ))}
+          </div>
+          <div className="art-rutenett" hidden={ingenArtikler}>
+            {articles.map((a, i) => {
+              const stor = i < KORT.antallStore
+              const bilde = miniatyr(a)
+              return (
+                <a
+                  key={a.slug}
+                  className={stor ? 'art-kort stor' : 'art-kort'}
+                  href={`/nyheter/${a.slug}`}
+                  data-kat={a.tag}
+                  hidden={!(valgt === FILTER.alle || a.tag === valgt)}
+                >
+                  <div className="art-bilde">
+                    <img className="foto" src={bilde.src} srcSet={bilde.srcSet} sizes={stor ? '(max-width: 980px) 100vw, 560px' : '(max-width: 980px) 100vw, 370px'} width={bilde.width} height={bilde.height} loading="lazy" alt="" />
+                  </div>
+                  <div className="art-tekst">
+                    <p className="art-meta">
+                      <span className="tag">{a.tag}</span>
+                      {`${a.dateLabel} · ${a.readTime} ${KORT.lesetid}`}
+                    </p>
+                    <h3>{TITTEL[a.slug] || a.title}</h3>
+                    <p>{UTDRAG[a.slug] || a.excerpt}</p>
+                    <span className="les">{stor ? KORT.lesStor : KORT.lesMer}</span>
+                  </div>
+                </a>
+              )
+            })}
+          </div>
+          <div className="medie-blokk" hidden={!visMedia}>
+            <h2>{MEDIA.tittel}</h2>
+            <div className="medie-rad">
+              {MEDIA.saker.map((s) => (
+                <MedieKort key={s.href} sak={s} nyFane={MEDIE.nyFane} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </JefeLayout>
   )
 }
