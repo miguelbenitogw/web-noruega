@@ -1,257 +1,286 @@
-import Hero from '../components/Hero'
-import VideoCarousel from '../components/VideoCarousel'
-import Nyheter from '../components/Nyheter'
-import CTABanner from '../components/CTABanner'
-import SpanskAlicanteTeaser from '../components/SpanskAlicanteTeaser'
-import RuleGrid from '../components/ui/RuleGrid'
-import TextLink from '../components/ui/TextLink'
-import { trackEvent } from '../lib/analytics'
-import useContent from '../hooks/useContent'
-import { IMAGES, img, srcSet } from '../assets/images'
-import { UsersThree, Heart, MagnifyingGlass, Buildings } from '@phosphor-icons/react'
-import RichText from '../components/ui/RichText'
-import EmailText from '../components/ui/EmailText'
-
-const sectionIcons = [
-  <UsersThree key="i0" size={24} weight="regular" aria-hidden="true" />,
-  <Heart key="i1" size={24} weight="regular" aria-hidden="true" />,
-  <MagnifyingGlass key="i2" size={24} weight="regular" aria-hidden="true" />,
-  <Buildings key="i3" size={24} weight="regular" aria-hidden="true" />,
-]
+import JefeLayout from '../components/jefe/JefeLayout'
+import MedieLogo from '../components/jefe/MedieLogo'
+import { KnappPil, Lenkepil, Hake, Strek } from '../components/jefe/Ikoner'
+import { Tekst } from '../components/jefe/Tekst'
+import { HERO, TALL, BIDRAG, KART, VIKAR_ELLER_FAST, SPORSMAL, MEDIA } from '../data/jefe/forside'
+import { KART_OMRISS, KART_KOMMUNER, KART_NAVNELAPPER } from '../data/jefe/kart'
 
 /**
- * Columna de servicio.
- *
- * Antes era una tarjeta blanca con borde, sombra y `hover:shadow-lg`, igual
- * que las otras tres. Cuatro cajas idénticas flotando es el kit por defecto.
- * Ahora son cuatro columnas separadas por filetes: son pares entre sí, y el
- * filete lo dice mejor que una sombra.
+ * Portada: design/jefe/global-working-kommuner_7.html, sección a sección.
+ * Los textos viven en src/data/jefe/forside.js.
  */
-function ServiceColumn({ section, index, readMoreLabel }) {
 
+const chipStroke = { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: '#fff', strokeWidth: '1.8', strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' }
+
+const CHIP_IKONER = [
+  <svg key="0" {...chipStroke}><path d="M3 21V9l9-6 9 6v12" /><path d="M10 21v-5h4v5M12 9v4M10 11h4" /></svg>,
+  <svg key="1" {...chipStroke}><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /><path d="M12 17s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8C15 15.2 12 17 12 17z" /></svg>,
+  <svg key="2" {...chipStroke}><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M12 7v6M9 10h6M9 17h6" /></svg>,
+  <svg key="3" {...chipStroke}><path d="M3 20l6-10 4 6 3-4 5 8z" /></svg>,
+]
+
+const bekStroke = { width: 26, height: 26, viewBox: '0 0 24 24', fill: 'none', stroke: '#215CA5', strokeWidth: '1.8', strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' }
+
+const BEK_IKONER = {
+  klode: <svg {...bekStroke}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>,
+  boble: <svg {...bekStroke}><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9h8M8 12h5" /></svg>,
+  hus: <svg {...bekStroke}><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /><path d="M10 20v-5h4v5" /></svg>,
+  mynt: <svg {...bekStroke}><circle cx="12" cy="12" r="9" /><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5v11" /></svg>,
+  dokument: <svg {...bekStroke}><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5M10 13h6M10 17h6" /></svg>,
+  klokke: <svg {...bekStroke}><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5M10 2h4" /></svg>,
+}
+
+const tdIkon = { flex: 'none', marginTop: 3 }
+
+export default function HomePage() {
   return (
-    <RuleGrid.Cell
-      as="a"
-      href={section.href}
-      onClick={() => trackEvent('cta_click', { location: 'landing_summary', cta: section.href })}
-      className="group flex flex-col h-full px-0 py-8 sm:px-7 sm:py-9
-                 transition-colors duration-200 hover:bg-surface"
-    >
-      <span className="text-primary-600 mb-4" aria-hidden="true">
-        {sectionIcons[index] ?? sectionIcons[0]}
-      </span>
-
-      <h3
-        className="font-heading text-body-lg font-semibold text-navy leading-snug
-                   group-hover:text-primary-600 transition-colors duration-200"
-      >
-        {section.title}
-      </h3>
-
-      <RichText
-        value={section.description}
-        className="mt-3 text-body-sm text-ink-muted leading-relaxed flex-1"
-      />
-
-      {/* Dentro de una tarjeta que ya es `group`, así que reacciona al pasar
-          el ratón por la columna entera, no solo por el enlace. */}
-      <TextLink as="span" className="mt-6">{readMoreLabel}</TextLink>
-    </RuleGrid.Cell>
+    <JefeLayout scope="p-home" forside>
+      <Hero />
+      <Tall />
+      <Bidrag />
+      <Kart />
+      <VikarEllerFast />
+      <Sporsmal />
+      <Media />
+    </JefeLayout>
   )
 }
 
-export default function HomePage() {
-  const hs = useContent('homeServices')
-  const hHealth = useContent('homeHealth')
-  const hContact = useContent('homeContact')
-  const contacts = useContent('contacts')
-
-
-  const resolveContactPhoto = (contact = {}) => {
-    if (contact.imageUrl) return contact.imageUrl
-    const lower = String(contact.name || '').toLowerCase()
-    if (lower.includes('miriam')) return IMAGES.contactMiriam
-    if (lower.includes('gro')) return IMAGES.contactGro
-    return null
-  }
-
+function Hero() {
   return (
-    <>
-      <Hero />
-
-      {/* ── Qué hacemos ──────────────────────────────────────────────────
-          Cabecera a dos columnas en lugar del bloque centrado. El texto
-          largo centrado en serif es incómodo de leer: el ojo pierde el
-          arranque de cada línea. */}
-      <section className="py-20 lg:py-28 bg-white" aria-labelledby="tilbud-heading">
-        <div className="container-xl">
-          {/* Antes: titular + foto a la izquierda y el texto solo arriba a la
-              derecha, con ~300 px de vacío debajo del párrafo. Ahora el texto
-              entero (etiqueta, titular, entradilla, enlace) es una columna y la
-              foto la otra, con la misma altura: no queda ningún hueco muerto y
-              la lectura baja en Z, de la pregunta a la prueba.
-              El enlace es un TextLink y no un `.gw-btn-ember` a propósito: el
-              botón naranja de la Home ya lo tiene el hero, y el naranja se usa
-              una vez por pantalla. */}
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center mb-14 lg:mb-20">
-            <div className="lg:col-span-6">
-              <span className="gw-label text-primary-600">{hs.label}</span>
-              <h2 id="tilbud-heading" className="mt-5 text-display-sm font-semibold text-navy">
-                {hs.heading}
-              </h2>
-              <RichText
-                value={hs.description}
-                className="mt-6 gw-measure gw-lede"
-              />
-              {hs.ctaQuestion ? (
-                <TextLink
-                  href="/kontakt"
-                  onClick={() => trackEvent('cta_click', { location: 'landing_summary', cta: '/kontakt' })}
-                  className="mt-5"
-                >
-                  {hs.ctaQuestion}
-                </TextLink>
-              ) : null}
+    <section className="hero">
+      <div className="hero-bilde">
+        <img
+          className="foto"
+          src={HERO.bilde.src}
+          srcSet={HERO.bilde.srcSet}
+          sizes="100vw"
+          width={HERO.bilde.width}
+          height={HERO.bilde.height}
+          alt={HERO.bilde.alt}
+          fetchPriority="high"
+        />
+      </div>
+      <div className="wrap">
+        <div className="hero-rad">
+          <div className="hero-tekst">
+            <p className="kicker">{HERO.kicker}</p>
+            <h1>
+              <span className="linje" style={{ color: '#fff', display: 'inline' }}>{HERO.tittelLinje}</span>{' '}
+              <span>{HERO.tittelUthevet}</span>
+            </h1>
+            <p className="ingress">
+              {HERO.ingress}
+              <br />
+              <span>{HERO.ingressUthevet}</span>
+            </p>
+            <div className="knapper">
+              <a className="knapp knapp-oransje" href={HERO.knappHoved.href}>
+                {HERO.knappHoved.label}
+                <KnappPil />
+              </a>
+              <a className="knapp knapp-linje" href={HERO.knappLinje.href}>{HERO.knappLinje.label}</a>
             </div>
-
-            {/* La foto es la clase de noruego: de las cuatro columnas de
-                abajo, la preparación lingüística es la que de verdad distingue
-                a la empresa, así que vale más que un retrato. El pie dice de
-                quién es el aula: sin él, la foto podría ser de banco de imagen. */}
-            <figure className="lg:col-span-6">
-              <img
-                src={img(IMAGES.siljePizarra, 1024)}
-                srcSet={srcSet(IMAGES.siljePizarra)}
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                alt="Norsklæreren Silje skriver norske ord på en tavle i klasserommet"
-                className="gw-photo w-full aspect-[3/2]"
-                style={{ objectPosition: 'center 35%' }}
-                loading="lazy"
-                decoding="async"
-                width={2560}
-                height={1704}
-              />
-              <figcaption className="gw-caption">Norskundervisning på vår egen språkskole.</figcaption>
-            </figure>
           </div>
+        </div>
+        <div className="chips" aria-label={HERO.chipsLabel}>
+          {HERO.chips.map((c, i) => (
+            <span key={c} className="chip">{CHIP_IKONER[i]}{c}</span>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
 
-          <RuleGrid cols="sm2-lg4" className="border-t border-line">
-            {(hs.sections || []).map((section, i) => (
-              <ServiceColumn
-                key={section.href}
-                section={section}
-                index={i}
-                readMoreLabel={hs.readMoreLabel}
-              />
+function Tall() {
+  return (
+    <section className="tall" aria-label={TALL.label}>
+      <div className="wrap">
+        <ul>
+          {TALL.punkter.map((p) => (
+            <li key={p.tall}>
+              <strong>{p.tall}</strong>
+              {p.tekst}
+              {p.kilde ? <small>{p.kilde}</small> : null}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+function Bidrag() {
+  return (
+    <section className="problem">
+      <div className="wrap">
+        <div className="problem-tekst">
+          <p className="kicker">{BIDRAG.kicker}</p>
+          <h2>{BIDRAG.tittel}</h2>
+          <p className="bidrag">{BIDRAG.uthevet}</p>
+          {BIDRAG.avsnitt.map((a) => <p key={a}>{a}</p>)}
+          <p><strong>{BIDRAG.avslutning}</strong></p>
+        </div>
+        <div className="problem-fakta">
+          {BIDRAG.fakta.map((f) => (
+            <div key={f.tall} className="faktum">
+              <b>{f.tall}</b>
+              {f.tekst}
+              <small><Tekst deler={f.kilde} /></small>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Kart() {
+  return (
+    <section className="kart" id="kart">
+      <div className="wrap">
+        <div className="kart-tekst">
+          <p className="kicker">{KART.kicker}</p>
+          <h2>{KART.tittel}</h2>
+          <p>{KART.tekst}</p>
+          <div className="kart-tall">
+            {KART.tall.map((t) => (
+              <div key={t.tall}><b>{t.tall}</b><span>{t.tekst}</span></div>
             ))}
-          </RuleGrid>
-        </div>
-      </section>
-
-      <VideoCarousel />
-
-      {/* ── Sector sanitario ─────────────────────────────────────────────
-          Banda navy sin mancha radial decorativa. La imagen se va al borde
-          derecho de la pantalla: corta la simetría de las dos columnas y
-          hace que la sección no parezca otra fila más. */}
-      <section className="bg-navy overflow-hidden" aria-labelledby="helse-heading">
-        <div className="container-xl">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            <div className="lg:col-span-5 py-20 lg:py-28">
-              <span className="gw-label text-white">{hHealth.label}</span>
-              <h2 id="helse-heading" className="mt-5 text-display-sm font-semibold text-white">
-                {hHealth.heading}
-              </h2>
-              <RichText
-                value={hHealth.description}
-                className="mt-6 text-body text-primary-100 leading-[1.6]"
-                tone="dark"
-              />
-              <a
-                href="/helse"
-                onClick={() => trackEvent('cta_click', { location: 'landing_health', cta: 'les_mer_helse' })}
-                className="gw-btn gw-btn-ember mt-9"
-              >
-                {hHealth.cta}
-              </a>
-            </div>
-
-            <div className="lg:col-span-6 lg:col-start-7 pb-16 lg:py-16">
-              <img
-                src={img(hHealth.imageUrl || IMAGES.homeMetricsTeam, 1200)}
-                alt={hHealth.imageAlt || 'Global Working team i samarbeid med norske arbeidsgivere'}
-                className="w-full h-[300px] lg:h-[520px] object-cover object-[28%_50%] rounded-panel"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
           </div>
+          <p className="kart-topp"><Tekst deler={KART.topp} /></p>
+          <p className="forklaring">
+            <i style={{ width: 12, height: 12 }} />
+            <i style={{ width: 18, height: 18 }} />
+            <i style={{ width: 24, height: 24 }} />
+            {KART.forklaring}
+          </p>
         </div>
-      </section>
+        <figure className="kart-figur">
+          <svg className="kart-svg" viewBox="-85 -10 615 677" role="img" aria-labelledby="kart-tittel kart-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="kart-tittel">{KART.svgTittel}</title>
+            <desc id="kart-desc">{KART.svgBeskrivelse}</desc>
+            <path d={KART_OMRISS} fill="#CFDBEE" stroke="#FFFFFF" strokeWidth="1.2" strokeLinejoin="round" />
+            {KART_KOMMUNER.map((k) => (
+              <circle key={k.navn} cx={k.cx} cy={k.cy} r={k.r} fill="#DB532E" fillOpacity=".82" stroke="#FFFFFF" strokeWidth="1.5">
+                <title>{`${k.navn}: ${k.antall} ${k.antall === 1 ? 'sykepleier' : 'sykepleiere'}`}</title>
+              </circle>
+            ))}
+            {KART_NAVNELAPPER.map((n) => (
+              <g key={n.navn}>
+                <text x={n.x} y={n.y} textAnchor={n.anchor} fontFamily="Poppins, sans-serif" fontSize="13" fontWeight="600" fill="none" stroke="#FFFFFF" strokeWidth="3.5" strokeLinejoin="round" aria-hidden="true">{n.navn}</text>
+                <text x={n.x} y={n.y} textAnchor={n.anchor} fontFamily="Poppins, sans-serif" fontSize="13" fontWeight="600" fill="#062A6A">{n.navn}</text>
+              </g>
+            ))}
+          </svg>
+        </figure>
+      </div>
+    </section>
+  )
+}
 
-      <Nyheter />
-
-      <SpanskAlicanteTeaser />
-
-      <CTABanner />
-
-      {/* ── Contacto directo ─────────────────────────────────────────────
-          Las fotos del equipo pasan de 48 px a retrato real. Si la promesa
-          es «hablás con una persona», la persona tiene que verse. */}
-      <section className="py-20 lg:py-28 bg-surface" aria-labelledby="quick-contact-heading">
-        <div className="container-xl">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
-            <div className="lg:col-span-5">
-              <span className="gw-label text-primary-600">{hContact.label}</span>
-              <h2 id="quick-contact-heading" className="mt-5 text-display-sm font-semibold text-navy">
-                {hContact.heading}
-              </h2>
-              <RichText
-                value={hContact.description}
-                className="mt-6 text-body text-ink-muted leading-[1.6]"
-              />
-              <a
-                href="/kontakt"
-                onClick={() => trackEvent('cta_click', { location: 'landing_quick_contact', cta: 'send_melding' })}
-                className="gw-btn gw-btn-ink mt-8"
-              >
-                {hContact.cta}
-              </a>
-            </div>
-
-            <div className="lg:col-span-6 lg:col-start-7 grid sm:grid-cols-2 gap-5">
-              {(contacts || []).map((c, i) => (
-                <div key={`${c.name}-${i}`} className="gw-panel bg-white border-line p-6">
-                  {resolveContactPhoto(c) ? (
-                    <img
-                      src={img(resolveContactPhoto(c), 640)}
-                      alt={c.name}
-                      className="w-24 h-24 rounded-pill object-cover object-top mb-5 ring-1 ring-line"
-                      loading="lazy"
-                      width={96}
-                      height={96}
-                    />
-                  ) : (
-                    <div className="w-24 h-24 rounded-pill bg-navy flex items-center justify-center mb-5">
-                      <span className="font-heading font-semibold text-white text-xl">
-                        {c.name.charAt(0)}
-                      </span>
-                    </div>
-                  )}
-
-                  <div className="font-heading font-semibold text-navy">{c.name}</div>
-                  <div className="gw-meta mt-0.5">{c.role}</div>
-
-                  <div className="mt-4 pt-4 border-t border-line space-y-1">
-                    <div className="block text-primary-600 text-body-sm"><EmailText email={c.email} /></div>
-                    <div className="block text-ink-muted text-body-sm tabular-nums">{c.phone}</div>
-                  </div>
-                </div>
+function VikarEllerFast() {
+  const v = VIKAR_ELLER_FAST
+  return (
+    <section className="sammenligning" id="vikar-eller-fast">
+      <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
+        <div className="sml-intro">
+          <p className="kicker">{v.kicker}</p>
+          <h2>{v.tittel}</h2>
+          <p>{v.tekst}</p>
+        </div>
+        <div className="sml-boks">
+          <table className="sml">
+            <thead>
+              <tr>
+                <th scope="col"><span className="sr-only">{v.kolonner.omrade}</span></th>
+                <th scope="col">{v.kolonner.vikar}</th>
+                <th scope="col" className="gw-kol">{v.kolonner.gw}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {v.rader.map((r) => (
+                <tr key={r.omrade}>
+                  <th scope="row">{r.omrade}</th>
+                  <td className="vikar-kol" data-label={v.kolonner.vikar}>
+                    <div><Strek style={tdIkon} /><span>{r.vikar}</span></div>
+                  </td>
+                  <td className="gw-kol" data-label={v.kolonner.gwKort}>
+                    <div><Hake style={tdIkon} /><span>{r.gw}</span></div>
+                  </td>
+                </tr>
               ))}
-            </div>
-          </div>
+            </tbody>
+          </table>
         </div>
-      </section>
-    </>
+        <a className="knapp knapp-oransje lenkeknapp" href={v.knapp.href}>
+          {v.knapp.label} <KnappPil />
+        </a>
+      </div>
+    </section>
+  )
+}
+
+function Sporsmal() {
+  return (
+    <section className="bekymringer" id="spm">
+      <div className="wrap">
+        <div className="hode">
+          <p className="kicker">{SPORSMAL.kicker}</p>
+          <h2>{SPORSMAL.tittel}</h2>
+        </div>
+        <div className="bek-rad">
+          {SPORSMAL.kort.map((k) => (
+            <article key={k.tag} className="bek-kort">
+              <div className="bek-topp">
+                <span className="bek-ikon">{BEK_IKONER[k.ikon]}</span>
+                <span className="bek-tag">{k.tag}</span>
+              </div>
+              <h3>{k.tittel}</h3>
+              <p><Tekst deler={k.tekst} /></p>
+              {k.lenke ? <Lenkepil href={k.lenke.href}>{k.lenke.label}</Lenkepil> : null}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Media() {
+  return (
+    <section className="media" id="media">
+      <div className="wrap">
+        <div className="hode">
+          <p className="kicker">{MEDIA.kicker}</p>
+          <h2>{MEDIA.tittel}</h2>
+          <p>{MEDIA.tekst}</p>
+        </div>
+        <div className="medie-rad">
+          {MEDIA.saker.map((s) => (
+            <article key={s.href} className="medie-kort">
+              <div className="medie-topp">
+                <MedieLogo medie={s.medie} />
+                {s.merke ? <span className="medie-merke">{s.merke}</span> : null}
+              </div>
+              <p className="medie-meta">
+                <span className="medie-kommune" translate="no">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" />
+                    <circle cx="12" cy="10" r="2.5" />
+                  </svg>
+                  {s.kommune}
+                </span>
+                {` · ${s.dato}`}
+              </p>
+              <h3><a href={s.href} target="_blank" rel="noopener">{s.tittel}</a></h3>
+              <p>{s.tekst}</p>
+              <Lenkepil href={s.href} target="_blank" rel="noopener">{s.lenketekst}</Lenkepil>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
