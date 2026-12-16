@@ -5,6 +5,7 @@ import { LesMer } from '../components/jefe/Mobil'
 import { IMAGES, img, srcSet } from '../assets/images'
 import useContent from '../hooks/useContent'
 import { OM_OSS } from '../data/jefe/om-oss'
+import VideoLightbox from '../components/jefe/VideoLightbox'
 import '../styles/jefe-sider.css'
 
 /**
@@ -153,23 +154,18 @@ export default function OmOssPage() {
       </section>
 
       <section className="tema" aria-labelledby="om-oss-video-heading">
-        <div className="wrap">
+        <div className="wrap video-rad">
           <div className="tema-tekst">
             <h2 id="om-oss-video-heading" className="video-tittel">
               {team.videoHeading || OM_OSS.videoTittel}
             </h2>
           </div>
-          <div className="tema-side video-side">
-            <div className="video">
-              <iframe
-                src={OM_OSS.videoSrc}
-                title={OM_OSS.videoTittel}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-              />
-            </div>
-          </div>
+          <VideoLightbox
+            className="video-side"
+            id={OM_OSS.videoId}
+            tittel={team.videoHeading || OM_OSS.videoTittel}
+            tekst={OM_OSS.videoTittel}
+          />
         </div>
       </section>
 

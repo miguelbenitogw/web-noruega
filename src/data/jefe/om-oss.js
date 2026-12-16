@@ -15,7 +15,8 @@ export const OM_OSS = {
   brodsmule: { lenke: { href: '/', label: 'Forside' } },
   intervjuLenke: { href: '/nyheter/pablo-intervju', label: 'Les hele intervjuet med Pablo her' },
   videoTittel: 'Møt teamet i Global Working',
-  videoSrc: 'https://www.youtube.com/embed/KC5OgaAj_VM',
+  // YouTube Short: miniatura + modal (VideoLightbox), nada de YouTube antes del clic.
+  videoId: 'KC5OgaAj_VM',
   kontorBildeFallback: '/assets/media/nc-sede-fachada-1440.webp',
   spmKnapp: { href: '/kontakt' },
 }

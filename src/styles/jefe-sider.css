@@ -33,9 +33,9 @@
 .gwk.p-om .team-rutenett p{font-size:var(--fs-small)}
 
 .gwk.p-om .video-tittel{font-size:var(--fs-h2);line-height:1.15;max-width:14ch}
-.gwk.p-om .tema-side.video-side{flex:0 1 340px;max-width:340px;align-items:center}
-.gwk.p-om .video{position:relative;width:100%;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--navy)}
-.gwk.p-om .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+/* Vídeo: título y miniatura juntos (VideoLightbox, estilos en jefe-video.css) */
+.gwk.p-om .video-rad{justify-content:flex-start;align-items:center}
+.gwk.p-om .video-rad .tema-tekst{flex:0 1 auto}
 
 .gwk.p-om .spm .spm-ingress{font-size:16px;max-width:660px;margin-bottom:6px}
 .gwk.p-om .spm details p+p{margin-top:-8px}
@@ -44,7 +44,7 @@
 
 @media (max-width:760px){
   .gwk.p-om .team-rutenett{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .gwk.p-om .tema-side.om-side,.gwk.p-om .tema-side.video-side{max-width:none}
+  .gwk.p-om .tema-side.om-side{max-width:none}
 }
 
 /* ---------- /kontakt ---------- */

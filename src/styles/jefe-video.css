@@ -1,0 +1,41 @@
+/* ==========================================================================
+   VideoLightbox (src/components/jefe/VideoLightbox.jsx): miniatura vertical
+   de un Short + modal con el iframe. Usa los tokens de .gwk (jefe.css §7).
+   ========================================================================== */
+
+.gwk .vl{flex:none;width:clamp(180px, 16vw, 208px)}
+.gwk .vl-knapp{display:flex;flex-direction:column;gap:12px;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.gwk .vl-bilde{position:relative;display:block;aspect-ratio:9/16;border-radius:var(--radius-md);overflow:hidden;background:var(--navy);box-shadow:var(--shadow-card)}
+.gwk .vl-bilde img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s var(--ease)}
+/* Velo navy suave para que el botón de play se lea sobre cualquier fotograma */
+.gwk .vl-bilde::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(6,42,106,.45), rgba(6,42,106,0) 55%);pointer-events:none}
+.gwk .vl-spill{position:absolute;left:50%;top:50%;z-index:1;display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--navy);box-shadow:0 2px 8px rgba(6,42,106,.25);transition:background-color .15s var(--ease),color .15s var(--ease)}
+.gwk .vl-spill svg{margin-left:3px}
+.gwk .vl-tekst{display:flex;flex-direction:column;gap:2px}
+.gwk .vl-etikett{font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-label);letter-spacing:.02em;color:var(--bla)}
+.gwk .vl-tittel{font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-small);line-height:1.35;color:var(--navy)}
+@media (hover:hover){
+  .gwk .vl-knapp:hover .vl-bilde img{transform:scale(1.03)}
+  .gwk .vl-knapp:hover .vl-spill{background:var(--navy);color:#fff}
+}
+.gwk .vl-knapp:focus-visible{outline:none}
+.gwk .vl-knapp:focus-visible .vl-bilde{outline:2px solid var(--bla);outline-offset:3px}
+
+/* Modal: <dialog> a pantalla completa y transparente; el recuadro va centrado.
+   Así un clic en la zona oscura llega al propio <dialog> y lo cierra. */
+.gwk .vl-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:clamp(12px, 3vw, 32px);border:0;background:transparent;color:#fff;overflow:auto}
+.gwk .vl-dialog[open]{display:grid;place-items:center}
+.gwk .vl-dialog::backdrop{background:rgba(3,16,42,.86)}
+.gwk .vl-boks{display:flex;flex-direction:column;gap:12px;width:min(100%, calc((100svh - 120px) * 9 / 16), 420px)}
+.gwk .vl-topp{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.gwk .vl-dialog .vl-dialog-tittel{margin:0;font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-small);line-height:1.35;color:#fff}
+.gwk .vl-lukk{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-6px;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:var(--radius-sm);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;transition:background-color .15s var(--ease)}
+.gwk .vl-lukk:hover{background:rgba(255,255,255,.2)}
+.gwk .vl-lukk:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.gwk .vl-ramme{position:relative;aspect-ratio:9/16;border-radius:var(--radius-md);overflow:hidden;background:#000}
+.gwk .vl-ramme iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+
+@media (prefers-reduced-motion:reduce){
+  .gwk .vl-bilde img,.gwk .vl-spill{transition:none}
+  .gwk .vl-knapp:hover .vl-bilde img{transform:none}
+}
