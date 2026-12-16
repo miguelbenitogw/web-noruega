@@ -1,8 +1,8 @@
 /* ==========================================================================
-   /om-oss y /kontakt con el diseño del jefe.
-   Estas dos páginas no tienen HTML de diseño: se montan con las piezas del
+   /om-oss con el diseño del jefe (/kontakt tiene su propia hoja:
+   jefe-kontakt.css). Estas páginas no tenían HTML de diseño: se montan con las piezas del
    diseño (sidehero, .tall, .tema, .kort, .faktum, details…, de jefe.css) y
-   aquí solo va lo que falta. Todo bajo .gwk.p-om / .gwk.p-kontakt; usa las
+   aquí solo va lo que falta. Todo bajo .gwk.p-om; usa las
    variables de color de .gwk (--navy, --bla, --oransje, --kort…).
    ========================================================================== */
 
@@ -45,42 +45,4 @@
 @media (max-width:760px){
   .gwk.p-om .team-rutenett{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .gwk.p-om .tema-side.om-side,.gwk.p-om .tema-side.video-side{max-width:none}
-}
-
-/* ---------- /kontakt ---------- */
-.gwk.p-kontakt .kontakt-side .wrap{display:flex;flex-wrap:wrap;gap:var(--gap-kol);align-items:flex-start}
-.gwk.p-kontakt .kontakt-venstre{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:28px}
-.gwk.p-kontakt .kontakt-venstre .hode p{font-size:16px}
-.gwk.p-kontakt .personer{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.gwk.p-kontakt .person{background:var(--kort);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.gwk.p-kontakt .person img,.gwk.p-kontakt .person .initialer{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:50% 20%;display:block;margin-bottom:12px}
-.gwk.p-kontakt .person .initialer{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-stat)}
-.gwk.p-kontakt .person .rolle{font-size:var(--fs-small);margin-bottom:8px}
-.gwk.p-kontakt .person a{display:flex;align-items:center;min-height:44px;font-size:var(--fs-small);overflow-wrap:anywhere}
-
-.gwk.p-kontakt .skjema-panel{flex:1 1 440px;min-width:0;background:var(--kort);border-radius:16px;padding:34px}
-.gwk.p-kontakt .skjema-panel form{display:flex;flex-direction:column;gap:18px;position:relative}
-.gwk.p-kontakt .skjema-topp{padding-bottom:16px;border-bottom:1px solid var(--linje)}
-.gwk.p-kontakt .skjema-topp h3{font-size:var(--fs-lead)}
-.gwk.p-kontakt .skjema-topp p{font-size:var(--fs-small);margin-top:4px}
-.gwk.p-kontakt .felt label{display:block;font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-small);color:var(--navy);margin-bottom:6px}
-.gwk.p-kontakt .felt input,.gwk.p-kontakt .felt textarea{display:block;width:100%;font-family:"Voces",sans-serif;font-size:var(--fs-body);line-height:1.4;color:#1f2933;background:#fff;border:1.5px solid var(--linje-sterk);border-radius:var(--radius-sm);padding:13px 16px;transition:border-color .2s,box-shadow .2s}
-.gwk.p-kontakt .felt textarea{min-height:130px;resize:vertical}
-.gwk.p-kontakt .felt input::placeholder,.gwk.p-kontakt .felt textarea::placeholder{color:var(--meta)}
-.gwk.p-kontakt .felt input:focus,.gwk.p-kontakt .felt textarea:focus{outline:none;border-color:var(--bla);box-shadow:0 0 0 3px rgba(33,92,165,.18)}
-.gwk.p-kontakt .felt [aria-invalid="true"]{border-color:var(--oransje-mork);background:#fff8f5}
-.gwk.p-kontakt .felt .feil{margin-top:6px;font-size:var(--fs-small);color:var(--oransje-mork)}
-.gwk.p-kontakt .varsel{font-size:var(--fs-small);color:var(--oransje-mork);background:#fff;border:1.5px solid var(--oransje-mork);border-radius:12px;padding:12px 16px}
-.gwk.p-kontakt .varsel-gul{color:var(--navy);border-color:var(--bla)}
-.gwk.p-kontakt .honning{position:absolute;left:-9999px;opacity:0;pointer-events:none;width:1px;height:1px}
-.gwk.p-kontakt .skjema-panel .knapp{align-self:flex-start;border:0;cursor:pointer}
-.gwk.p-kontakt .skjema-panel .knapp:disabled{opacity:.6;cursor:not-allowed}
-.gwk.p-kontakt .skjema-takk{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:12px 0}
-.gwk.p-kontakt .skjema-takk h3{font-size:var(--fs-lead)}
-.gwk.p-kontakt .skjema-takk .knapp{margin-top:8px;border:0;cursor:pointer}
-
-.gwk.p-kontakt .tema-tekst .lenkepil{align-self:flex-start;font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-small);color:var(--navy)}
-
-@media (max-width:760px){
-  .gwk.p-kontakt .skjema-panel{padding:24px 20px}
 }
