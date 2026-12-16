@@ -1,9 +1,10 @@
 import JefeLayout from '../components/jefe/JefeLayout'
 import { Tekst } from '../components/jefe/Tekst'
-import { Fold } from '../components/jefe/Mobil'
+import { Fold, LesMer } from '../components/jefe/Mobil'
 import VideoLightbox from '../components/jefe/VideoLightbox'
 import RammeHero from '../components/jefe/RammeHero'
 import '../styles/jefe-sykepleierne.css'
+import '../styles/movil-v4-sider.css'
 import {
   HERO, TALL, HVORFOR, VEIEN, SPRAK, KONTAKT_SYK,
 } from '../data/jefe/sykepleierne'
@@ -178,7 +179,7 @@ function Sprak() {
       </ol>
       <div className="sp-lister">
         <div className="sp-liste">
-          <Fold tittel={SPRAK.klarer.tittel} apen>
+          <Fold tittel={SPRAK.klarer.tittel}>
             <ul>{SPRAK.klarer.punkter.map((p) => <li key={p}>{p}</li>)}</ul>
           </Fold>
         </div>
@@ -191,8 +192,12 @@ function Sprak() {
       <div className="sp-video">
         <VideoLightbox id={v.id} tittel={v.title} etikett={v.etikett} tekst={v.tekst} />
       </div>
-      <p className="sp-merknad">{SPRAK.merknad}</p>
-      <p className="sp-kilde"><Tekst deler={SPRAK.kilde} /></p>
+      {/* En móvil, la nota y las fuentes se pliegan tras «Mer om språknivået»;
+          en escritorio LesMer devuelve los dos párrafos tal cual. */}
+      <LesMer etikett={SPRAK.lesMer}>
+        <p className="sp-merknad">{SPRAK.merknad}</p>
+        <p className="sp-kilde"><Tekst deler={SPRAK.kilde} /></p>
+      </LesMer>
     </div>
   )
 }
