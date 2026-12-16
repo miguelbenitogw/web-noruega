@@ -668,113 +668,29 @@ const siteContent = {
   },
 
   legalPersonvern: {
-    kicker: 'Personvern',
     breadcrumb: 'Personvern',
     title: 'Personvernerklæring',
-    intro: 'Slik behandler Global Working Norway AS personopplysninger når du besøker globalworking.no, sender oss en melding eller kontakter oss på e-post eller telefon.',
-    updated: 'Sist oppdatert 16. desember 2026',
+    intro: 'Denne siden forklarer hvilke personopplysninger vi behandler, hvorfor vi gjør det og hvilke rettigheter du har.',
     blocks: [
       {
-        heading: 'Behandlingsansvarlig',
-        body: 'Global Working Norway AS er behandlingsansvarlig for personopplysningene som behandles via dette nettstedet.\n\nGlobal Working Norway AS\nOrg.nr. 918 941 851\nOscars gate 27, 0352 Oslo\nE-post: kontakt@globalworking.no\nTelefon: +47 408 98 448\n\nSpørsmål om personvern sender du til kontakt@globalworking.no. [MÅ BEKREFTES: om selskapet har personvernombud eller en egen kontaktperson for personvern, og i så fall navn og e-post.]',
+        heading: 'Hvem er behandlingsansvarlig?',
+        body: 'Global Working Norway AS er behandlingsansvarlig for personopplysninger som samles inn via dette nettstedet.',
       },
       {
-        heading: 'Hva erklæringen gjelder',
-        body: 'Erklæringen gjelder nettstedet globalworking.no. Global Working Norway AS er en del av Global Working, og morselskapet er Global Working Recruitment S.L. i Spania.\n\nTalentportalen (talentportal.globalworking.net) og globalworking.net er egne tjenester. [MÅ BEKREFTES: lenke til personvernerklæringen som gjelder for Talentportalen og for kandidater, og hvem som er behandlingsansvarlig for opplysninger om kandidater.]',
+        heading: 'Hvilke opplysninger vi behandler',
+        body: 'Vi kan behandle kontaktinformasjon, henvendelser sendt via skjema, og tekniske data som IP-adresse, nettleser og bruksmønster.',
       },
       {
-        heading: 'Når du sender oss en melding via skjema',
-        body: 'Når du sender en melding via skjemaet på [Kontakt](/kontakt), behandler vi det du skriver inn:',
-        list: [
-          'navn (må fylles ut)',
-          'e-postadresse (må fylles ut)',
-          'telefonnummer (frivillig)',
-          'meldingen din (må fylles ut)',
-          'hva slags henvendelse det er, for eksempel fra en arbeidsgiver',
-        ],
-        after: 'Det samme gjelder skjemaet på sidene om Spansk i Alicante, der du kan melde interesse som kandidat.\n\nFormålet er å svare på henvendelsen og følge den opp. Uten navn, e-post og melding kan vi ikke svare deg. Rettslig grunnlag er personvernforordningen (GDPR) artikkel 6 nr. 1 bokstav b når du spør om tjenestene våre før en eventuell avtale, og ellers artikkel 6 nr. 1 bokstav f (vår berettigede interesse i å svare på henvendelser).\n\nSkjemaet sendes via tjenesten EmailJS, som videresender meldingen som e-post til oss. Ikke skriv helseopplysninger eller andre sensitive opplysninger i meldingen.\n\nFor å stoppe automatisert spam lagrer skjemaet tidspunktene for innsendingene dine i nettleseren din (se [Informasjonskapsler](/cookies)). Tidspunktene sendes ikke til oss.',
+        heading: 'Formål og rettslig grunnlag',
+        body: 'Opplysninger behandles for å besvare henvendelser, levere tjenester, forbedre nettstedet og oppfylle lovpålagte krav.',
       },
       {
-        heading: 'Når du sender e-post eller ringer',
-        body: 'Skriver du til oss eller ringer, behandler vi opplysningene du selv gir oss, med samme formål og rettslige grunnlag som for skjemaet. E-post lagres hos e-postleverandøren vår. [MÅ BEKREFTES: hvilken e-postleverandør selskapet bruker (for eksempel Microsoft 365 eller Google Workspace), og om henvendelser legges inn i et kundesystem (CRM).]',
-      },
-      {
-        heading: 'Statistikk med Google Analytics (bare med samtykke)',
-        body: 'Hvis du godtar det i samtykkebanneret, bruker vi Google Analytics 4 til å telle besøk og se hvilke sider som brukes. Uten samtykke lastes ikke Google Analytics, og ingenting sendes til Google for statistikk.\n\nMed samtykke registreres blant annet hvilke sider du besøker og når, hvilken side du kom fra, omtrentlig sted (land og by, utledet av IP-adressen), enhetstype, nettleser og om du har sendt skjemaet (ikke hva du skrev). Google Analytics lagrer en tilfeldig ID i informasjonskapsler i nettleseren din. Funksjonene for annonsering er slått av, og opplysningene brukes ikke til markedsføring.\n\nRettslig grunnlag er samtykket ditt (GDPR artikkel 6 nr. 1 bokstav a og ekomloven § 3-15). Du kan trekke samtykket tilbake når som helst med «Endre samtykke» nederst på hver side eller på siden [Informasjonskapsler](/cookies). Da slettes informasjonskapslene fra Google Analytics, og ingenting mer sendes.\n\nStatistikken oppbevares i Google Analytics i [MÅ BEKREFTES: oppbevaringstiden som er valgt for hendelsesdata i Google Analytics, 2 eller 14 måneder].',
-      },
-      {
-        heading: 'Drift av nettstedet',
-        body: 'Nettstedet driftes hos Vercel Inc. Når du åpner en side, mottar serverne den tekniske informasjonen nettleseren alltid sender: IP-adresse, hvilken side som ble spurt etter, tidspunkt og nettlesertype. Dette er nødvendig for å levere siden og beskytte den mot misbruk. Rettslig grunnlag er berettiget interesse (GDPR artikkel 6 nr. 1 bokstav f). [MÅ BEKREFTES: hvor lenge Vercel oppbevarer serverloggene med det abonnementet selskapet har.]',
-      },
-      {
-        heading: 'Innhold som hentes fra Google og YouTube',
-        body: 'Noe innhold hentes direkte fra Google når du åpner en side. Da får Google IP-adressen din og informasjon om nettleseren din:',
-        list: [
-          'Skrifttypene (Google Fonts) hentes fra fonts.googleapis.com og fonts.gstatic.com på alle sider.',
-          'På sider med video hentes forhåndsbildet fra YouTube (i.ytimg.com).',
-          'Selve videoen lastes først når du klikker på den, fra youtube-nocookie.com. YouTube kan da lagre informasjon i nettleseren din.',
-        ],
-        after: 'Rettslig grunnlag er vår berettigede interesse i å vise nettstedet og videoene (GDPR artikkel 6 nr. 1 bokstav f). Google behandler opplysningene etter [Googles personvernerklæring](https://policies.google.com/privacy).',
-      },
-      {
-        heading: 'Hvem som mottar opplysningene',
-        body: 'Vi bruker disse leverandørene:',
-        table: {
-          caption: 'Leverandører som mottar personopplysninger',
-          columns: ['Leverandør', 'Hva de gjør', 'Hvor', 'Grunnlag for overføring ut av EØS'],
-          rows: [
-            ['Vercel Inc.', 'Drift av nettstedet (hosting og serverlogger)', 'USA', '[MÅ BEKREFTES: EU–US Data Privacy Framework eller EUs standardavtaler]'],
-            ['EmailJS', 'Videresender meldinger fra skjemaet som e-post', '[MÅ BEKREFTES: land]', '[MÅ BEKREFTES]'],
-            ['Google (Google Ireland Ltd. og Google LLC)', 'Google Analytics (bare med samtykke), Google Fonts og YouTube', 'EØS og USA', 'EU–US Data Privacy Framework'],
-            ['E-postleverandør', 'Lagring av e-post', '[MÅ BEKREFTES]', '[MÅ BEKREFTES]'],
-          ],
-        },
-        after: 'Vi selger ikke personopplysninger og deler dem ikke med andre for markedsføring. [MÅ BEKREFTES: at databehandleravtaler med Vercel, EmailJS og Google er inngått eller godtatt.]\n\nHenvendelser om rekruttering kan bli delt med morselskapet Global Working Recruitment S.L. i Spania (innenfor EØS) når det trengs for å svare deg. [MÅ BEKREFTES: at dette stemmer.] Opplysninger kan også bli utlevert når loven krever det.',
-      },
-      {
-        heading: 'Overføring til land utenfor EØS',
-        body: 'Vercel og Google LLC er amerikanske selskaper, så opplysninger kan bli behandlet i USA. For selskaper som er sertifisert under EU–US Data Privacy Framework, bygger overføringen på den. Ellers bygger den på EU-kommisjonens standardavtaler (standard contractual clauses). [MÅ BEKREFTES: overføringsgrunnlaget for Vercel og EmailJS.]',
-      },
-      {
-        heading: 'Hvor lenge vi lagrer opplysningene',
-        table: {
-          caption: 'Lagringstid',
-          columns: ['Opplysninger', 'Hvor lenge'],
-          rows: [
-            ['Henvendelser via skjema, e-post og telefon', '[MÅ BEKREFTES: for eksempel så lenge henvendelsen følges opp og deretter et bestemt antall måneder, eller lenger hvis det blir inngått avtale]'],
-            ['Meldinger hos EmailJS', '[MÅ BEKREFTES: om EmailJS lagrer en kopi av sendte meldinger, og hvor lenge]'],
-            ['Statistikk i Google Analytics', '[MÅ BEKREFTES: 2 eller 14 måneder]'],
-            ['Informasjonskapsler fra Google Analytics', 'Inntil 2 år, eller til du trekker samtykket tilbake eller sletter dem'],
-            ['Valget ditt om informasjonskapsler', 'I nettleseren din til du sletter det'],
-            ['Serverlogger hos Vercel', '[MÅ BEKREFTES]'],
-          ],
-        },
+        heading: 'Lagring og deling',
+        body: 'Personopplysninger lagres ikke lenger enn nødvendig. Vi kan dele data med databehandlere som leverer drift, analyse eller kommunikasjonstjenester.',
       },
       {
         heading: 'Dine rettigheter',
-        body: 'Du har rett til å',
-        list: [
-          'få vite hvilke opplysninger vi har om deg, og få en kopi (GDPR artikkel 15)',
-          'få rettet opplysninger som er feil (artikkel 16)',
-          'få slettet opplysninger (artikkel 17)',
-          'få begrenset behandlingen (artikkel 18)',
-          'få utlevert opplysninger du har gitt oss, i et maskinlesbart format (artikkel 20)',
-          'protestere mot behandling som bygger på berettiget interesse (artikkel 21)',
-          'trekke tilbake et samtykke når som helst, uten at det påvirker behandlingen før du trakk det tilbake (artikkel 7 nr. 3)',
-        ],
-        after: 'Send en e-post til kontakt@globalworking.no. Vi svarer uten ugrunnet opphold og senest innen én måned. Vi kan be deg bekrefte hvem du er før vi utleverer opplysninger.',
-      },
-      {
-        heading: 'Klage til Datatilsynet',
-        body: 'Mener du at vi behandler personopplysninger i strid med regelverket, kan du klage til Datatilsynet. Les mer på [datatilsynet.no](https://www.datatilsynet.no/). Ta gjerne kontakt med oss først, så vi kan rette opp feilen.',
-      },
-      {
-        heading: 'Automatiserte avgjørelser',
-        body: 'Vi tar ingen avgjørelser om deg som bare bygger på automatisert behandling, heller ikke profilering, og som har rettsvirkning eller tilsvarende betydning for deg (GDPR artikkel 22).',
-      },
-      {
-        heading: 'Endringer',
-        body: 'Vi oppdaterer erklæringen når vi tar i bruk nye tjenester eller endrer hvordan vi behandler opplysninger. Datoen øverst viser når den sist ble endret.',
+        body: 'Du kan be om innsyn, retting, sletting, begrensning eller dataportabilitet, og protestere på behandling der det er relevant.',
       },
     ],
   },
@@ -947,7 +863,7 @@ const siteContent = {
         list: [
           'Kartet på forsiden viser hvor mange sykepleiere hver kommune har fått. Tallet for hver kommune vises bare når du holder musepekeren over punktet, og er ikke tilgjengelig med tastatur eller skjermleser. Teksten ved siden av kartet og beskrivelsen av kartet gir hovedtallene.',
           'Lenker inne i brødtekst er vanlige tekstlenker og kan være lavere enn 44 piksler.',
-          'Videoene ligger på YouTube. [MÅ BEKREFTES: om alle videoene har teksting.]',
+          'Videoene ligger på YouTube.',
           'Sidene om Spansk i Alicante har eldre utforming og er ikke gått like grundig gjennom.',
           'Talentportalen (talentportal.globalworking.net) er en egen tjeneste og omfattes ikke av denne erklæringen.',
         ],
