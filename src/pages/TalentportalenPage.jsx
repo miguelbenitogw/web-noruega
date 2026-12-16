@@ -126,13 +126,26 @@ function Tall() {
 function Tur() {
   return (
     <section className="tur" id="omvisning">
-      <div className="wrap stack">
-        <div className="hode">
-          <p className="kicker">{TUR.kicker}</p>
-          <h2>{TUR.tittel}</h2>
-          <p>{TUR.tekst}</p>
+      {/* Dos columnas en escritorio (captura a la izquierda, texto a la derecha);
+          en móvil, primero el texto y debajo la captura. El orden del DOM es el
+          de móvil: la captura se adelanta con `order` solo en escritorio. */}
+      <div className="wrap tur-rad">
+        <div className="tur-tekst">
+          <div className="hode">
+            <p className="kicker">{TUR.kicker}</p>
+            <h2>{TUR.tittel}</h2>
+            <p>{TUR.tekst}</p>
+          </div>
+          <div className="knapper">
+            <a className="knapp knapp-oransje" href={TUR.href}>
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+              {TUR.knapp}
+            </a>
+          </div>
         </div>
-        <a className="tur-ramme" href={TUR.href}>
+        {/* La captura también abre la omvisning; fuera del tabulador porque el
+            botón de al lado ya es la parada de teclado. */}
+        <a className="tur-ramme" href={TUR.href} tabIndex={-1}>
           <img
             src={TUR.bilde.src}
             width={TUR.bilde.width}
@@ -140,9 +153,8 @@ function Tur() {
             alt={TUR.bilde.alt}
             loading="lazy"
           />
-          <span className="spill">
-            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff" /></svg>
-            {TUR.knapp}
+          <span className="tur-spill" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
           </span>
         </a>
       </div>

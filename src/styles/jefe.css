@@ -472,8 +472,6 @@
 .gwk.p-tal .tur-ramme img{display:block;width:100%;height:auto;transition:transform .4s}
 .gwk.p-tal .tur-ramme:hover img{transform:scale(1.015)}
 .gwk.p-tal .tur-ramme::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,42,106,0) 55%,rgba(6,42,106,.35) 100%)}
-.gwk.p-tal .spill{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;background:var(--oransje);color:#fff;font-family:"Poppins",sans-serif;font-weight:500;font-size:16px;padding:16px 28px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
-.gwk.p-tal .tur-ramme:hover .spill{background:var(--oransje-mork)}
 .gwk.p-tal .tur-lenke{color:#fff;font-family:"Poppins",sans-serif;font-size:14.5px}
 .gwk.p-tal .statusrad{display:flex;flex-wrap:wrap;gap:6px}
 .gwk.p-tal .status{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:4px 10px;font-family:"Poppins",sans-serif;font-size:12px;color:var(--navy)}
@@ -492,7 +490,7 @@
 .gwk.p-tal .fordeler .bilde{flex:1 1 420px;max-width:600px;border-radius:14px;overflow:hidden;box-shadow:0 16px 40px rgba(6,42,106,.18);border:1px solid #DCE4F0}
 .gwk.p-tal .gratis{background:var(--kort);border-left:3px solid var(--oransje);border-radius:0 12px 12px 0;padding:16px 20px;font-family:"Poppins",sans-serif;font-weight:500;color:var(--navy)}
 @media (max-width:1020px){.gwk.p-tal .tp-funk,.gwk.p-tal .steg4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.gwk.p-tal .tp-funk,.gwk.p-tal .steg4{grid-template-columns:1fr}.gwk.p-tal .tur-ramme{border-width:3px}.gwk.p-tal .spill{font-size:14px;padding:12px 20px}}
+@media (max-width:560px){.gwk.p-tal .tp-funk,.gwk.p-tal .steg4{grid-template-columns:1fr}.gwk.p-tal .tur-ramme{border-width:3px}}
 
 /* ==========================================================================
    5. Artikler (/nyheter)
@@ -607,7 +605,7 @@
 /* títulos de la franja de beneficios (vikar): peldaño h3 */
 .gwk:is(.p-home,.p-sub) :is(.gevinster strong, .problem-tekst p.bidrag, .garanti p){font-size:var(--fs-h3)}
 /* cuerpo: 16 */
-.gwk:is(.p-home,.p-sub) :is(.hode p, .sml-intro p, .problem-tekst p, .kart-tekst > p, .tema-tekst p, .delt-tekst p, .kontakt-tekst p, .kontakt-info, .bek-kort p, .medie-kort > p:not(.medie-meta), .art-feat p, details p, summary, .knapp, .steg li, .case-tekst blockquote, .case-tekst a, .tp p, .kontakt-venstre .hode p, .felt input, .felt textarea, .spill, .merke b, .spm .spm-ingress){font-size:var(--fs-body)}
+.gwk:is(.p-home,.p-sub) :is(.hode p, .sml-intro p, .problem-tekst p, .kart-tekst > p, .tema-tekst p, .delt-tekst p, .kontakt-tekst p, .kontakt-info, .bek-kort p, .medie-kort > p:not(.medie-meta), .art-feat p, details p, summary, .knapp, .steg li, .case-tekst blockquote, .case-tekst a, .tp p, .kontakt-venstre .hode p, .felt input, .felt textarea, .merke b, .spm .spm-ingress){font-size:var(--fs-body)}
 .gwk:is(.p-home,.p-sub) .problem-tekst p.bidrag{font-size:var(--fs-h3)}
 /* small: 14 */
 .gwk:is(.p-home,.p-sub) :is(.meny a, .meny .knapp, .brodsmule, .chip, .tall li, .faktum, .kart-tall span, .kart-topp, .forklaring, table.sml, table.sml thead th, table.sml tbody th, .bek-kort .lenkepil, .medie-kort .lenkepil, .medie-meta, .medie-kommune, .verktoy span, .eksempler span, .merke, .behov-kort li, .kort p, .grunn p, .tp-funk .grunn p, .stegrute .st p, .stegrute .cta-kort p, .stegrute .cta-kort .knapp, .liste-kort li, .merknad, .video p, .kortvideo figcaption, .steg-kort .t p, .steg4 p, .trinn li, .tur-lenke, .art-kort p, .art-meta, .les, .filter, .bunn, .sitat footer, .tema-tekst .lenkepil, .team-rutenett p, .person .rolle, .person a, .skjema-topp p, .felt label, .felt .feil, .varsel, .stegrute .sb .nr){font-size:var(--fs-small)}
@@ -708,8 +706,6 @@
 .gwk:is(.p-home,.p-sub) .knapp:active{transform:scale(.98)}
 .gwk:is(.p-home,.p-sub) .knapp-oransje{background:var(--oransje-knapp)}
 .gwk:is(.p-home,.p-sub) .knapp-oransje:hover{background:var(--oransje-knapp-hover)}
-.gwk.p-tal .spill{background:var(--oransje-knapp);border-radius:var(--radius-knapp);box-shadow:var(--shadow-float)}
-.gwk.p-tal .tur-ramme:hover .spill{background:var(--oransje-knapp-hover)}
 
 /* Enlaces con flecha: texto + flecha simple en línea (sin círculo naranja) */
 .gwk:is(.p-home,.p-sub) .lenkepil{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--navy);font-family:"Poppins",sans-serif;font-weight:500;text-decoration:none}
@@ -810,6 +806,26 @@
 .gwk.p-tal .tur .kicker{color:var(--bla)}
 .gwk.p-tal .tur-ramme{border-color:#fff}
 .gwk.p-tal .tur-lenke{color:var(--bla)}
+/* Talentportalen: el tour en dos columnas. La captura ocupa la mitad y el CTA
+   «Start omvisningen» vive en la columna de texto; sobre la imagen solo queda
+   un play discreto. Móvil (orden del DOM): texto arriba, captura debajo. */
+.gwk.p-tal .tur-rad{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+.gwk.p-tal .tur-tekst{display:flex;flex-direction:column;gap:24px;min-width:0}
+.gwk.p-tal .tur-tekst .knapp svg{flex:none}
+@media (min-width:900px){
+  .gwk.p-tal .tur-rad{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap-kol)}
+  .gwk.p-tal .tur-ramme{order:-1}
+}
+/* El marco aísla su propio apilamiento: el play (z-index 1) no compite con la
+   cabecera fija (z-index 20) y el zoom del hover queda recortado dentro. */
+.gwk.p-tal .tur-ramme{isolation:isolate;border-width:5px}
+.gwk.p-tal .tur-ramme::after{content:none}
+.gwk.p-tal .tur-spill{position:absolute;z-index:1;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-pill);background:rgba(6,42,106,.78);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.5),var(--shadow-float);transition:background-color .15s var(--ease)}
+.gwk.p-tal .tur-spill svg{margin-left:3px}
+.gwk.p-tal .tur-ramme:hover .tur-spill{background:var(--navy)}
+/* Saltos de ancla (#omvisning, #funksjoner, #slik, #kontakt): la sección
+   arranca por debajo de la cabecera fija, no detrás de ella. */
+.gwk.p-tal :is(section, .kontakt)[id]{scroll-margin-top:var(--nav-h)}
 /* Artikler: filtros en una fila con scroll en móvil */
 @media (max-width:767px){
   .gwk.p-art .filtre{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--gutter) * -1);padding:2px var(--gutter) 6px;scrollbar-width:none}
