@@ -1,0 +1,376 @@
+/* ==========================================================================
+   Móvil (por debajo de 768 px) de las páginas del jefe.
+   Fuente: mockups móviles v3 (390 × 844). Todo va dentro de
+   @media (max-width: 767px): el escritorio no cambia.
+
+   - La cabecera y el menú NO se tocan aquí (los lleva la pasada de escritorio).
+   - Las reglas llevan delante :root para ganar en especificidad a jefe.css,
+     jefe-sider.css y a sus propios @media (max-width:760px), sin !important.
+   - Piezas nuevas (mv-*): src/components/jefe/Mobil.jsx.
+
+   Lenguaje del mockup: fotos de la marca a sangre, el «libro de cifras»
+   (números grandes sobre filetes con la fuente debajo), listas con filetes en
+   lugar de tarjetas, botones con radio 8 px y naranja #C44A24 solo en los CTA.
+   Radios variados: 8 px botones, 6 px conmutadores, 4 px fotos, 12 px marcos.
+   ========================================================================== */
+
+/* Fuera de móvil la barra inferior no existe. */
+.mv-dock{display:none}
+
+@media (max-width:767px){
+
+/* ---------- Base ---------- */
+:root .gwk{
+  --oransje:#C44A24;--oransje-mork:#A93D1C;--linje:rgba(6,42,106,.14);--linje-lys:rgba(255,255,255,.2);--tekst:#1d2433;--gra:#555B67;
+  font-size:16px;line-height:1.55;overflow-x:clip}
+:root .gwk .wrap{padding-left:20px;padding-right:20px}
+:root .gwk section{padding:56px 0}
+:root .gwk h1,:root .gwk h2,:root .gwk h3{letter-spacing:-.02em;text-wrap:balance}
+:root .gwk h2{font-size:28px;line-height:1.15;font-weight:600}
+:root .gwk h3{font-size:18px;line-height:1.3;letter-spacing:-.01em}
+:root .gwk .hode{gap:10px}
+:root .gwk .hode p,:root .gwk .sml-intro p,:root .gwk .tema-tekst p,:root .gwk .problem-tekst p,:root .gwk .kart-tekst>p,:root .gwk .delt-tekst p{font-size:16.5px}
+:root .gwk details p,:root .gwk .kort p,:root .gwk .behov-kort li,:root .gwk .grunn p,:root .gwk .liste-kort li{font-size:16px}
+
+/* Kicker: texto plano solo en el hero; en las secciones sobra. */
+:root .gwk .kicker{display:block;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--bla)}
+:root .gwk .kicker::before{content:none}
+:root .gwk section:not(.hero):not(.sidehero):not(.sp-hero) .kicker{display:none}
+
+/* Botones: radio 8 px, 52 px de alto, sin píldoras. */
+:root .gwk .knapp{border-radius:8px;min-height:52px;padding:0 20px;justify-content:center;font-size:16px;line-height:1.2;text-align:center;transition:background-color .15s ease-out}
+:root .gwk .knapp:active{transform:scale(.98)}
+:root .gwk .knapp-oransje{background:var(--oransje)}
+:root .gwk .knapp-oransje:hover{background:var(--oransje-mork)}
+:root .gwk .knapp-linje{border:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+:root .gwk .knapp:focus-visible,:root .gwk button:focus-visible,:root .gwk a:focus-visible,:root .gwk summary:focus-visible{outline:2px solid var(--bla);outline-offset:2px}
+:root .gwk .knapper{gap:10px}
+/* Enlaces con flecha: sin círculo naranja, enlace subrayado de 44 px. */
+:root .gwk .pil{display:none}
+:root .gwk .lenkepil{display:inline-flex;align-items:center;min-height:44px;gap:6px;font-family:"Poppins",sans-serif;font-weight:500;font-size:15.5px;color:var(--bla);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+/* ---------- Hero de la portada: foto a pantalla completa, texto abajo ---------- */
+:root .gwk.p-home .hero .wrap{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);padding-top:120px;padding-bottom:calc(100px + env(safe-area-inset-bottom));gap:0;justify-content:flex-end}
+:root .gwk.p-home .hero-bilde img{object-position:66% 50%}
+:root .gwk.p-home .hero-bilde::after{background:linear-gradient(180deg,rgba(6,42,106,0) 25%,rgba(6,42,106,.78) 55%,rgba(6,42,106,.96) 88%)}
+:root .gwk.p-home .hero-tekst{gap:14px}
+:root .gwk.p-home .hero .kicker{color:var(--lysbla)}
+:root .gwk.p-home .hero h1{font-size:40px;line-height:1.04;font-weight:700;text-transform:none;letter-spacing:-.02em}
+:root .gwk.p-home .hero h1 span{color:#fff;display:inline}
+:root .gwk.p-home .hero .ingress{font-family:"Voces",sans-serif;font-size:17px;line-height:1.5;color:rgba(255,255,255,.9)}
+:root .gwk.p-home .hero .ingress span{color:#fff;font-weight:600}
+:root .gwk.p-home .hero .knapper{margin-top:4px}
+:root .gwk.p-home .hero .knapp-linje,:root .gwk.p-home .hero .chips{display:none}
+
+/* ---------- Hero de subpáginas: foto a sangre arriba, texto sobre blanco ---------- */
+:root .gwk .sidehero,:root .gwk .sp-hero{background:#fff;padding:0}
+:root .gwk .sidehero .bg{position:relative;height:300px}
+:root .gwk .sidehero .bg::after{content:none}
+:root .gwk .sidehero .wrap{padding-top:22px;padding-bottom:28px;gap:14px}
+:root .gwk .sp-hero .bg{display:none}
+:root .gwk .sp-hero .wrap{flex-direction:column;flex-wrap:nowrap;align-items:stretch;padding:0;gap:0}
+:root .gwk .sp-hero .hero-foto{order:-1;flex:none;max-width:none;width:100%}
+:root .gwk .sp-hero .hero-foto .ramme{aspect-ratio:auto;height:300px;border:0;border-radius:0;box-shadow:none}
+:root .gwk .sp-hero .merke{display:none}
+:root .gwk .sp-hero-tekst{flex:none;padding:22px 20px 28px;gap:14px}
+:root .gwk .sidehero h1,:root .gwk .sp-hero h1{color:var(--navy);font-size:34px;line-height:1.08;font-weight:700;text-transform:none;max-width:none}
+:root .gwk .sidehero h1 span,:root .gwk .sp-hero h1 span{color:var(--oransje);display:inline}
+:root .gwk .sidehero .kicker,:root .gwk .sp-hero .kicker{color:var(--bla)}
+:root .gwk .sidehero p.ingress,:root .gwk .sp-hero .ingress{font-family:"Voces",sans-serif;font-size:17px;line-height:1.5;color:var(--gra)}
+:root .gwk .sp-hero .ingress span{color:var(--navy);font-weight:600}
+:root .gwk .brodsmule{font-size:14px;color:var(--gra)}
+:root .gwk .brodsmule a{color:var(--bla);display:inline-flex;align-items:center;min-height:44px}
+:root .gwk .sp-hero .knapper{flex-direction:column;align-items:flex-start}
+:root .gwk .sp-hero .knapp-linje{color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+:root .gwk .sp-hero .knapp-linje:hover{background:var(--kort)}
+
+/* ---------- «Libro de cifras»: números grandes sobre filetes, la fuente debajo ---------- */
+:root .gwk .tall{background:#fff;color:var(--tekst);padding:36px 0}
+:root .gwk .tall ul{display:block;border-top:2px solid var(--navy)}
+:root .gwk .tall li{display:block;padding:18px 0 16px;border:0;border-bottom:1px solid var(--linje);font-size:16px;line-height:1.4;color:var(--tekst)}
+:root .gwk .tall strong{font-family:"Poppins",sans-serif;font-weight:700;font-size:clamp(36px,11vw,48px);line-height:1;letter-spacing:-.035em;color:var(--navy);font-variant-numeric:tabular-nums;margin-bottom:6px}
+:root .gwk .tall small{font-size:14px;color:var(--gra);margin-top:4px}
+/* Portada: «Nr. 1» a lo grande y las otras tres como filas número | texto. */
+:root .gwk.p-home .tall li:first-child strong{font-size:68px}
+:root .gwk.p-home .tall li:not(:first-child){display:grid;grid-template-columns:7.2em 1fr;gap:0 12px;align-items:baseline}
+:root .gwk.p-home .tall li:not(:first-child) strong{font-size:34px;margin:0}
+/* Talentportalen: tres credenciales, no cifras. */
+:root .gwk.p-tal .tall strong{font-size:22px;letter-spacing:-.01em;font-weight:600}
+/* Hvorfor fast: cuatro beneficios en dos columnas con filetes. */
+:root .gwk .tall.gevinster ul{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;border-top:1px solid var(--linje)}
+:root .gwk .tall.gevinster li{padding:14px 0;font-size:15px}
+:root .gwk .tall.gevinster strong{font-size:16px;font-weight:600;letter-spacing:-.01em;margin-bottom:2px}
+
+/* Hechos sueltos (.faktum) con el mismo lenguaje */
+:root .gwk .problem .wrap,:root .gwk .tema .wrap,:root .gwk .trygghet .wrap,:root .gwk .kart .wrap{gap:28px}
+:root .gwk .problem-fakta{gap:0;border-top:2px solid var(--navy)}
+:root .gwk .faktum{background:none;border-radius:0;padding:18px 0 16px;border-bottom:1px solid var(--linje);font-size:16px;line-height:1.4;color:var(--tekst)}
+:root .gwk .tema-side .faktum{border-top:2px solid var(--navy)}
+:root .gwk .faktum b{font-family:"Poppins",sans-serif;font-weight:700;font-size:30px;line-height:1.08;letter-spacing:-.03em;color:var(--navy);margin-bottom:6px;font-variant-numeric:tabular-nums}
+:root .gwk .faktum small{font-size:14px;color:var(--gra)}
+:root .gwk .faktum small a{color:var(--gra)}
+
+/* Cita del aporte (portada) */
+:root .gwk .problem-tekst{gap:14px}
+:root .gwk .problem-tekst p.bidrag{border:0;padding:0;font-weight:600;font-size:22px;line-height:1.25;letter-spacing:-.02em;color:var(--bla)}
+
+/* ---------- «Les mer» y acordeones (Mobil.jsx) ---------- */
+:root .gwk .mv-lesmer{display:flex;flex-direction:column;gap:12px}
+:root .gwk .mv-lesmer-inn{display:flex;flex-direction:column;gap:12px}
+:root .gwk .mv-lesmer-inn[hidden]{display:none}
+:root .gwk .mv-lesmer-knapp{all:unset;box-sizing:border-box;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;font-family:"Poppins",sans-serif;font-weight:500;font-size:15.5px;color:var(--bla)}
+:root .gwk .mv-chev{flex:none;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+:root .gwk [aria-expanded="true"]>.mv-chev{transform:rotate(180deg)}
+:root .gwk .mv-fold-tittel button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:12px 0;cursor:pointer;font-family:"Poppins",sans-serif;font-weight:600;font-size:16.5px;line-height:1.3;color:var(--navy)}
+:root .gwk .mv-fold-tittel .mv-chev{color:var(--bla)}
+:root .gwk .mv-fold-inn{padding:0 28px 18px 0}
+:root .gwk .mv-fold-inn>*+*{margin-top:8px}
+
+/* Preguntas de la portada: de tarjetas con icono a acordeón de filetes */
+:root .gwk .bek-rad{display:block;border-top:1px solid var(--linje)}
+:root .gwk .bekymringer .bek-kort{background:none;border-radius:0;padding:0;gap:0;border-bottom:1px solid var(--linje)}
+:root .gwk .bek-topp{display:none}
+:root .gwk .bek-kort h3{font-size:16.5px}
+:root .gwk .bek-kort p{font-size:16px}
+:root .gwk .bek-kort .lenkepil{margin-top:4px;padding-top:0}
+
+/* Preguntas con <details> (Hvorfor fast, Om oss) */
+:root .gwk .spm{gap:0}
+:root .gwk .spm h2{margin-bottom:20px}
+:root .gwk .spm details{background:none;border-radius:0;padding:0;border-bottom:1px solid var(--linje)}
+:root .gwk .spm h2+details,:root .gwk .spm .spm-ingress+details{border-top:1px solid var(--linje)}
+:root .gwk .spm summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:12px 0;font-size:16.5px;line-height:1.3}
+:root .gwk .spm summary::-webkit-details-marker{display:none}
+:root .gwk .spm summary::after{content:"";flex:none;width:8px;height:8px;margin-right:6px;border-right:1.8px solid var(--bla);border-bottom:1.8px solid var(--bla);transform:translateY(-3px) rotate(45deg);transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+:root .gwk .spm details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+:root .gwk .spm details p{padding:0 28px 18px 0}
+:root .gwk .spm .knapper{margin-top:24px}
+
+/* ---------- Fast / Vikar (SmlBytte) ---------- */
+:root .gwk .sammenligning .wrap{gap:24px}
+:root .gwk .mv-seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;margin-bottom:6px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px var(--linje)}
+:root .gwk .mv-seg button{all:unset;box-sizing:border-box;min-height:46px;padding:4px 8px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:6px;cursor:pointer;font-family:"Poppins",sans-serif;font-weight:500;font-size:15px;line-height:1.2;color:var(--navy);transition:background-color .15s ease-out,color .15s ease-out}
+:root .gwk .mv-seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+:root .gwk .mv-seg button:focus-visible{outline:2px solid var(--bla);outline-offset:2px}
+:root .gwk .mv-sml table.sml tr{background:none;border-radius:0;margin:0;padding:14px 0;border-bottom:1px solid var(--linje)}
+:root .gwk .mv-sml table.sml tbody th{padding:0;border:0;font-size:14px;color:var(--bla)}
+:root .gwk .mv-sml table.sml td{padding:0;border:0;background:none;font-size:16.5px;line-height:1.4;font-weight:400}
+:root .gwk .mv-sml table.sml td::before,:root .gwk .mv-sml table.sml td svg{display:none}
+:root .gwk .mv-sml table.sml td.gw-kol{color:var(--navy);padding:2px 0 0}
+:root .gwk .mv-sml table.sml td.vikar-kol{display:none;color:var(--gra);padding:2px 0 0}
+:root .gwk .mv-sml.mv-vis-vikar table.sml td.vikar-kol{display:block}
+:root .gwk .mv-sml.mv-vis-vikar table.sml td.gw-kol{display:none}
+:root .gwk .mv-sml.mv-kort-3 table.sml tbody tr:nth-child(n+4),
+:root .gwk .mv-sml.mv-kort-5 table.sml tbody tr:nth-child(n+6){display:none}
+:root .gwk .mv-sml .mv-lesmer-knapp{margin-top:4px}
+:root .gwk .sammenligning .lenkeknapp{align-self:stretch}
+
+/* ---------- Mapa (portada) ---------- */
+:root .gwk .kart-tekst{gap:16px}
+:root .gwk .kart-tall{gap:0 16px}
+:root .gwk .kart-tall div{background:none;border-radius:0;padding:14px 0 0;border-top:2px solid var(--navy)}
+:root .gwk .kart-tall b{font-size:40px;font-weight:700;letter-spacing:-.035em;line-height:1;color:var(--navy);margin-bottom:4px}
+:root .gwk .kart-svg circle{fill:var(--bla)}
+:root .gwk .forklaring i{background:var(--bla)}
+:root .gwk .kart-figur{flex:none;width:100%;max-width:none;padding:0;background:none}
+
+/* ---------- Prensa: lista editorial ---------- */
+:root .gwk .medie-rad{display:block;border-top:2px solid var(--navy)}
+:root .gwk .medie-kort{border:0;border-bottom:1px solid var(--linje);border-radius:0;padding:18px 0 8px;gap:4px}
+:root .gwk .medie-topp{border:0;padding:0;margin:0;min-height:26px}
+:root .gwk .medie-merke{background:none;padding:0;border-radius:0;text-transform:none;letter-spacing:0;font-family:"Voces",sans-serif;font-weight:400;font-size:14px;color:var(--gra)}
+:root .gwk .medie-meta{font-size:14px;margin-top:6px}
+:root .gwk .medie-kommune{color:var(--gra);font-family:"Voces",sans-serif;font-weight:400;font-size:14px}
+:root .gwk .medie-kommune svg{display:none}
+:root .gwk .medie-kort h3{font-size:18px;line-height:1.3}
+:root .gwk .medie-kort>p:not(.medie-meta){display:none}
+:root .gwk .medie-kort .lenkepil{margin-top:0;padding-top:0;font-size:15px;color:var(--bla)}
+
+/* ---------- Listas de filetes en lugar de tarjetas ---------- */
+:root .gwk ul.hake{gap:0;border-top:1px solid var(--linje)}
+:root .gwk ul.hake li{padding:14px 0;border-bottom:1px solid var(--linje);color:var(--navy);font-size:16px;line-height:1.4}
+:root .gwk.p-sub:not(.p-tal) ul.hake svg{display:none}
+/* Hvorfor fast: «Når er vi riktig partner?» sobre navy a sangre */
+:root .gwk .behov .rutenett{gap:24px}
+:root .gwk .behov-kort.gw{margin:0 -20px;border-radius:0;padding:32px 20px;gap:16px}
+:root .gwk .behov-kort ul{gap:0;border-top:1px solid var(--linje-lys)}
+:root .gwk .behov-kort li{padding:14px 0;border-bottom:1px solid var(--linje-lys);font-family:"Poppins",sans-serif;font-weight:600;font-size:16.5px;line-height:1.3}
+:root .gwk .behov-kort li svg{display:none}
+/* Temas: texto, luego foto */
+:root .gwk .tema-tekst{gap:14px}
+:root .gwk .tema-side{flex:none;width:100%}
+:root .gwk .tema-bilde,:root .gwk .delt-bilde,:root .gwk .trygghet-bilde,:root .gwk .team-bilde{flex:none;width:100%;max-width:none;aspect-ratio:4/3;border-radius:4px}
+:root .gwk .eksempler{display:block;font-size:16.5px;color:var(--navy)}
+:root .gwk .eksempler span{display:inline;background:none;padding:0;border-radius:0;font:inherit;color:inherit}
+:root .gwk .eksempler span:not(:last-child)::after{content:", "}
+:root .gwk .tema-tekst .lenkepil{color:var(--bla)}
+
+/* Sykepleierne: motivos y fotos */
+:root .gwk .stack{gap:24px}
+:root .gwk.p-b2 .grunner{display:block;border-top:1px solid var(--linje)}
+:root .gwk.p-b2 .grunn{display:block;background:none;border-radius:0;padding:14px 0;border-bottom:1px solid var(--linje)}
+:root .gwk.p-b2 .grunn .ikon{display:none}
+:root .gwk.p-b2 .grunn h3{font-size:17px}
+:root .gwk.p-b2 .grunn p{margin-top:2px;line-height:1.4}
+:root .gwk.p-b2 .natur-rad{grid-template-columns:1.25fr 1fr;grid-auto-rows:auto;gap:12px 8px}
+:root .gwk.p-b2 .natur-rad figure{display:flex;flex-direction:column;border-radius:0;overflow:visible}
+:root .gwk.p-b2 .natur-rad figure:first-child{grid-column:1/-1}
+:root .gwk.p-b2 .natur-rad img{height:200px;border-radius:4px}
+:root .gwk.p-b2 .natur-rad figure:first-child img{height:240px}
+:root .gwk.p-b2 .natur-rad figcaption{position:static;background:none;border-radius:0;padding:8px 0 0;font-family:"Voces",sans-serif;font-size:14px;line-height:1.35;color:var(--gra)}
+
+/* Veien til Norge: carrusel deslizable de 7 pasos, sobre navy */
+:root .gwk.p-b2 .vei:has(.stegrute){background:var(--navy)}
+:root .gwk.p-b2 .vei:has(.stegrute) h2{color:#fff}
+:root .gwk.p-b2 .vei:has(.stegrute) .hode p{color:rgba(255,255,255,.82)}
+:root .gwk.p-b2 .stegrute{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:0 20px 4px;margin:0 -20px;scrollbar-width:none;overscroll-behavior-x:contain}
+:root .gwk.p-b2 .stegrute::-webkit-scrollbar{display:none}
+:root .gwk.p-b2 .stegrute>li{flex:0 0 78%;flex-direction:column;scroll-snap-align:start;background:none;border-radius:0;overflow:visible}
+:root .gwk.p-b2 .stegrute .sb{width:auto;min-height:0;aspect-ratio:4/3;flex:none;overflow:visible;background:none;margin-bottom:30px}
+:root .gwk.p-b2 .stegrute .sb img{border-radius:4px}
+:root .gwk.p-b2 .stegrute .sb .nr{left:0;right:auto;top:auto;bottom:-28px;width:auto;height:auto;border:0;border-radius:0;background:none;color:var(--lysbla);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+:root .gwk.p-b2 .stegrute .st{padding:0;gap:4px}
+:root .gwk.p-b2 .stegrute .st h3{color:#fff}
+:root .gwk.p-b2 .stegrute .st p{font-size:16px;line-height:1.4;color:rgba(255,255,255,.82)}
+:root .gwk.p-b2 .stegrute .merkelapp{color:var(--lysbla);letter-spacing:0;text-transform:none;font-size:14px;font-weight:500}
+:root .gwk.p-b2 .stegrute .cta-kort{justify-content:center;padding:24px 20px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--linje-lys)}
+:root .gwk.p-b2 .stegrute .cta-kort .knapp{align-self:stretch;min-height:52px;padding:0 16px;font-size:16px}
+
+/* B1+/B2 */
+:root .gwk.p-b2 .skala{gap:6px}
+:root .gwk.p-b2 .skala div{border-radius:6px;background:#EDF1F7}
+:root .gwk.p-b2 .skala .her{background:var(--navy)}
+:root .gwk.p-b2 .skala .dobbel{box-shadow:none}
+:root .gwk.p-b2 .skala small{font-size:13px}
+:root .gwk.p-b2 .skala-kilde{font-size:14px;margin-top:-8px}
+:root .gwk.p-b2 .to-kol{display:block;border-top:1px solid var(--linje)}
+:root .gwk.p-b2 .liste-kort,:root .gwk.p-b2 .liste-kort.gw{background:none;border-radius:0;padding:0;gap:0;border-bottom:1px solid var(--linje)}
+:root .gwk.p-b2 .liste-kort.gw h3,:root .gwk.p-b2 .liste-kort.gw li{color:var(--tekst)}
+:root .gwk.p-b2 .liste-kort.gw .mv-fold-tittel button{color:var(--navy)}
+:root .gwk.p-b2 .liste-kort svg circle{fill:#EDF1F7}
+:root .gwk.p-b2 .liste-kort svg path{stroke:var(--navy)}
+:root .gwk.p-b2 .liste-kort li{line-height:1.4}
+:root .gwk.p-b2 .merknad{border-left:2px solid var(--navy);font-size:16px}
+:root .gwk.p-b2 .kortvideo{max-width:280px}
+:root .gwk.p-b2 .kortvideo figcaption{font-size:15px}
+
+/* Fra hverdagen: una grande y dos debajo */
+:root .gwk.p-b2 .galleri{grid-template-columns:1.25fr 1fr;grid-auto-rows:200px;gap:8px}
+:root .gwk.p-b2 .galleri figure{border-radius:4px}
+:root .gwk.p-b2 .galleri figure:first-child{grid-column:1/-1;grid-row:span 2}
+:root .gwk.p-b2 .galleri .hoy{grid-row:auto}
+:root .gwk.p-b2 .galleri .bred{grid-column:1/-1}
+
+/* Bloque azul «Vil du se hvem som er klare nå?» */
+:root .gwk.p-b2 .tp .wrap{flex-direction:column;align-items:stretch;gap:20px}
+:root .gwk.p-b2 .tp .knapp{width:100%}
+
+/* ---------- Talentportalen ---------- */
+:root .gwk.p-tal .tur-ramme{overflow:visible;background:none;border:0;border-radius:0;box-shadow:none}
+:root .gwk.p-tal .tur-ramme::after{content:none}
+:root .gwk.p-tal .tur-ramme img{border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 16px 32px -20px rgba(0,0,0,.6)}
+:root .gwk.p-tal .tur-ramme:hover img{transform:none}
+:root .gwk.p-tal .spill{position:static;transform:none;display:flex;justify-content:center;width:100%;margin-top:14px;min-height:52px;padding:0 20px;border-radius:8px;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7);font-size:16px}
+:root .gwk.p-tal .tur-ramme:hover .spill{background:rgba(255,255,255,.08)}
+:root .gwk.p-tal .tp-funk{display:block;border-top:1px solid var(--linje)}
+:root .gwk.p-tal .tp-funk .grunn p{font-size:16px}
+:root .gwk.p-tal .statusrad{margin-top:10px;gap:4px 14px}
+:root .gwk.p-tal .status{background:none;padding:0;font-size:14px;color:var(--tekst)}
+:root .gwk.p-tal .trinn{margin-top:10px}
+:root .gwk.p-tal .trinn li{font-size:14px}
+:root .gwk.p-tal .trinn li:last-child::before{background:var(--navy);border-color:var(--navy)}
+:root .gwk.p-tal .steg4{display:block;border-top:1px solid var(--linje)}
+:root .gwk.p-tal .steg4 li{display:grid;grid-template-columns:44px 1fr;gap:0 8px;background:none;border-radius:0;padding:16px 0;border-bottom:1px solid var(--linje)}
+:root .gwk.p-tal .steg4 .tall-nr{grid-row:span 2;font-size:20px;font-weight:600;line-height:1.3;color:var(--navy);font-variant-numeric:tabular-nums}
+:root .gwk.p-tal .steg4 p{font-size:16px;line-height:1.4}
+:root .gwk.p-tal .fordeler{gap:28px}
+:root .gwk.p-tal .fordeler .tekst{flex:none;width:100%}
+:root .gwk.p-tal .fordeler .bilde{flex:none;width:100%;border-radius:12px}
+:root .gwk.p-tal .gratis{border-left-color:var(--navy);border-radius:0 6px 6px 0}
+:root .gwk.p-tal .fordeler .knapper{flex-direction:column}
+:root .gwk.p-tal .fordeler .knapp{width:100%}
+
+/* ---------- Nyheter: pestañas subrayadas, una grande y el resto en lista ---------- */
+:root .gwk.p-art .filtre{flex-wrap:nowrap;gap:22px;overflow-x:auto;margin:0 -20px;padding:0 20px;border-bottom:1px solid var(--linje);scrollbar-width:none}
+:root .gwk.p-art .filtre::-webkit-scrollbar{display:none}
+:root .gwk.p-art .filter{flex:none;min-height:48px;padding:0;border:0;border-radius:0;background:none;font-size:15px;color:var(--gra);box-shadow:inset 0 -2px 0 transparent}
+:root .gwk.p-art .filter.aktiv{background:none;color:var(--navy);box-shadow:inset 0 -2px 0 var(--navy)}
+:root .gwk.p-art .art-rutenett{display:block}
+:root .gwk.p-art .art-kort,:root .gwk.p-art .art-kort.stor{display:grid;grid-template-columns:1fr 92px;gap:14px;align-items:start;padding:16px 0;background:none;border:0;border-bottom:1px solid var(--linje);border-radius:0;box-shadow:none;transform:none}
+:root .gwk.p-art .art-kort .art-bilde{grid-column:2;grid-row:1;width:92px;height:92px;aspect-ratio:1;border-radius:4px}
+:root .gwk.p-art .art-kort .art-tekst{grid-column:1;grid-row:1;padding:0;gap:4px}
+:root .gwk.p-art .art-kort h3{font-size:16.5px;line-height:1.3}
+:root .gwk.p-art .art-kort p:not(.art-meta),:root .gwk.p-art .art-kort .les{display:none}
+:root .gwk.p-art .art-kort:first-child{display:block;padding:22px 0 18px}
+:root .gwk.p-art .art-kort:first-child .art-bilde{width:100%;height:auto;aspect-ratio:16/10}
+:root .gwk.p-art .art-kort:first-child .art-tekst{padding:12px 0 0}
+:root .gwk.p-art .art-kort:first-child h3{font-size:20px}
+:root .gwk.p-art .art-meta{gap:8px;font-family:"Voces",sans-serif;font-size:14px !important;color:var(--gra)}
+:root .gwk.p-art .tag,:root .gwk.p-art .art-kort .tag{background:none;padding:0;border-radius:0;font-family:"Poppins",sans-serif;font-weight:500;font-size:14px;letter-spacing:0;text-transform:none;color:var(--bla)}
+:root .gwk.p-art section:not(.sidehero){padding-top:8px}
+
+/* ---------- Om oss ---------- */
+:root .gwk.p-om .tema-tekst blockquote.sitat{border:0;padding:0}
+:root .gwk.p-om .tema-tekst blockquote.sitat p{font-weight:600;font-size:19px;line-height:1.3;letter-spacing:-.015em}
+:root .gwk.p-om .tema-side.om-side{max-width:none}
+:root .gwk.p-om .tema-bilde{border-radius:4px}
+:root .gwk.p-om .kontor-rad{grid-template-columns:1fr}
+:root .gwk.p-om .kontor-rad img{border-radius:4px;aspect-ratio:3/2;height:auto}
+:root .gwk.p-om .kontor-rad .faktum,:root .gwk.p-om .faktum.adresse{border-top:2px solid var(--navy);background:none}
+:root .gwk.p-om .kontor-rad .faktum b{font-size:22px;letter-spacing:-.02em}
+:root .gwk.p-om .faktum.adresse b{font-size:18px;letter-spacing:-.01em}
+:root .gwk.p-om .verdier-rad{display:block;border-top:1px solid var(--linje)}
+:root .gwk.p-om .verdier .kort{background:none;border-radius:0;padding:14px 0;gap:2px;border-bottom:1px solid var(--linje)}
+:root .gwk.p-om .team{gap:24px}
+:root .gwk.p-om .team-rutenett{gap:20px 12px}
+:root .gwk.p-om .team-rutenett img,:root .gwk.p-om .team-rutenett .initialer{border-radius:4px}
+:root .gwk.p-om .team-rutenett p{font-size:15px}
+:root .gwk.p-om .video-tittel{font-size:28px;max-width:none}
+:root .gwk.p-om .tema-side.video-side{max-width:280px;margin:0 auto}
+:root .gwk.p-om .video{border-radius:12px}
+
+/* ---------- Kontakt ---------- */
+:root .gwk.p-kontakt .kontakt-side .wrap{gap:36px}
+:root .gwk.p-kontakt .personer{grid-template-columns:1fr;gap:0;border-top:2px solid var(--navy)}
+:root .gwk.p-kontakt .person{display:grid;grid-template-columns:64px 1fr;gap:0 14px;background:none;border-radius:0;padding:16px 0;border-bottom:1px solid var(--linje)}
+:root .gwk.p-kontakt .person img,:root .gwk.p-kontakt .person .initialer{grid-row:span 4;width:64px;height:64px;margin:0}
+:root .gwk.p-kontakt .person h3{font-size:17px}
+:root .gwk.p-kontakt .person .rolle{font-size:15px;margin:0 0 2px}
+:root .gwk.p-kontakt .person a{min-height:44px;font-size:16px}
+:root .gwk.p-kontakt .skjema-panel{margin:0 -20px;padding:28px 20px;border-radius:0}
+:root .gwk.p-kontakt .felt input,:root .gwk.p-kontakt .felt textarea{font-size:16px;border-radius:6px;min-height:48px}
+:root .gwk.p-kontakt .skjema-panel .knapp{align-self:stretch}
+
+/* ---------- Bloque «Kontakt» del final: navy, botones a todo el ancho ---------- */
+:root .gwk section.kontakt{padding:36px 0}
+:root .gwk .kontakt .wrap{gap:28px}
+:root .gwk .kontakt-tekst{gap:14px}
+:root .gwk .kontakt h2{font-size:30px}
+:root .gwk .kontakt-tekst p{font-size:16.5px}
+:root .gwk .kontakt .knapper{flex-direction:column;margin-top:8px}
+:root .gwk .kontakt .knapp{width:100%}
+:root .gwk .kontakt-info{flex:none;width:100%;background:none;border-radius:0;padding:22px 0 0;gap:0;border-top:1px solid var(--linje-lys);color:rgba(255,255,255,.75);font-size:15px}
+:root .gwk .kontakt-info h3{color:#fff;font-size:16px;font-weight:500;letter-spacing:0;margin:0}
+:root .gwk .kontakt-info a{color:#fff;display:inline-flex;align-items:center;min-height:44px;align-self:flex-start}
+
+/* ---------- Pie ---------- */
+:root .gwk .bunn{padding:24px 0 28px;font-size:14px}
+:root .gwk .bunn .wrap{flex-direction:column;gap:6px}
+:root .gwk .bunn a,:root .gwk .bunn .tekstknapp{display:inline-flex;align-items:center;min-height:44px}
+:root .gwk .fotokreditt{font-size:13px;line-height:1.6}
+
+/* ---------- Barra inferior fija de contacto ---------- */
+:root .gwk:has(>.mv-dock){padding-bottom:calc(71px + env(safe-area-inset-bottom))}
+:root .mv-dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:auto 1fr;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid rgba(6,42,106,.14)}
+:root .mv-dock a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:8px;font-family:"Poppins",sans-serif;font-weight:500;font-size:16px;line-height:1.2;text-decoration:none;transition:background-color .15s ease-out}
+:root .mv-dock .mv-dock-ring{color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+:root .mv-dock .mv-dock-epost{background:#C44A24;color:#fff}
+:root .mv-dock .mv-dock-epost:hover{background:#A93D1C;color:#fff}
+:root .mv-dock a:focus-visible{outline:2px solid #215CA5;outline-offset:2px}
+}
+
+@media (max-width:767px) and (prefers-reduced-motion:reduce){
+  :root .gwk .mv-chev,:root .gwk .spm summary::after,:root .gwk .knapp,:root .mv-dock a,:root .gwk .mv-seg button{transition:none}
+  :root .gwk .knapp:active{transform:none}
+  :root .gwk.p-b2 .stegrute{scroll-behavior:auto}
+}

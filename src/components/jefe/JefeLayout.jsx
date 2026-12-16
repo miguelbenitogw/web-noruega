@@ -1,8 +1,10 @@
 import { useEffect } from 'react'
 import '../../styles/jefe.css'
+import '../../styles/jefe-movil.css'
 import JefeHeader from './JefeHeader'
 import JefeFooter from './JefeFooter'
 import JefeKontakt from './JefeKontakt'
+import { MobilKontaktbar } from './Mobil'
 
 /**
  * Marco de las páginas con el diseño del jefe.
@@ -27,6 +29,7 @@ export default function JefeLayout({ scope = 'p-sub', forside = false, aktiv, ko
         {kontakt ? <JefeKontakt {...(typeof kontakt === 'object' ? { innhold: kontakt } : {})} /> : null}
       </main>
       <JefeFooter />
+      {aktiv !== '/kontakt' ? <MobilKontaktbar /> : null}
     </div>
   )
 }

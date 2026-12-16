@@ -2,6 +2,7 @@ import JefeLayout from '../components/jefe/JefeLayout'
 import MedieLogo from '../components/jefe/MedieLogo'
 import { KnappPil, Lenkepil, Hake, Strek } from '../components/jefe/Ikoner'
 import { Tekst } from '../components/jefe/Tekst'
+import { LesMer, Fold, SmlBytte } from '../components/jefe/Mobil'
 import { HERO, TALL, BIDRAG, KART, VIKAR_ELLER_FAST, SPORSMAL, MEDIA } from '../data/jefe/forside'
 import { KART_OMRISS, KART_KOMMUNER, KART_NAVNELAPPER } from '../data/jefe/kart'
 
@@ -119,8 +120,10 @@ function Bidrag() {
           <p className="kicker">{BIDRAG.kicker}</p>
           <h2>{BIDRAG.tittel}</h2>
           <p className="bidrag">{BIDRAG.uthevet}</p>
-          {BIDRAG.avsnitt.map((a) => <p key={a}>{a}</p>)}
-          <p><strong>{BIDRAG.avslutning}</strong></p>
+          <LesMer>
+            {BIDRAG.avsnitt.map((a) => <p key={a}>{a}</p>)}
+            <p><strong>{BIDRAG.avslutning}</strong></p>
+          </LesMer>
         </div>
         <div className="problem-fakta">
           {BIDRAG.fakta.map((f) => (
@@ -190,6 +193,7 @@ function VikarEllerFast() {
           <h2>{v.tittel}</h2>
           <p>{v.tekst}</p>
         </div>
+        <SmlBytte gw={v.kolonner.gwKort} vikar={v.kolonner.vikar} vis={3} antall={v.rader.length}>
         <div className="sml-boks">
           <table className="sml">
             <thead>
@@ -214,6 +218,7 @@ function VikarEllerFast() {
             </tbody>
           </table>
         </div>
+        </SmlBytte>
         <a className="knapp knapp-oransje lenkeknapp" href={v.knapp.href}>
           {v.knapp.label} <KnappPil />
         </a>
@@ -237,9 +242,10 @@ function Sporsmal() {
                 <span className="bek-ikon">{BEK_IKONER[k.ikon]}</span>
                 <span className="bek-tag">{k.tag}</span>
               </div>
-              <h3>{k.tittel}</h3>
-              <p><Tekst deler={k.tekst} /></p>
-              {k.lenke ? <Lenkepil href={k.lenke.href}>{k.lenke.label}</Lenkepil> : null}
+              <Fold tittel={k.tittel}>
+                <p><Tekst deler={k.tekst} /></p>
+                {k.lenke ? <Lenkepil href={k.lenke.href}>{k.lenke.label}</Lenkepil> : null}
+              </Fold>
             </article>
           ))}
         </div>
