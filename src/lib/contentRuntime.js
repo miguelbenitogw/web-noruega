@@ -10,7 +10,8 @@
 const ROUTE_DEFINITIONS = {
   '/': { sectionRoute: 'home' },
   '/vr-rekrutteringsmodell': { sectionRoute: 'rekruttering' },
-  '/helse': { sectionRoute: 'helse' },
+  '/vikar-eller-fast-sykepleier': { sectionRoute: 'vikar-eller-fast' },
+  '/sykepleierne': { sectionRoute: 'sykepleierne' },
   '/nyheter': { sectionRoute: 'nyheter' },
   '/journal': { sectionRoute: 'nyheter' },
   '/talentportalen': { sectionRoute: 'talentportalen' },

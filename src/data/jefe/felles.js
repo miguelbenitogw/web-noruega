@@ -1,0 +1,78 @@
+/**
+ * Textos compartidos del diseño del jefe: cabecera, pie y bloque de contacto.
+ *
+ * Literales de design/jefe/*.html. Se editan aquí, sin tocar JSX.
+ * Los enlaces internos ya apuntan a las rutas reales de la web (en el diseño
+ * eran archivos .html sueltos y anclas de la portada).
+ */
+
+export const LOGO = {
+  src: '/assets/media/gwk-logo-hvit-360.webp',
+  width: 360,
+  height: 94,
+  // La portada y las subpáginas lo describen distinto en el diseño.
+  altForside: 'Global Working Norge',
+  altUndersider: 'Global Working Norge – til forsiden',
+}
+
+/**
+ * Menú de la portada (global-working-kommuner_7.html): las anclas apuntan a
+ * secciones de la propia portada.
+ */
+export const MENY_FORSIDE = [
+  { href: '/vikar-eller-fast-sykepleier', label: 'Hvorfor fast?' },
+  { href: '/sykepleierne', label: 'Sykepleierne' },
+  { href: '/talentportalen', label: 'Talentportalen' },
+  { href: '/nyheter', label: 'Artikler' },
+  { href: '#kart', label: 'Over hele landet' },
+  { href: '#spm', label: 'Spørsmål' },
+  { href: '#media', label: 'I media' },
+]
+
+/** Menú de las subpáginas: el mismo del diseño, con «Forside» delante. */
+export const MENY_UNDERSIDER = [
+  { href: '/', label: 'Forside' },
+  { href: '/vikar-eller-fast-sykepleier', label: 'Hvorfor fast?' },
+  { href: '/sykepleierne', label: 'Sykepleierne' },
+  { href: '/talentportalen', label: 'Talentportalen' },
+  { href: '/nyheter', label: 'Artikler' },
+  { href: '/#spm', label: 'Spørsmål' },
+  { href: '/#media', label: 'I media' },
+]
+
+/** Botón naranja del final del menú. Lleva a la página de contacto. */
+export const MENY_KONTAKT = { href: '/kontakt', label: 'Kontakt' }
+
+export const BUNN = {
+  lema: 'WORK ABROAD · LIVE ABROAD',
+  copyright: '© Global Working · ISO 9001:2015 · ',
+  nettsted: { href: '/', label: 'globalworking.no' },
+  // Añadidos al pie del diseño: las dos páginas institucionales…
+  lenker: [
+    { href: '/om-oss', label: 'Om oss' },
+    { href: '/kontakt', label: 'Kontakt' },
+  ],
+  // …y, en letra pequeña, lo legal que necesita una web con formulario y cookies.
+  juridisk: [
+    { href: '/personvern', label: 'Personvern' },
+    { href: '/cookies', label: 'Informasjonskapsler' },
+  ],
+}
+
+/** Bloque «Kontakt» del final de cada página (id="kontakt"). */
+export const KONTAKT = {
+  kicker: 'Kontakt',
+  tittel: 'Mangler kommunen sykepleiere?',
+  tekst: 'Fortell oss om behovet. Vi sender gjerne et kundecase fra en kommune som ligner på deres.',
+  knapper: [
+    { href: 'mailto:info@globalworking.net?subject=Sykepleiere%20til%20kommunen', label: 'Send oss en e-post', stil: 'oransje' },
+    { href: 'tel:+4792082516', label: 'Ring +47 920 82 516', stil: 'linje' },
+  ],
+  firma: 'Global Working Norway AS',
+  adresse: 'Oscars gate 27, 0352 Oslo',
+  infoLenker: [
+    { href: 'tel:+4792082516', label: '+47 920 82 516' },
+    { href: 'mailto:info@globalworking.net', label: 'info@globalworking.net' },
+    { href: '/', label: 'globalworking.no' },
+  ],
+}

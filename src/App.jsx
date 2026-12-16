@@ -1,9 +1,6 @@
 ﻿import React, { Suspense, useEffect, useState } from 'react'
 import './index.css'
-import Navbar from './components/Navbar'
-import ScrollProgress from './components/ScrollProgress'
-import Footer from './components/Footer'
-import BackToTop from './components/BackToTop'
+import { JefeRamme } from './components/jefe/JefeLayout'
 import CookieConsent from './components/CookieConsent'
 import { initAnalytics, trackPageView } from './lib/analytics'
 import { setDefaultSEO, setNotFoundSEO, setSectionSEO } from './lib/seo'
@@ -14,7 +11,8 @@ import { resolveRouteContext } from './lib/contentRuntime'
 // aparte con React.lazy, así el bundle inicial solo trae la home.
 import HomePage from './pages/HomePage'
 const RekrutteringPage = React.lazy(() => import('./pages/RekrutteringPage'))
-const HelsePage = React.lazy(() => import('./pages/HelsePage'))
+const VikarEllerFastPage = React.lazy(() => import('./pages/VikarEllerFastPage'))
+const SykepleiernePage = React.lazy(() => import('./pages/SykepleiernePage'))
 const NyheterPage = React.lazy(() => import('./pages/NyheterPage'))
 const TalentportalenPage = React.lazy(() => import('./pages/TalentportalenPage'))
 const OmOssPage = React.lazy(() => import('./pages/OmOssPage'))
@@ -28,6 +26,11 @@ const KvalitetspolicyPage = React.lazy(() => import('./pages/KvalitetspolicyPage
 const VilkarPage = React.lazy(() => import('./pages/VilkarPage'))
 const CookiesPage = React.lazy(() => import('./pages/CookiesPage'))
 const NewsArticlePage = React.lazy(() => import('./pages/NewsArticlePage'))
+
+// Páginas con el diseño del jefe: pintan su propio marco (JefeLayout) con
+// cabecera, contacto y pie. El resto —artículos, Spansk i Alicante, legales—
+// lleva solo la cabecera y el pie nuevos alrededor de su contenido de siempre.
+const JEFE_ROUTES = new Set(['home', 'vikar-eller-fast', 'sykepleierne', 'talentportalen', 'nyheter', 'om-oss', 'kontakt'])
 
 const getCurrentPath = () => `${window.location.pathname}${window.location.search}`
 
@@ -76,7 +79,8 @@ export default function App() {
     switch (sectionRoute) {
       case 'home':                                 return <HomePage />
       case 'rekruttering':                         return <RekrutteringPage />
-      case 'helse':                                return <HelsePage />
+      case 'vikar-eller-fast':                     return <VikarEllerFastPage />
+      case 'sykepleierne':                         return <SykepleiernePage />
       case 'nyheter':                              return <NyheterPage />
       case 'talentportalen':                       return <TalentportalenPage />
       case 'om-oss':                               return <OmOssPage />
@@ -112,15 +116,11 @@ export default function App() {
       >
         Hopp til hovedinnhold
       </a>
-      <ScrollProgress />
-      <Navbar />
-      <main id="main-content">
-        <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
-          {renderPage()}
-        </Suspense>
-      </main>
-      <Footer />
-      <BackToTop />
+      <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+        {JEFE_ROUTES.has(sectionRoute) && !newsSlug
+          ? renderPage()
+          : <JefeRamme>{renderPage()}</JefeRamme>}
+      </Suspense>
       <CookieConsent />
     </>
   )

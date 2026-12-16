@@ -41,8 +41,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- LCP de la Home: el hero lo pinta React despues del bundle, asi que sin
          este preload el navegador lo descubre tarde. Tiene que coincidir con
-         HOME_HERO_PRELOAD en src/assets/images.js y con el sizes del <img> en
-         src/components/Hero.jsx, o se descargan dos variantes distintas.
+         HERO.bilde en src/data/jefe/forside.js y con el sizes del <img> del hero
+         en src/pages/HomePage.jsx, o se descargan dos variantes distintas.
 
          Los marcadores no son decoracion: scripts/prerender-meta.mjs borra
          todo lo que hay entre ellos en las rutas que NO son la portada, donde
@@ -53,9 +53,9 @@
       rel="preload"
       as="image"
       type="image/webp"
-      href="/assets/media/equipo-gw-2025-1024.webp"
-      imagesrcset="/assets/media/equipo-gw-2025-640.webp 640w, /assets/media/equipo-gw-2025-1024.webp 1024w, /assets/media/equipo-gw-2025-1440.webp 1440w"
-      imagesizes="(max-width: 1023px) 100vw, 40vw"
+      href="/assets/media/gwk-forside-hero-sykehjem-fjord-1800.webp"
+      imagesrcset="/assets/media/gwk-forside-hero-sykehjem-fjord-960.webp 960w, /assets/media/gwk-forside-hero-sykehjem-fjord-1440.webp 1440w, /assets/media/gwk-forside-hero-sykehjem-fjord-1800.webp 1800w"
+      imagesizes="100vw"
       fetchpriority="high"
     />
     <!--HOME-PRELOAD-END-->
@@ -63,13 +63,13 @@
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Voces&display=swap"
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript>
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Voces&display=swap"
       />
     </noscript>
     <meta name="theme-color" content="#062A6A" />
