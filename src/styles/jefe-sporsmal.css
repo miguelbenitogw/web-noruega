@@ -4,9 +4,10 @@
    Móvil (< 768 px): rejilla de 2 columnas de tarjetas, foto cuadrada arriba y
    la pregunta debajo. La tarjeta abierta ocupa el ancho completo, con la foto
    en 16:10 y la respuesta entera sobre navy.
-   Escritorio (≥ 768 px): mosaico editorial de 12 columnas con piezas 7/5,
-   5/7, 7/5. Foto a sangre y la pregunta en blanco sobre un degradado navy que
-   solo cubre la zona del texto. Al abrir, la pieza se tiñe de navy.
+   Escritorio (≥ 1024 px): mosaico de 3 × 2 piezas iguales de 230–260 px de
+   alto (2 columnas entre 768 y 1023). Foto a sangre y la pregunta en blanco
+   sobre un degradado navy que solo cubre la zona del texto. Al abrir, la pieza
+   se tiñe de navy y la respuesta se abre a todo el ancho debajo de su fila.
 
    Contraste: el texto empieza donde el degradado ya va al 80 % de navy; con
    una foto blanca detrás eso da ≥ 7:1 para el blanco (AA holgado).
@@ -22,8 +23,8 @@
   /* Al abrir una tarjeta de la columna derecha, la siguiente sube a tapar el hueco. */
   grid-auto-flow:row dense}
 .gwk.p-home .spm-flis{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:var(--radius-md);background:var(--kort);overflow:hidden;
-  scroll-margin-top:calc(var(--nav-h) + 12px);view-transition-class:spm}
-.gwk.p-home .spm-h{display:flex;flex:1;margin:0;font:inherit}
+  scroll-margin-top:calc(var(--nav-h) + 12px);view-transition-name:var(--spm-vt);view-transition-class:spm}
+.gwk.p-home .spm-h{display:flex;flex:1;margin:0;font:inherit;scroll-margin-top:calc(var(--nav-h) + 12px)}
 .gwk.p-home .spm-knapp{display:flex;flex-direction:column;flex:1;width:100%;margin:0;padding:0;border:0;background:none;color:var(--navy);
   font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .gwk.p-home .spm-foto{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:var(--linje)}
@@ -60,37 +61,51 @@
 .gwk.p-home .spm-flis:has(.spm-knapp:focus-visible){outline:3px solid var(--bla);outline-offset:3px}
 .gwk.p-home .spm-svar a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
-/* ---------- Escritorio y tableta: mosaico ---------- */
+/* ---------- Escritorio y tableta: mosaico de piezas iguales ---------- */
 @media (min-width:768px){
-  .gwk.p-home .spm-mosaikk{grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;grid-auto-flow:row}
-  .gwk.p-home .spm-bred,.gwk.p-home .spm-bred.er-apen{grid-column:span 7}
-  .gwk.p-home .spm-smal,.gwk.p-home .spm-smal.er-apen{grid-column:span 5}
-  .gwk.p-home .spm-flis{min-height:clamp(340px, 22vw + 110px, 420px);background:var(--navy);isolation:isolate}
+  /* 2 columnas en tableta y 3 × 2 desde 1024 px. «dense» deja que las piezas
+     que siguen a la abierta rellenen su fila: la respuesta cae justo debajo. */
+  .gwk.p-home .spm-mosaikk{--spm-h:clamp(230px, 6vw + 170px, 260px);grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;grid-auto-flow:row dense}
+  .gwk.p-home .spm-flis{height:var(--spm-h);background:var(--navy);isolation:isolate}
+  .gwk.p-home .spm-h{position:relative}
   .gwk.p-home .spm-knapp{position:absolute;inset:0;justify-content:flex-end;color:#fff}
   .gwk.p-home .spm-foto{position:absolute;inset:0;z-index:-2;width:100%;height:100%;aspect-ratio:auto;transition:transform .4s var(--ease)}
-  /* Degradado solo bajo el texto: 0 → 80 % en los primeros 88 px, el texto empieza en 96 */
-  .gwk.p-home .spm-tekst{flex:none;gap:8px;padding:96px 32px 22px;
-    background:linear-gradient(180deg,rgba(6,42,106,0) 0,rgba(6,42,106,.8) 88px,rgba(6,42,106,.94) 100%)}
+  /* Degradado solo bajo el texto: 0 → 80 % en los primeros 48 px, el texto empieza en 56 */
+  .gwk.p-home .spm-tekst{flex:none;gap:6px;padding:56px 24px 14px;
+    background:linear-gradient(180deg,rgba(6,42,106,0) 0,rgba(6,42,106,.8) 48px,rgba(6,42,106,.94) 100%)}
   .gwk.p-home .spm-tag{color:rgba(255,255,255,.88)}
-  .gwk.p-home .spm-tittel{max-width:18ch;color:#fff;font-size:clamp(23px, .9vw + 14px, 30px);line-height:1.12;letter-spacing:-.015em;hyphens:manual}
-  .gwk.p-home .spm-smal .spm-tittel{font-size:clamp(21px, .6vw + 14px, 26px)}
-  .gwk.p-home .spm-mer{margin-top:2px;color:#fff;font-size:15px}
+  .gwk.p-home .spm-tittel{color:#fff;font-size:clamp(19px, .5vw + 13px, 22px);line-height:1.18;letter-spacing:-.01em;hyphens:manual}
+  /* La pieza entera es el botón (≥ 230 px de alto): la fila «Se svaret» puede ser baja */
+  .gwk.p-home .spm-mer{min-height:28px;margin-top:2px;color:#fff;font-size:15px}
   .gwk.p-home .spm-pm{display:block}
   @media (hover:hover){
     .gwk.p-home .spm-flis:not(.er-apen):hover .spm-foto{transform:scale(1.03)}
     .gwk.p-home .spm-flis:not(.er-apen):hover .spm-mer{text-decoration:underline;text-underline-offset:4px}
   }
 
-  /* Abierta: la pieza se tiñe de navy y el texto pasa al flujo */
-  .gwk.p-home .spm-flis.er-apen::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(6,42,106,.93)}
-  .gwk.p-home .er-apen .spm-knapp{position:static;flex:none;justify-content:flex-start}
-  .gwk.p-home .er-apen .spm-tekst{padding:20px 32px 4px;background:none}
-  .gwk.p-home .er-apen .spm-tittel{font-size:clamp(21px, .6vw + 14px, 26px)}
-  .gwk.p-home .er-apen .spm-mer{margin:0 -8px 0 0}
+  /* Abierta: la pieza se deshace (display:contents) y sus dos partes entran en
+     la rejilla: la pregunta se queda en su celda, teñida de navy, y la
+     respuesta ocupa la fila siguiente a todo el ancho. Una lengüeta navy une
+     las dos por encima del hueco. */
+  .gwk.p-home .spm-flis.er-apen{display:contents;view-transition-name:none}
+  .gwk.p-home .er-apen .spm-h{height:var(--spm-h);border-radius:var(--radius-md) var(--radius-md) 0 0;background:var(--navy);isolation:isolate;view-transition-name:var(--spm-vt);view-transition-class:spm}
+  .gwk.p-home .er-apen .spm-h::after{content:"";position:absolute;left:0;right:0;top:100%;height:calc(12px + var(--radius-md));background:var(--navy)}
+  .gwk.p-home .er-apen .spm-knapp{overflow:hidden;border-radius:inherit}
+  .gwk.p-home .er-apen .spm-knapp::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(6,42,106,.9)}
+  /* Deshace los ajustes de la tarjeta abierta de móvil: la pregunta no se mueve */
+  .gwk.p-home .er-apen .spm-tekst{padding:56px 24px 14px;background:none}
+  .gwk.p-home .er-apen .spm-tag{color:rgba(255,255,255,.88)}
+  .gwk.p-home .er-apen .spm-tittel{font-size:clamp(19px, .5vw + 13px, 22px)}
+  .gwk.p-home .er-apen .spm-mer{order:0;align-self:auto;margin:2px 0 0;padding:0}
   .gwk.p-home .er-apen .spm-pm::after{transform:rotate(0)}
-  .gwk.p-home .spm-svar{padding:2px 32px 28px}
-  .gwk.p-home .spm-svar p{font-size:17px;max-width:56ch}
-  .gwk.p-home .spm-flis:has(.spm-knapp:focus-visible){outline-color:var(--bla)}
+  .gwk.p-home .spm-svar{position:relative;grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 40px;
+    padding:26px 32px 28px;border-radius:var(--radius-md);background:var(--navy)}
+  .gwk.p-home .spm-svar p{flex:1 1 32em;font-size:17px;max-width:68ch}
+  .gwk.p-home .spm-svar .lenkepil{margin-top:0}
+  .gwk.p-home .er-apen .spm-h:has(.spm-knapp:focus-visible){outline:3px solid var(--bla);outline-offset:3px}
+}
+@media (min-width:1024px){
+  .gwk.p-home .spm-mosaikk{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 /* Transición del cambio de tamaño (View Transitions, solo si no hay reduced motion: lo decide el JS) */

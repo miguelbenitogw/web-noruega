@@ -1286,10 +1286,10 @@ const run = async () => {
       tallHtml,
       `<section>${jefeTilHtml(f.BIDRAG, '', 0)}</section>`,
       `<section>${jefeTilHtml(f.KART, '', 0)}${kommunerHtml}</section>`,
+      `<section>${jefeTilHtml(f.SPORSMAL, '', 0)}</section>`,
       `<section>${jefeTilHtml(f.VIKAR_ELLER_FAST, '', 0)}<ul>${f.VIKAR_ELLER_FAST.rader
         .map((r) => `<li>${esc(r.omrade)}: ${esc(f.VIKAR_ELLER_FAST.kolonner.vikar)} – ${esc(r.vikar)}. ${esc(f.VIKAR_ELLER_FAST.kolonner.gw)} – ${esc(r.gw)}.</li>`)
         .join('')}</ul></section>`,
-      `<section>${jefeTilHtml(f.SPORSMAL, '', 0)}</section>`,
       `<section><h2>${esc(f.MEDIA.tittel)}</h2><p>${esc(f.MEDIA.tekst)}</p><ul>${f.MEDIA.saker
         .map((m) => `<li><a href="${esc(m.href)}">${esc(m.tittel)}</a> (${esc(m.kommune)}, ${esc(m.dato)}): ${esc(m.tekst)}</li>`)
         .join('')}</ul></section>`,
