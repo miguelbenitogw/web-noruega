@@ -35,7 +35,7 @@
 .gwk:is(.p-home,.p-sub){--fs-h1-sub:clamp(30px, 5.5vw + 11px, 36px);--fs-h1-home:36px;--fs-h2:26px;--fs-h3:18px;--fs-lead:17px;--fs-body:16px;--fs-small:14px;--fs-label:13px;--fs-stat:clamp(26px, 1.2rem + 1vw, 32px);--section-y:clamp(48px, 4vw + 32px, 88px)}
 /* jefe.css §7.1 baja a 14 px (peldaño small) listas y textos corridos con un
    selector de peso 0,5,0; aquí, con más peso, suben a cuerpo. */
-.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.tall li, .gevinster li, .kort p, .grunn p, .tp-funk .grunn p, .stegrute .st p, .liste-kort li, .steg4 p, .bit p, .sp-liste li, .sp-merknad, ul.hake li, .trygghet li, .verdier .kort p, .kart-topp, .forklaring, .merknad){font-size:var(--fs-body);line-height:1.5}
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.tall li, .gevinster li, .behov-kort li, .kort p, .grunn p, .tp-funk .grunn p, .stegrute .st p, .liste-kort li, .steg4 p, .bit p, .sp-liste li, .sp-merknad, ul.hake li, .trygghet li, .verdier .kort p, .kart-topp, .forklaring, .merknad){font-size:var(--fs-body);line-height:1.5}
 /* Peldaño small (14): fuentes, metadatos, tarjeta de visita, pie, escala y cifras. */
 .gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.tall small, .faktum small, .vk-firma, .vk-adresse, .vk-adresse span, .vk-kontor2, .vk-fot, .bunn, .bunn a, .bunn .tekstknapp, .fotokreditt, .fotokreditt a, .skala-bar li, .skala-bar .timer, .skala-bar .beskr, .sp-kilde, .art-meta, .medie-meta, .trinn li){font-size:var(--fs-small);line-height:1.5}
 /* Etiquetas (13, 600, mayúsculas donde ya lo eran). */
