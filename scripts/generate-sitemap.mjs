@@ -106,7 +106,10 @@ const newestDate = (dates) => {
 
 /* ─── frontmatter ────────────────────────────────────────────────────────── */
 
-const parseFrontmatter = (raw) => {
+const parseFrontmatter = (input) => {
+  // Igual que el prerender: sin BOM y aceptando CRLF. Con `^---\n` a secas un
+  // checkout en CRLF dejaba los artículos fuera del sitemap sin avisar.
+  const raw = input.replace(/^\uFEFF/, '').split('\r\n').join('\n')
   const match = raw.match(/^---\n([\s\S]*?)\n---\n?/)
   if (!match) return {}
 
