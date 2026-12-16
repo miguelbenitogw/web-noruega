@@ -141,7 +141,7 @@ function Bidrag() {
  * src/styles/jefe-kart.css): el DOM tiene siempre los puntos y las cifras
  * finales, y con prefers-reduced-motion (o sin IntersectionObserver) no se anima.
  */
-const KART_STEG_MS = 25
+const KART_STEG_MS = 85
 const KART_RANG = new Map(
   [...KART_KOMMUNER].sort((a, b) => a.cy - b.cy).map((k, i) => [k.navn, i]),
 )
@@ -151,7 +151,7 @@ const kartForsinkelse = (navn, y) => {
   const naermest = KART_KOMMUNER.reduce((a, b) => (Math.abs(b.cy - y) < Math.abs(a.cy - y) ? b : a))
   return KART_RANG.get(naermest.navn) * KART_STEG_MS
 }
-const KART_TOTAL_MS = (KART_KOMMUNER.length - 1) * KART_STEG_MS + 420
+const KART_TOTAL_MS = (KART_KOMMUNER.length - 1) * KART_STEG_MS + 900
 
 const kanAnimere = () =>
   typeof window !== 'undefined' &&
@@ -194,7 +194,7 @@ function Kart() {
         io.disconnect()
         setFase('spill')
       }
-    }, { threshold: 0.3 })
+    }, { threshold: 0.55 })
     io.observe(ref.current)
     return () => io.disconnect()
   }, [fase])
@@ -231,7 +231,7 @@ function Kart() {
               </circle>
             ))}
             {KART_NAVNELAPPER.map((n) => (
-              <g key={n.navn} className="kart-lapp" style={{ '--d': `${kartForsinkelse(n.navn, n.y) + 300}ms` }}>
+              <g key={n.navn} className="kart-lapp" style={{ '--d': `${kartForsinkelse(n.navn, n.y) + 500}ms` }}>
                 <text x={n.x} y={n.y} textAnchor={n.anchor} fontFamily="Poppins, sans-serif" fontSize="13" fontWeight="600" fill="none" stroke="#FFFFFF" strokeWidth="3.5" strokeLinejoin="round" aria-hidden="true">{n.navn}</text>
                 <text x={n.x} y={n.y} textAnchor={n.anchor} fontFamily="Poppins, sans-serif" fontSize="13" fontWeight="600" fill="#062A6A">{n.navn}</text>
               </g>
