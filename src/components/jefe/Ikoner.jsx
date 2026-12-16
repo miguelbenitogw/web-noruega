@@ -51,3 +51,15 @@ export function Strek({ stroke = '#8A94A6', size = 18, strokeWidth = '2.2', styl
     </svg>
   )
 }
+
+/**
+ * Flecha en diagonal de los enlaces que salen de la web (prensa): misma línea
+ * y tamaño que <Pil />, sin caja, para que se lea «enlace externo».
+ */
+export function UtPil() {
+  return (
+    <svg className="pil" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7 17L17 7M9 7h8v8" />
+    </svg>
+  )
+}

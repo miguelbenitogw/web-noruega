@@ -248,14 +248,11 @@
 .gwk.p-sub.p-b2 .tp .knapp{width:100%}
 
 /* ---------- Talentportalen ---------- */
-.gwk.p-b2.p-tal .tur-ramme{overflow:visible;background:none;border:0;border-radius:0;box-shadow:none}
-.gwk.p-b2.p-tal .tur-ramme::after{content:none}
-.gwk.p-b2.p-tal .tur-ramme img{border-radius:var(--radius-md);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 16px 32px -20px rgba(0,0,0,.6)}
-.gwk.p-b2.p-tal .tur-ramme:hover img{transform:none}
+.gwk.p-b2.p-tal .tur-ramme{--tur-forhold:10/11;border:0;border-radius:var(--radius-md);box-shadow:0 16px 32px -20px rgba(6,42,106,.6)}
 .gwk.p-b2.p-tal .tur-rad{gap:24px}
 .gwk.p-b2.p-tal .tur-tekst{gap:20px}
 .gwk.p-b2.p-tal .tur-tekst .knapp{width:100%;justify-content:center}
-.gwk.p-b2.p-tal .tur-spill{width:48px;height:48px;margin:-24px 0 0 -24px}
+.gwk.p-b2.p-tal .tur-dialog{padding:8px}
 .gwk.p-b2.p-tal .tp-funk{display:block;border-top:1px solid var(--linje)}
 .gwk.p-b2.p-tal .tp-funk .grunn p{font-size:var(--fs-body)}
 .gwk.p-b2.p-tal .statusrad{margin-top:10px;gap:4px 14px}
@@ -269,6 +266,7 @@
 .gwk.p-b2.p-tal .fordeler{gap:28px}
 .gwk.p-b2.p-tal .fordeler .tekst{flex:none;width:100%}
 .gwk.p-b2.p-tal .fordeler .bilde{flex:none;width:100%}
+.gwk.p-b2.p-tal .fordeler .media{flex:none;width:100%;align-items:stretch;gap:20px}
 .gwk.p-b2.p-tal .gratis{border-left-color:var(--navy);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
 .gwk.p-b2.p-tal .fordeler .knapper{flex-direction:column}
 .gwk.p-b2.p-tal .fordeler .knapp{width:100%}
@@ -308,17 +306,6 @@
 .gwk.p-b2.p-om .video-tittel{max-width:none}
 .gwk.p-b2.p-om .tema-side.video-side{max-width:280px;margin:0 auto}
 .gwk.p-b2.p-om .video{border-radius:var(--radius-md)}
-
-/* ---------- Kontakt ---------- */
-.gwk.p-b2.p-kontakt .kontakt-side .wrap{gap:36px}
-.gwk.p-b2.p-kontakt .personer{grid-template-columns:1fr;gap:0;border-top:2px solid var(--navy)}
-.gwk.p-b2.p-kontakt .person{display:grid;grid-template-columns:64px 1fr;gap:0 14px;background:none;border-radius:0;padding:16px 0;border-bottom:1px solid var(--linje)}
-.gwk.p-b2.p-kontakt .person img,.gwk.p-b2.p-kontakt .person .initialer{grid-row:span 4;width:64px;height:64px;margin:0}
-.gwk.p-b2.p-kontakt .person .rolle{margin:0 0 2px}
-.gwk.p-b2.p-kontakt .person a{min-height:44px;font-size:var(--fs-body)}
-.gwk.p-b2.p-kontakt .skjema-panel{margin:0 -20px;padding:28px 20px;border-radius:0}
-.gwk.p-b2.p-kontakt .felt input,.gwk.p-b2.p-kontakt .felt textarea{min-height:48px}
-.gwk.p-b2.p-kontakt .skjema-panel .knapp{align-self:stretch}
 
 /* ---------- Bloque «Kontakt» del final: navy, botones a todo el ancho ---------- */
 .gwk:is(.p-home,.p-sub) section.kontakt{padding-block:var(--section-y-band)}

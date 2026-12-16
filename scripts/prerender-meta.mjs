@@ -13,6 +13,7 @@ import * as jefeSykepleierne from '../src/data/jefe/sykepleierne.js'
 import * as jefeTalentportalen from '../src/data/jefe/talentportalen.js'
 import * as jefeNyheter from '../src/data/jefe/nyheter.js'
 import { KONTAKT as JEFE_KONTAKT } from '../src/data/jefe/felles.js'
+import { HERO as KONTAKT_HERO } from '../src/data/jefe/kontakt.js'
 
 const DIST_DIR = path.resolve('dist')
 const INDEX_PATH = path.join(DIST_DIR, 'index.html')
@@ -496,11 +497,13 @@ const ROUTES = {
   },
   '/nyheter': {
     schemaType: 'CollectionPage',
-    // Title y descripción de design/jefe/artikler.html. Espejo de seo.js.
-    title: 'Artikler – Global Working',
-    description: 'Artikler, intervjuer og nyheter fra Global Working om rekruttering av faste sykepleiere fra Sør-Europa til norske kommuner.',
+    // Artículos y prensa en una sola página (filtro «I media»). Espejo de seo.js.
+    title: 'Artikler og medieomtale – Global Working',
+    description: 'Artikler, intervjuer og nyheter fra Global Working om rekruttering av faste sykepleiere fra Sør-Europa til norske kommuner, og hva mediene har skrevet om dem.',
     h1: jefeH1(jefeNyheter.HERO),
-    sections: () => jefeTilHtml({ ingress: jefeNyheter.HERO.ingress }),
+    // La prensa va como enlaces rastreables, de la misma lista MEDIA que pinta
+    // React (src/data/jefe/forside.js), con su etiqueta de pago o de anunciante.
+    sections: () => jefeTilHtml({ ingress: jefeNyheter.HERO.ingress }) + jefeMediaHtml(jefeForside.MEDIA, jefeNyheter.MEDIE.anker),
     kontaktBody: true,
     keywords: 'Global Working nyheter, rekruttering nyheter Norge, arbeidsliv Norge',
     breadcrumbName: 'Nyheter',
@@ -566,7 +569,9 @@ const ROUTES = {
     description: 'Snakk med rådgiverne Miriam Svendsen og Gro Anette Nordskog om rekruttering av sykepleiere og helsefagarbeidere. Uforpliktende samtale, svar innen én virkedag.',
     keywords: 'kontakt Global Working, rekruttering kontakt, samarbeid Norge',
     breadcrumbName: 'Kontakt',
-    bodyExtra: '<h2>Ta kontakt med oss</h2><p>Har du spørsmål om rekruttering, samarbeid eller kandidatportalen? Vi svarer gjerne. E-post: kontakt@globalworking.no. Telefon: +47 408 98 448. Besøksadresse: Avenida de la Albufereta 44, Alicante, Spania.</p>',
+    // El h1 del hero rediseñado (src/data/jefe/kontakt.js), el mismo que pinta React.
+    h1: KONTAKT_HERO.tittel,
+    bodyExtra: '<h2>Ta kontakt med oss</h2><p>Har du spørsmål om rekruttering, samarbeid eller kandidatportalen? Vi svarer gjerne. E-post: kontakt@globalworking.no. Telefon: +47 408 98 448. Kontor: Oscars gate 27, 0352 Oslo, og Avenida de la Albufereta 44, Alicante, Spania.</p>',
     // La lista de personas se genera de `contacts` (ver buildContactsBody).
     contactsBody: true,
     extras: { kind: 'contacts' },
@@ -678,6 +683,7 @@ const NAV_LINKS = [
   { href: '/sykepleierne', label: 'Sykepleierne' },
   { href: '/talentportalen', label: 'Talentportalen' },
   { href: '/nyheter', label: 'Artikler' },
+  { href: '/nyheter#media', label: 'I media' },
   { href: '/kontakt', label: 'Kontakt' },
 ]
 
@@ -884,6 +890,19 @@ const buildContactsBody = () => {
     })
     .join('')
   return `<h2>Rådgiverne våre</h2><ul>${items}</ul>`
+}
+
+/**
+ * Prensa de /nyheter: titular enlazado al medio, etiqueta («For abonnenter»,
+ * «Annonsørinnhold»…) si la tiene, municipio y fecha. Sale de MEDIA, la misma
+ * lista que pinta React, así que no puede desfasarse.
+ */
+const jefeMediaHtml = (media, anker) => {
+  if (!media?.saker?.length) return ''
+  const items = media.saker
+    .map((m) => `<li><a href="${esc(m.href)}">${esc(m.tittel)}</a>${m.merke ? ` [${esc(m.merke)}]` : ''} (${esc(m.kommune)}, ${esc(m.dato)}): ${esc(m.tekst)}</li>`)
+    .join('')
+  return `<section id="${esc(anker)}"><h2>${esc(media.tittel)}</h2><ul>${items}</ul></section>`
 }
 
 /** Índice de noticias generado de los .md, nunca a mano. */
