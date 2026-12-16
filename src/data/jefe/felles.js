@@ -45,7 +45,8 @@ export const MENY_KONTAKT = { href: '/kontakt', label: 'Kontakt' }
 
 export const BUNN = {
   lema: 'WORK ABROAD · LIVE ABROAD',
-  copyright: '© Global Working · ISO 9001:2015 · ',
+  // Nombre legal y org.nr. de la empresa noruega (Brønnøysundregistrene).
+  copyright: '© Global Working Norway AS · Org.nr. 918 941 851 · ',
   nettsted: { href: '/', label: 'globalworking.no' },
   // Añadidos al pie del diseño: las dos páginas institucionales…
   lenker: [
@@ -56,7 +57,13 @@ export const BUNN = {
   juridisk: [
     { href: '/personvern', label: 'Personvern' },
     { href: '/cookies', label: 'Informasjonskapsler' },
+    { href: '/vilkar', label: 'Vilkår' },
+    { href: '/kvalitetspolicy', label: 'Kvalitetspolicy' },
   ],
+  // Botón que vuelve a abrir el aviso de cookies para cambiar o retirar el consentimiento.
+  samtykke: 'Endre samtykke',
+  // La certificación es de la sociedad española, no de «Global Working» en general.
+  iso: 'ISO 9001:2015-sertifisert: Global Working Recruitment S.L.',
 }
 
 /** Bloque «Kontakt» del final de cada página (id="kontakt"). */

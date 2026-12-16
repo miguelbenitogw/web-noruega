@@ -825,3 +825,10 @@
 .gwk.p-art [hidden]{display:none !important}
 @media (max-width:980px){.gwk.p-art .art-rutenett{grid-template-columns:repeat(2,minmax(0,1fr))}.gwk.p-art .art-kort,.gwk.p-art .art-kort.stor{grid-column:span 1}}
 @media (max-width:600px){.gwk.p-art .art-rutenett{grid-template-columns:1fr}}
+
+/* ==========================================================================
+   6. Ajustes propios (no vienen del diseño)
+   ========================================================================== */
+/* «Endre samtykke» en el pie: un botón que se ve como los enlaces de al lado. */
+.gwk .bunn .tekstknapp{background:none;border:0;padding:0;margin:0;font:inherit;color:var(--gra);text-decoration:underline;cursor:pointer}
+.gwk .bunn .tekstknapp:hover{color:var(--navy)}

@@ -1,11 +1,14 @@
 import { BUNN } from '../../data/jefe/felles'
+import { openConsentBanner } from '../../lib/analytics'
 
 /**
  * Pie del diseño del jefe (.bunn).
  *
- * Lo del diseño: el lema y la línea de copyright. Añadido: Om oss y Kontakt
- * en medio y, en letra pequeña a todo el ancho (la clase .fotokreditt del
- * propio CSS del jefe), los enlaces legales.
+ * Lo del diseño: el lema y la línea de copyright (ahora con el nombre legal y
+ * el org.nr.). Añadido: Om oss y Kontakt en medio y, en letra pequeña a todo
+ * el ancho (la clase .fotokreditt del propio CSS del jefe), los enlaces
+ * legales, «Endre samtykke» (reabre el aviso de cookies) y la ISO atribuida
+ * a Global Working Recruitment S.L.
  */
 export default function JefeFooter() {
   return (
@@ -31,6 +34,10 @@ export default function JefeFooter() {
               <a href={l.href}>{l.label}</a>
             </span>
           ))}
+          {' · '}
+          <button type="button" className="tekstknapp" onClick={openConsentBanner}>{BUNN.samtykke}</button>
+          {' · '}
+          {BUNN.iso}
         </span>
       </div>
     </footer>
