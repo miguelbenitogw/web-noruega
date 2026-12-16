@@ -26,6 +26,25 @@
 
 @media (max-width:767px){
 
+/* ---------- Escala móvil única (verificador móvil, 16/12/2026) ----------
+   Tokens de .gwk redefinidos por debajo de 768 px. Mismos valores que las
+   páginas de legado (index.css, bloque «Escala móvil»):
+   h1 interior clamp(30,5.5vw+11,36) · h1 portada 36 · h2 26 · h3 18 ·
+   entradilla 17 · cuerpo 16 · small 14 · etiqueta 13. Nada por debajo de 12.
+   Sección: 48 px arriba y abajo (hueco de 96 entre secciones). */
+.gwk:is(.p-home,.p-sub){--fs-h1-sub:clamp(30px, 5.5vw + 11px, 36px);--fs-h1-home:36px;--fs-h2:26px;--fs-h3:18px;--fs-lead:17px;--fs-body:16px;--fs-small:14px;--fs-label:13px;--fs-stat:clamp(26px, 1.2rem + 1vw, 32px);--section-y:clamp(48px, 4vw + 32px, 88px)}
+/* jefe.css §7.1 baja a 14 px (peldaño small) listas y textos corridos con un
+   selector de peso 0,5,0; aquí, con más peso, suben a cuerpo. */
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.tall li, .gevinster li, .kort p, .grunn p, .tp-funk .grunn p, .stegrute .st p, .liste-kort li, .steg4 p, .bit p, .sp-liste li, .sp-merknad, ul.hake li, .trygghet li, .verdier .kort p, .kart-topp, .forklaring, .merknad){font-size:var(--fs-body);line-height:1.5}
+/* Peldaño small (14): fuentes, metadatos, tarjeta de visita, pie, escala y cifras. */
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.tall small, .faktum small, .vk-firma, .vk-adresse, .vk-adresse span, .vk-kontor2, .vk-fot, .bunn, .bunn a, .bunn .tekstknapp, .fotokreditt, .fotokreditt a, .skala-bar li, .skala-bar .timer, .skala-bar .beskr, .sp-kilde, .art-meta, .medie-meta, .trinn li){font-size:var(--fs-small);line-height:1.5}
+/* Etiquetas (13, 600, mayúsculas donde ya lo eran). */
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.kicker, .tag, .status, .merkelapp, .stegrute .merkelapp, .spm-tag, .bek-tag, .niva, .medie-merke, .medie-navn, .bunn .lema, .bit-sted, thead th, .natur-rad figcaption, .vl-etikett){font-size:var(--fs-label);line-height:1.3}
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .trinn li::before{font-size:12px}
+/* h3: un solo tamaño (18); 20 solo en la pieza destacada. */
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.mosaikk .bit h3, .mosaikk .bit-l h3, .stegrute .st h3, .mv-fold-tittel, .mv-fold-tittel button){font-size:var(--fs-h3);line-height:1.3}
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.mosaikk .bit-xl h3, .sp-hode h3){font-size:20px;line-height:1.2}
+
 /* ---------- Base ---------- */
 .gwk:is(.p-home,.p-sub){--linje-lys:rgba(255,255,255,.2);--dock-h:71px;overflow-x:clip}
 .gwk:is(.p-home,.p-sub) .hode{gap:10px}

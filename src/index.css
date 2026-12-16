@@ -276,3 +276,26 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ── Escala móvil (< 768 px) de las páginas de legado ───────────────────
+   Mismos valores que los tokens de .gwk en jefe-movil.css (verificador
+   móvil, 16/12/2026): h1 clamp(30, 5.5vw + 11, 36) · h2 26 · h3 18 ·
+   entradilla 17 · cuerpo 16 · small 14 · etiqueta 13. Fuera de capa a
+   propósito: así va después de las utilidades de Tailwind y las sustituye
+   solo en móvil (lg:* y sm:* siguen mandando por encima). */
+@media (max-width: 767px) {
+  h1:is(.text-display, .text-display-sm, .text-display-lg) {
+    font-size: clamp(30px, 5.5vw + 11px, 36px);
+    line-height: 1.08;
+  }
+  h2:is(.text-display, .text-display-sm),
+  .gw-prose h2, article h2.font-heading {
+    font-size: 26px;
+    line-height: 1.15;
+  }
+  .text-body { font-size: 16px; }
+  article .text-body { line-height: 1.6; }
+  .text-body-lg { font-size: 17px; }
+  .text-body-xs, .gw-meta, .gw-step { font-size: 14px; }
+  .gw-kicker, .gw-label { font-size: 13px; }
+}
