@@ -65,19 +65,19 @@ export const BIDRAG = {
 
 export const KART = {
   kicker: 'Over hele landet',
-  // Sin nombres de kommuner salvo Vågå y Sør-Fron (decisión del cliente, 16-12-2026).
-  tittel: 'Fra nord til sør i hele landet',
+  tittel: 'Fra Berlevåg i nord til Åmli i sør',
   tekst: 'I sesongen 2025–26 begynte sykepleierne våre å jobbe i 52 kommuner – i byene og i distriktene, fra Finnmark til Agder.',
   tall: [
     { tall: '120', tekst: 'sykepleiere i 2025–26' },
     { tall: '52', tekst: 'kommuner over hele landet' },
   ],
   topp: [
-    { t: 'Hvert punkt er en kommune der sykepleierne våre jobber – blant dem ' }, { b: 'Vågå' }, { t: ', med seks sykepleiere.' },
+    { t: 'Flest sykepleiere i ' }, { b: 'Åfjord' }, { t: ' (8), ' }, { b: 'Voss' }, { t: ' (7) og ' }, { b: 'Vågå' },
+    { t: ' (6). Hold musen over et punkt for å se kommunen.' },
   ],
   forklaring: 'Jo større punkt, desto flere sykepleiere i kommunen',
   svgTittel: 'Kart over Norge med kommunene der sykepleierne våre jobbet i 2025–26',
-  svgBeskrivelse: '120 sykepleiere i 52 kommuner over hele landet, fra nord til sør.',
+  svgBeskrivelse: '120 sykepleiere i 52 kommuner, fra Berlevåg i nord til Åmli i sør. Flest i Åfjord, Voss og Vågå.',
 }
 
 export const VIKAR_ELLER_FAST = {
@@ -145,8 +145,6 @@ export const SPORSMAL = {
   ],
 }
 
-// Solo saker que nevner Global Working (NRK og GD om Vågå). Snåsningen og
-// Fagbladet ble tatt ut 16-12-2026: de nevner ikke Global Working.
 export const MEDIA = {
   kicker: 'I media',
   tittel: 'Kommunene og sykepleierne våre i media',
@@ -170,6 +168,26 @@ export const MEDIA = {
       tittel: '– Det tok to dagar å forstå kva «fjernsyn» var',
       href: 'https://www.gd.no/det-tok-to-dagar-a-forsta-kva-fjernsyn-var/f/5-18-2514844',
       tekst: 'Raúl og Daniel bytta spansk sol med snø og dialekt – og sjarmerer pasientane.',
+      lenketekst: 'Les saken',
+    },
+    {
+      medie: 'snasningen',
+      merke: 'For abonnenter',
+      kommune: 'Snåsa',
+      dato: '26. juli 2026',
+      tittel: 'Fra Spania til Snåsa: – Norsk er vanskelig, men snåsisk er vanskeligst',
+      href: 'https://www.snasningen.no/fra-spania-til-snasa-norsk-er-vanskelig-men-snasisk-er-vanskeligst/s/5-118-111570',
+      tekst: 'Ana og Andrea stortrives i Snåsa og på Snåsa sykeheim.',
+      lenketekst: 'Les saken',
+    },
+    {
+      medie: 'fagbladet',
+      merke: null,
+      kommune: 'Larvik',
+      dato: '9. juni 2023',
+      tittel: 'Sykepleier Violeta tredoblet lønna og fikk halvparten så mange pasienter',
+      href: 'https://www.fagbladet.no/nyheter/sykepleier-violeta-tredoblet-lonna-og-fikk-halvparten-sa-mange-pasienter/176335',
+      tekst: 'Violeta kom til Norge i 2018 og jobber fast på et kommunalt sykehjem i Larvik.',
       lenketekst: 'Les saken',
     },
   ],

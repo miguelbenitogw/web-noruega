@@ -163,9 +163,8 @@ function Kart() {
             <desc id="kart-desc">{KART.svgBeskrivelse}</desc>
             <path d={KART_OMRISS} fill="#CFDBEE" stroke="#FFFFFF" strokeWidth="1.2" strokeLinejoin="round" />
             {KART_KOMMUNER.map((k) => (
-              <circle key={`${k.cx},${k.cy}`} cx={k.cx} cy={k.cy} r={k.r} fill="#DB532E" fillOpacity=".82" stroke="#FFFFFF" strokeWidth="1.5">
-                {/* Solo los puntos con nombre (Vågå) llevan texto al pasar el ratón. */}
-                {k.navn ? <title>{`${k.navn}: ${k.antall} ${k.antall === 1 ? 'sykepleier' : 'sykepleiere'}`}</title> : null}
+              <circle key={k.navn} cx={k.cx} cy={k.cy} r={k.r} fill="#DB532E" fillOpacity=".82" stroke="#FFFFFF" strokeWidth="1.5">
+                <title>{`${k.navn}: ${k.antall} ${k.antall === 1 ? 'sykepleier' : 'sykepleiere'}`}</title>
               </circle>
             ))}
             {KART_NAVNELAPPER.map((n) => (
