@@ -145,7 +145,29 @@ export const SPORSMAL = {
 export const MEDIA = {
   tittel: 'Kommunene og sykepleierne våre i media',
   tekst: 'Lokale og nasjonale medier har fortalt om sykepleierne våre og kommunene de jobber i.',
+  // Nyeste først. Datoene er sjekket mot sakene (16.12.2026). Kommunal Rapport
+  // er annonsørinnhold fra Global Working og er merket slik.
   saker: [
+    {
+      medie: 'kommunalrapport',
+      merke: 'Annonsørinnhold',
+      kommune: 'Sør-Fron og Vågå',
+      dato: '10. november 2026',
+      tittel: 'Flere kommuner tenker nytt om rekruttering av helsepersonell',
+      href: 'https://annonse.kommunal-rapport.no/annonse/flere-kommuner-tenker-nytt-om-rekruttering-av-helsepersonell/881815',
+      tekst: 'Sør-Fron og Vågå forteller hvordan de fikk faste sykepleiere fra Europa.',
+      lenketekst: 'Les saken',
+    },
+    {
+      medie: 'snasningen',
+      merke: 'For abonnenter',
+      kommune: 'Snåsa',
+      dato: '26. juli 2026',
+      tittel: 'Fra Spania til Snåsa: – Norsk er vanskelig, men snåsisk er vanskeligst',
+      href: 'https://www.snasningen.no/fra-spania-til-snasa-norsk-er-vanskelig-men-snasisk-er-vanskeligst/s/5-118-111570',
+      tekst: 'Ana og Andrea stortrives i Snåsa og på Snåsa sykeheim.',
+      lenketekst: 'Les saken',
+    },
     {
       medie: 'nrk',
       merke: 'Video',
@@ -164,16 +186,6 @@ export const MEDIA = {
       tittel: '– Det tok to dagar å forstå kva «fjernsyn» var',
       href: 'https://www.gd.no/det-tok-to-dagar-a-forsta-kva-fjernsyn-var/f/5-18-2514844',
       tekst: 'Raúl og Daniel bytta spansk sol med snø og dialekt – og sjarmerer pasientane.',
-      lenketekst: 'Les saken',
-    },
-    {
-      medie: 'snasningen',
-      merke: 'For abonnenter',
-      kommune: 'Snåsa',
-      dato: '26. juli 2026',
-      tittel: 'Fra Spania til Snåsa: – Norsk er vanskelig, men snåsisk er vanskeligst',
-      href: 'https://www.snasningen.no/fra-spania-til-snasa-norsk-er-vanskelig-men-snasisk-er-vanskeligst/s/5-118-111570',
-      tekst: 'Ana og Andrea stortrives i Snåsa og på Snåsa sykeheim.',
       lenketekst: 'Les saken',
     },
     {

@@ -705,7 +705,7 @@
 /* Enlaces con flecha: texto + flecha simple en línea (sin círculo naranja) */
 .gwk:is(.p-home,.p-sub) .lenkepil{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--navy);font-family:"Poppins",sans-serif;font-weight:500;text-decoration:none}
 .gwk:is(.p-home,.p-sub) .lenkepil:hover{color:var(--bla);text-decoration:underline;text-underline-offset:4px}
-.gwk:is(.p-home,.p-sub) .pil{width:16px;height:16px;border-radius:0;background:none;flex:none;transition:transform .15s var(--ease)}
+.gwk:is(.p-home,.p-sub) :is(.lenkepil, .bek-kort .lenkepil, .medie-kort .lenkepil) .pil{width:16px;height:16px;border-radius:0;background:none;flex:none;transition:transform .15s var(--ease)}
 .gwk:is(.p-home,.p-sub) .lenkepil:hover .pil{transform:translateX(3px)}
 .gwk:is(.p-home,.p-sub) .case-tekst .lenkepil{color:#fff}
 
@@ -812,3 +812,6 @@
 @media (max-width:767px){.gwk.p-sub.p-om .team{gap:24px}}
 /* Ruta de sykepleierne en móvil: miniaturas de 96 px con su propio encuadre */
 @media (max-width:560px){.gwk.p-b2 .stegrute .sb img[style*="--pos-smal"]{object-position:var(--pos-smal) !important}}
+/* I media: cinco piezas → rejilla de 3 columnas (antes 4 en una fila) */
+.gwk:is(.p-home,.p-sub) .medie-rad{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.gwk:is(.p-home,.p-sub) .medie-logo .medie-navn.medie-navn-stor{font-size:var(--fs-h3);line-height:1.1;letter-spacing:-.01em}
