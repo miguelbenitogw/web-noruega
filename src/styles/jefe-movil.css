@@ -11,9 +11,14 @@
    - Piezas nuevas (mv-*): src/components/jefe/Mobil.jsx.
 
    Lenguaje del mockup: fotos de la marca a sangre, el «libro de cifras»
-   (números grandes sobre filetes con la fuente debajo), listas con filetes en
-   lugar de tarjetas, botones con radio 8 px y naranja #C44A24 solo en los CTA.
-   Radios variados: 8 px botones, 6 px conmutadores, 4 px fotos, 12 px marcos.
+   (números grandes sobre filetes con la fuente debajo) y listas con filetes en
+   lugar de tarjetas.
+
+   El acabado (jefe.css §7) manda: aquí no se redefinen tokens, ni el color y
+   el radio de los botones, ni el foco, ni los kickers. Tamaños, radios, líneas
+   y colores salen de las variables de .gwk (--fs-*, --radius-*, --linje,
+   --oransje-knapp…). Lo único propio: --linje-lys (filete sobre navy) y
+   --dock-h (alto de la barra inferior).
    ========================================================================== */
 
 /* Fuera de móvil la barra inferior no existe. */
@@ -22,44 +27,24 @@
 @media (max-width:767px){
 
 /* ---------- Base ---------- */
-.gwk:is(.p-home,.p-sub){
-  --oransje:#C44A24;--oransje-mork:#A93D1C;--linje:rgba(6,42,106,.14);--linje-lys:rgba(255,255,255,.2);--tekst:#1d2433;--gra:#555B67;
-  font-size:16px;line-height:1.55;overflow-x:clip}
-.gwk:is(.p-home,.p-sub) .wrap{padding-left:20px;padding-right:20px}
-.gwk:is(.p-home,.p-sub) section{padding:56px 0}
-.gwk:is(.p-home,.p-sub) h1,.gwk:is(.p-home,.p-sub) h2,.gwk:is(.p-home,.p-sub) h3{letter-spacing:-.02em;text-wrap:balance}
-.gwk:is(.p-home,.p-sub) h2{font-size:28px;line-height:1.15;font-weight:600}
-.gwk:is(.p-home,.p-sub) h3{font-size:18px;line-height:1.3;letter-spacing:-.01em}
+.gwk:is(.p-home,.p-sub){--linje-lys:rgba(255,255,255,.2);--dock-h:71px;overflow-x:clip}
 .gwk:is(.p-home,.p-sub) .hode{gap:10px}
-.gwk:is(.p-home,.p-sub) .hode p,.gwk:is(.p-home,.p-sub) .sml-intro p,.gwk:is(.p-home,.p-sub) .tema-tekst p,.gwk:is(.p-home,.p-sub) .problem-tekst p,.gwk:is(.p-home,.p-sub) .kart-tekst>p,.gwk:is(.p-home,.p-sub) .delt-tekst p{font-size:16.5px}
-.gwk:is(.p-home,.p-sub) details p,.gwk:is(.p-home,.p-sub) .kort p,.gwk:is(.p-home,.p-sub) .behov-kort li,.gwk:is(.p-home,.p-sub) .grunn p,.gwk:is(.p-home,.p-sub) .liste-kort li{font-size:16px}
+/* En móvil estos textos suben del peldaño small al de cuerpo. */
+.gwk:is(.p-home,.p-sub) .kort p,.gwk:is(.p-home,.p-sub) .behov-kort li,.gwk:is(.p-home,.p-sub) .grunn p,.gwk:is(.p-home,.p-sub) .liste-kort li{font-size:var(--fs-body)}
 
-/* Kicker: texto plano solo en el hero; en las secciones sobra. */
-.gwk:is(.p-home,.p-sub) .kicker{display:block;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--bla)}
-.gwk:is(.p-home,.p-sub) .kicker::before{content:none}
-.gwk:is(.p-home,.p-sub) section:not(.hero):not(.sidehero):not(.sp-hero) .kicker{display:none}
-
-/* Botones: radio 8 px, 52 px de alto, sin píldoras. */
-.gwk:is(.p-home,.p-sub) .knapp{border-radius:8px;min-height:52px;padding:0 20px;justify-content:center;font-size:16px;line-height:1.2;text-align:center;transition:background-color .15s ease-out}
-.gwk:is(.p-home,.p-sub) .knapp:active{transform:scale(.98)}
-.gwk:is(.p-home,.p-sub) .knapp-oransje{background:var(--oransje)}
-.gwk:is(.p-home,.p-sub) .knapp-oransje:hover{background:var(--oransje-mork)}
-.gwk:is(.p-home,.p-sub) .knapp-linje{border:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
-.gwk:is(.p-home,.p-sub) .knapp:focus-visible,.gwk:is(.p-home,.p-sub) button:focus-visible,.gwk:is(.p-home,.p-sub) a:focus-visible,.gwk:is(.p-home,.p-sub) summary:focus-visible{outline:2px solid var(--bla);outline-offset:2px}
+/* Botones: el color, el radio y el foco son los del acabado; en móvil, 52 px de alto. */
+.gwk:is(.p-home,.p-sub) .knapp{min-height:52px;padding:0 20px;justify-content:center;line-height:1.2;text-align:center}
 .gwk:is(.p-home,.p-sub) .knapper{gap:10px}
-/* Enlaces con flecha: sin círculo naranja, enlace subrayado de 44 px. */
-.gwk:is(.p-home,.p-sub) .pil{display:none}
-.gwk:is(.p-home,.p-sub) .lenkepil{display:inline-flex;align-items:center;min-height:44px;gap:6px;font-family:"Poppins",sans-serif;font-weight:500;font-size:15.5px;color:var(--bla);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+/* Los botones mv-* llevan all:unset, que se come el outline del acabado: se repone con sus valores. */
+.gwk:is(.p-home,.p-sub) :is(.mv-lesmer-knapp,.mv-fold-tittel button,.mv-seg button):focus-visible{outline:2px solid var(--bla);outline-offset:3px;border-radius:2px}
 
 /* ---------- Hero de la portada: foto a pantalla completa, texto abajo ---------- */
-.gwk.p-home:not(.p-sub) .hero .wrap{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);padding-top:120px;padding-bottom:calc(100px + env(safe-area-inset-bottom));gap:0;justify-content:flex-end}
+.gwk.p-home:not(.p-sub) .hero .wrap{min-height:calc(100vh - var(--nav-h));min-height:calc(100svh - var(--nav-h));padding-top:120px;padding-bottom:calc(var(--dock-h) + 28px + env(safe-area-inset-bottom));gap:0;justify-content:flex-end}
 .gwk.p-home:not(.p-sub) .hero-bilde img{object-position:66% 50%}
 .gwk.p-home:not(.p-sub) .hero-bilde::after{background:linear-gradient(180deg,rgba(6,42,106,0) 25%,rgba(6,42,106,.78) 55%,rgba(6,42,106,.96) 88%)}
 .gwk.p-home:not(.p-sub) .hero-tekst{gap:14px}
-.gwk.p-home:not(.p-sub) .hero .kicker{color:var(--lysbla)}
-.gwk.p-home:not(.p-sub) .hero h1{font-size:40px;line-height:1.04;font-weight:700;text-transform:none;letter-spacing:-.02em}
 .gwk.p-home:not(.p-sub) .hero h1 span{color:#fff;display:inline}
-.gwk.p-home:not(.p-sub) .hero .ingress{font-family:"Voces",sans-serif;font-size:17px;line-height:1.5;color:rgba(255,255,255,.9)}
+.gwk.p-home:not(.p-sub) .hero .ingress{font-family:"Voces",sans-serif;line-height:1.5;color:rgba(255,255,255,.9)}
 .gwk.p-home:not(.p-sub) .hero .ingress span{color:#fff;font-weight:600}
 .gwk.p-home:not(.p-sub) .hero .knapper{margin-top:4px}
 .gwk.p-home:not(.p-sub) .hero .knapp-linje,.gwk.p-home:not(.p-sub) .hero .chips{display:none}
@@ -75,55 +60,55 @@
 .gwk:is(.p-home,.p-sub) .sp-hero .hero-foto .ramme{aspect-ratio:auto;height:300px;border:0;border-radius:0;box-shadow:none}
 .gwk:is(.p-home,.p-sub) .sp-hero .merke{display:none}
 .gwk:is(.p-home,.p-sub) .sp-hero-tekst{flex:none;padding:22px 20px 28px;gap:14px}
-.gwk:is(.p-home,.p-sub) .sidehero h1,.gwk:is(.p-home,.p-sub) .sp-hero h1{color:var(--navy);font-size:34px;line-height:1.08;font-weight:700;text-transform:none;max-width:none}
+.gwk:is(.p-home,.p-sub) .sidehero h1,.gwk:is(.p-home,.p-sub) .sp-hero h1{color:var(--navy);max-width:none}
 .gwk:is(.p-home,.p-sub) .sidehero h1 span,.gwk:is(.p-home,.p-sub) .sp-hero h1 span{color:var(--oransje);display:inline}
 .gwk:is(.p-home,.p-sub) .sidehero .kicker,.gwk:is(.p-home,.p-sub) .sp-hero .kicker{color:var(--bla)}
-.gwk:is(.p-home,.p-sub) .sidehero p.ingress,.gwk:is(.p-home,.p-sub) .sp-hero .ingress{font-family:"Voces",sans-serif;font-size:17px;line-height:1.5;color:var(--gra)}
+.gwk:is(.p-home,.p-sub) .sidehero p.ingress,.gwk:is(.p-home,.p-sub) .sp-hero .ingress{font-family:"Voces",sans-serif;line-height:1.5;color:var(--gra)}
 .gwk:is(.p-home,.p-sub) .sp-hero .ingress span{color:var(--navy);font-weight:600}
-.gwk:is(.p-home,.p-sub) .brodsmule{font-size:14px;color:var(--gra)}
+.gwk:is(.p-home,.p-sub) .brodsmule{color:var(--gra)}
 .gwk:is(.p-home,.p-sub) .brodsmule a{color:var(--bla);display:inline-flex;align-items:center;min-height:44px}
 .gwk:is(.p-home,.p-sub) .sp-hero .knapper{flex-direction:column;align-items:flex-start}
-.gwk:is(.p-home,.p-sub) .sp-hero .knapp-linje{color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.gwk:is(.p-home,.p-sub) .sp-hero .knapp-linje{color:var(--navy);border-color:var(--navy)}
 .gwk:is(.p-home,.p-sub) .sp-hero .knapp-linje:hover{background:var(--kort)}
 
 /* ---------- «Libro de cifras»: números grandes sobre filetes, la fuente debajo ---------- */
-.gwk:is(.p-home,.p-sub) .tall{background:#fff;color:var(--tekst);padding:36px 0}
+.gwk:is(.p-home,.p-sub) .tall{background:#fff;color:var(--tekst)}
 .gwk:is(.p-home,.p-sub) .tall ul{display:block;border-top:2px solid var(--navy)}
-.gwk:is(.p-home,.p-sub) .tall li{display:block;padding:18px 0 16px;border:0;border-bottom:1px solid var(--linje);font-size:16px;line-height:1.4;color:var(--tekst)}
-.gwk:is(.p-home,.p-sub) .tall strong{font-family:"Poppins",sans-serif;font-weight:700;font-size:clamp(36px,11vw,48px);line-height:1;letter-spacing:-.035em;color:var(--navy);font-variant-numeric:tabular-nums;margin-bottom:6px}
-.gwk:is(.p-home,.p-sub) .tall small{font-size:14px;color:var(--gra);margin-top:4px}
+.gwk:is(.p-home,.p-sub) .tall li{display:block;padding:18px 0 16px;border:0;border-bottom:1px solid var(--linje);font-size:var(--fs-body);line-height:1.4;color:var(--tekst)}
+.gwk:is(.p-home,.p-sub) .tall strong{font-family:"Poppins",sans-serif;font-weight:700;font-size:var(--fs-h1-sub);line-height:1;letter-spacing:-.035em;color:var(--navy);margin-bottom:6px}
+.gwk:is(.p-home,.p-sub) .tall small{color:var(--gra);margin-top:4px}
 /* Portada: «Nr. 1» a lo grande y las otras tres como filas número | texto. */
-.gwk.p-home:not(.p-sub) .tall li:first-child strong{font-size:68px}
+.gwk.p-home:not(.p-sub) .tall li:first-child strong{font-size:var(--fs-h1-home)}
 .gwk.p-home:not(.p-sub) .tall li:not(:first-child){display:grid;grid-template-columns:7.2em 1fr;gap:0 12px;align-items:baseline}
-.gwk.p-home:not(.p-sub) .tall li:not(:first-child) strong{font-size:34px;margin:0}
+.gwk.p-home:not(.p-sub) .tall li:not(:first-child) strong{font-size:var(--fs-stat);margin:0}
 /* Talentportalen: tres credenciales, no cifras. */
-.gwk.p-b2.p-tal .tall strong{font-size:22px;letter-spacing:-.01em;font-weight:600}
+.gwk.p-b2.p-tal .tall strong{font-size:var(--fs-h3);letter-spacing:-.01em;font-weight:600}
 /* Hvorfor fast: cuatro beneficios en dos columnas con filetes. */
 .gwk:is(.p-home,.p-sub) .tall.gevinster ul{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;border-top:1px solid var(--linje)}
-.gwk:is(.p-home,.p-sub) .tall.gevinster li{padding:14px 0;font-size:15px}
-.gwk:is(.p-home,.p-sub) .tall.gevinster strong{font-size:16px;font-weight:600;letter-spacing:-.01em;margin-bottom:2px}
+.gwk:is(.p-home,.p-sub) .tall.gevinster li{padding:14px 0;font-size:var(--fs-small)}
+.gwk:is(.p-home,.p-sub) .tall.gevinster strong{font-size:var(--fs-body);font-weight:600;letter-spacing:-.01em;margin-bottom:2px}
 
 /* Hechos sueltos (.faktum) con el mismo lenguaje */
 .gwk:is(.p-home,.p-sub) .problem .wrap,.gwk:is(.p-home,.p-sub) .tema .wrap,.gwk:is(.p-home,.p-sub) .trygghet .wrap,.gwk:is(.p-home,.p-sub) .kart .wrap{gap:28px}
 .gwk:is(.p-home,.p-sub) .problem-fakta{gap:0;border-top:2px solid var(--navy)}
-.gwk:is(.p-home,.p-sub) .faktum{background:none;border-radius:0;padding:18px 0 16px;border-bottom:1px solid var(--linje);font-size:16px;line-height:1.4;color:var(--tekst)}
+.gwk:is(.p-home,.p-sub) .faktum{background:none;border-radius:0;padding:18px 0 16px;border-bottom:1px solid var(--linje);font-size:var(--fs-body);line-height:1.4;color:var(--tekst)}
 .gwk:is(.p-home,.p-sub) .tema-side .faktum{border-top:2px solid var(--navy)}
-.gwk:is(.p-home,.p-sub) .faktum b{font-family:"Poppins",sans-serif;font-weight:700;font-size:30px;line-height:1.08;letter-spacing:-.03em;color:var(--navy);margin-bottom:6px;font-variant-numeric:tabular-nums}
-.gwk:is(.p-home,.p-sub) .faktum small{font-size:14px;color:var(--gra)}
+.gwk:is(.p-home,.p-sub) .faktum b{font-family:"Poppins",sans-serif;font-weight:700;font-size:var(--fs-stat);line-height:1.08;letter-spacing:-.03em;color:var(--navy);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.gwk:is(.p-home,.p-sub) .faktum small{color:var(--gra)}
 .gwk:is(.p-home,.p-sub) .faktum small a{color:var(--gra)}
 
 /* Cita del aporte (portada) */
 .gwk:is(.p-home,.p-sub) .problem-tekst{gap:14px}
-.gwk:is(.p-home,.p-sub) .problem-tekst p.bidrag{border:0;padding:0;font-weight:600;font-size:22px;line-height:1.25;letter-spacing:-.02em;color:var(--bla)}
+.gwk:is(.p-home,.p-sub) .problem-tekst p.bidrag{border:0;padding:0;font-weight:600;font-size:var(--fs-lead);line-height:1.3;letter-spacing:-.01em;color:var(--bla)}
 
 /* ---------- «Les mer» y acordeones (Mobil.jsx) ---------- */
 .gwk:is(.p-home,.p-sub) .mv-lesmer{display:flex;flex-direction:column;gap:12px}
 .gwk:is(.p-home,.p-sub) .mv-lesmer-inn{display:flex;flex-direction:column;gap:12px}
 .gwk:is(.p-home,.p-sub) .mv-lesmer-inn[hidden]{display:none}
-.gwk:is(.p-home,.p-sub) .mv-lesmer-knapp{all:unset;box-sizing:border-box;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;font-family:"Poppins",sans-serif;font-weight:500;font-size:15.5px;color:var(--bla)}
+.gwk:is(.p-home,.p-sub) .mv-lesmer-knapp{all:unset;box-sizing:border-box;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-body);color:var(--bla)}
 .gwk:is(.p-home,.p-sub) .mv-chev{flex:none;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
 .gwk:is(.p-home,.p-sub) [aria-expanded="true"]>.mv-chev{transform:rotate(180deg)}
-.gwk:is(.p-home,.p-sub) .mv-fold-tittel button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:12px 0;cursor:pointer;font-family:"Poppins",sans-serif;font-weight:600;font-size:16.5px;line-height:1.3;color:var(--navy)}
+.gwk:is(.p-home,.p-sub) .mv-fold-tittel button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:12px 0;cursor:pointer;font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-body);line-height:1.3;color:var(--navy)}
 .gwk:is(.p-home,.p-sub) .mv-fold-tittel .mv-chev{color:var(--bla)}
 .gwk:is(.p-home,.p-sub) .mv-fold-inn{padding:0 28px 18px 0}
 .gwk:is(.p-home,.p-sub) .mv-fold-inn>*+*{margin-top:8px}
@@ -132,8 +117,6 @@
 .gwk:is(.p-home,.p-sub) .bek-rad{display:block;border-top:1px solid var(--linje)}
 .gwk:is(.p-home,.p-sub) .bekymringer .bek-kort{background:none;border-radius:0;padding:0;gap:0;border-bottom:1px solid var(--linje)}
 .gwk:is(.p-home,.p-sub) .bek-topp{display:none}
-.gwk:is(.p-home,.p-sub) .bek-kort h3{font-size:16.5px}
-.gwk:is(.p-home,.p-sub) .bek-kort p{font-size:16px}
 .gwk:is(.p-home,.p-sub) .bek-kort .lenkepil{margin-top:4px;padding-top:0}
 
 /* Preguntas con <details> (Hvorfor fast, Om oss) */
@@ -141,7 +124,7 @@
 .gwk:is(.p-home,.p-sub) .spm h2{margin-bottom:20px}
 .gwk:is(.p-home,.p-sub) .spm details{background:none;border-radius:0;padding:0;border-bottom:1px solid var(--linje)}
 .gwk:is(.p-home,.p-sub) .spm h2+details,.gwk:is(.p-home,.p-sub) .spm .spm-ingress+details{border-top:1px solid var(--linje)}
-.gwk:is(.p-home,.p-sub) .spm summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:12px 0;font-size:16.5px;line-height:1.3}
+.gwk:is(.p-home,.p-sub) .spm summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:12px 0;line-height:1.3}
 .gwk:is(.p-home,.p-sub) .spm summary::-webkit-details-marker{display:none}
 .gwk:is(.p-home,.p-sub) .spm summary::after{content:"";flex:none;width:8px;height:8px;margin-right:6px;border-right:1.8px solid var(--bla);border-bottom:1.8px solid var(--bla);transform:translateY(-3px) rotate(45deg);transition:transform .2s cubic-bezier(.2,.7,.2,1)}
 .gwk:is(.p-home,.p-sub) .spm details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
@@ -150,13 +133,12 @@
 
 /* ---------- Fast / Vikar (SmlBytte) ---------- */
 .gwk:is(.p-home,.p-sub) .sammenligning .wrap{gap:24px}
-.gwk:is(.p-home,.p-sub) .mv-seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;margin-bottom:6px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px var(--linje)}
-.gwk:is(.p-home,.p-sub) .mv-seg button{all:unset;box-sizing:border-box;min-height:46px;padding:4px 8px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:6px;cursor:pointer;font-family:"Poppins",sans-serif;font-weight:500;font-size:15px;line-height:1.2;color:var(--navy);transition:background-color .15s ease-out,color .15s ease-out}
+.gwk:is(.p-home,.p-sub) .mv-seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;margin-bottom:6px;border-radius:var(--radius-knapp);background:#fff;box-shadow:inset 0 0 0 1px var(--linje)}
+.gwk:is(.p-home,.p-sub) .mv-seg button{all:unset;box-sizing:border-box;min-height:46px;padding:4px 8px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:var(--radius-sm);cursor:pointer;font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-body);line-height:1.2;color:var(--navy);transition:background-color .15s ease-out,color .15s ease-out}
 .gwk:is(.p-home,.p-sub) .mv-seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
-.gwk:is(.p-home,.p-sub) .mv-seg button:focus-visible{outline:2px solid var(--bla);outline-offset:2px}
 .gwk:is(.p-home,.p-sub) .mv-sml table.sml tr{background:none;border-radius:0;margin:0;padding:14px 0;border-bottom:1px solid var(--linje)}
-.gwk:is(.p-home,.p-sub) .mv-sml table.sml tbody th{padding:0;border:0;font-size:14px;color:var(--bla)}
-.gwk:is(.p-home,.p-sub) .mv-sml table.sml td{padding:0;border:0;background:none;font-size:16.5px;line-height:1.4;font-weight:400}
+.gwk:is(.p-home,.p-sub) .mv-sml table.sml tbody th{padding:0;border:0;color:var(--bla)}
+.gwk:is(.p-home,.p-sub) .mv-sml table.sml td{padding:0;border:0;background:none;font-size:var(--fs-body);line-height:1.4;font-weight:400}
 .gwk:is(.p-home,.p-sub) .mv-sml table.sml td::before,.gwk:is(.p-home,.p-sub) .mv-sml table.sml td svg{display:none}
 .gwk:is(.p-home,.p-sub) .mv-sml table.sml td.gw-kol{color:var(--navy);padding:2px 0 0}
 .gwk:is(.p-home,.p-sub) .mv-sml table.sml td.vikar-kol{display:none;color:var(--gra);padding:2px 0 0}
@@ -171,7 +153,7 @@
 .gwk:is(.p-home,.p-sub) .kart-tekst{gap:16px}
 .gwk:is(.p-home,.p-sub) .kart-tall{gap:0 16px}
 .gwk:is(.p-home,.p-sub) .kart-tall div{background:none;border-radius:0;padding:14px 0 0;border-top:2px solid var(--navy)}
-.gwk:is(.p-home,.p-sub) .kart-tall b{font-size:40px;font-weight:700;letter-spacing:-.035em;line-height:1;color:var(--navy);margin-bottom:4px}
+.gwk:is(.p-home,.p-sub) .kart-tall b{font-weight:700;letter-spacing:-.035em;line-height:1;color:var(--navy);margin-bottom:4px}
 .gwk:is(.p-home,.p-sub) .kart-svg circle{fill:var(--bla)}
 .gwk:is(.p-home,.p-sub) .forklaring i{background:var(--bla)}
 .gwk:is(.p-home,.p-sub) .kart-figur{flex:none;width:100%;max-width:none;padding:0;background:none}
@@ -180,46 +162,42 @@
 .gwk:is(.p-home,.p-sub) .medie-rad{display:block;border-top:2px solid var(--navy)}
 .gwk:is(.p-home,.p-sub) .medie-kort{border:0;border-bottom:1px solid var(--linje);border-radius:0;padding:18px 0 8px;gap:4px}
 .gwk:is(.p-home,.p-sub) .medie-topp{border:0;padding:0;margin:0;min-height:26px}
-.gwk:is(.p-home,.p-sub) .medie-merke{background:none;padding:0;border-radius:0;text-transform:none;letter-spacing:0;font-family:"Voces",sans-serif;font-weight:400;font-size:14px;color:var(--gra)}
-.gwk:is(.p-home,.p-sub) .medie-meta{font-size:14px;margin-top:6px}
-.gwk:is(.p-home,.p-sub) .medie-kommune{color:var(--gra);font-family:"Voces",sans-serif;font-weight:400;font-size:14px}
+.gwk:is(.p-home,.p-sub) .medie-meta{margin-top:6px}
+.gwk:is(.p-home,.p-sub) .medie-kommune{color:var(--gra);font-family:"Voces",sans-serif;font-weight:400}
 .gwk:is(.p-home,.p-sub) .medie-kommune svg{display:none}
-.gwk:is(.p-home,.p-sub) .medie-kort h3{font-size:18px;line-height:1.3}
 .gwk:is(.p-home,.p-sub) .medie-kort>p:not(.medie-meta){display:none}
-.gwk:is(.p-home,.p-sub) .medie-kort .lenkepil{margin-top:0;padding-top:0;font-size:15px;color:var(--bla)}
+.gwk:is(.p-home,.p-sub) .medie-kort .lenkepil{margin-top:0;padding-top:0}
 
 /* ---------- Listas de filetes en lugar de tarjetas ---------- */
 .gwk:is(.p-home,.p-sub) ul.hake{gap:0;border-top:1px solid var(--linje)}
-.gwk:is(.p-home,.p-sub) ul.hake li{padding:14px 0;border-bottom:1px solid var(--linje);color:var(--navy);font-size:16px;line-height:1.4}
+.gwk:is(.p-home,.p-sub) ul.hake li{padding:14px 0;border-bottom:1px solid var(--linje);color:var(--navy);font-size:var(--fs-body);line-height:1.4}
 .gwk.p-sub:not(.p-tal):not(.p-home) ul.hake svg{display:none}
 /* Hvorfor fast: «Når er vi riktig partner?» sobre navy a sangre */
 .gwk:is(.p-home,.p-sub) .behov .rutenett{gap:24px}
 .gwk:is(.p-home,.p-sub) .behov-kort.gw{margin:0 -20px;border-radius:0;padding:32px 20px;gap:16px}
 .gwk:is(.p-home,.p-sub) .behov-kort ul{gap:0;border-top:1px solid var(--linje-lys)}
-.gwk:is(.p-home,.p-sub) .behov-kort li{padding:14px 0;border-bottom:1px solid var(--linje-lys);font-family:"Poppins",sans-serif;font-weight:600;font-size:16.5px;line-height:1.3}
+.gwk:is(.p-home,.p-sub) .behov-kort li{padding:14px 0;border-bottom:1px solid var(--linje-lys);font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-body);line-height:1.3}
 .gwk:is(.p-home,.p-sub) .behov-kort li svg{display:none}
 /* Temas: texto, luego foto */
 .gwk:is(.p-home,.p-sub) .tema-tekst{gap:14px}
 .gwk:is(.p-home,.p-sub) .tema-side{flex:none;width:100%}
-.gwk:is(.p-home,.p-sub) .tema-bilde,.gwk:is(.p-home,.p-sub) .delt-bilde,.gwk:is(.p-home,.p-sub) .trygghet-bilde,.gwk:is(.p-home,.p-sub) .team-bilde{flex:none;width:100%;max-width:none;aspect-ratio:4/3;border-radius:4px}
-.gwk:is(.p-home,.p-sub) .eksempler{display:block;font-size:16.5px;color:var(--navy)}
+.gwk:is(.p-home,.p-sub) .tema-bilde,.gwk:is(.p-home,.p-sub) .delt-bilde,.gwk:is(.p-home,.p-sub) .trygghet-bilde,.gwk:is(.p-home,.p-sub) .team-bilde{flex:none;width:100%;max-width:none;aspect-ratio:4/3;border-radius:var(--radius-sm)}
+.gwk:is(.p-home,.p-sub) .eksempler{display:block;font-size:var(--fs-body);color:var(--navy)}
 .gwk:is(.p-home,.p-sub) .eksempler span{display:inline;background:none;padding:0;border-radius:0;font:inherit;color:inherit}
 .gwk:is(.p-home,.p-sub) .eksempler span:not(:last-child)::after{content:", "}
-.gwk:is(.p-home,.p-sub) .tema-tekst .lenkepil{color:var(--bla)}
 
 /* Sykepleierne: motivos y fotos */
 .gwk:is(.p-home,.p-sub) .stack{gap:24px}
 .gwk.p-sub.p-b2 .grunner{display:block;border-top:1px solid var(--linje)}
 .gwk.p-sub.p-b2 .grunn{display:block;background:none;border-radius:0;padding:14px 0;border-bottom:1px solid var(--linje)}
 .gwk.p-sub.p-b2 .grunn .ikon{display:none}
-.gwk.p-sub.p-b2 .grunn h3{font-size:17px}
 .gwk.p-sub.p-b2 .grunn p{margin-top:2px;line-height:1.4}
 .gwk.p-sub.p-b2 .natur-rad{grid-template-columns:1.25fr 1fr;grid-auto-rows:auto;gap:12px 8px}
 .gwk.p-sub.p-b2 .natur-rad figure{display:flex;flex-direction:column;border-radius:0;overflow:visible}
 .gwk.p-sub.p-b2 .natur-rad figure:first-child{grid-column:1/-1}
-.gwk.p-sub.p-b2 .natur-rad img{height:200px;border-radius:4px}
+.gwk.p-sub.p-b2 .natur-rad img{height:200px;border-radius:var(--radius-sm)}
 .gwk.p-sub.p-b2 .natur-rad figure:first-child img{height:240px}
-.gwk.p-sub.p-b2 .natur-rad figcaption{position:static;background:none;border-radius:0;padding:8px 0 0;font-family:"Voces",sans-serif;font-size:14px;line-height:1.35;color:var(--gra)}
+.gwk.p-sub.p-b2 .natur-rad figcaption{position:static;background:none;border-radius:0;padding:8px 0 0;font-family:"Voces",sans-serif;font-size:var(--fs-small);line-height:1.35;color:var(--gra)}
 
 /* Veien til Norge: carrusel deslizable de 7 pasos, sobre navy */
 .gwk.p-sub.p-b2 .vei:has(.stegrute){background:var(--navy)}
@@ -229,36 +207,36 @@
 .gwk.p-sub.p-b2 .stegrute::-webkit-scrollbar{display:none}
 .gwk.p-sub.p-b2 .stegrute>li{flex:0 0 78%;flex-direction:column;scroll-snap-align:start;background:none;border-radius:0;overflow:visible}
 .gwk.p-sub.p-b2 .stegrute .sb{width:auto;min-height:0;aspect-ratio:4/3;flex:none;overflow:visible;background:none;margin-bottom:30px}
-.gwk.p-sub.p-b2 .stegrute .sb img{border-radius:4px}
-.gwk.p-sub.p-b2 .stegrute .sb .nr{left:0;right:auto;top:auto;bottom:-28px;width:auto;height:auto;border:0;border-radius:0;background:none;color:var(--lysbla);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.gwk.p-sub.p-b2 .stegrute .sb img{border-radius:var(--radius-sm)}
+.gwk.p-sub.p-b2 .stegrute .sb .nr{left:0;right:auto;top:auto;bottom:-28px;width:auto;height:auto;border:0;border-radius:0;background:none;color:var(--lysbla);font-size:var(--fs-small);font-weight:500;font-variant-numeric:tabular-nums}
 .gwk.p-sub.p-b2 .stegrute .st{padding:0;gap:4px}
 .gwk.p-sub.p-b2 .stegrute .st h3{color:#fff}
-.gwk.p-sub.p-b2 .stegrute .st p{font-size:16px;line-height:1.4;color:rgba(255,255,255,.82)}
-.gwk.p-sub.p-b2 .stegrute .merkelapp{color:var(--lysbla);letter-spacing:0;text-transform:none;font-size:14px;font-weight:500}
-.gwk.p-sub.p-b2 .stegrute .cta-kort{justify-content:center;padding:24px 20px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--linje-lys)}
-.gwk.p-sub.p-b2 .stegrute .cta-kort .knapp{align-self:stretch;min-height:52px;padding:0 16px;font-size:16px}
+.gwk.p-sub.p-b2 .stegrute .st p{font-size:var(--fs-body);line-height:1.4;color:rgba(255,255,255,.82)}
+.gwk.p-sub.p-b2 .stegrute .merkelapp{color:var(--lysbla)}
+.gwk.p-sub.p-b2 .stegrute .cta-kort{justify-content:center;padding:24px 20px;border-radius:var(--radius-md);box-shadow:inset 0 0 0 1px var(--linje-lys)}
+.gwk.p-sub.p-b2 .stegrute .cta-kort .knapp{align-self:stretch;min-height:52px;padding:0 16px;font-size:var(--fs-body)}
+/* La sección pasa a navy en móvil: el foco, en el azul claro del acabado para fondos oscuros. */
+.gwk.p-sub.p-b2 .vei:has(.stegrute) :is(a,button):focus-visible{outline-color:var(--fokus)}
 
 /* B1+/B2 */
 .gwk.p-sub.p-b2 .skala{gap:6px}
-.gwk.p-sub.p-b2 .skala div{border-radius:6px;background:#EDF1F7}
+.gwk.p-sub.p-b2 .skala div{background:var(--kort)}
 .gwk.p-sub.p-b2 .skala .her{background:var(--navy)}
 .gwk.p-sub.p-b2 .skala .dobbel{box-shadow:none}
-.gwk.p-sub.p-b2 .skala small{font-size:13px}
-.gwk.p-sub.p-b2 .skala-kilde{font-size:14px;margin-top:-8px}
+.gwk.p-sub.p-b2 .skala-kilde{margin-top:-8px}
 .gwk.p-sub.p-b2 .to-kol{display:block;border-top:1px solid var(--linje)}
 .gwk.p-sub.p-b2 .liste-kort,.gwk.p-sub.p-b2 .liste-kort.gw{background:none;border-radius:0;padding:0;gap:0;border-bottom:1px solid var(--linje)}
 .gwk.p-sub.p-b2 .liste-kort.gw h3,.gwk.p-sub.p-b2 .liste-kort.gw li{color:var(--tekst)}
 .gwk.p-sub.p-b2 .liste-kort.gw .mv-fold-tittel button{color:var(--navy)}
-.gwk.p-sub.p-b2 .liste-kort svg circle{fill:#EDF1F7}
+.gwk.p-sub.p-b2 .liste-kort svg circle{fill:var(--kort)}
 .gwk.p-sub.p-b2 .liste-kort svg path{stroke:var(--navy)}
 .gwk.p-sub.p-b2 .liste-kort li{line-height:1.4}
-.gwk.p-sub.p-b2 .merknad{border-left:2px solid var(--navy);font-size:16px}
+.gwk.p-sub.p-b2 .merknad{border-left:2px solid var(--navy);font-size:var(--fs-body)}
 .gwk.p-sub.p-b2 .kortvideo{max-width:280px}
-.gwk.p-sub.p-b2 .kortvideo figcaption{font-size:15px}
 
 /* Fra hverdagen: una grande y dos debajo */
 .gwk.p-sub.p-b2 .galleri{grid-template-columns:1.25fr 1fr;grid-auto-rows:200px;gap:8px}
-.gwk.p-sub.p-b2 .galleri figure{border-radius:4px}
+.gwk.p-sub.p-b2 .galleri figure{border-radius:var(--radius-sm)}
 .gwk.p-sub.p-b2 .galleri figure:first-child{grid-column:1/-1;grid-row:span 2}
 .gwk.p-sub.p-b2 .galleri .hoy{grid-row:auto}
 .gwk.p-sub.p-b2 .galleri .bred{grid-column:1/-1}
@@ -270,109 +248,102 @@
 /* ---------- Talentportalen ---------- */
 .gwk.p-b2.p-tal .tur-ramme{overflow:visible;background:none;border:0;border-radius:0;box-shadow:none}
 .gwk.p-b2.p-tal .tur-ramme::after{content:none}
-.gwk.p-b2.p-tal .tur-ramme img{border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 16px 32px -20px rgba(0,0,0,.6)}
+.gwk.p-b2.p-tal .tur-ramme img{border-radius:var(--radius-md);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 16px 32px -20px rgba(0,0,0,.6)}
 .gwk.p-b2.p-tal .tur-ramme:hover img{transform:none}
-.gwk.p-b2.p-tal .spill{position:static;transform:none;display:flex;justify-content:center;width:100%;margin-top:14px;min-height:52px;padding:0 20px;border-radius:8px;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7);font-size:16px}
-.gwk.p-b2.p-tal .tur-ramme:hover .spill{background:rgba(255,255,255,.08)}
+.gwk.p-b2.p-tal .spill{position:static;transform:none;display:flex;justify-content:center;width:100%;margin-top:14px;min-height:52px;padding:0 20px;box-shadow:none}
 .gwk.p-b2.p-tal .tp-funk{display:block;border-top:1px solid var(--linje)}
-.gwk.p-b2.p-tal .tp-funk .grunn p{font-size:16px}
+.gwk.p-b2.p-tal .tp-funk .grunn p{font-size:var(--fs-body)}
 .gwk.p-b2.p-tal .statusrad{margin-top:10px;gap:4px 14px}
-.gwk.p-b2.p-tal .status{background:none;padding:0;font-size:14px;color:var(--tekst)}
+.gwk.p-b2.p-tal .status{font-size:var(--fs-small);color:var(--tekst)}
 .gwk.p-b2.p-tal .trinn{margin-top:10px}
-.gwk.p-b2.p-tal .trinn li{font-size:14px}
 .gwk.p-b2.p-tal .trinn li:last-child::before{background:var(--navy);border-color:var(--navy)}
 .gwk.p-b2.p-tal .steg4{display:block;border-top:1px solid var(--linje)}
 .gwk.p-b2.p-tal .steg4 li{display:grid;grid-template-columns:44px 1fr;gap:0 8px;background:none;border-radius:0;padding:16px 0;border-bottom:1px solid var(--linje)}
-.gwk.p-b2.p-tal .steg4 .tall-nr{grid-row:span 2;font-size:20px;font-weight:600;line-height:1.3;color:var(--navy);font-variant-numeric:tabular-nums}
-.gwk.p-b2.p-tal .steg4 p{font-size:16px;line-height:1.4}
+.gwk.p-b2.p-tal .steg4 .tall-nr{grid-row:span 2;font-size:var(--fs-h3);font-weight:600;line-height:1.3;color:var(--navy);font-variant-numeric:tabular-nums}
+.gwk.p-b2.p-tal .steg4 p{font-size:var(--fs-body);line-height:1.4}
 .gwk.p-b2.p-tal .fordeler{gap:28px}
 .gwk.p-b2.p-tal .fordeler .tekst{flex:none;width:100%}
-.gwk.p-b2.p-tal .fordeler .bilde{flex:none;width:100%;border-radius:12px}
-.gwk.p-b2.p-tal .gratis{border-left-color:var(--navy);border-radius:0 6px 6px 0}
+.gwk.p-b2.p-tal .fordeler .bilde{flex:none;width:100%}
+.gwk.p-b2.p-tal .gratis{border-left-color:var(--navy);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
 .gwk.p-b2.p-tal .fordeler .knapper{flex-direction:column}
 .gwk.p-b2.p-tal .fordeler .knapp{width:100%}
 
 /* ---------- Nyheter: pestañas subrayadas, una grande y el resto en lista ---------- */
 .gwk.p-b2.p-art .filtre{flex-wrap:nowrap;gap:22px;overflow-x:auto;margin:0 -20px;padding:0 20px;border-bottom:1px solid var(--linje);scrollbar-width:none}
 .gwk.p-b2.p-art .filtre::-webkit-scrollbar{display:none}
-.gwk.p-b2.p-art .filter{flex:none;min-height:48px;padding:0;border:0;border-radius:0;background:none;font-size:15px;color:var(--gra);box-shadow:inset 0 -2px 0 transparent}
+.gwk.p-b2.p-art .filter{flex:none;min-height:48px;min-width:44px;padding:0 2px;border:0;border-radius:0;background:none;color:var(--gra);box-shadow:inset 0 -2px 0 transparent}
 .gwk.p-b2.p-art .filter.aktiv{background:none;color:var(--navy);box-shadow:inset 0 -2px 0 var(--navy)}
 .gwk.p-b2.p-art .art-rutenett{display:block}
 .gwk.p-b2.p-art .art-kort,.gwk.p-b2.p-art .art-kort.stor{display:grid;grid-template-columns:1fr 92px;gap:14px;align-items:start;padding:16px 0;background:none;border:0;border-bottom:1px solid var(--linje);border-radius:0;box-shadow:none;transform:none}
-.gwk.p-b2.p-art .art-kort .art-bilde{grid-column:2;grid-row:1;width:92px;height:92px;aspect-ratio:1;border-radius:4px}
+.gwk.p-b2.p-art .art-kort .art-bilde{grid-column:2;grid-row:1;width:92px;height:92px;aspect-ratio:1;border-radius:var(--radius-sm)}
 .gwk.p-b2.p-art .art-kort .art-tekst{grid-column:1;grid-row:1;padding:0;gap:4px}
-.gwk.p-b2.p-art .art-kort h3{font-size:16.5px;line-height:1.3}
+.gwk.p-b2.p-art .art-kort h3{line-height:1.3}
 .gwk.p-b2.p-art .art-kort p:not(.art-meta),.gwk.p-b2.p-art .art-kort .les{display:none}
 .gwk.p-b2.p-art .art-kort:first-child{display:block;padding:22px 0 18px}
 .gwk.p-b2.p-art .art-kort:first-child .art-bilde{width:100%;height:auto;aspect-ratio:16/10}
 .gwk.p-b2.p-art .art-kort:first-child .art-tekst{padding:12px 0 0}
-.gwk.p-b2.p-art .art-kort:first-child h3{font-size:20px}
-.gwk.p-b2.p-art .art-meta{gap:8px;font-family:"Voces",sans-serif;font-size:14px !important;color:var(--gra)}
-.gwk.p-b2.p-art .tag,.gwk.p-b2.p-art .art-kort .tag{background:none;padding:0;border-radius:0;font-family:"Poppins",sans-serif;font-weight:500;font-size:14px;letter-spacing:0;text-transform:none;color:var(--bla)}
+.gwk.p-b2.p-art .art-meta{gap:8px;font-family:"Voces",sans-serif}
 .gwk.p-b2.p-art section:not(.sidehero){padding-top:8px}
 
 /* ---------- Om oss ---------- */
 .gwk.p-b2.p-om .tema-tekst blockquote.sitat{border:0;padding:0}
-.gwk.p-b2.p-om .tema-tekst blockquote.sitat p{font-weight:600;font-size:19px;line-height:1.3;letter-spacing:-.015em}
+.gwk.p-b2.p-om .tema-tekst blockquote.sitat p{font-weight:600;line-height:1.3;letter-spacing:-.015em}
 .gwk.p-b2.p-om .tema-side.om-side{max-width:none}
-.gwk.p-b2.p-om .tema-bilde{border-radius:4px}
+.gwk.p-b2.p-om .tema-bilde{border-radius:var(--radius-sm)}
 .gwk.p-b2.p-om .kontor-rad{grid-template-columns:1fr}
-.gwk.p-b2.p-om .kontor-rad img{border-radius:4px;aspect-ratio:3/2;height:auto}
+.gwk.p-b2.p-om .kontor-rad img{border-radius:var(--radius-sm);aspect-ratio:3/2;height:auto}
 .gwk.p-b2.p-om .kontor-rad .faktum,.gwk.p-b2.p-om .faktum.adresse{border-top:2px solid var(--navy);background:none}
-.gwk.p-b2.p-om .kontor-rad .faktum b{font-size:22px;letter-spacing:-.02em}
-.gwk.p-b2.p-om .faktum.adresse b{font-size:18px;letter-spacing:-.01em}
+.gwk.p-b2.p-om .kontor-rad .faktum b{font-size:var(--fs-lead);letter-spacing:-.02em}
+.gwk.p-b2.p-om .faktum.adresse b{font-size:var(--fs-h3);letter-spacing:-.01em}
 .gwk.p-b2.p-om .verdier-rad{display:block;border-top:1px solid var(--linje)}
 .gwk.p-b2.p-om .verdier .kort{background:none;border-radius:0;padding:14px 0;gap:2px;border-bottom:1px solid var(--linje)}
 .gwk.p-b2.p-om .team{gap:24px}
 .gwk.p-b2.p-om .team-rutenett{gap:20px 12px}
-.gwk.p-b2.p-om .team-rutenett img,.gwk.p-b2.p-om .team-rutenett .initialer{border-radius:4px}
-.gwk.p-b2.p-om .team-rutenett p{font-size:15px}
-.gwk.p-b2.p-om .video-tittel{font-size:28px;max-width:none}
+.gwk.p-b2.p-om .team-rutenett img,.gwk.p-b2.p-om .team-rutenett .initialer{border-radius:var(--radius-sm)}
+.gwk.p-b2.p-om .video-tittel{max-width:none}
 .gwk.p-b2.p-om .tema-side.video-side{max-width:280px;margin:0 auto}
-.gwk.p-b2.p-om .video{border-radius:12px}
+.gwk.p-b2.p-om .video{border-radius:var(--radius-md)}
 
 /* ---------- Kontakt ---------- */
 .gwk.p-b2.p-kontakt .kontakt-side .wrap{gap:36px}
 .gwk.p-b2.p-kontakt .personer{grid-template-columns:1fr;gap:0;border-top:2px solid var(--navy)}
 .gwk.p-b2.p-kontakt .person{display:grid;grid-template-columns:64px 1fr;gap:0 14px;background:none;border-radius:0;padding:16px 0;border-bottom:1px solid var(--linje)}
 .gwk.p-b2.p-kontakt .person img,.gwk.p-b2.p-kontakt .person .initialer{grid-row:span 4;width:64px;height:64px;margin:0}
-.gwk.p-b2.p-kontakt .person h3{font-size:17px}
-.gwk.p-b2.p-kontakt .person .rolle{font-size:15px;margin:0 0 2px}
-.gwk.p-b2.p-kontakt .person a{min-height:44px;font-size:16px}
+.gwk.p-b2.p-kontakt .person .rolle{margin:0 0 2px}
+.gwk.p-b2.p-kontakt .person a{min-height:44px;font-size:var(--fs-body)}
 .gwk.p-b2.p-kontakt .skjema-panel{margin:0 -20px;padding:28px 20px;border-radius:0}
-.gwk.p-b2.p-kontakt .felt input,.gwk.p-b2.p-kontakt .felt textarea{font-size:16px;border-radius:6px;min-height:48px}
+.gwk.p-b2.p-kontakt .felt input,.gwk.p-b2.p-kontakt .felt textarea{min-height:48px}
 .gwk.p-b2.p-kontakt .skjema-panel .knapp{align-self:stretch}
 
 /* ---------- Bloque «Kontakt» del final: navy, botones a todo el ancho ---------- */
-.gwk:is(.p-home,.p-sub) section.kontakt{padding:36px 0}
+.gwk:is(.p-home,.p-sub) section.kontakt{padding-block:var(--section-y-band)}
 .gwk:is(.p-home,.p-sub) .kontakt .wrap{gap:28px}
 .gwk:is(.p-home,.p-sub) .kontakt-tekst{gap:14px}
-.gwk:is(.p-home,.p-sub) .kontakt h2{font-size:30px}
-.gwk:is(.p-home,.p-sub) .kontakt-tekst p{font-size:16.5px}
 .gwk:is(.p-home,.p-sub) .kontakt .knapper{flex-direction:column;margin-top:8px}
 .gwk:is(.p-home,.p-sub) .kontakt .knapp{width:100%}
-.gwk:is(.p-home,.p-sub) .kontakt-info{flex:none;width:100%;background:none;border-radius:0;padding:22px 0 0;gap:0;border-top:1px solid var(--linje-lys);color:rgba(255,255,255,.75);font-size:15px}
-.gwk:is(.p-home,.p-sub) .kontakt-info h3{color:#fff;font-size:16px;font-weight:500;letter-spacing:0;margin:0}
+.gwk:is(.p-home,.p-sub) .kontakt-info{flex:none;width:100%;background:none;border-radius:0;padding:22px 0 0;gap:0;border-top:1px solid var(--linje-lys);color:rgba(255,255,255,.75);font-size:var(--fs-small)}
+.gwk:is(.p-home,.p-sub) .kontakt-info h3{color:#fff;font-size:var(--fs-body);font-weight:500;letter-spacing:0;margin:0}
 .gwk:is(.p-home,.p-sub) .kontakt-info a{color:#fff;display:inline-flex;align-items:center;min-height:44px;align-self:flex-start}
 
 /* ---------- Pie ---------- */
-.gwk:is(.p-home,.p-sub) .bunn{padding:24px 0 28px;font-size:14px}
+.gwk:is(.p-home,.p-sub) .bunn{padding:24px 0 28px}
 .gwk:is(.p-home,.p-sub) .bunn .wrap{flex-direction:column;gap:6px}
 .gwk:is(.p-home,.p-sub) .bunn a,.gwk:is(.p-home,.p-sub) .bunn .tekstknapp{display:inline-flex;align-items:center;min-height:44px}
-.gwk:is(.p-home,.p-sub) .fotokreditt{font-size:13px;line-height:1.6}
+.gwk:is(.p-home,.p-sub) .fotokreditt{line-height:1.6}
 
 /* ---------- Barra inferior fija de contacto ---------- */
-.gwk:is(.p-home,.p-sub):has(>.mv-dock){padding-bottom:calc(71px + env(safe-area-inset-bottom))}
-.gwk .mv-dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:auto 1fr;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid rgba(6,42,106,.14)}
-.gwk .mv-dock a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:8px;font-family:"Poppins",sans-serif;font-weight:500;font-size:16px;line-height:1.2;text-decoration:none;transition:background-color .15s ease-out}
+.gwk:is(.p-home,.p-sub):has(>.mv-dock){padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom))}
+/* Alto: 10 + 50 + 10 + 1 de filete = --dock-h (71 px). Por debajo de la cabecera (z 20). */
+.gwk .mv-dock{position:fixed;left:0;right:0;bottom:0;z-index:19;display:grid;grid-template-columns:auto 1fr;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--linje)}
+.gwk .mv-dock a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:var(--radius-knapp);font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-body);line-height:1.2;text-decoration:none;transition:background-color .15s var(--ease)}
 .gwk .mv-dock .mv-dock-ring{color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
-.gwk .mv-dock .mv-dock-epost{background:#C44A24;color:#fff}
-.gwk .mv-dock .mv-dock-epost:hover{background:#A93D1C;color:#fff}
-.gwk .mv-dock a:focus-visible{outline:2px solid #215CA5;outline-offset:2px}
+.gwk .mv-dock .mv-dock-epost{background:var(--oransje-knapp);color:#fff}
+.gwk .mv-dock .mv-dock-epost:hover{background:var(--oransje-knapp-hover);color:#fff}
+/* Con el menú abierto la barra no estorba: el panel ya trae «Kontakt». */
+html.gwk-meny-apen .mv-dock{visibility:hidden}
 }
 
 @media (max-width:767px) and (prefers-reduced-motion:reduce){
-  .gwk:is(.p-home,.p-sub) .mv-chev,.gwk:is(.p-home,.p-sub) .spm summary::after,.gwk:is(.p-home,.p-sub) .knapp,.gwk .mv-dock a,.gwk:is(.p-home,.p-sub) .mv-seg button{transition:none}
-  .gwk:is(.p-home,.p-sub) .knapp:active{transform:none}
+  .gwk:is(.p-home,.p-sub) .mv-chev,.gwk:is(.p-home,.p-sub) .spm summary::after,.gwk .mv-dock a,.gwk:is(.p-home,.p-sub) .mv-seg button{transition:none}
   .gwk.p-sub.p-b2 .stegrute{scroll-behavior:auto}
 }

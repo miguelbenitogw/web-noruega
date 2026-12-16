@@ -684,6 +684,7 @@
   .gwk:is(.p-home,.p-sub) .meny{gap:4px 18px}
 }
 @media (max-width:767px){
+  .gwk{--nav-h:64px}
   .gwk:is(.p-home,.p-sub) .topp .wrap{flex-wrap:nowrap;min-height:64px;padding-top:10px;padding-bottom:10px}
   .gwk:is(.p-home,.p-sub) .logo img{height:32px}
   .gwk .meny-knapp{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;padding:0;border:0;border-radius:var(--radius-sm);background:transparent;color:#fff;cursor:pointer}
