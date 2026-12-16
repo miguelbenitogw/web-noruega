@@ -135,7 +135,14 @@ export const OPPFOLGING = {
 export const SPORSMAL = {
   tittel: 'Det kommunene spør om',
   punkter: [
-    { sp: 'Tilbyr dere vikarer?', svar: 'Nei. Vi rekrutterer kun sykepleiere som kommunen ansetter fast. Mange kommuner bruker fortsatt vikarbyrå til kortvarige behov, og våre sykepleiere til stillinger som skal besettes over tid.' },
+    {
+      sp: 'Tilbyr dere vikarer?',
+      svar: [
+        'Nei. Vi rekrutterer kun sykepleiere som kommunen ansetter fast. Mange kommuner bruker fortsatt ',
+        { a: 'vikarbyrå', href: '/nyheter/rekrutteringsbyra-eller-bemanningsbyra' },
+        ' til kortvarige behov, og våre sykepleiere til stillinger som skal besettes over tid.',
+      ],
+    },
     { sp: 'Hvem er arbeidsgiver?', svar: 'Kommunen. Sykepleieren ansettes direkte hos dere, normalt i fast stilling. Vi er ikke et vikarbyrå.' },
     {
       sp: 'Hvor raskt kan en sykepleier være på plass?',
@@ -145,7 +152,14 @@ export const SPORSMAL = {
         ', ser CV-ene, velger ut favoritter, intervjuer dem og ansetter den som passer best. Når valget er tatt, kan sykepleieren være på plass i løpet av 2–6 uker.',
       ],
     },
-    { sp: 'Må vi ha rammeavtale for å bruke dere?', svar: 'Ikke nødvendigvis. Fra 1. juli 2026 er terskelen for offentlige anskaffelser 500 000 kroner eks. mva., og under terskelen kan kommunen kjøpe uten full konkurranse. Rekruttering er en annen tjeneste enn innleie, så en rammeavtale for vikarer dekker ikke nødvendigvis dette. Vi er også med i enkelte rammeavtaler.' },
+    {
+      sp: 'Må vi ha rammeavtale for å bruke dere?',
+      svar: [
+        'Ikke nødvendigvis. Fra 1. juli 2026 er ',
+        { a: 'terskelen for offentlige anskaffelser', href: '/nyheter/innkjopsgrense-juli-2026' },
+        ' 500 000 kroner eks. mva., og under terskelen kan kommunen kjøpe uten full konkurranse. Rekruttering er en annen tjeneste enn innleie, så en rammeavtale for vikarer dekker ikke nødvendigvis dette. Vi er også med i enkelte rammeavtaler.',
+      ],
+    },
     { sp: 'Hva skjer hvis sykepleieren slutter?', svar: 'Hvis en sykepleier ikke trives eller slutter i starten, skaffer vi en ny sykepleier uten ekstra kostnad.' },
   ],
 }

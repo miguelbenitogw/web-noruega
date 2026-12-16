@@ -57,7 +57,7 @@ function extraerPorSeccion(fuente) {
   while ((m = rx.exec(fuente))) {
     const ruta = m[2].match(/pathname:\s*'([^']*)'/)?.[1]
     if (!ruta) continue
-    out[ruta] = { title: sacarTitulo(m[2]), description: sacarDescripcion(m[2]) }
+    out[ruta] = { title: sacarTitulo(m[2]), description: sacarDescripcion(m[2]), noindex: /robots:\s*'noindex/.test(m[2]) }
   }
   return out
 }
@@ -104,6 +104,24 @@ if (tHome && tHome !== tIndex) {
 }
 if (dHome && dHome !== dIndex) {
   fallos.push(['/ · description', `     seo.js     : ${dHome}`, `     index.html : ${dIndex}`].join('\n'))
+}
+
+// ── Portada: también la copia del prerender (HOME_TITLE / HOME_DESCRIPTION) ─
+const tPre = prerender.match(/const HOME_TITLE = '((?:[^'\\]|\\.)*)'/)?.[1] ?? null
+const dPre = prerender.match(/const HOME_DESCRIPTION = '((?:[^'\\]|\\.)*)'/)?.[1] ?? null
+if (tHome !== tPre) fallos.push(['/ · title', `     seo.js    : ${tHome}`, `     prerender : ${tPre}`].join('\n'))
+if (dHome !== dPre) fallos.push(['/ · description', `     seo.js    : ${dHome}`, `     prerender : ${dPre}`].join('\n'))
+
+// ── Longitudes: lo que Google enseña sin cortar ────────────────────────────
+// Title ≤ 60 y description ≤ 155 en todo lo indexable (las rutas con noindex
+// no salen en Google y no cuentan). El prerender vuelve a comprobarlo sobre el
+// HTML escrito, artículos incluidos.
+const MAX_T = 60
+const MAX_D = 155
+const aMedir = [['/', { title: tHome, description: dHome }], ...Object.entries(deSeo).filter(([r, v]) => r !== '/' && !v.noindex)]
+for (const [ruta, { title, description }] of aMedir) {
+  if (title && title.length > MAX_T) fallos.push(`${ruta} · title de ${title.length} caracteres (máx. ${MAX_T}): ${title}`)
+  if (description && description.length > MAX_D) fallos.push(`${ruta} · description de ${description.length} caracteres (máx. ${MAX_D})`)
 }
 
 // ── Veredicto ──────────────────────────────────────────────────────────────

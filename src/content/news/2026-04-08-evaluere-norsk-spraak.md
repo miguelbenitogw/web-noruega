@@ -7,6 +7,7 @@ tag: "Nyhet"
 readTime: "3 min"
 coverImage: ""
 featured: false
+updatedAt: "2026-12-16T08:00:00.000+00:00"
 status: "published"
 publishAt: "2026-04-08T10:12:34.859+00:00"
 author: "Global Working"
@@ -52,7 +53,7 @@ Kilde: [Språknivåer, HK-dir](https://prove.hkdir.no/spraknivaer)
 
 Helsedirektoratets krav om bestått norskprøve på B2-nivå for autorisasjon gjelder helsepersonell som er utdannet utenfor EU/EØS, ikke dem som er utdannet i et EU/EØS-land ([Helsedirektoratet: Tilleggskrav for søkere utdannet utenfor EU/EØS](https://www.helsedirektoratet.no/autorisasjon-og-spesialistutdanning/autorisasjon-og-lisens/sok-om-autorisasjon-og-lisens/Tilleggskrav-for-s%C3%B8kere-utdannet-utenfor-EUE%C3%98S)). For helsepersonell utdannet i EU/EØS anbefaler Helsedirektoratet B2-nivå, både skriftlig og muntlig, men det er arbeidsgiveren som har ansvaret for at norsken er god nok ([Helsedirektoratet: Om helsepersonellets språkkompetanse](https://www.helsedirektoratet.no/veiledere/ansettelse-av-helsepersonell/arbeidsgivers-ansvar/om-helsepersonellets-sprakkompetanse)).
 
-Kandidatene som er en del av Global Working-programmet vil i løpet av den intensive perioden utvikle norskferdigheter fra A1 til B1 nivå, og må bestå B1 eksamen. 
+[Kandidatene](/sykepleierne#b1) som er en del av Global Working-programmet vil i løpet av den intensive perioden utvikle norskferdigheter fra A1 til B1 nivå, og må bestå B1 eksamen. 
 
 B1-nivå betyr at man vil forstå hovedinnholdet i klar tale og tekst om kjente emner, og klare seg i de fleste situasjoner som kan oppstå i hverdagen og på jobb. Det betyr at kandidaten har et solid grunnlag for å kommunisere og bli forstått (HK-dir, 2026).
 

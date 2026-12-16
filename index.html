@@ -4,16 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-    <title>Rekruttering av helsepersonell – faste sykepleiere | Global Working</title>
-    <meta name="description" content="Rekruttering av helsepersonell til kommunen: Global Working velger ut, lærer opp og følger opp sykepleiere fra Spania og Frankrike. Kommunen ansetter dem fast. Ikke et vikarbyrå." />
+    <title>Rekruttering av helsepersonell til kommunen | Global Working</title>
+    <meta name="description" content="Global Working rekrutterer faste sykepleiere fra Spania og Frankrike med norsk, helsenorsk og autorisasjon. Kommunen ansetter dem. Ikke et vikarbyrå." />
     <meta name="keywords" content="Global Working, rekrutteringsselskap, rekruttering sykepleiere, helsenorsk, språkskole Alicante" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="author" content="Global Working Norway AS" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://globalworking.no" />
-    <meta property="og:title" content="Rekruttering av helsepersonell – faste sykepleiere | Global Working" />
-    <meta property="og:description" content="Rekruttering av helsepersonell til kommunen: Global Working velger ut, lærer opp og følger opp sykepleiere fra Spania og Frankrike. Kommunen ansetter dem fast. Ikke et vikarbyrå." />
+    <meta property="og:title" content="Rekruttering av helsepersonell til kommunen | Global Working" />
+    <meta property="og:description" content="Global Working rekrutterer faste sykepleiere fra Spania og Frankrike med norsk, helsenorsk og autorisasjon. Kommunen ansetter dem. Ikke et vikarbyrå." />
     <meta property="og:locale" content="nb_NO" />
     <meta property="og:site_name" content="Global Working Norge" />
     <meta property="og:image" content="https://globalworking.no/assets/media/og-default.jpg" />
@@ -22,8 +22,8 @@
     <meta property="og:image:alt" content="Global Working Norge – Rekruttering av fagfolk til Norge" />
 
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Rekruttering av helsepersonell – faste sykepleiere | Global Working" />
-    <meta name="twitter:description" content="Rekruttering av helsepersonell til kommunen: Global Working velger ut, lærer opp og følger opp sykepleiere fra Spania og Frankrike. Kommunen ansetter dem fast. Ikke et vikarbyrå." />
+    <meta name="twitter:title" content="Rekruttering av helsepersonell til kommunen | Global Working" />
+    <meta name="twitter:description" content="Global Working rekrutterer faste sykepleiere fra Spania og Frankrike med norsk, helsenorsk og autorisasjon. Kommunen ansetter dem. Ikke et vikarbyrå." />
     <meta name="twitter:image" content="https://globalworking.no/assets/media/og-default.jpg" />
 
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -74,91 +74,56 @@
     </noscript>
     <meta name="theme-color" content="#062A6A" />
 
+    <!-- JSON-LD de reserva (solo en `vite dev`). En el build,
+         scripts/prerender-meta.mjs lo QUITA y pone el @graph completo de
+         src/lib/schemaGraph.js; al hidratar, src/lib/seo.js pone el mismo.
+         Aquí van solo los datos de la entidad, iguales a los de ese módulo. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Global Working Norge",
-      "alternateName": "Global Working",
-      "url": "https://globalworking.no",
-      "logo": "https://globalworking.no/assets/media/logo-512.jpg",
-      "image": "https://globalworking.no/assets/media/og-default.jpg",
-      "description": "Rekrutteringsselskap med egen språkskole i Alicante. Vi rekrutterer og lærer opp sykepleiere og andre fagfolk fra Sør-Europa til faste stillinger hos norske arbeidsgivere, som ansetter kandidaten direkte. Vi er ikke et vikarbyrå.",
-      "foundingDate": "2014",
-      "numberOfEmployees": {
-        "@type": "QuantitativeValue",
-        "minValue": 50
-      },
-      "areaServed": {
-        "@type": "Country",
-        "name": "Norway"
-      },
-      "knowsLanguage": ["nb-NO", "es-ES", "en"],
-      "email": "kontakt@globalworking.no",
-      "telephone": "+47 408 98 448",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "kundeservice",
-        "email": "kontakt@globalworking.no",
-        "telephone": "+47 408 98 448",
-        "availableLanguage": ["nb-NO", "es-ES"]
-      },
-      "address": [
+      "@graph": [
         {
-          "@type": "PostalAddress",
-          "addressLocality": "Oslo",
-          "addressCountry": "NO"
+          "@type": "Organization",
+          "@id": "https://globalworking.no/#organization",
+          "name": "Global Working",
+          "alternateName": ["Global Working Norge", "Global Working Norway AS"],
+          "legalName": "Global Working Norway AS",
+          "identifier": { "@type": "PropertyValue", "propertyID": "Organisasjonsnummer", "value": "918941851" },
+          "foundingDate": "2017-04-01",
+          "url": "https://globalworking.no",
+          "logo": "https://globalworking.no/assets/media/logo-512.jpg",
+          "email": "kontakt@globalworking.no",
+          "telephone": "+47 408 98 448",
+          "address": [
+            { "@type": "PostalAddress", "streetAddress": "Oscars gate 27", "postalCode": "0352", "addressLocality": "Oslo", "addressCountry": "NO" },
+            { "@type": "PostalAddress", "streetAddress": "Avenida de la Albufereta 44", "addressLocality": "Alicante", "addressCountry": "ES" }
+          ],
+          "parentOrganization": { "@id": "https://globalworking.no/#global-working-recruitment" },
+          "sameAs": [
+            "https://data.brreg.no/enhetsregisteret/oppslag/enheter/918941851",
+            "https://www.linkedin.com/company/globalworking-norge",
+            "https://www.instagram.com/globalworkingnorge",
+            "https://www.youtube.com/@GlobalWorkingNorge"
+          ]
         },
         {
-          "@type": "PostalAddress",
-          "streetAddress": "Avenida de la Albufereta 44",
-          "addressLocality": "Alicante",
-          "addressCountry": "ES"
+          "@type": "Organization",
+          "@id": "https://globalworking.no/#global-working-recruitment",
+          "name": "Global Working Recruitment S.L.",
+          "foundingDate": "2014",
+          "subOrganization": { "@id": "https://globalworking.no/#organization" }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://globalworking.no/#website",
+          "name": "Global Working",
+          "url": "https://globalworking.no",
+          "inLanguage": "nb-NO",
+          "publisher": { "@id": "https://globalworking.no/#organization" }
         }
-      ],
-      "sameAs": [
-        "https://www.linkedin.com/company/globalworking-norge",
-        "https://www.instagram.com/globalworkingnorge",
-        "https://www.youtube.com/@GlobalWorkingNorge/featured"
       ]
     }
     </script>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Global Working Norge",
-      "url": "https://globalworking.no",
-      "inLanguage": "nb-NO",
-      "publisher": {
-        "@type": "Organization",
-        "name": "Global Working Norge"
-      }
-    }
-    </script>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": ["LocalBusiness", "EducationalOrganization"],
-      "name": "Global Working – Alicante",
-      "url": "https://globalworking.no",
-      "image": "https://globalworking.no/assets/media/og-default.jpg",
-      "description": "Global Workings hovedkontor og egen språkskole i Alicante, der kandidatene får opptil 650 timer norskundervisning før oppstart i Norge.",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Avenida de la Albufereta 44",
-        "addressLocality": "Alicante",
-        "addressRegion": "Comunitat Valenciana",
-        "addressCountry": "ES"
-      },
-      "telephone": "+47 408 98 448",
-      "openingHours": "Mo-Fr 09:00-17:00",
-      "priceRange": "$$"
-    }
-    </script>
-
     <!-- Analytics is initialized from app code only after cookie consent -->
   </head>
   <body style="background-color:#F8FAFC;margin:0">

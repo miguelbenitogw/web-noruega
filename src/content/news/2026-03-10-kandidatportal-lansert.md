@@ -7,6 +7,7 @@ tag: "Plattform"
 readTime: "7 min"
 coverImage: "https://images.squarespace-cdn.com/content/v1/699f19dee84d12556ca836b0/6ad4318b-849b-4578-93da-9d23c07a46b2/Screenshot+2026-02-26+at+15.58.15.png"
 featured: false
+updatedAt: "2026-12-16T08:00:00.000+00:00"
 status: "published"
 publishAt: "2026-03-10T08:00:00+00:00"
 author: "Global Working"
@@ -18,7 +19,7 @@ Rekruttering i helse og omsorg tar tid, samtidig som behovet ofte er akutt.
 
 Mange kommuner kjenner seg igjen i dette: behovet for rask tilgang på kvalifisert personell, kombinert med ønsket om stabile, langsiktige ansettelser.
 
-Med dette som utgangspunkt har Global Working utviklet en ny løsning: Talentportalen.
+Med dette som utgangspunkt har Global Working utviklet en ny løsning: [Talentportalen](/talentportalen).
 
 ## Fra prosess til oversikt
 
