@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Portada · «Seks spørsmål vi ofte får» (HomePage.jsx → <Sporsmal />)
+
+   Móvil (< 768 px): rejilla de 2 columnas de tarjetas, foto cuadrada arriba y
+   la pregunta debajo. La tarjeta abierta ocupa el ancho completo, con la foto
+   en 16:10 y la respuesta entera sobre navy.
+   Escritorio (≥ 768 px): mosaico editorial de 12 columnas con piezas 7/5,
+   5/7, 7/5. Foto a sangre y la pregunta en blanco sobre un degradado navy que
+   solo cubre la zona del texto. Al abrir, la pieza se tiñe de navy.
+
+   Contraste: el texto empieza donde el degradado ya va al 80 % de navy; con
+   una foto blanca detrás eso da ≥ 7:1 para el blanco (AA holgado).
+   Tokens: los de .gwk en jefe.css (--navy, --bla, --kort, --meta, --radius-*,
+   --fs-*, --ease, --section-y, --nav-h).
+   ========================================================================== */
+
+.gwk.p-home .sporsmal{background:#fff;padding-block:var(--section-y)}
+.gwk.p-home .sporsmal .wrap{display:flex;flex-direction:column;gap:28px}
+
+/* ---------- Base (móvil): 2 columnas de tarjetas ---------- */
+.gwk.p-home .spm-mosaikk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+  /* Al abrir una tarjeta de la columna derecha, la siguiente sube a tapar el hueco. */
+  grid-auto-flow:row dense}
+.gwk.p-home .spm-flis{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:var(--radius-md);background:var(--kort);overflow:hidden;
+  scroll-margin-top:calc(var(--nav-h) + 12px);view-transition-class:spm}
+.gwk.p-home .spm-h{display:flex;flex:1;margin:0;font:inherit}
+.gwk.p-home .spm-knapp{display:flex;flex-direction:column;flex:1;width:100%;margin:0;padding:0;border:0;background:none;color:var(--navy);
+  font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.gwk.p-home .spm-foto{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:var(--linje)}
+.gwk.p-home .spm-tekst{display:flex;flex-direction:column;flex:1;gap:6px;padding:12px 12px 0}
+.gwk.p-home .spm-tag{font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-label);line-height:1.3;letter-spacing:.1em;text-transform:uppercase;color:var(--meta)}
+.gwk.p-home .spm-tittel{font-family:"Poppins",sans-serif;font-weight:600;font-size:clamp(15.5px, 1.9vw + 8.5px, 18px);line-height:1.25;letter-spacing:-.005em;color:var(--navy);
+  text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
+.gwk.p-home .spm-mer{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:auto;font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-small);color:var(--bla)}
+/* Sin iconos en móvil: el «+/−» solo sale en el mosaico */
+.gwk.p-home .spm-pm{display:none;position:relative;width:16px;height:16px;flex:none}
+.gwk.p-home .spm-pm::before,.gwk.p-home .spm-pm::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;border-radius:1px;background:currentColor;transition:transform .15s var(--ease)}
+.gwk.p-home .spm-pm::after{transform:rotate(90deg)}
+
+/* Respuesta (plegada con el atributo hidden) */
+.gwk.p-home .spm-svar{padding:2px 16px 14px;color:rgba(255,255,255,.92)}
+.gwk.p-home .spm-svar[hidden]{display:none}
+.gwk.p-home .spm-svar p{font-size:var(--fs-body);line-height:1.6;color:inherit;max-width:var(--text-max)}
+.gwk.p-home .spm-svar p a{color:#fff;text-underline-offset:3px}
+.gwk.p-home .spm-svar p a:hover{color:#fff;text-decoration-thickness:2px}
+.gwk.p-home .spm-svar .lenkepil{margin-top:6px;color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:4px}
+.gwk.p-home .spm-svar .lenkepil:hover{color:#fff;text-decoration-color:currentColor}
+
+/* Abierta (móvil): ancho completo, foto 16:10, navy */
+.gwk.p-home .spm-flis.er-apen{grid-column:1 / -1;background:var(--navy)}
+.gwk.p-home .er-apen .spm-foto{aspect-ratio:16/10}
+.gwk.p-home .er-apen .spm-tekst{padding:16px 16px 0}
+.gwk.p-home .er-apen .spm-tag{color:rgba(255,255,255,.82)}
+.gwk.p-home .er-apen .spm-tittel{color:#fff;font-size:20px}
+.gwk.p-home .er-apen .spm-mer{order:-1;align-self:flex-end;margin:-10px -8px -6px 0;padding:0 8px;color:#fff}
+.gwk.p-home .er-apen .spm-h{flex:none}
+
+/* Foco: el anillo va en la pieza entera (el botón queda recortado por overflow) */
+.gwk.p-home .spm-knapp:focus-visible{outline:none;box-shadow:none}
+.gwk.p-home .spm-flis:has(.spm-knapp:focus-visible){outline:3px solid var(--bla);outline-offset:3px}
+.gwk.p-home .spm-svar a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* ---------- Escritorio y tableta: mosaico ---------- */
+@media (min-width:768px){
+  .gwk.p-home .spm-mosaikk{grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;grid-auto-flow:row}
+  .gwk.p-home .spm-bred,.gwk.p-home .spm-bred.er-apen{grid-column:span 7}
+  .gwk.p-home .spm-smal,.gwk.p-home .spm-smal.er-apen{grid-column:span 5}
+  .gwk.p-home .spm-flis{min-height:clamp(340px, 22vw + 110px, 420px);background:var(--navy);isolation:isolate}
+  .gwk.p-home .spm-knapp{position:absolute;inset:0;justify-content:flex-end;color:#fff}
+  .gwk.p-home .spm-foto{position:absolute;inset:0;z-index:-2;width:100%;height:100%;aspect-ratio:auto;transition:transform .4s var(--ease)}
+  /* Degradado solo bajo el texto: 0 → 80 % en los primeros 88 px, el texto empieza en 96 */
+  .gwk.p-home .spm-tekst{flex:none;gap:8px;padding:96px 32px 22px;
+    background:linear-gradient(180deg,rgba(6,42,106,0) 0,rgba(6,42,106,.8) 88px,rgba(6,42,106,.94) 100%)}
+  .gwk.p-home .spm-tag{color:rgba(255,255,255,.88)}
+  .gwk.p-home .spm-tittel{max-width:18ch;color:#fff;font-size:clamp(23px, .9vw + 14px, 30px);line-height:1.12;letter-spacing:-.015em;hyphens:manual}
+  .gwk.p-home .spm-smal .spm-tittel{font-size:clamp(21px, .6vw + 14px, 26px)}
+  .gwk.p-home .spm-mer{margin-top:2px;color:#fff;font-size:15px}
+  .gwk.p-home .spm-pm{display:block}
+  @media (hover:hover){
+    .gwk.p-home .spm-flis:not(.er-apen):hover .spm-foto{transform:scale(1.03)}
+    .gwk.p-home .spm-flis:not(.er-apen):hover .spm-mer{text-decoration:underline;text-underline-offset:4px}
+  }
+
+  /* Abierta: la pieza se tiñe de navy y el texto pasa al flujo */
+  .gwk.p-home .spm-flis.er-apen::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(6,42,106,.93)}
+  .gwk.p-home .er-apen .spm-knapp{position:static;flex:none;justify-content:flex-start}
+  .gwk.p-home .er-apen .spm-tekst{padding:20px 32px 4px;background:none}
+  .gwk.p-home .er-apen .spm-tittel{font-size:clamp(21px, .6vw + 14px, 26px)}
+  .gwk.p-home .er-apen .spm-mer{margin:0 -8px 0 0}
+  .gwk.p-home .er-apen .spm-pm::after{transform:rotate(0)}
+  .gwk.p-home .spm-svar{padding:2px 32px 28px}
+  .gwk.p-home .spm-svar p{font-size:17px;max-width:56ch}
+  .gwk.p-home .spm-flis:has(.spm-knapp:focus-visible){outline-color:var(--bla)}
+}
+
+/* Transición del cambio de tamaño (View Transitions, solo si no hay reduced motion: lo decide el JS) */
+::view-transition-group(*.spm){animation-duration:.3s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+
+@media (prefers-reduced-motion:reduce){
+  .gwk.p-home .spm-flis .spm-foto{transition:none;transform:none !important}
+}
