@@ -158,7 +158,7 @@ export default function KontaktPage() {
           <VisAlle as="ul" className="kt-team-liste" vis={6} antall={TEAM.folk.length}>
             {TEAM.folk.map((p) => (
               <li key={p.slug}>
-                <img src={p.src} srcSet={p.srcSet} sizes="(min-width: 1024px) 136px, (min-width: 768px) 128px, 88px" width={160} height={160} alt="" loading="lazy" decoding="async" />
+                <img src={p.src} srcSet={p.srcSet} sizes="(min-width: 768px) 112px, 88px" width={160} height={160} alt="" loading="lazy" decoding="async" />
                 <h3>{p.navn}</h3>
                 <p>{p.rolle}</p>
               </li>
