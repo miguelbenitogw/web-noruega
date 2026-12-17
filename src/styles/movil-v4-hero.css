@@ -109,12 +109,12 @@
 .gwk.gwk.p-sub .sp-hero .hero-foto{display:block;order:-1;flex:none;width:100%;max-width:none}
 .gwk.gwk.p-sub .sp-hero .hero-foto .ramme{height:var(--mv-foto-h);aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
 .gwk.gwk.p-sub .sp-hero .merke{display:none}
-/* /sykepleierne: la cara de la foto está en la mitad baja; el encuadre de
-   escritorio (inline, 50% 40%) enseña techo y deja la cara pegada a la
-   tarjeta. Aquí baja (!important: gana al style inline) y la foto es algo
-   más baja para que las cuatro cifras entren enteras a 390 × 844. */
+/* /sykepleierne: la foto (dos sykepleiere en un pasillo, korridor-to) tiene
+   las caras en el cuarto de arriba; en la franja apaisada del móvil el
+   encuadre sube para no cortarlas (!important: gana al style inline) y la
+   foto es algo más baja para que las cuatro cifras entren enteras a 390 × 844. */
 .gwk.gwk.p-sub.p-syk{--mv-foto-h:min(38svh, 340px)}
-.gwk.gwk.p-sub.p-syk .sp-hero .hero-foto img{object-position:50% 72% !important}
+.gwk.gwk.p-sub.p-syk .sp-hero .hero-foto img{object-position:50% 14% !important}
 
 /* .sp-hero (sykepleierne, talentportalen): una frase, la destacada */
 .gwk.gwk.p-sub .sp-hero .ingress{font-size:0;line-height:0;max-width:none}
