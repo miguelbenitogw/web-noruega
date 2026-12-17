@@ -1,14 +1,16 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { slug } from '../../lib/clickTracking'
+import SammenligningChat from './SammenligningChat'
+import { MOMENTER } from './sammenligningMomenter'
 
 /**
  * Comparación vikar / fast de /vikar-eller-fast-sykepleier: línea del
- * tiempo con tres momentos, en escritorio y en móvil. Idea: «el fijo se queda, el vikar se
+ * tiempo con tres momentos (escritorio). Idea: «el fijo se queda, el vikar se
  * va», contada en el tiempo. Cada momento enseña sus filas: vikar a la
  * izquierda, fijo en el panel navy. Estilos: src/styles/jefe-vikar.css.
- * Móvil (src/styles/movil-v4-sider.css): mismo marcado; el deslizador se
- * oculta y los tres botones hacen de pasos táctiles sobre una línea; las
- * filas se apilan (vikar en gris, fijo en navy).
+ * Móvil (≤767 px): otro componente, SammenligningChat.jsx (tres chats). Antes
+ * el móvil reutilizaba este marcado con los tres momentos apilados en la
+ * misma celda y ocultos por opacidad: en Android real se veían superpuestos.
  *
  * - Los nombres de los momentos son palabras que ya usa la página; el reparto
  *   de filas es editorial y solo usa los textos de SAMMENLIGNING.rader.
@@ -19,17 +21,32 @@ import { slug } from '../../lib/clickTracking'
  *   usuario toca algo. Con prefers-reduced-motion no avanza ni anima.
  * - Medición: los botones llevan data-track="compare_moment" (clickTracking.js).
  */
-const MOMENTER = [
-  { navn: 'Før første vakt', rader: ['Ansettelse', 'Språk', 'Oppfølging'] },
-  { navn: 'De første månedene', rader: ['Pasientene', 'Arbeidsmiljø', 'Bosted', 'Hvis det ikke fungerer'] },
-  { navn: 'Over tid', rader: ['Pasientsikkerhet', 'Kompetanse', 'Turnusplanlegging', 'Kostnad over tid'] },
-]
 const PAUSE_FORST = 3200
 const PAUSE = 3600
 
 const roligBevegelse = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const MOBIL = '(max-width: 767px)'
+const erMobil = () => typeof window !== 'undefined' && window.matchMedia(MOBIL).matches
 
+/**
+ * Elige el diseño por ancho: escritorio (≥768 px) = la línea del tiempo de
+ * siempre (Tidslinje, marcado sin cambios); móvil = tres chats (SammenligningChat).
+ * Solo uno de los dos está en el DOM. El HTML estático del prerender no
+ * depende de esto (trae la tabla completa desde los datos).
+ */
 export default function SammenligningTidslinje({ data }) {
+  const [mobil, setMobil] = useState(erMobil)
+  useEffect(() => {
+    const mq = window.matchMedia(MOBIL)
+    const endre = () => setMobil(mq.matches)
+    endre()
+    mq.addEventListener('change', endre)
+    return () => mq.removeEventListener('change', endre)
+  }, [])
+  return mobil ? <SammenligningChat data={data} /> : <Tidslinje data={data} />
+}
+
+function Tidslinje({ data }) {
   const [steg, setSteg] = useState(0)
   const rort = useRef(false)
   const ref = useRef(null)
