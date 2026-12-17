@@ -934,11 +934,14 @@
    texto queda centrado en vertical y las cifras pegadas al pie. Con poca
    altura (portátiles de 650-768 px) el H1 y los aires se encogen con vh para
    que las cifras sigan entrando sin scroll. */
+/* Alto y escala del hero de pantalla: una sola definición para la portada y
+   las subpáginas (.hero-skjerm, §7.14). --topp-h es la cabecera fija. */
+.gwk{--topp-h:var(--nav-h);--hero-skjerm-h:min(calc(100svh - var(--topp-h)), 900px);--hero-skjerm-h1:clamp(34px, min(4.6vw, 8.2vh), 68px);--hero-skjerm-h1-ramme:clamp(32px, min(3.8vw, 7vh), 58px);--hero-skjerm-ramme:clamp(220px, 40vh, 340px)}
 .gwk.p-home{--topp-h:70px}
-.gwk.p-home .sp-hero.hero-ramme{display:flex;flex-direction:column;min-height:min(calc(100svh - var(--topp-h)), 900px)}
+.gwk.p-home .sp-hero.hero-ramme{display:flex;flex-direction:column;min-height:var(--hero-skjerm-h)}
 .gwk.p-home .sp-hero.hero-ramme > .wrap:not(.sp-tall-wrap){flex:1 0 auto;align-items:center;padding-top:clamp(20px,5vh,64px);padding-bottom:clamp(20px,4vh,48px)}
 .gwk.p-home .sp-hero.hero-ramme:is(.uten-foto,.ramme-skjult) .sp-hero-tekst{flex:0 1 760px;gap:clamp(14px,2.4vh,22px)}
-.gwk.p-home .sp-hero.hero-ramme h1{font-size:clamp(34px, min(4.6vw, 8.2vh), 68px);line-height:1.03}
+.gwk.p-home .sp-hero.hero-ramme h1{font-size:var(--hero-skjerm-h1);line-height:1.03}
 .gwk.p-home .sp-hero.hero-ramme .ingress{font-size:clamp(14px, .55rem + .6vw, 17px);max-width:600px}
 .gwk.p-home .sp-hero.hero-ramme:is(.uten-foto,.ramme-skjult) .bg img{object-position:70% 50%}
 .gwk.p-home .sp-hero.hero-ramme:is(.uten-foto,.ramme-skjult) .bg::after{background:linear-gradient(90deg,rgba(6,42,106,.94) 0%,rgba(6,42,106,.86) 38%,rgba(6,42,106,.5) 68%,rgba(6,42,106,.25) 100%),linear-gradient(0deg,rgba(6,42,106,.85) 0%,rgba(6,42,106,0) 32%)}
@@ -946,8 +949,8 @@
 @media (min-width:768px){.gwk.p-home .sp-hero.hero-ramme.ramme-skjult .hero-foto{display:none}.gwk.p-home .sp-hero.hero-ramme:is(.uten-foto,.ramme-skjult) > .wrap:not(.sp-tall-wrap){justify-content:flex-start}}
 .gwk.p-home .sp-hero.hero-ramme > .wrap{width:100%}
 /* Con foto enmarcada: el marco y el H1 se encogen con la altura para que todo entre */
-.gwk.p-home .sp-hero.hero-ramme:not(.uten-foto,.ramme-skjult) .hero-foto{max-width:clamp(220px, 40vh, 340px)}
-.gwk.p-home .sp-hero.hero-ramme:not(.uten-foto,.ramme-skjult) h1{font-size:clamp(32px, min(3.8vw, 7vh), 58px)}
+.gwk.p-home .sp-hero.hero-ramme:not(.uten-foto,.ramme-skjult) .hero-foto{max-width:var(--hero-skjerm-ramme)}
+.gwk.p-home .sp-hero.hero-ramme:not(.uten-foto,.ramme-skjult) h1{font-size:var(--hero-skjerm-h1-ramme)}
 /* Móvil (≤ 767 px, como jefe-movil.css): foto más baja y las cifras en 2 × 2
    para que el CTA entre en la primera pantalla. La entradilla vuelve a 16 px. */
 @media (max-width:767px){
@@ -972,6 +975,59 @@
   .gwk.p-home .sp-hero.hero-ramme.uten-foto h1{font-size:36px;line-height:1.04}
   .gwk.p-home .sp-hero.hero-ramme.uten-foto .ingress{font-size:var(--fs-body)}
   .gwk.p-home .sp-hero.hero-ramme.uten-foto .sp-tall-wrap{padding:0 20px 28px}
+}
+
+/* ---------- 7.14 Hero de pantalla en las subpáginas (.hero-skjerm) ----------
+   El patrón del hero de escritorio de la portada (§7.13, «Portada»), para
+   /vikar-eller-fast-sykepleier, /sykepleierne, /talentportalen, /om-oss y
+   /nyheter (/kontakt lo aplica a su rejilla con formulario, jefe-kontakt.css).
+   Llena la primera pantalla menos la cabecera (--hero-skjerm-h): foto a
+   sangre con velo navy de izquierda a derecha + velo inferior, texto a la
+   izquierda y, al pie, la fila de puntos clave tras un filete (HeroPunkter).
+   El H1 y los aires se encogen con vh para que la fila entre sin scroll de
+   650 a 1080 px de alto. Con foto enmarcada (sykepleierne, talentportalen) el
+   marco también se limita con vh (--hero-skjerm-ramme).
+   Solo escritorio (≥ 768 px): el móvil sigue con movil-v4-hero.css. Las
+   franjas que en móvil van debajo del hero llevan .kun-mobil y su copia del
+   pie .kun-skrivebord; las frases que el hero no enseña en escritorio,
+   .sk-skjul (EnSetning, Mobil.jsx). */
+@media (max-width:767px){
+  .gwk .kun-skrivebord{display:none !important}
+}
+@media (min-width:768px){
+  .gwk .kun-mobil,.gwk .sk-skjul{display:none !important}
+  .gwk .sk-uthevet{color:var(--lysbla)}
+  .gwk.gwk.gwk :is(.sidehero,.sp-hero).hero-skjerm{display:flex;flex-direction:column;min-height:var(--hero-skjerm-h);padding:0}
+  .gwk.gwk.gwk :is(.sidehero,.sp-hero).hero-skjerm > .wrap{width:100%}
+  .gwk.gwk.gwk :is(.sidehero,.sp-hero).hero-skjerm > .wrap:not(.hero-pie){flex:1 0 auto;padding-top:clamp(20px,5vh,64px);padding-bottom:clamp(20px,4vh,48px)}
+  .gwk.gwk.gwk :is(.sidehero,.sp-hero).hero-skjerm .bg::after{background:linear-gradient(90deg,rgba(6,42,106,.94) 0%,rgba(6,42,106,.86) 38%,rgba(6,42,106,.5) 68%,rgba(6,42,106,.25) 100%),linear-gradient(0deg,rgba(6,42,106,.85) 0%,rgba(6,42,106,0) 32%)}
+  /* Texto: H1 de dos líneas (blanco + naranja) y entradilla corta, como la portada */
+  .gwk.gwk.gwk .sidehero.hero-skjerm > .wrap:not(.hero-pie){justify-content:center;align-items:flex-start;gap:clamp(14px,2.4vh,22px)}
+  .gwk.gwk.gwk .sidehero.hero-skjerm h1{font-size:var(--hero-skjerm-h1);line-height:1.03;max-width:760px}
+  .gwk.gwk.gwk .sidehero.hero-skjerm h1 span{display:block}
+  .gwk.gwk.gwk :is(.sidehero,.sp-hero).hero-skjerm .ingress{font-family:inherit;font-size:clamp(14px, .55rem + .6vw, 17px);line-height:1.45;color:rgba(255,255,255,.85);max-width:600px}
+  .gwk.gwk.gwk .sp-hero.hero-skjerm .ingress span{color:var(--lysbla);font-weight:400}
+  .gwk.gwk.gwk .sidehero.hero-skjerm .knapper{margin-top:4px}
+  /* Con foto enmarcada: texto y marco centrados en vertical, el marco y el H1 limitados por la altura */
+  .gwk.gwk.gwk .sp-hero.hero-skjerm > .wrap:not(.hero-pie){align-items:center;flex-wrap:nowrap}
+  .gwk.gwk.gwk .sp-hero.hero-skjerm .sp-hero-tekst{gap:clamp(14px,2.4vh,22px)}
+  .gwk.gwk.gwk .sp-hero.hero-skjerm h1{font-size:var(--hero-skjerm-h1-ramme);line-height:1.03}
+  .gwk.gwk.gwk .sp-hero.hero-skjerm .hero-foto{flex:0 0 auto;width:var(--hero-skjerm-ramme);max-width:var(--hero-skjerm-ramme)}
+  /* Fila del pie: puntos clave tras un filete fino */
+  .gwk.gwk.gwk .hero-skjerm .hero-pie{display:block;position:relative;padding-top:0;padding-bottom:clamp(20px,4vh,44px)}
+  .gwk.gwk.gwk .hero-skjerm .sp-tall{list-style:none;margin:0;padding:clamp(14px,2.2vh,20px) 0 0;border-top:1px solid rgba(255,255,255,.22);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 28px}
+  .gwk.gwk.gwk .hero-skjerm .sp-tall[data-antall="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gwk.gwk.gwk .hero-skjerm .sp-tall li{display:flex;flex-direction:column;gap:4px;padding:0;border:0;font-size:var(--fs-small);line-height:1.45;color:rgba(255,255,255,.85)}
+  .gwk.gwk.gwk .hero-skjerm .sp-tall strong{display:block;margin:0;font-family:"Poppins",sans-serif;font-weight:600;font-size:clamp(20px, 1rem + .5vw, 24px);line-height:1.15;letter-spacing:-.01em;color:#fff;font-variant-numeric:tabular-nums}
+  .gwk.gwk.gwk .hero-skjerm .sp-tall small{font-size:var(--fs-label);line-height:1.4;color:rgba(255,255,255,.72)}
+  /* Beneficios con título de texto (vikar): título algo menor que una cifra */
+  .gwk.gwk.gwk.p-vik .hero-skjerm .sp-tall strong{font-size:clamp(17px, .8rem + .45vw, 20px);line-height:1.2}
+  /* /om-oss: «Om oss» es corto, va en una línea */
+  .gwk.gwk.gwk.p-om .sidehero.hero-skjerm h1 span{display:inline}
+}
+@media (min-width:768px) and (max-width:1023px){
+  .gwk.gwk.gwk .hero-skjerm .sp-tall,.gwk.gwk.gwk .hero-skjerm .sp-tall[data-antall="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gwk.gwk.gwk .sp-hero.hero-skjerm > .wrap:not(.hero-pie){flex-wrap:wrap}
 }
 
 /* Versión corta de cada cifra (`kort`): solo la enseña el hero móvil de la

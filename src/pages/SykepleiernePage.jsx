@@ -65,6 +65,7 @@ function Hero() {
       foto={HERO.foto}
       merke={HERO.merke}
       tall={TALL}
+      skjerm
     />
   )
 }
