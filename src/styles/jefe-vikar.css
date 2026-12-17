@@ -74,6 +74,28 @@
   .gwk.p-vik .sml-tid-rad .gw .sml-tid-omrade{color:var(--lysbla)}
   .gwk.p-vik .sml-tid-rad .gw p{font-size:17px;font-weight:500;color:#fff}
 }
+/* Que la comparación quepa en una pantalla (de 650 a 1080 px de alto): el
+   deslizador + la tabla del momento activo miden como mucho
+   100svh − cabecera; el título puede quedar fuera. Filas compactas, texto de
+   fila a tamaño de cuerpo (16 px, nunca menos de 15), cabeceras de columna
+   bajas y aires que se encogen con vh. El alto de la tabla ya es estable entre
+   momentos: los tres momentos van apilados en la misma celda
+   (.sml-tid-stabel), así que mide lo que el momento con más filas. */
+@media (min-width:768px){
+  .gwk.p-vik section.sammenligning{padding-block:clamp(32px,7vh,88px)}
+  .gwk.p-vik .sml-tid{gap:clamp(12px,2.6vh,32px)}
+  .gwk.p-vik .sml-tid-styring input[type="range"]{margin:clamp(8px,1.4vh,14px) 0}
+  .gwk.p-vik .sml-tid-punkter{margin-top:clamp(4px,1vh,10px)}
+  .gwk.p-vik .sml-tid-punkter button{padding:4px 0}
+  .gwk.p-vik .sml-tid-hode.vikar{padding:0 28px 10px 0;font-size:15px}
+  .gwk.p-vik .sml-tid-hode.gw{padding:clamp(10px,1.8vh,18px) 28px clamp(8px,1.4vh,14px);font-size:17px}
+  .gwk.p-vik .sml-tid-steg{padding-bottom:clamp(8px,1.6vh,16px)}
+  .gwk.p-vik .sml-tid-rad > div{padding:clamp(9px,1.6vh,16px) 28px clamp(9px,1.6vh,16px) 0}
+  .gwk.p-vik .sml-tid-rad .gw{padding-left:28px}
+  .gwk.p-vik .sml-tid-rad p{margin-top:2px;line-height:1.4}
+  .gwk.p-vik .sml-tid-rad .vikar p,.gwk.p-vik .sml-tid-rad .gw p{font-size:clamp(15px, .5rem + .9vh, 16px)}
+  .gwk.p-vik .sml-tid-rad .gw p{font-weight:500}
+}
 @media (min-width:768px) and (prefers-reduced-motion:reduce){
   .gwk.p-vik .sml-tid *{transition:none!important}
 }
@@ -85,8 +107,13 @@
   .gwk.p-vik .distrikt-desk .tema-tekst p{margin:0}
   .gwk.p-vik .distrikt-kommuner{list-style:none;margin:4px 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:4px 0;font-family:"Poppins",sans-serif;font-weight:600;font-size:16px;color:var(--navy)}
   .gwk.p-vik .distrikt-kommuner li:not(:last-child)::after{content:"·";color:var(--lysbla);margin:0 9px;font-weight:700}
-  .gwk.p-vik .distrikt-fotos{flex:0 0 500px;position:relative;height:580px}
+  /* Las dos fotos caben enteras en la sección y en la pantalla: el conjunto
+     mide como mucho 100svh − cabecera − aire (560 px como mucho), el solape
+     vertical es menor (18 % del alto) y el bloque va centrado con el texto. */
+  .gwk.p-vik section.distrikt-desk{padding-block:clamp(32px,7vh,88px)}
+  .gwk.p-vik .distrikt-desk .wrap{align-items:center}
+  .gwk.p-vik .distrikt-fotos{--fotos-h:min(560px, calc(100svh - var(--nav-h) - 2 * clamp(32px,7vh,88px)));flex:0 0 500px;position:relative;height:var(--fotos-h);align-self:center}
   .gwk.p-vik .distrikt-fotos img{display:block;position:absolute;object-fit:cover;border-radius:var(--radius-md)}
-  .gwk.p-vik .distrikt-fotos img:first-child{left:0;top:0;width:320px;height:430px}
-  .gwk.p-vik .distrikt-fotos img:last-child{right:0;bottom:0;width:240px;height:300px;outline:8px solid #fff}
+  .gwk.p-vik .distrikt-fotos img:first-child{left:0;top:0;width:320px;height:68%}
+  .gwk.p-vik .distrikt-fotos img:last-child{right:8px;bottom:8px;width:240px;height:calc(50% - 8px);outline:8px solid #fff}
 }

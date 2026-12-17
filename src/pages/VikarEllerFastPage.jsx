@@ -2,7 +2,8 @@ import JefeLayout from '../components/jefe/JefeLayout'
 import { Hake, Lenkepil } from '../components/jefe/Ikoner'
 import { KONTAKT } from '../data/jefe/felles'
 import { Tekst } from '../components/jefe/Tekst'
-import { EnSetning, LesMer } from '../components/jefe/Mobil'
+import { EnSetning, LesMer, setningerFra } from '../components/jefe/Mobil'
+import HeroPunkter from '../components/jefe/HeroPunkter'
 import {
   HERO, GEVINSTER, BEHOV, SAMMENLIGNING, KONTINUITET, KOSTNAD, DISTRIKT, OPPFOLGING, SPORSMAL,
 } from '../data/jefe/vikar-eller-fast'
@@ -53,7 +54,7 @@ export default function VikarEllerFastPage() {
 
 function Hero() {
   return (
-    <section className="sidehero">
+    <section className="sidehero hero-skjerm">
       <div className="bg">
         <img className="foto" src={HERO.bilde.src} srcSet={HERO.bilde.srcSet} sizes="100vw" alt="" style={{ objectPosition: HERO.bilde.objectPosition }} />
       </div>
@@ -63,18 +64,19 @@ function Hero() {
           {' '}
           <span>{HERO.tittelUthevet}</span>
         </h1>
-        <p className="ingress"><EnSetning tekst={HERO.ingress} vis={1} /></p>
+        <p className="ingress"><EnSetning tekst={HERO.ingress} vis={1} skrivebord={2} uthev={1} /></p>
         <div className="knapper">
           <a className="knapp knapp-oransje" href={HERO_KNAPP.href}>{HERO_KNAPP.label}</a>
         </div>
       </div>
+      <HeroPunkter label={GEVINSTER.label} punkter={GEVINSTER.punkter} kunSkrivebord />
     </section>
   )
 }
 
 function Gevinster() {
   return (
-    <section className="tall gevinster" aria-label={GEVINSTER.label}>
+    <section className="tall gevinster kun-mobil" aria-label={GEVINSTER.label}>
       <div className="wrap">
         <ul>
           {GEVINSTER.punkter.map((p) => (
@@ -97,7 +99,11 @@ function Behov() {
           <div className="hode">
             <p className="kicker">{BEHOV.kicker}</p>
             <h2>{BEHOV.tittel}</h2>
-            <p>{BEHOV.tekst}</p>
+            <p>
+              {BEHOV.tekst}
+              {/* Escritorio: la última frase de la entradilla del hero vive aquí */}
+              <span className="kun-skrivebord">{' '}{setningerFra(HERO.ingress, 2)}</span>
+            </p>
           </div>
           <div className="behov-kort gw">
             <h3>{BEHOV.kortTittel}</h3>
