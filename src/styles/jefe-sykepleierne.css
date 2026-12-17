@@ -151,16 +151,50 @@
   .gwk.p-sub.p-b2.p-syk .sp-video .vl-tekst{flex:1 1 auto;min-width:0}
 }
 
-/* Clips de vídeo propios: el de «Hvordan er norsken?» bajo el Short del panel
-   B1+/B2, y los de los pasos Helsenorsk y Norsk arbeidsliv al pie de su texto. */
+/* Clips de vídeo propios de los pasos Helsenorsk y Norsk arbeidsliv, al pie
+   de su texto («Hvordan er norsken?» tiene su banda propia, #hor-selv). */
 .gwk.p-sub.p-b2.p-syk .sp-video{display:flex;flex-direction:column;gap:16px}
 .gwk.p-sub.p-b2.p-syk .stegrute .st .vl-kompakt{margin-top:14px}
-@media (max-width:767px){
-  .gwk.p-sub.p-b2.p-syk .sp-video .vl-kompakt .vl-bilde{flex:0 0 64px;width:64px}
-}
 /* En móvil la ruta (#veien) va sobre navy: rótulos claros, como .vl-mork. */
 @media (max-width:767px){
   .gwk.p-sub.p-b2.p-syk .vei .stegrute .st .vl-etikett{color:var(--lysbla, #9EC0E8)}
   .gwk.p-sub.p-b2.p-syk .vei .stegrute .st .vl-tittel{color:#fff}
   .gwk.p-sub.p-b2.p-syk .vei .stegrute .st .vl-knapp:focus-visible .vl-bilde{outline-color:var(--fokus, #9EC0E8)}
+}
+
+/* ---------- 2. «Hør dem selv» (#hor-selv): el clip tras el hero ----------
+   El clip «Hvordan er norsken?» en vertical (StilleKlipp, src/styles/
+   stille-klipp.css), en un marco navy sobrio; al lado la cita y el enlace a
+   #b1. Fondo gris claro entre el hero navy y el mosaico. */
+.gwk.p-sub.p-b2.p-syk .hor-selv{background:var(--kort)}
+.gwk.p-sub.p-b2.p-syk .hs-grid{display:grid;grid-template-columns:auto minmax(0,560px);justify-content:center;align-items:center;gap:clamp(40px, 6vw, 96px)}
+.gwk.p-sub.p-b2.p-syk .hs-klipp{width:auto}
+.gwk.p-sub.p-b2.p-syk .hs-klipp .sk-ramme{height:clamp(380px, 56vh, 500px);width:auto;border:6px solid var(--navy);border-radius:28px;box-shadow:var(--shadow-float, 0 12px 30px rgba(6,42,106,.18))}
+.gwk.p-sub.p-b2.p-syk .hs-tekst{display:flex;flex-direction:column;gap:14px}
+.gwk.p-sub.p-b2.p-syk .hs-tekst h2{margin:0}
+.gwk.p-sub.p-b2.p-syk .hs-ingress{margin:0;font-size:var(--fs-body);line-height:1.55;color:var(--gra)}
+.gwk.p-sub.p-b2.p-syk .hs-sitat{margin:8px 0 0;padding:4px 0 4px 20px;border-left:3px solid var(--navy)}
+.gwk.p-sub.p-b2.p-syk .hs-sitat p{margin:0;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:500;font-size:clamp(21px, 1rem + .9vw, 28px);line-height:1.3;letter-spacing:-.01em;color:var(--navy)}
+.gwk.p-sub.p-b2.p-syk .hs-sitat footer{margin-top:10px;font-size:var(--fs-small);color:var(--gra)}
+.gwk.p-sub.p-b2.p-syk .hs-lenke{margin:6px 0 0;font-size:var(--fs-body);line-height:1.5;color:var(--tekst)}
+.gwk.p-sub.p-b2.p-syk .hs-lenke a{color:var(--bla);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.gwk.p-sub.p-b2.p-syk .hs-lenke a:hover{color:var(--navy)}
+@media (max-width:767px){
+  /* Una pantalla: título, el clip casi a todo el ancho (5:6, encuadre que
+     deja cara y subtítulos), botón dentro del marco, la cita y el enlace. */
+  .gwk.p-sub.p-b2.p-syk .hor-selv{padding-block:28px}
+  .gwk.p-sub.p-b2.p-syk .hs-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .gwk.p-sub.p-b2.p-syk .hs-tekst{display:contents}
+  .gwk.p-sub.p-b2.p-syk .hs-tekst .kicker{order:-3;margin:0}
+  .gwk.p-sub.p-b2.p-syk .hs-tekst h2{order:-2;margin-top:-8px}
+  .gwk.p-sub.p-b2.p-syk .hs-klipp{order:-1;width:100%}
+  .gwk.p-sub.p-b2.p-syk .hs-klipp .sk-ramme{height:auto;width:100%;aspect-ratio:5/6;border-width:4px;border-radius:20px}
+  .gwk.p-sub.p-b2.p-syk .hs-klipp .sk-video{object-position:50% 85%}
+  .gwk.p-sub.p-b2.p-syk .hs-klipp .sk-lyd{position:absolute;top:14px;right:14px;z-index:1;border-color:rgba(255,255,255,.55);background:rgba(3,16,42,.72);color:#fff}
+  .gwk.p-sub.p-b2.p-syk .hs-klipp .sk-lyd:focus-visible{outline-color:var(--fokus, #9EC0E8)}
+  .gwk.p-sub.p-b2.p-syk .hs-ingress{display:none}
+  .gwk.p-sub.p-b2.p-syk .hs-sitat{margin:0}
+  .gwk.p-sub.p-b2.p-syk .hs-sitat p{font-size:19px;line-height:1.35}
+  .gwk.p-sub.p-b2.p-syk .hs-sitat footer{margin-top:6px}
+  .gwk.p-sub.p-b2.p-syk .hs-lenke{margin:0;font-size:var(--fs-small)}
 }

@@ -2,24 +2,27 @@ import JefeLayout from '../components/jefe/JefeLayout'
 import { Tekst } from '../components/jefe/Tekst'
 import { Fold, LesMer } from '../components/jefe/Mobil'
 import VideoLightbox from '../components/jefe/VideoLightbox'
+import StilleKlipp from '../components/jefe/StilleKlipp'
 import RammeHero from '../components/jefe/RammeHero'
 import { KLIPP } from '../data/jefe/videoklipp'
 import '../styles/jefe-sykepleierne.css'
 import '../styles/movil-v4-sider.css'
 import {
-  HERO, TALL, HVORFOR, VEIEN, SPRAK, KONTAKT_SYK,
+  HERO, TALL, HOR_SELV, HVORFOR, VEIEN, SPRAK, KONTAKT_SYK,
 } from '../data/jefe/sykepleierne'
 
 /**
- * /sykepleierne en cinco bloques:
+ * /sykepleierne en seis bloques:
  *   1. Hero con las cuatro cifras en una fila al pie (RammeHero, el mismo que
  *      la portada).
- *   2. «De kommer for å bli» (#hvorfor): el mosaico.
- *   3. «Slik forbereder vi sykepleierne» (#veien): los 7 pasos seguidos, de
+ *   2. «Hør dem selv» (#hor-selv): el clip «Hvordan er norsken?» en silencio
+ *      y en bucle, con una cita del enfermero y el enlace a #b1.
+ *   3. «De kommer for å bli» (#hvorfor): el mosaico.
+ *   4. «Slik forbereder vi sykepleierne» (#veien): los 7 pasos seguidos, de
  *      Utvelgelse a Oppstart og oppfølging, en una sola lista.
- *   4. «Hva betyr B1+/B2 i praksis?» (#b1): bloque propio justo debajo, con
+ *   5. «Hva betyr B1+/B2 i praksis?» (#b1): bloque propio justo debajo, con
  *      fondo blanco: barra A1–C2, listas, vídeo y fuentes.
- *   5. Un solo cierre: el bloque «Kontakt» común con la variante KONTAKT_SYK
+ *   6. Un solo cierre: el bloque «Kontakt» común con la variante KONTAKT_SYK
  *      (contacto + Talentportalen).
  * Los textos viven en src/data/jefe/sykepleierne.js; los estilos propios, en
  * src/styles/jefe-sykepleierne.css (ámbito .p-syk).
@@ -47,10 +50,43 @@ export default function SykepleiernePage() {
   return (
     <JefeLayout scope="p-sub p-b2 p-syk" aktiv="/sykepleierne" kontakt={KONTAKT_SYK}>
       <Hero />
+      <HorSelv />
       <Hvorfor />
       <Veien />
       <Sprak />
     </JefeLayout>
+  )
+}
+
+/**
+ * «Hør dem selv» (#hor-selv), justo después del hero: el clip «Hvordan er
+ * norsken?» grande, en vertical, en silencio y en bucle mientras se ve
+ * (StilleKlipp: lleva los subtítulos quemados, se entiende sin sonido; el
+ * botón «Hør med lyd» lo pone con sonido). Al lado, una cita del propio clip y
+ * el enlace a #b1. En móvil: título, clip casi a todo el ancho y la cita.
+ */
+function HorSelv() {
+  const d = HOR_SELV
+  return (
+    <section className="hor-selv" id={d.id} aria-labelledby="hor-selv-tittel">
+      <div className="wrap hs-grid">
+        <StilleKlipp fil={KLIPP.hvordanErNorsken} className="hs-klipp" />
+        <div className="hs-tekst">
+          <p className="kicker">{d.kicker}</p>
+          <h2 id="hor-selv-tittel">{d.tittel}</h2>
+          <p className="hs-ingress">{d.ingress}</p>
+          <blockquote className="hs-sitat">
+            <p>{`«${d.sitat}»`}</p>
+            <footer>{d.sitatFra}</footer>
+          </blockquote>
+          <p className="hs-lenke">
+            {d.lenkeFor}
+            {' '}
+            <a href={d.lenke.href}>{d.lenke.tekst}</a>
+          </p>
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -191,8 +227,7 @@ function Sprak() {
           </div>
         </div>
         <div className="sp-video">
-          <VideoLightbox id={v.id} tittel={v.title} etikett={v.etikett} tekst={v.tekst} />
-          <VideoLightbox variant="kompakt" fil={KLIPP.hvordanErNorsken} tittel={KLIPP.hvordanErNorsken.tittel} etikett="Se klipp" tekst={KLIPP.hvordanErNorsken.tekst} />
+          <VideoLightbox id={v.id} tittel={v.title} etikett={v.etikett} tekst={v.tekst} bilde={v.bilde} />
         </div>
         {/* En móvil, la nota y las fuentes se pliegan tras «Mer om språknivået»;
             en escritorio LesMer devuelve los dos párrafos tal cual. */}
