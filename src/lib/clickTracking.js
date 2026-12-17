@@ -9,7 +9,7 @@
  *   1. Elemento con `data-track="evento"` → ese evento. Sus parámetros salen de
  *      los demás `data-track-*` del propio elemento (`data-track-video-id` →
  *      `video_id`). `data-track-when="open"` = solo cuenta al ABRIR (si el
- *      elemento tiene aria-expanded/aria-pressed="true" antes del clic, no cuenta).
+ *      elemento tiene aria-expanded/aria-pressed/aria-selected="true" antes del clic, no cuenta).
  *   2. `mailto:` → click_email · `tel:` → click_phone (sin la dirección ni el número).
  *   3. Enlace al portal (talentportal.globalworking.net) → portal_access_click.
  *   4. Cabecera: botón «Kontakt» → cta_click; resto de enlaces → nav_click
@@ -84,7 +84,7 @@ function parametreFra(el) {
   return ut
 }
 
-const erApen = (el) => el.getAttribute('aria-expanded') === 'true' || el.getAttribute('aria-pressed') === 'true'
+const erApen = (el) => el.getAttribute('aria-expanded') === 'true' || el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-selected') === 'true'
 
 const lenkeMal = (a) => {
   try {

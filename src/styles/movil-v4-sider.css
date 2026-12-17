@@ -78,50 +78,43 @@
 .gwk.gwk.p-sub.p-vik section.behov{padding-bottom:0}
 .gwk.gwk.p-sub.p-vik .behov-kort.gw{padding-block:28px}
 
-/* Sammenligning — idea: el fijo se queda, el vikar se va, contado en el
-   tiempo (la misma línea del tiempo que en escritorio,
-   SammenligningTidslinje.jsx). Patrón móvil: los tres momentos como pasos
-   táctiles sobre una línea (punto y nombre; la línea se rellena hasta el
-   momento elegido) y, debajo, cada fila apilada: el área, el vikar en gris y
-   el fijo en un bloque navy. El deslizador de escritorio no se pinta: los
-   botones hacen su papel. Todos los momentos ocupan la misma celda, así que
-   la sección no salta al cambiar (antes: tabla con interruptor Fast/Vikar y
-   «Vis alle 11 punkter»). */
-.gwk.gwk.p-sub.p-vik .sml-tid{display:flex;flex-direction:column;gap:14px}
-.gwk.gwk.p-sub.p-vik .sml-tid .sml-intro{margin:0}
-.gwk.gwk.p-sub.p-vik .sml-tid-styring input[type="range"]{display:none}
-.gwk.gwk.p-sub.p-vik .sml-tid-punkter{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-/* La línea va de punto a punto (centros de la 1.ª y la 3.ª columna). */
-.gwk.gwk.p-sub.p-vik .sml-tid-punkter::before,.gwk.gwk.p-sub.p-vik .sml-tid-punkter::after{content:"";position:absolute;top:11px;left:calc(100% / 6);height:3px;border-radius:2px;pointer-events:none}
-.gwk.gwk.p-sub.p-vik .sml-tid-punkter::before{right:calc(100% / 6);background:var(--linje-sterk)}
-.gwk.gwk.p-sub.p-vik .sml-tid-punkter::after{width:calc(var(--steg) * 100% / 3);background:var(--navy);transition:width .6s var(--ease)}
-.gwk.gwk.p-sub.p-vik .sml-tid-punkter button{all:unset;box-sizing:border-box;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;min-height:60px;padding:0 2px 2px;cursor:pointer;text-align:center;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:var(--fs-small);line-height:1.25;color:#6B7689;-webkit-tap-highlight-color:transparent}
-.gwk.gwk.p-sub.p-vik .sml-tid-punkter button::before{content:"";flex:none;width:25px;height:25px;box-sizing:border-box;border-radius:50%;background:#fff;border:3px solid var(--linje-sterk);transition:background-color .3s,border-color .3s,box-shadow .3s}
-.gwk.gwk.p-sub.p-vik .sml-tid-punkter li.naadd button{color:var(--bla)}
-.gwk.gwk.p-sub.p-vik .sml-tid-punkter li.naadd button::before{border-color:var(--navy);background:var(--navy);box-shadow:inset 0 0 0 4px #fff}
-.gwk.gwk.p-sub.p-vik .sml-tid-punkter button[aria-pressed="true"]{color:var(--navy)}
-.gwk.gwk.p-sub.p-vik .sml-tid-punkter button[aria-pressed="true"]::before{box-shadow:0 0 0 5px rgba(6,42,106,.14)}
-.gwk.gwk.p-sub.p-vik .sml-tid-punkter button:focus-visible{outline:2px solid var(--bla);outline-offset:2px;border-radius:4px}
-/* Leyenda: quién es quién, una vez (gris = vikar, navy = fijo). */
-.gwk.gwk.p-sub.p-vik .sml-tid-baner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 16px}
-.gwk.gwk.p-sub.p-vik .sml-tid-hode{display:flex;align-items:flex-start;gap:8px;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:var(--fs-label);line-height:1.3}
-.gwk.gwk.p-sub.p-vik .sml-tid-hode::before{content:"";flex:none;width:14px;height:4px;margin-top:.5em;border-radius:2px}
-.gwk.gwk.p-sub.p-vik .sml-tid-hode.vikar{color:#5B6578}
-.gwk.gwk.p-sub.p-vik .sml-tid-hode.vikar::before{background:#A9B2C1}
-.gwk.gwk.p-sub.p-vik .sml-tid-hode.gw{color:var(--navy)}
-.gwk.gwk.p-sub.p-vik .sml-tid-hode.gw::before{background:var(--navy)}
-.gwk.gwk.p-sub.p-vik .sml-tid-stabel{grid-column:1 / -1;display:grid}
-.gwk.gwk.p-sub.p-vik .sml-tid-steg{grid-area:1 / 1;display:flex;flex-direction:column;gap:10px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
-.gwk.gwk.p-sub.p-vik .sml-tid-steg.aktiv{opacity:1;visibility:visible}
-.gwk.gwk.p-sub.p-vik .sml-tid-rad{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--linje)}
-.gwk.gwk.p-sub.p-vik .sml-tid-rad .gw .sml-tid-omrade{display:none}
-.gwk.gwk.p-sub.p-vik .sml-tid-omrade{display:block;margin-bottom:1px;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:var(--fs-label);line-height:1.3;color:var(--bla)}
-.gwk.gwk.p-sub.p-vik .sml-tid-rad p{margin:0;text-wrap:pretty}
-.gwk.gwk.p-sub.p-vik .sml-tid-rad .vikar p{font-size:var(--fs-small);line-height:1.4;color:#5B6578}
-.gwk.gwk.p-sub.p-vik .sml-tid-rad .gw{padding:8px 14px 9px;border-radius:var(--radius-sm);background:var(--navy)}
-.gwk.gwk.p-sub.p-vik .sml-tid-rad .gw p{font-size:var(--fs-body);font-weight:500;line-height:1.38;color:#fff}
+/* Sammenligning — idea: la diferencia contada como una conversación
+   (SammenligningChat.jsx; el escritorio sigue con la línea del tiempo).
+   Patrón: tres chats (uno por momento) elegidos con un control segmentado;
+   cada chat, en una «pantalla» sobria: el área como separador centrado (la
+   fecha de un chat), el vikar en burbuja gris a la izquierda y el fijo en
+   burbuja navy a la derecha. Solo el chat activo se pinta (los otros llevan
+   `hidden`): antes los tres momentos iban apilados en la misma celda y
+   ocultos por opacidad, y en Android real se veían superpuestos. Sin naranja
+   aquí. */
+.gwk.gwk.p-sub.p-vik .sml-chat{display:flex;flex-direction:column;gap:16px}
+.gwk.gwk.p-sub.p-vik .sml-chat .sml-intro{margin:0}
+.gwk.gwk.p-sub.p-vik .sml-chat-faner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--linje-sterk)}
+.gwk.gwk.p-sub.p-vik .sml-chat-faner button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:52px;padding:6px 6px;border-radius:10px;cursor:pointer;text-align:center;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:var(--fs-small);line-height:1.2;color:#4F5B70;-webkit-tap-highlight-color:transparent;transition:background-color .2s,color .2s}
+.gwk.gwk.p-sub.p-vik .sml-chat-faner button[aria-selected="true"]{background:var(--navy);color:#fff}
+.gwk.gwk.p-sub.p-vik .sml-chat-faner button:focus-visible{outline:2px solid var(--bla);outline-offset:2px}
+.gwk.gwk.p-sub.p-vik .sml-chat-skjerm{border-radius:26px;background:#fff;box-shadow:0 0 0 1px var(--linje-sterk),0 10px 28px rgba(6,42,106,.08);overflow:hidden}
+.gwk.gwk.p-sub.p-vik .sml-chat-logg[hidden]{display:none!important}
+.gwk.gwk.p-sub.p-vik .sml-chat-topp{margin:0;padding:14px 16px 12px;border-bottom:1px solid var(--linje);text-align:center;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:var(--fs-small);line-height:1.3;color:var(--navy)}
+.gwk.gwk.p-sub.p-vik .sml-chat-logg ol{list-style:none;margin:0;padding:4px 12px 16px;display:flex;flex-direction:column}
+.gwk.gwk.p-sub.p-vik .sml-chat-runde{display:flex;flex-direction:column;gap:6px}
+.gwk.gwk.p-sub.p-vik .sml-chat-dato{margin:14px 0 2px;text-align:center;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:var(--fs-label);line-height:1.3;letter-spacing:.01em;color:#5F6B80}
+.gwk.gwk.p-sub.p-vik .sml-chat-boble{max-width:86%;padding:9px 13px 10px;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.gwk.gwk.p-sub.p-vik .sml-chat-boble p{margin:0;text-wrap:pretty}
+.gwk.gwk.p-sub.p-vik .sml-chat-boble.vikar{align-self:flex-start;border-radius:18px 18px 18px 6px;background:#EEF1F6}
+.gwk.gwk.p-sub.p-vik .sml-chat-boble.vikar p{font-size:var(--fs-small);line-height:1.42;color:#3F4A5C}
+.gwk.gwk.p-sub.p-vik .sml-chat-boble.gw{align-self:flex-end;border-radius:18px 18px 6px 18px;background:var(--navy)}
+.gwk.gwk.p-sub.p-vik .sml-chat-boble.gw p{font-size:var(--fs-body);font-weight:500;line-height:1.4;color:#fff}
+.gwk.gwk.p-sub.p-vik .sml-chat-fra{display:block;margin-bottom:3px;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:var(--fs-label);line-height:1.3}
+.gwk.gwk.p-sub.p-vik .sml-chat-boble.vikar .sml-chat-fra{color:#5F6B80}
+.gwk.gwk.p-sub.p-vik .sml-chat-boble.gw .sml-chat-fra{color:var(--lysbla)}
+/* Burbujas que aún no han «llegado» (solo la primera vez): ocupan su sitio,
+   así la página no salta mientras llegan. */
+.gwk.gwk.p-sub.p-vik .sml-chat .kommer{opacity:0;transform:translateY(8px)}
+.gwk.gwk.p-sub.p-vik .sml-chat-dato{transition:opacity .35s var(--ease)}
 @media (prefers-reduced-motion:reduce){
-  .gwk.gwk.p-sub.p-vik .sml-tid *,.gwk.gwk.p-sub.p-vik .sml-tid *::before,.gwk.gwk.p-sub.p-vik .sml-tid-punkter::after{transition:none}
+  .gwk.gwk.p-sub.p-vik .sml-chat *{transition:none}
+  .gwk.gwk.p-sub.p-vik .sml-chat .kommer{opacity:1;transform:none}
 }
 
 /* Kontinuitet y Kostnad — idea: una cifra que duele (17 de 100 guardias sin
