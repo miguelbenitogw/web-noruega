@@ -55,6 +55,8 @@
   .gwk.p-b2 .bit:nth-child(4){grid-column:10/13;grid-row:2/4}
   .gwk.p-b2 .bit:nth-child(5){grid-column:1/5;grid-row:3}
   .gwk.p-b2 .bit:nth-child(6){grid-column:5/10;grid-row:3}
+  /* Con cinco piezas la última ocupa toda la fila de abajo */
+  .gwk.p-b2 .bit:nth-child(5):last-child{grid-column:1/10}
   .gwk.p-b2 .bit-tekst{padding:64px 22px 22px;background:linear-gradient(to top, rgba(6,42,106,.94) 0, rgba(6,42,106,.88) calc(100% - 64px), rgba(6,42,106,0) 100%)}
   .gwk.p-b2 .bit-xl .bit-tekst{padding:96px 32px 32px;gap:12px;background:linear-gradient(to top, rgba(6,42,106,.94) 0, rgba(6,42,106,.88) calc(100% - 96px), rgba(6,42,106,0) 100%)}
 }

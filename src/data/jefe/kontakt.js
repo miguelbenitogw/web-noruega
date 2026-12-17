@@ -33,7 +33,7 @@ export const HERO = {
   },
   // El kicker es el H1 de siempre de la página («Kontakt oss», kontaktHero.h1).
   tittel: KONTAKT.tittel,           // «Mangler kommunen sykepleiere?»
-  ingress: KONTAKT.tekst,           // «Fortell oss om behovet. Vi sender gjerne et kundecase …»
+  ingress: KONTAKT.tekst,           // «Bestill et uforpliktende møte …» (texto del bloque de contacto)
   knapper: KONTAKT.knapper,         // «Send oss en e-post» · «Ring +47 408 98 448»
 }
 
