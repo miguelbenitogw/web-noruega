@@ -6,6 +6,7 @@ import { LesMer } from '../components/jefe/Mobil'
 import { IMAGES, img, srcSet } from '../assets/images'
 import useContent from '../hooks/useContent'
 import { OM_OSS } from '../data/jefe/om-oss'
+import { FILM, KLIPP } from '../data/jefe/videoklipp'
 import VideoLightbox from '../components/jefe/VideoLightbox'
 import '../styles/jefe-sider.css'
 
@@ -160,13 +161,15 @@ export default function OmOssPage() {
               {team.videoHeading || OM_OSS.videoTittel}
             </h2>
           </div>
+          {/* «Bli med rundt» entera, ahora servida desde nuestro dominio (antes,
+              el mismo vídeo como Short de YouTube), y el clip del fundador. */}
           <VideoLightbox
             className="video-side"
-            id={OM_OSS.videoId}
-            tittel={team.videoHeading || OM_OSS.videoTittel}
+            fil={FILM}
+            tittel={team.videoHeading || FILM.tittel}
             tekst={OM_OSS.videoTittel}
-            bilde={OM_OSS.videoBilde}
           />
+          <VideoLightbox className="video-side" fil={KLIPP.grunnleggeren} tittel={KLIPP.grunnleggeren.tittel} tekst={KLIPP.grunnleggeren.tekst} />
         </div>
       </section>
 

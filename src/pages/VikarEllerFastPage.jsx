@@ -4,6 +4,8 @@ import { KONTAKT } from '../data/jefe/felles'
 import { Tekst } from '../components/jefe/Tekst'
 import { EnSetning, LesMer, setningerFra } from '../components/jefe/Mobil'
 import HeroPunkter from '../components/jefe/HeroPunkter'
+import VideoLightbox from '../components/jefe/VideoLightbox'
+import { KLIPP } from '../data/jefe/videoklipp'
 import {
   HERO, GEVINSTER, BEHOV, SAMMENLIGNING, KONTINUITET, KOSTNAD, DISTRIKT, OPPFOLGING, SPORSMAL,
 } from '../data/jefe/vikar-eller-fast'
@@ -104,6 +106,7 @@ function Behov() {
               {/* Escritorio: la última frase de la entradilla del hero vive aquí */}
               <span className="kun-skrivebord">{' '}{setningerFra(HERO.ingress, 2)}</span>
             </p>
+            <VideoLightbox variant="kompakt" className="behov-klipp" fil={KLIPP.ikkeVikarbyra} tittel={KLIPP.ikkeVikarbyra.tittel} etikett="Se klipp" tekst={KLIPP.ikkeVikarbyra.tekst} />
           </div>
           <div className="behov-kort gw">
             <h3>{BEHOV.kortTittel}</h3>

@@ -14,6 +14,14 @@ import '../../styles/video-lightbox.css'
  *
  * Estilos: src/styles/video-lightbox.css (clases vl-*). Sirve dentro y fuera
  * de las páginas del jefe: los tokens de .gwk llevan valor de respaldo.
+ *
+ * Vídeo propio (prop `fil`, p. ej. KLIPP de src/data/jefe/videoklipp.js): en vez
+ * del iframe se monta un <video> local (controls, playsinline, preload="none",
+ * póster y pista de subtítulos). Nada se descarga hasta abrir el modal; al
+ * abrirlo arranca porque el clic del usuario es la orden de reproducir (nunca
+ * se reproduce solo al cargar la página). Al cerrar se desmonta y se para.
+ * `variant="kompakt"`: miniatura pequeña con el rótulo al lado, para meterla
+ * dentro de una tarjeta o un paso sin abrir hueco.
  */
 
 const miniatyr = (id) => `https://i.ytimg.com/vi/${id}/oardefault.jpg`
@@ -36,7 +44,7 @@ function Kryss() {
 }
 
 /**
- * @param {string} id        ID del vídeo de YouTube.
+ * @param {string} [id]      ID del vídeo de YouTube (si no hay `fil`).
  * @param {string} tittel    Título completo: nombre del diálogo y del iframe.
  * @param {string} etikett   Rótulo corto sobre la miniatura («Se video»).
  * @param {string} [tekst]   Título corto visible bajo el rótulo.
@@ -44,13 +52,18 @@ function Kryss() {
  * @param {string} [className] Clases extra (p. ej. `vl-mork` sobre fondo oscuro).
  * @param {{src:string,srcSet?:string}} [bilde] Miniatura local (webp) en vez de
  *   la de YouTube: oardefault.jpg de un Short pesa hasta 380 KB (1080×1920).
+ * @param {{slug:string,mp4:string,vtt?:string,poster:{src:string,srcSet?:string},varighet?:string}} [fil]
+ *   Vídeo propio servido desde nuestro dominio (ver arriba).
+ * @param {'kompakt'} [variant] Miniatura pequeña en fila.
  */
-export default function VideoLightbox({ id, tittel, etikett = 'Se video', tekst, lukk = 'Lukk video', className = '', bilde }) {
+export default function VideoLightbox({ id, tittel, etikett = 'Se video', tekst, lukk = 'Lukk video', className = '', bilde, fil, variant }) {
   const [apen, setApen] = useState(false)
   const dialogRef = useRef(null)
   const knappRef = useRef(null)
   const lukkRef = useRef(null)
+  const videoRef = useRef(null)
   const tittelId = useId()
+  const miniBilde = fil ? fil.poster : bilde
 
   const lukkDialog = useCallback(() => {
     dialogRef.current?.close()
@@ -62,6 +75,9 @@ export default function VideoLightbox({ id, tittel, etikett = 'Se video', tekst,
     if (apen && !d.open) {
       d.showModal()
       lukkRef.current?.focus()
+      // Vídeo propio: el clic en la miniatura ya es la orden de reproducir.
+      // Si el navegador lo bloquea, quedan los controles a la vista.
+      videoRef.current?.play?.()?.catch?.(() => {})
     }
     if (!apen) return undefined
     const html = document.documentElement
@@ -87,7 +103,7 @@ export default function VideoLightbox({ id, tittel, etikett = 'Se video', tekst,
   // Dentro del iframe las teclas son de YouTube: ahí Escape no llega a la página.
   const vedTast = (e) => {
     if (e.key !== 'Tab') return
-    const fokuserbare = [...(dialogRef.current?.querySelectorAll('button, iframe') || [])]
+    const fokuserbare = [...(dialogRef.current?.querySelectorAll('button, iframe, video') || [])]
     if (fokuserbare.length < 2) {
       e.preventDefault()
       return
@@ -99,7 +115,7 @@ export default function VideoLightbox({ id, tittel, etikett = 'Se video', tekst,
   }
 
   return (
-    <div className={`vl ${className}`.trim()}>
+    <div className={`vl ${variant ? `vl-${variant}` : ''} ${className}`.replace(/\s+/g, ' ').trim()}>
       <button
         ref={knappRef}
         type="button"
@@ -107,16 +123,18 @@ export default function VideoLightbox({ id, tittel, etikett = 'Se video', tekst,
         aria-haspopup="dialog"
         onClick={() => setApen(true)}
         data-track="video_play"
-        data-track-video-id={id}
+        data-track-video-id={fil ? fil.slug : id}
+        data-track-label={fil ? fil.slug : undefined}
       >
         <span className="vl-bilde">
-          <img src={bilde?.src || miniatyr(id)} srcSet={bilde?.srcSet} sizes={bilde?.srcSet ? '(min-width: 768px) 280px, 200px' : undefined} width="720" height="1280" alt="" loading="lazy" decoding="async" />
+          <img src={miniBilde?.src || miniatyr(id)} srcSet={miniBilde?.srcSet} sizes={miniBilde?.srcSet ? (variant === 'kompakt' ? '72px' : '(min-width: 768px) 280px, 200px') : undefined} width="720" height="1280" alt="" loading="lazy" decoding="async" />
           <span className="vl-spill"><Spill /></span>
+          {fil?.varighet ? <span className="vl-tid" aria-hidden="true">{fil.varighet}</span> : null}
         </span>
         <span className="vl-tekst">
           <span className="vl-etikett">{etikett}</span>
           {tekst ? <span className="vl-tittel">{tekst}</span> : null}
-          <span className="sr-only">{`: ${tittel}`}</span>
+          <span className="sr-only">{`: ${tittel}${fil?.varighet ? ` (${fil.varighet})` : ''}`}</span>
         </span>
       </button>
 
@@ -136,7 +154,20 @@ export default function VideoLightbox({ id, tittel, etikett = 'Se video', tekst,
             </button>
           </div>
           <div className="vl-ramme">
-            {apen ? (
+            {apen && fil ? (
+              <video
+                ref={videoRef}
+                src={fil.mp4}
+                poster={fil.poster.src}
+                controls
+                playsInline
+                preload="none"
+                aria-label={tittel}
+              >
+                {fil.vtt ? <track kind="captions" src={fil.vtt} srcLang="nb" label="Norsk (bokmål)" /> : null}
+              </video>
+            ) : null}
+            {apen && !fil ? (
               <iframe
                 src={embed(id)}
                 title={tittel}

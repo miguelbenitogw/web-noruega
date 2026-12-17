@@ -7,6 +7,7 @@ import useContent from '../hooks/useContent'
 import BodyParagraph from '../components/ui/BodyParagraph'
 import VideoLightbox from '../components/jefe/VideoLightbox'
 import { LesMer } from '../components/jefe/Mobil'
+import { KLIPP } from '../data/jefe/videoklipp'
 
 /**
  * HelsenorskPage — las 650 horas de noruego sanitario.
@@ -77,6 +78,13 @@ export default function HelsenorskPage() {
               >
                 {page.introTitle}
               </h2>
+              {/* Clip propio de la clase de helsenorsk, junto a la intro. */}
+              <VideoLightbox
+                className="mt-8"
+                fil={KLIPP.helsenorskKlassen}
+                tittel={KLIPP.helsenorskKlassen.tittel}
+                tekst={KLIPP.helsenorskKlassen.tekst}
+              />
             </div>
             <div className="gw-stack lg:col-span-7 lg:col-start-6 gw-measure">
               <BodyParagraph value={page.introP1} />

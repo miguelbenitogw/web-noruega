@@ -46,3 +46,7 @@
   .gwk.p-om .team-rutenett{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .gwk.p-om .tema-side.om-side{max-width:none}
 }
+
+/* /om-oss: dos miniaturas en la fila del vídeo (película entera y clip del
+   fundador); si no caben, bajan de línea. */
+.gwk.p-om .video-rad{flex-wrap:wrap}

@@ -131,3 +131,17 @@
   .gwk.p-sub.p-b2.p-syk .sp-video .vl-bilde{flex:0 0 88px;width:88px}
   .gwk.p-sub.p-b2.p-syk .sp-video .vl-tekst{flex:1 1 auto;min-width:0}
 }
+
+/* Clips de vídeo propios: el de «Hvordan er norsken?» bajo el Short del panel
+   B1+/B2, y los de los pasos Helsenorsk y Norsk arbeidsliv al pie de su texto. */
+.gwk.p-sub.p-b2.p-syk .sp-video{display:flex;flex-direction:column;gap:16px}
+.gwk.p-sub.p-b2.p-syk .stegrute .st .vl-kompakt{margin-top:14px}
+@media (max-width:767px){
+  .gwk.p-sub.p-b2.p-syk .sp-video .vl-kompakt .vl-bilde{flex:0 0 64px;width:64px}
+}
+/* En móvil la ruta (#veien) va sobre navy: rótulos claros, como .vl-mork. */
+@media (max-width:767px){
+  .gwk.p-sub.p-b2.p-syk .vei .stegrute .st .vl-etikett{color:var(--lysbla, #9EC0E8)}
+  .gwk.p-sub.p-b2.p-syk .vei .stegrute .st .vl-tittel{color:#fff}
+  .gwk.p-sub.p-b2.p-syk .vei .stegrute .st .vl-knapp:focus-visible .vl-bilde{outline-color:var(--fokus, #9EC0E8)}
+}

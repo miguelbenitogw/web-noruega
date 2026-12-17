@@ -10,6 +10,8 @@ import useKontaktSkjema, { isEmailConfigured } from '../hooks/useKontaktSkjema'
 import { KONTAKT_SIDE as K } from '../data/jefe/om-oss'
 import { HERO, STEG, BEVIS, KONTOR, SPORSMAL, GENERELL, TEAM } from '../data/jefe/kontakt'
 import { VisAlle } from '../components/jefe/Mobil'
+import VideoLightbox from '../components/jefe/VideoLightbox'
+import { KLIPP } from '../data/jefe/videoklipp'
 import '../styles/jefe-kontakt.css'
 
 /**
@@ -142,6 +144,10 @@ export default function KontaktPage() {
                     {k.role ? <p className="kt-rolle">{k.role}</p> : null}
                     <a href={`mailto:${k.email}`}>{k.email.split('@')[0]}@<wbr />{k.email.split('@')[1]}</a>
                     {k.phone ? <a href={`tel:${k.phone.replace(/\s/g, '')}`}>{k.phone}</a> : null}
+                    {/* Gro sale en el vídeo de la empresa: su clip, junto a su tarjeta. */}
+                    {String(k.name || '').toLowerCase().includes('gro') ? (
+                      <VideoLightbox variant="kompakt" className="kt-klipp" fil={KLIPP.gro} tittel={KLIPP.gro.tittel} etikett="Se klipp" tekst="Møt Gro" />
+                    ) : null}
                   </div>
                 </li>
               )

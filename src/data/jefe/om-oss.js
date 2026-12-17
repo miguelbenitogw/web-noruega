@@ -14,14 +14,9 @@ export const OM_OSS = {
   },
   brodsmule: { lenke: { href: '/', label: 'Forside' } },
   intervjuLenke: { href: '/nyheter/pablo-intervju', label: 'Les hele intervjuet med Pablo her' },
+  // Rótulo de la miniatura del vídeo «Bli med rundt» (FILM en videoklipp.js,
+  // MP4 propio; antes era el Short de YouTube KC5OgaAj_VM).
   videoTittel: 'Møt teamet i Global Working',
-  // YouTube Short: miniatura + modal (VideoLightbox), nada de YouTube antes del clic.
-  videoId: 'KC5OgaAj_VM',
-  // Miniatura local del Short (la oardefault.jpg de YouTube pesaba 376 KB).
-  videoBilde: {
-    src: '/assets/media/gwk-video-omoss-poster-540.webp',
-    srcSet: '/assets/media/gwk-video-omoss-poster-360.webp 360w, /assets/media/gwk-video-omoss-poster-540.webp 540w',
-  },
   kontorBildeFallback: '/assets/media/nc-sede-fachada-1440.webp',
   spmKnapp: { href: '/kontakt' },
 }

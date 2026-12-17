@@ -340,8 +340,9 @@ const ROUTES = {
     faqBody: true,
     // El h1 que pinta OmOssPage (omOssHero.h1), no el title.
     h1: content.omOssHero?.h1,
-    // El vídeo de esta página (KC5OgaAj_VM) no tiene fecha de subida
-    // confirmada: sin uploadDate no se declara como VideoObject.
+    // El vídeo de esta página («Bli med rundt», MP4 propio; en YouTube es el
+    // Short KC5OgaAj_VM) no tiene fecha de subida confirmada: sin uploadDate
+    // no se declara como VideoObject.
     extras: { faq: 'published' },
   },
   '/kontakt': {
