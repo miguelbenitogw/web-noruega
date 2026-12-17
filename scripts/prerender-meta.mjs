@@ -475,8 +475,7 @@ const NAV_LINKS = [
   { href: '/vikar-eller-fast-sykepleier', label: 'Hvorfor fast?' },
   { href: '/sykepleierne', label: 'Sykepleierne' },
   { href: '/talentportalen', label: 'Talentportalen' },
-  { href: '/nyheter', label: 'Artikler' },
-  { href: '/nyheter#media', label: 'I media' },
+  { href: '/nyheter', label: 'Nyheter' },
   { href: '/kontakt', label: 'Kontakt' },
 ]
 

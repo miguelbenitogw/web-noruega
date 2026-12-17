@@ -17,16 +17,15 @@ export const LOGO = {
 
 /**
  * Menú de la portada (global-working-kommuner_7.html): «Over hele landet» es
- * un ancla de la propia portada; «I media» lleva a la prensa dentro de
- * /nyheter (filtro «I media»), igual que en las subpáginas.
+ * un ancla de la propia portada. «Nyheter» reúne artículos y prensa (filtro
+ * «I media» dentro de /nyheter), así que no hay entrada aparte para la prensa.
  */
 export const MENY_FORSIDE = [
   { href: '/vikar-eller-fast-sykepleier', label: 'Hvorfor fast?' },
   { href: '/sykepleierne', label: 'Sykepleierne' },
   { href: '/talentportalen', label: 'Talentportalen' },
-  { href: '/nyheter', label: 'Artikler' },
+  { href: '/nyheter', label: 'Nyheter' },
   { href: '#kart', label: 'Over hele landet' },
-  { href: '/nyheter#media', label: 'I media' },
 ]
 
 /** Menú de las subpáginas: el mismo del diseño (sin «Forside»: el logo ya lleva a la portada). */
@@ -34,8 +33,7 @@ export const MENY_UNDERSIDER = [
   { href: '/vikar-eller-fast-sykepleier', label: 'Hvorfor fast?' },
   { href: '/sykepleierne', label: 'Sykepleierne' },
   { href: '/talentportalen', label: 'Talentportalen' },
-  { href: '/nyheter', label: 'Artikler' },
-  { href: '/nyheter#media', label: 'I media' },
+  { href: '/nyheter', label: 'Nyheter' },
 ]
 
 /** Botón naranja del final del menú. Lleva a la página de contacto. */
