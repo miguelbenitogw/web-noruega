@@ -7,58 +7,77 @@ import { MOMENTER } from './sammenligningMomenter'
  * (Før første vakt / De første månedene / Over tid). Idea: la diferencia
  * contada como una conversación. Cada fila de SAMMENLIGNING es un área
  * (separador centrado, como la fecha de un chat), una burbuja gris a la
- * izquierda (vikar) y una navy a la derecha (fijo). Solo se usan los textos
- * de los datos. Estilos: src/styles/movil-v4-sider.css.
+ * izquierda (vikar) y una navy a la derecha (fijo). Quién es quién va una
+ * vez, en la leyenda de arriba. Solo se usan los textos de los datos.
+ * Estilos: src/styles/movil-v4-sider.css.
  *
  * - Un solo chat pintado: los otros llevan `hidden` (display:none), así que
  *   nunca hay dos momentos visibles a la vez, ni a mitad de un cambio. El
  *   texto de todos sigue en el DOM (y el HTML estático del prerender trae la
  *   tabla completa desde los datos).
  * - Pestañas ARIA (tablist/tab/tabpanel): flechas, Inicio y Fin.
- * - La primera vez que el chat entra en pantalla, sus burbujas llegan una
- *   tras otra; con prefers-reduced-motion salen todas a la vez. Al cambiar de
- *   chat, el nuevo se ve completo enseguida.
+ * - Las burbujas llegan una tras otra, con un «…» breve antes de cada una:
+ *   la primera vez que la sección entra en pantalla y cada vez que se elige
+ *   un chat (≤ 3 s en total). Elegir otro a mitad corta la secuencia y
+ *   arranca la nueva. Las burbujas que aún no han llegado ocupan su sitio
+ *   (invisibles), así que el alto no salta. Con prefers-reduced-motion,
+ *   todo de golpe.
  * - Medición: data-track="compare_moment" en cada pestaña (clickTracking.js).
  */
-const PAUSE = 650
+const MAKS_TOTAL = 2800 // ms para el chat más largo
+const STEG = 380 // ms entre burbujas como mucho
+const SKRIV = 0.55 // parte de cada paso con el «…» a la vista
 const TODAS = Number.POSITIVE_INFINITY
 
 const roligBevegelse = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export default function SammenligningChat({ data }) {
   const [steg, setSteg] = useState(0)
-  // Burbujas ya «llegadas» del chat activo (TODAS = sin animación pendiente).
+  // Burbujas ya llegadas del chat activo (TODAS = sin animación pendiente) y
+  // si la siguiente se está «escribiendo».
   const [vist, setVist] = useState(() => (roligBevegelse() ? TODAS : 0))
+  const [skriver, setSkriver] = useState(false)
   const ref = useRef(null)
   const faner = useRef([])
-  const tidtaker = useRef(0)
+  const tidtakere = useRef([])
   const id = useId()
 
+  const stopp = () => { tidtakere.current.forEach(window.clearTimeout); tidtakere.current = [] }
+
+  const spill = (s) => {
+    stopp()
+    if (roligBevegelse()) { setVist(TODAS); setSkriver(false); return }
+    const total = MOMENTER[s].rader.length * 2
+    const pause = Math.min(STEG, MAKS_TOTAL / total)
+    setVist(0)
+    setSkriver(false)
+    for (let k = 0; k < total; k += 1) {
+      tidtakere.current.push(window.setTimeout(() => setSkriver(true), k * pause))
+      tidtakere.current.push(window.setTimeout(() => {
+        setSkriver(false)
+        setVist(k + 1 >= total ? TODAS : k + 1)
+      }, k * pause + pause * SKRIV))
+    }
+  }
+
+  // La primera vez que se ve la sección, el chat activo se «escribe».
   useEffect(() => {
     const el = ref.current
-    if (!el || vist === TODAS) return undefined
-    const total = MOMENTER[0].rader.length * 2
+    if (!el || roligBevegelse()) return undefined
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return
       io.disconnect()
-      let n = 0
-      const tikk = () => {
-        n += 1
-        setVist(n >= total ? TODAS : n)
-        if (n < total) tidtaker.current = window.setTimeout(tikk, PAUSE)
-      }
-      tidtaker.current = window.setTimeout(tikk, 250)
+      spill(0)
     }, { threshold: 0.25 })
     io.observe(el)
-    return () => { io.disconnect(); window.clearTimeout(tidtaker.current) }
-    // Solo al montar: la animación ocurre una vez.
+    return () => { io.disconnect(); stopp() }
+    // Solo al montar.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const velg = (s) => {
-    window.clearTimeout(tidtaker.current)
-    setVist(TODAS)
     setSteg(s)
+    spill(s)
   }
 
   const tast = (i) => (e) => {
@@ -72,6 +91,13 @@ export default function SammenligningChat({ data }) {
   }
 
   const rad = (omrade) => data.rader.find((r) => r.omrade === omrade)
+
+  // Estado de la burbuja k del chat activo: '' (llegada), ' skriver' (con
+  // el «…») o ' kommer' (aún no).
+  const tilstand = (k) => {
+    if (vist === TODAS || k < vist) return ''
+    return k === vist && skriver ? ' skriver' : ' kommer'
+  }
 
   return (
     <div className="sml-chat" ref={ref}>
@@ -98,6 +124,10 @@ export default function SammenligningChat({ data }) {
         ))}
       </div>
       <div className="sml-chat-skjerm">
+        <p className="sml-chat-hvem" aria-hidden="true">
+          <span className="vikar">{data.etikettVikar}</span>
+          <span className="gw">{data.etikettGw}</span>
+        </p>
         {MOMENTER.map((m, i) => (
           <div
             key={m.navn}
@@ -107,21 +137,18 @@ export default function SammenligningChat({ data }) {
             aria-labelledby={`${id}-fane-${i}`}
             hidden={i !== steg}
           >
-            <p className="sml-chat-topp" aria-hidden="true">{m.navn}</p>
             <ol>
               {m.rader.map(rad).map((r, j) => {
-                const iVent = i === steg && vist !== TODAS
-                const kommer = (k) => (iVent && k >= vist ? ' kommer' : '')
+                const v = i === steg ? tilstand(j * 2) : ''
+                const g = i === steg ? tilstand(j * 2 + 1) : ''
                 return (
                   <li key={r.omrade} className="sml-chat-runde">
-                    <h3 className={`sml-chat-dato${kommer(j * 2)}`}>{r.omrade}</h3>
-                    <div className={`sml-chat-boble vikar${kommer(j * 2)}`}>
-                      {j === 0 ? <span className="sml-chat-fra">{data.kolVikar}</span> : <span className="sr-only">{data.kolVikar}: </span>}
-                      <p>{r.vikar}</p>
+                    <h3 className={`sml-chat-dato${v === ' kommer' ? ' kommer' : ''}`}>{r.omrade}</h3>
+                    <div className={`sml-chat-boble vikar${v}`}>
+                      <p><span className="sr-only">{data.etikettVikar}: </span>{r.vikar}</p>
                     </div>
-                    <div className={`sml-chat-boble gw${kommer(j * 2 + 1)}`}>
-                      {j === 0 ? <span className="sml-chat-fra">{data.kolGw}</span> : <span className="sr-only">{data.kolGw}: </span>}
-                      <p>{r.gw}</p>
+                    <div className={`sml-chat-boble gw${g}`}>
+                      <p><span className="sr-only">{data.etikettGw}: </span>{r.gw}</p>
                     </div>
                   </li>
                 )
