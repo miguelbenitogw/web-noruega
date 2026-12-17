@@ -86,6 +86,7 @@ ser otro evento, añade `data-track="…"` y sus `data-track-…`.
 | `les_mer_open` | Se abre un «Les mer» o un pliegue (solo móvil) | `section`, `label` (en pliegues con título) | ¿Se lee el texto plegado en móvil? |
 | `vis_alle_click` | «Vis alle» de listas recortadas (solo móvil) | `section` | ¿Alguien quiere ver más de lo que enseñamos? |
 | `compare_toggle` | Interruptor Fast/Vikar de la tabla de comparación (móvil) | `choice` (`fast`, `vikar`), `location` | ¿Se usa la comparación? ¿Miran la columna vikar? |
+| `compare_moment` | Momento de la línea del tiempo de la comparación (escritorio, /vikar-eller-fast-sykepleier): «Før første vakt», «De første månedene», «Over tid» | `label` (`for_forste_vakt`, `de_forste_manedene`, `over_tid`), `location` | ¿Recorren la comparación en escritorio? ¿Hasta qué momento llegan? |
 | `media_click` | Clic en una noticia de prensa (sale a otro medio) | `outlet`, `kommune`, `location` | ¿Qué prensa da credibilidad? ¿De qué municipios se interesan? |
 | `news_filter` | Clic en un filtro de /nyheter | `filter`, `location` | ¿Qué tipo de contenido buscan (artículos, prensa…)? |
 | `map_click` | Enlace al mapa de la oficina de Alicante en /kontakt | `office`, `location` | ¿Alguien busca la oficina física? |

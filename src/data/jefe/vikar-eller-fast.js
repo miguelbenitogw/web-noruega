@@ -93,6 +93,8 @@ export const KOSTNAD = {
   uthevet: 'Hvis en sykepleier ikke trives eller slutter i starten, skaffer vi en ny uten ekstra kostnad.',
   faktum: {
     tall: '121 000 kroner',
+    // 121 000 kr sin vacante y 181 000 kr con vacante: las dos son del informe
+    // (estimación central de Oslo Economics para KS), no es una errata.
     tekst: 'koster det i snitt når en sykepleier slutter – 181 000 kroner medregnet vakanse.',
     kilde: 'Kilde: Oslo Economics for KS',
   },
@@ -107,6 +109,23 @@ export const DISTRIKT = {
   kommuner: ['Berlevåg', 'Lurøy', 'Andøy', 'Snåsa', 'Vågå', 'Åfjord', 'Grane', 'Vang'],
   lenke: { href: '/#kart', label: 'Se kartet over alle kommunene' },
   bilde: { src: '/assets/media/og-vaga.jpg', alt: 'Fjell og vann i Innlandet' },
+  // Escritorio: trabajo y vida en el municipio, dos fotos reales solapadas
+  // (la grande primero). En móvil sigue `bilde`. La clave `foto` no entra en
+  // el HTML estático (scripts/prerender-meta.mjs la ignora).
+  foto: [
+    {
+      src: '/assets/media/gwk-no-sykehjem-flagg-1080.webp',
+      srcSet: '/assets/media/gwk-no-sykehjem-flagg-640.webp 640w, /assets/media/gwk-no-sykehjem-flagg-1080.webp 1080w',
+      sizes: '320px', width: 1080, height: 1440, objectPosition: '50% 45%',
+      alt: 'To sykepleiere fra Global Working på et sykehjem i Norge, med det norske flagget',
+    },
+    {
+      src: '/assets/media/gwk-no-sno-uniform-1080.webp',
+      srcSet: '/assets/media/gwk-no-sno-uniform-640.webp 640w, /assets/media/gwk-no-sno-uniform-1080.webp 1080w',
+      sizes: '240px', width: 1080, height: 1350, objectPosition: '40% 50%',
+      alt: 'Sykepleier i uniform ute i snøen',
+    },
+  ],
 }
 
 export const OPPFOLGING = {
