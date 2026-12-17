@@ -19,6 +19,9 @@
  *   merke     { tittel, tekst }                    la tarjeta sobre la foto
  *   tall      { label, punkter: [{ tittel, tekst, kilde? }] }
  *   prioritet true en la portada: la foto (o el fondo, si no hay foto) es el LCP
+ *   fotoEkstra [{ src, width, height, objectPosition? }]: fotos que se van
+ *   alternando con `foto` en el hero móvil de la portada (fundido suave;
+ *   quieto con prefers-reduced-motion). Decorativas: alt vacío.
  *   fotoKunMobil: la foto enmarcada solo se ve en móvil; en escritorio el hero
  *   va como sin foto (.ramme-skjult).
  *   Sin `foto`: no hay marco; el fondo es la foto y en móvil se ve
@@ -31,7 +34,7 @@
  * tarjeta blanca la pisa con el H1, la frase y los botones.
  */
 export default function RammeHero({
-  bakgrunn, kicker, tittel, tittelUthevet, ingress, ingressUthevet, knapper, foto, merke, tall, prioritet = false, fotoKunMobil = false,
+  bakgrunn, kicker, tittel, tittelUthevet, ingress, ingressUthevet, knapper, foto, merke, tall, prioritet = false, fotoKunMobil = false, fotoEkstra = [],
 }) {
   return (
     <section className={['sp-hero hero-ramme', foto ? '' : 'uten-foto', fotoKunMobil ? 'ramme-skjult' : ''].filter(Boolean).join(' ')}>
@@ -76,6 +79,19 @@ export default function RammeHero({
                 style={foto.objectPosition ? { objectPosition: foto.objectPosition } : undefined}
                 fetchPriority={prioritet ? 'high' : undefined}
               />
+              {fotoEkstra.map((f) => (
+                <img
+                  key={f.src}
+                  className="foto ekstra"
+                  src={f.src}
+                  width={f.width}
+                  height={f.height}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  style={f.objectPosition ? { objectPosition: f.objectPosition } : undefined}
+                />
+              ))}
             </div>
             <div className="merke">
               <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">

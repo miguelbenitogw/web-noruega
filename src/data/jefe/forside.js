@@ -23,6 +23,10 @@ export const HERO = {
     alt: 'Tre sykepleiere fra Global Working sammen på jobb',
     objectPosition: '50% 18%',
   },
+  // Se alternan con `foto` en el hero móvil para que se vea personal trabajando.
+  fotoEkstra: [
+    { src: '/assets/media/gwk-syk-autoriserte-avdeling-900.webp', width: 900, height: 675, objectPosition: '42% 50%' },
+  ],
   merke: { tittel: 'Fast ansatt', tekst: 'Kommunen ansetter dem i fast stilling' },
   kicker: 'For helse- og omsorgstjenestene i kommunen',
   tittelLinje: 'En fast sykepleier',
