@@ -3,20 +3,20 @@ import useErMobil from './useErMobil'
 
 /**
  * TEMPORAL — SOLO VISTA PREVIA (variantes de /vikar-eller-fast-sykepleier).
- * Número de variante (1..maks) leído de ?navn= en la URL; 0 si no hay, si
- * no es válido o en móvil. En el prerender siempre 0 (página como hoy).
+ * Valor de ?navn= en la URL si está en `verdier` (p. ej. ['a', 'b', 'c']);
+ * '' si no hay, si no es válido o en móvil.
  */
 const ingen = () => () => {}
 
-export default function useVariant(navn, maks) {
+export default function useVariant(navn, verdier) {
   const mobil = useErMobil()
   const v = useSyncExternalStore(
     ingen,
     () => {
-      const n = Number(new URLSearchParams(window.location.search).get(navn))
-      return Number.isInteger(n) && n >= 1 && n <= maks ? n : 0
+      const n = new URLSearchParams(window.location.search).get(navn) || ''
+      return verdier.includes(n) ? n : ''
     },
-    () => 0,
+    () => '',
   )
-  return mobil ? 0 : v
+  return mobil ? '' : v
 }

@@ -1,114 +1,108 @@
 /*
  * TEMPORAL — SOLO VISTA PREVIA. Borrar cuando se elija una opción.
- * Variantes de escritorio de /vikar-eller-fast-sykepleier (?tabell=, ?kostnad=, ?distrikt=).
+ * Variantes de escritorio de /vikar-eller-fast-sykepleier (?tabell=a|b|c, ?distrikt=1|2).
  * Componentes: src/components/jefe/VikarVarianter.jsx. En móvil no se pintan.
  */
 
-/* ============ Comparación: piezas comunes ============ */
-.gwk.p-vik .vv-sml .vv-omrade{display:block;font-family:"Poppins",sans-serif;font-weight:600;font-size:12.5px;line-height:1.3;letter-spacing:.02em}
+.gwk.p-vik .vv-sml .vv-omrade{display:block;font-family:"Poppins",sans-serif;font-weight:600;font-size:13px;line-height:1.3;letter-spacing:.01em}
+.gwk.p-vik .vv-sml :is(p, li){text-wrap:pretty}
+.gwk.p-vik .vv-sml button{font:inherit;cursor:pointer}
+.gwk.p-vik .vv-sml :is(button, input):focus-visible{outline:3px solid var(--fokus);outline-offset:3px}
 
-/* ---- 1 · Tarjetas enfrentadas ---- */
-.gwk.p-vik .vv-duell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:repeat(12,auto);margin-top:12px}
-.gwk.p-vik .vv-duell-bg{grid-row:1 / -1}
-.gwk.p-vik .vv-duell-bg.vikar{grid-column:1;background:#fff;border:1px solid var(--linje);border-right:0;border-radius:20px 0 0 20px;margin:32px 0}
-.gwk.p-vik .vv-duell-bg.gw{grid-column:2;background:var(--navy);border-radius:20px;box-shadow:var(--shadow-float);border-top:4px solid var(--oransje);position:relative;z-index:0}
-.gwk.p-vik .vv-duell-rad{display:contents}
-.gwk.p-vik .vv-duell > :not(.vv-duell-bg),.gwk.p-vik .vv-duell-rad > div{position:relative;z-index:1}
-.gwk.p-vik .vv-duell-hode{grid-row:1;font-family:"Poppins",sans-serif;font-weight:600}
-.gwk.p-vik .vv-duell-hode.vikar{grid-column:1;padding:56px 40px 16px 32px;font-size:16px;color:var(--meta)}
-.gwk.p-vik .vv-duell-hode.gw{grid-column:2;padding:36px 40px 18px;font-size:21px;line-height:1.25;color:#fff}
-.gwk.p-vik .vv-duell-rad .vikar{grid-column:1;padding:14px 40px 14px 32px;border-top:1px solid var(--linje)}
-.gwk.p-vik .vv-duell-rad .gw{grid-column:2;padding:14px 40px;border-top:1px solid rgba(255,255,255,.14)}
-.gwk.p-vik .vv-duell-rad .vikar .vv-omrade{color:#8A94A6}
-.gwk.p-vik .vv-duell-rad .gw .vv-omrade{color:var(--lysbla)}
-.gwk.p-vik .vv-duell-rad p{margin:2px 0 0;line-height:1.45}
-.gwk.p-vik .vv-duell-rad .vikar p{font-size:14.5px;color:var(--meta)}
-.gwk.p-vik .vv-duell-rad .gw p{font-size:16.5px;color:#fff;font-weight:500}
-.gwk.p-vik .vv-duell-rad:last-child .vikar{padding-bottom:50px}
-.gwk.p-vik .vv-duell-rad:last-child .gw{padding-bottom:32px}
+/* ============ a · Interruptor ============ */
+.gwk.p-vik .vv-bryter{display:flex;flex-direction:column;gap:28px}
+.gwk.p-vik .vv-bryter-knapper{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:820px;padding:6px;background:#fff;border:1px solid var(--linje-sterk);border-radius:14px}
+.gwk.p-vik .vv-bryter-knapper button{position:relative;z-index:1;background:none;border:0;border-radius:10px;padding:18px 24px;font-family:"Poppins",sans-serif;font-weight:600;font-size:17px;line-height:1.2;color:var(--meta);transition:color .45s}
+.gwk.p-vik .vv-bryter-knapper button[aria-pressed="true"]{color:#fff}
+.gwk.p-vik .vv-bryter-glid{position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);border-radius:10px;background:#7A8599;transition:transform .5s cubic-bezier(.16,1,.3,1),background .5s}
+.gwk.p-vik .vv-bryter.er-gw .vv-bryter-glid{transform:translateX(100%);background:var(--navy)}
+.gwk.p-vik .vv-bryter-liste{list-style:none;margin:0;padding:0;border-radius:18px;overflow:hidden;border:1px solid var(--linje)}
+.gwk.p-vik .vv-bryter-liste li{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;padding:17px 32px;background:#fff;border-top:1px solid var(--linje);transition:background-color .5s ease calc(var(--i) * 70ms),border-color .5s ease calc(var(--i) * 70ms)}
+.gwk.p-vik .vv-bryter-liste li:first-child{border-top:0}
+.gwk.p-vik .vv-bryter.er-gw .vv-bryter-liste li{background:var(--navy);border-color:rgba(255,255,255,.12)}
+.gwk.p-vik .vv-bryter.er-gw .vv-bryter-liste{border-color:var(--navy);box-shadow:var(--shadow-float);transition:box-shadow .6s ease .4s}
+.gwk.p-vik .vv-bryter-liste .vv-omrade{padding-top:3px;color:var(--navy);transition:color .5s ease calc(var(--i) * 70ms)}
+.gwk.p-vik .vv-bryter.er-gw .vv-bryter-liste .vv-omrade{color:var(--lysbla)}
+.gwk.p-vik .vv-lag{display:grid}
+.gwk.p-vik .vv-lag > span{grid-area:1 / 1;display:flex;gap:12px;align-items:flex-start;transition:opacity .4s ease calc(var(--i) * 70ms),transform .4s ease calc(var(--i) * 70ms)}
+.gwk.p-vik .vv-lag svg{flex:none;margin-top:4px}
+.gwk.p-vik .vv-lag .vikar{font-size:16px;line-height:1.5;color:var(--meta)}
+.gwk.p-vik .vv-lag .vikar svg{color:#8A94A6}
+.gwk.p-vik .vv-lag .gw{font-size:17px;line-height:1.45;font-weight:500;color:#fff}
+.gwk.p-vik .vv-lag .gw svg{color:var(--lysbla)}
+.gwk.p-vik .vv-bryter.er-vikar .vv-lag .gw,.gwk.p-vik .vv-bryter.er-gw .vv-lag .vikar{opacity:0;transform:translateY(8px);pointer-events:none}
 
-/* ---- 2 · Veredicto por fila ---- */
-.gwk.p-vik .vv-dom{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px;counter-reset:dom}
-.gwk.p-vik .vv-dom li{padding:22px 0 24px;border-top:2px solid var(--navy);display:flex;flex-direction:column}
-.gwk.p-vik .vv-dom li:nth-child(n+3){border-top:1px solid var(--linje-sterk)}
-.gwk.p-vik .vv-dom .vv-omrade{color:var(--bla)}
-.gwk.p-vik .vv-dom h3{margin:6px 0 4px;font-size:22px;line-height:1.2;letter-spacing:-.01em;color:var(--navy)}
-.gwk.p-vik .vv-dom .vv-gw{margin:0 0 10px;font-size:16px;line-height:1.5;color:#22355E;max-width:52ch}
-.gwk.p-vik .vv-dom .vv-vikar{margin:4px 0 0;padding-top:10px;border-top:1px dashed var(--linje-sterk);font-size:14px;line-height:1.45;color:var(--meta);max-width:56ch}
-.gwk.p-vik .vv-dom .vv-vikar span{font-family:"Poppins",sans-serif;font-weight:600;font-size:12.5px;color:#8A94A6;margin-right:4px}
-.gwk.p-vik .vv-dom{border-top:3px solid var(--oransje);padding-top:0}
-.gwk.p-vik .vv-dom li:nth-child(-n+2){border-top:0}
+/* ============ b · Revelado con el scroll ============ */
+.gwk.p-vik .vv-rulle{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:72px;align-items:start}
+.gwk.p-vik .vv-rulle-side{position:sticky;top:calc(var(--nav-h) + 48px);display:flex;flex-direction:column;gap:28px}
+.gwk.p-vik .vv-rulle-side h2{margin:0}
+.gwk.p-vik .vv-rulle-tegn p{display:flex;gap:10px;align-items:center;margin:0 0 8px;font-family:"Poppins",sans-serif;font-weight:600;font-size:15px}
+.gwk.p-vik .vv-rulle-tegn .vikar{color:var(--meta)}
+.gwk.p-vik .vv-rulle-tegn .vikar svg{color:#8A94A6}
+.gwk.p-vik .vv-rulle-tegn .gw{color:var(--navy)}
+.gwk.p-vik .vv-rulle-tegn .gw svg{color:var(--oransje)}
+.gwk.p-vik .vv-rulle-spor{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
+.gwk.p-vik .vv-rulle-spor span{height:12px;border-radius:2px;background:var(--linje-sterk);transition:background-color .45s}
+.gwk.p-vik .vv-rulle-spor span.fylt{background:var(--navy)}
+.gwk.p-vik .vv-rulle-maal b{display:block;margin-top:14px;font-family:"Poppins",sans-serif;font-weight:700;font-size:44px;line-height:1;letter-spacing:-.03em;color:var(--navy);font-variant-numeric:tabular-nums}
+.gwk.p-vik .vv-rulle-liste{list-style:none;margin:0;padding:0}
+.gwk.p-vik .vv-rulle-liste li{padding:26px 0 28px;border-top:1px solid var(--linje-sterk)}
+.gwk.p-vik .vv-rulle-liste li:first-child{border-top:2px solid var(--navy)}
+.gwk.p-vik .vv-rulle-liste .vv-omrade{color:var(--bla)}
+.gwk.p-vik .vv-rulle-liste .vikar{margin:6px 0 0;font-size:16px;line-height:1.5;color:#4E5A6E;transition:opacity .5s}
+.gwk.p-vik .vv-rulle-liste .gw{margin:12px 0 0;padding-left:16px;border-left:3px solid var(--navy);font-family:"Poppins",sans-serif;font-weight:500;font-size:19px;line-height:1.4;color:var(--navy);opacity:0;transform:translateY(12px);transition:opacity .6s ease .15s,transform .6s cubic-bezier(.16,1,.3,1) .15s}
+.gwk.p-vik .vv-rulle-liste li.vist .vikar{opacity:.5}
+.gwk.p-vik .vv-rulle-liste li.vist .gw{opacity:1;transform:none}
 
-/* ---- 3 · Espejo con eje central ---- */
-.gwk.p-vik .vv-speil{margin-top:8px}
-.gwk.p-vik .vv-speil-hode,.gwk.p-vik .vv-speil-rad{display:grid;grid-template-columns:minmax(0,1fr) 170px minmax(0,1.12fr)}
-.gwk.p-vik .vv-speil-hode .vikar{text-align:right;padding:28px 32px 18px 0;align-self:end}
-.gwk.p-vik .vv-speil-hode .gw{background:var(--navy);border-radius:20px 20px 0 0;border-top:4px solid var(--oransje);padding:28px 36px 18px}
-.gwk.p-vik .vv-speil-hode b{display:block;font-family:"Poppins",sans-serif;font-weight:600}
-.gwk.p-vik .vv-speil-hode .vikar b{font-size:16px;color:var(--meta)}
-.gwk.p-vik .vv-speil-hode .gw b{font-size:20px;line-height:1.25;color:#fff}
-.gwk.p-vik .vv-speil-hode span{display:block;font-size:14px;margin-top:2px}
-.gwk.p-vik .vv-speil-hode .vikar span{color:#8A94A6}
-.gwk.p-vik .vv-speil-hode .gw span{color:var(--lysbla)}
-.gwk.p-vik .vv-speil-hode .akse,.gwk.p-vik .vv-speil-rad dt{background:linear-gradient(var(--linje-sterk),var(--linje-sterk)) center / 1px 100% no-repeat}
-.gwk.p-vik .vv-speil dl{margin:0}
-.gwk.p-vik .vv-speil-rad dd{margin:0;padding:16px 0}
-.gwk.p-vik .vv-speil-rad dd.vikar{font-size:15px;line-height:1.45;color:var(--meta);display:flex;align-items:center;justify-content:flex-end;text-align:right;padding-right:32px;border-top:1px solid var(--linje)}
-.gwk.p-vik .vv-speil-rad dd.gw{background:var(--navy);padding-left:36px;padding-right:36px;border-top:1px solid rgba(255,255,255,.14)}
-.gwk.p-vik .vv-speil-rad:last-child dd.gw{border-radius:0 0 20px 20px;padding-bottom:26px}
-.gwk.p-vik .vv-speil-rad dt{display:flex;align-items:center;justify-content:center;text-align:center}
-.gwk.p-vik .vv-speil-rad dt{font-family:"Poppins",sans-serif;font-weight:600;font-size:13.5px;line-height:1.25;color:var(--navy)}
-.gwk.p-vik .vv-speil-rad dt::before{content:none}
-.gwk.p-vik .vv-speil-rad dt{padding:0 10px}
-.gwk.p-vik .vv-speil-rad dt > *{background:var(--kort)}
-.gwk.p-vik .vv-speil-rad dd b{display:block;font-family:"Poppins",sans-serif;line-height:1.3}
-.gwk.p-vik .vv-speil-rad dd.vikar b{font-weight:500;font-size:15.5px;color:#4E5A6E}
-.gwk.p-vik .vv-speil-rad dd.gw b{font-weight:600;font-size:17.5px;color:#fff}
-.gwk.p-vik .vv-speil-rad dd span{display:block;margin-top:3px;font-size:14px;line-height:1.45}
-.gwk.p-vik .vv-speil-rad dd.vikar span{color:var(--meta)}
-.gwk.p-vik .vv-speil-rad dd.gw span{color:rgba(255,255,255,.8)}
+/* ============ c · Línea del tiempo ============ */
+.gwk.p-vik .vv-tid{display:flex;flex-direction:column;gap:32px}
+.gwk.p-vik .vv-tid-styring{max-width:880px;width:100%}
+.gwk.p-vik .vv-tid-spor{display:none}
+.gwk.p-vik .vv-tid-styring input[type="range"]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:6px;margin:14px 0;border-radius:3px;
+  background:linear-gradient(var(--navy),var(--navy)) 0 0 / calc(var(--steg) * 50%) 100% no-repeat,var(--linje-sterk);transition:background-size .7s cubic-bezier(.16,1,.3,1)}
+.gwk.p-vik .vv-tid-styring input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--navy);border:5px solid #fff;box-shadow:0 0 0 1px var(--navy),0 4px 10px rgba(6,42,106,.3);cursor:grab}
+.gwk.p-vik .vv-tid-styring input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--navy);border:5px solid #fff;box-shadow:0 0 0 1px var(--navy)}
+.gwk.p-vik .vv-tid-punkter{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.gwk.p-vik .vv-tid-punkter li:nth-child(2){text-align:center}
+.gwk.p-vik .vv-tid-punkter li:nth-child(3){text-align:right}
+.gwk.p-vik .vv-tid-punkter button{background:none;border:0;padding:6px 0;font-family:"Poppins",sans-serif;font-weight:600;font-size:16px;color:#8A94A6;transition:color .4s}
+.gwk.p-vik .vv-tid-punkter li.naadd button{color:var(--bla)}
+.gwk.p-vik .vv-tid-punkter button[aria-pressed="true"]{color:var(--navy);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.gwk.p-vik .vv-tid-baner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.gwk.p-vik .vv-tid-hode{font-family:"Poppins",sans-serif;font-weight:600}
+.gwk.p-vik .vv-tid-hode.vikar{align-self:end;padding:0 36px 14px 0;font-size:16px;color:var(--meta)}
+.gwk.p-vik .vv-tid-hode.gw{padding:24px 36px 16px;font-size:19px;color:#fff;background:var(--navy);border-radius:18px 18px 0 0;border-top:4px solid var(--oransje)}
+.gwk.p-vik .vv-tid-stabel{grid-column:1 / -1;display:grid;background:linear-gradient(90deg,transparent calc(100% / 2.15),var(--navy) 0);border-radius:0 0 18px 0}
+.gwk.p-vik .vv-tid-steg{grid-area:1 / 1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-content:start;padding-bottom:20px;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.gwk.p-vik .vv-tid-steg.aktiv{opacity:1;visibility:visible}
+.gwk.p-vik .vv-tid-rad{display:contents}
+.gwk.p-vik .vv-tid-rad > div{padding:18px 36px 18px 0;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.gwk.p-vik .vv-tid-rad .vikar{border-top:1px solid var(--linje-sterk);transform:translateX(-24px)}
+.gwk.p-vik .vv-tid-rad .gw{padding-left:36px;border-top:1px solid rgba(255,255,255,.14);transform:translateX(24px)}
+.gwk.p-vik .vv-tid-steg.aktiv .vv-tid-rad > div{transform:none}
+.gwk.p-vik .vv-tid-rad p{margin:4px 0 0;line-height:1.45}
+.gwk.p-vik .vv-tid-rad .vikar .vv-omrade{color:#8A94A6}
+.gwk.p-vik .vv-tid-rad .vikar p{font-size:16px;color:var(--meta)}
+.gwk.p-vik .vv-tid-rad .gw .vv-omrade{color:var(--lysbla)}
+.gwk.p-vik .vv-tid-rad .gw p{font-size:17px;font-weight:500;color:#fff}
 
-/* ============ Coste: la cifra manda ============ */
-.gwk.p-vik .vv-kost{background:var(--kort)}
-.gwk.p-vik .vv-kost-tall{margin:0}
-.gwk.p-vik .vv-kost-tall b{display:block;font-family:"Poppins",sans-serif;font-weight:700;line-height:.9;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.gwk.p-vik .vv-kost-tall figcaption{font-family:"Poppins",sans-serif;font-weight:500;line-height:1.4}
-.gwk.p-vik .vv-kost-tall small{display:block;margin-top:12px;font-family:"Voces",sans-serif;font-weight:400;font-size:13px}
-
-/* 1 · Cifra gigante a todo el ancho, texto debajo */
-.gwk.p-vik .vv-kost-1 .vv-kost-tall{display:grid;grid-template-columns:auto minmax(0,380px);column-gap:48px;align-items:end;padding-bottom:36px;border-bottom:1px solid var(--linje-sterk)}
-.gwk.p-vik .vv-kost-1 .vv-kost-tall b{font-size:clamp(110px,12vw,184px);color:var(--navy)}
-.gwk.p-vik .vv-kost-1 .vv-kost-tall b span{font-size:.3em;letter-spacing:-.01em;font-weight:600;color:var(--bla)}
-.gwk.p-vik .vv-kost-1 .vv-kost-tall figcaption{font-size:20px;color:var(--navy);padding-bottom:10px;border-left:3px solid var(--oransje);padding-left:20px}
-.gwk.p-vik .vv-kost-1 .vv-kost-tall small{color:var(--meta)}
-.gwk.p-vik .vv-kost-1 .vv-kost-tekst{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--gap-kol);padding-top:40px}
-.gwk.p-vik .vv-kost-1 .vv-kost-tekst h2{margin:0}
-.gwk.p-vik .vv-kost-1 .vv-kost-tekst p{margin:0 0 14px;max-width:62ch}
-
-/* 2 · Panel navy dominante a sangre, texto secundario a la derecha */
-.gwk.p-vik .vv-kost-2{padding:0;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);min-height:560px}
-.gwk.p-vik .vv-kost-2 .vv-kost-panel{background:var(--navy);display:flex;align-items:center;padding:var(--section-y) 64px var(--section-y) max(28px, calc((100vw - 1180px) / 2 + 28px))}
-.gwk.p-vik .vv-kost-2 .vv-kost-tall b{font-size:clamp(110px,11vw,172px);color:#fff}
-.gwk.p-vik .vv-kost-2 .vv-kost-tall b::before{content:"";display:block;width:56px;height:4px;background:var(--oransje);margin-bottom:36px}
-.gwk.p-vik .vv-kost-2 .vv-kost-tall b span{display:block;font-size:.26em;letter-spacing:0;font-weight:600;color:var(--lysbla);margin-top:14px}
-.gwk.p-vik .vv-kost-2 .vv-kost-tall figcaption{margin-top:28px;font-size:21px;color:#fff;max-width:520px}
-.gwk.p-vik .vv-kost-2 .vv-kost-tall small{color:rgba(255,255,255,.72)}
-.gwk.p-vik .vv-kost-2 .vv-kost-tekst{align-self:center;padding:var(--section-y) max(28px, calc((100vw - 1180px) / 2 + 28px)) var(--section-y) 56px}
-.gwk.p-vik .vv-kost-2 .vv-kost-tekst h2{font-size:28px;line-height:1.2;margin:0 0 16px}
-.gwk.p-vik .vv-kost-2 .vv-kost-tekst p{margin:0 0 12px;font-size:15.5px}
+/* Sin animación si el usuario lo pide */
+@media (prefers-reduced-motion:reduce){
+  .gwk.p-vik .vv-sml *,.gwk.p-vik .vv-sml *::before{transition:none!important;animation:none!important}
+}
 
 /* ============ Distrito: fotos con personas ============ */
 .gwk.p-vik .vv-dist .tema-tekst p{margin:0}
 .gwk.p-vik .vv-kommuner{list-style:none;margin:4px 0 6px;padding:0}
-/* 1 · Foto única vertical; municipios en una línea tipográfica con separadores */
-.gwk.p-vik .vv-dist-1 .vv-kommuner{display:flex;flex-wrap:wrap;gap:4px 0;font-family:"Poppins",sans-serif;font-weight:600;font-size:18px;color:var(--navy)}
-.gwk.p-vik .vv-dist-1 .vv-kommuner li:not(:last-child)::after{content:"·";color:var(--lysbla);margin:0 12px;font-weight:700}
-.gwk.p-vik .vv-dist-bilde{flex:0 0 400px;aspect-ratio:4/5;border-radius:var(--radius-md);overflow:hidden}
-.gwk.p-vik .vv-dist-bilde img,.gwk.p-vik .vv-dist-mosaikk img{width:100%;height:100%;object-fit:cover;display:block}
-/* 2 · Mosaico de tres fotos; municipios en rejilla de 4 con filete */
+.gwk.p-vik .vv-dist img{display:block;width:100%;height:100%;object-fit:cover;border-radius:var(--radius-md)}
+/* 1 · Trabajo y vida: dos fotos verticales desplazadas; municipios en línea con puntos */
+.gwk.p-vik .vv-dist-1 .vv-kommuner{display:flex;flex-wrap:wrap;gap:4px 0;font-family:"Poppins",sans-serif;font-weight:600;font-size:16px;color:var(--navy)}
+.gwk.p-vik .vv-dist-1 .vv-kommuner li:not(:last-child)::after{content:"·";color:var(--lysbla);margin:0 9px;font-weight:700}
+.gwk.p-vik .vv-dist-par{flex:0 0 500px;position:relative;height:580px}
+.gwk.p-vik .vv-dist-par .a{position:absolute;left:0;top:0;width:320px;height:430px}
+.gwk.p-vik .vv-dist-par .b{position:absolute;right:0;bottom:0;width:240px;height:300px;outline:8px solid #fff}
+/* 2 · Mosaico de vida en Noruega; municipios en rejilla de 4 con filete */
 .gwk.p-vik .vv-dist-2 .vv-kommuner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px;max-width:620px}
 .gwk.p-vik .vv-dist-2 .vv-kommuner li{padding:10px 0;border-top:1px solid var(--linje-sterk);font-family:"Poppins",sans-serif;font-weight:600;font-size:16px;color:var(--navy)}
-.gwk.p-vik .vv-dist-mosaikk{flex:0 0 500px;display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:540px}
-.gwk.p-vik .vv-dist-mosaikk img{border-radius:var(--radius-md)}
-.gwk.p-vik .vv-dist-mosaikk .a{grid-row:1 / 3}
-.gwk.p-vik .vv-sml :is(p, dd, dd b, dd span, h3){text-wrap:pretty}
+.gwk.p-vik .vv-dist-mosaikk{flex:0 0 520px;display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:repeat(3,1fr);gap:10px;height:600px}
+.gwk.p-vik .vv-dist-mosaikk .a{grid-row:1 / 4}
