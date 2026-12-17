@@ -99,6 +99,15 @@ export const KART = {
   forklaring: 'Jo større punkt, desto flere sykepleiere i kommunen',
   svgTittel: 'Kart over Norge med kommunene der sykepleierne våre jobbet i 2025–26',
   svgBeskrivelse: '120 sykepleiere i 52 kommuner, fra Berlevåg i nord til Åmli i sør. Flest i Åfjord, Voss og Vågå.',
+  // Dos fotos reales junto a las cifras, para que se vea que son personas
+  // trabajando. Pie solo con lo seguro: sin nombres ni lugares.
+  folk: {
+    tekst: 'Sykepleierne våre på jobb i Norge',
+    bilder: [
+      { src: '/assets/media/gwk-no-vakt-smil-640.webp', srcSet: '/assets/media/gwk-no-vakt-smil-640.webp 640w, /assets/media/gwk-no-vakt-smil-1080.webp 1080w', width: 640, height: 853, alt: 'Smilende sykepleier foran et medisinskap på jobb', pos: '50% 28%' },
+      { src: '/assets/media/gwk-no-medisinrom-tommel-640.webp', srcSet: '/assets/media/gwk-no-medisinrom-tommel-640.webp 640w, /assets/media/gwk-no-medisinrom-tommel-1080.webp 1080w', width: 640, height: 481, alt: 'Sykepleier gir tommel opp på medisinrommet', pos: '50% 40%' },
+    ],
+  },
 }
 
 export const VIKAR_ELLER_FAST = {
@@ -123,7 +132,8 @@ export const SPORSMAL = {
   tekst: 'Dette lurer kommunene oftest på før de ansetter sykepleiere gjennom oss. Velg et spørsmål for å se svaret.',
   kort: [
     {
-      bilde: { srcSet: '/assets/media/helse-nurses-640.webp 640w, /assets/media/helse-nurses-1024.webp 1024w, /assets/media/helse-nurses-1440.webp 1440w, /assets/media/helse-nurses-1920.webp 1920w', src: '/assets/media/helse-nurses-1024.webp', width: 1024, height: 682, pos: '62% 40%' },
+      // Antes helse-nurses (foto genérica de espaldas): ahora dos sykepleiere reales de guardia en Noruega.
+      bilde: { srcSet: '/assets/media/gwk-no-to-pa-vakt-640.webp 640w, /assets/media/gwk-no-to-pa-vakt-1080.webp 1080w', src: '/assets/media/gwk-no-to-pa-vakt-1080.webp', width: 1080, height: 810, pos: '50% 30%' },
       tag: 'Etikk',
       tittel: 'Er det riktig å hente sykepleiere fra et annet land?',
       tekst: [

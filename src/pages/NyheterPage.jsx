@@ -134,10 +134,10 @@ export default function NyheterPage() {
                     {bilde.mobil && i > 0 ? (
                       <picture>
                         <source media="(max-width: 767px)" srcSet={bilde.mobil} type="image/webp" />
-                        <img className="foto" src={bilde.src} sizes={stor ? '(max-width: 980px) 100vw, 560px' : '(max-width: 980px) 100vw, 370px'} width={bilde.width} height={bilde.height} loading="lazy" alt="" />
+                        <img className="foto" src={bilde.src} sizes={stor ? '(max-width: 980px) 100vw, 560px' : '(max-width: 980px) 100vw, 370px'} width={bilde.width} height={bilde.height} loading="lazy" alt="" style={bilde.pos ? { objectPosition: bilde.pos } : undefined} />
                       </picture>
                     ) : (
-                      <img className="foto" src={bilde.src} srcSet={bilde.srcSet} sizes={stor ? '(max-width: 980px) 100vw, 560px' : '(max-width: 980px) 100vw, 370px'} width={bilde.width} height={bilde.height} loading="lazy" alt="" />
+                      <img className="foto" src={bilde.src} srcSet={bilde.srcSet} sizes={stor ? '(max-width: 980px) 100vw, 560px' : '(max-width: 980px) 100vw, 370px'} width={bilde.width} height={bilde.height} loading="lazy" alt="" style={bilde.pos ? { objectPosition: bilde.pos } : undefined} />
                     )}
                   </div>
                   <div className="art-tekst">

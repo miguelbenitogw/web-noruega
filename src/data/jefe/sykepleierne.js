@@ -22,12 +22,16 @@ export const HERO = {
     { href: '#b1', label: 'Hva betyr B1+/B2?', klasse: 'knapp-oransje' },
     { href: '/talentportalen', label: 'Se CV-er i Talentportalen', klasse: 'knapp-linje' },
   ],
+  // Antes gwk-syk-uniform-sykehjem (sospechosa de IA): ahora dos sykepleiere
+  // reales de uniforme en un pasillo de hospital en Noruega, de cuerpo entero.
   foto: {
-    src: `${M}gwk-syk-uniform-sykehjem-675.webp`,
-    width: 675,
-    height: 900,
-    alt: 'Sykepleier fra Global Working i uniform på en norsk sykehjemsavdeling',
-    objectPosition: '50% 40%',
+    src: `${M}gwk-no-korridor-to-1080.webp`,
+    srcSet: `${M}gwk-no-korridor-to-640.webp 640w, ${M}gwk-no-korridor-to-1080.webp 1080w`,
+    sizes: '(min-width: 1024px) 320px, 100vw',
+    width: 1080,
+    height: 1440,
+    alt: 'To sykepleiere i uniform i en sykehuskorridor i Norge',
+    objectPosition: '50% 12%',
   },
   merke: { tittel: 'Norsk autorisasjon', tekst: 'Norsk B1+/B2 og helsenorsk' },
 }
@@ -45,10 +49,11 @@ export const TALL = {
 
 // «De kommer for å bli»: mosaico editorial. Cada pieza lleva su foto de fondo
 // (`bilde`), el encuadre (`pos`) y, si la foto tiene lugar o momento, un pie
-// corto (`sted`). Todas son fotos que las sykepleierne han compartido desde
-// Noruega: las de la antigua galería «Sykepleierne våre i Norge» (que ya no
-// existe) y las de la fila de naturaleza. Solo hay una resolución de cada una:
-// la pieza grande lleva la mayor (glad-pa-vakt, 800 px).
+// corto (`sted`). Todas son fotos reales que las sykepleierne han compartido
+// desde Noruega. La proporción de cada foto va con la de su pieza (ver la
+// rejilla en jefe-sykepleierne.css): verticales en las piezas altas,
+// horizontales en las anchas, y ninguna se amplía por encima de su resolución
+// real a DPR 2 (la de 1080 px cubre la pieza grande de ~555 px).
 export const HVORFOR = {
   id: 'hvorfor',
   tittel: 'De kommer for å bli – ikke for en sesong',
@@ -57,12 +62,12 @@ export const HVORFOR = {
     {
       tittel: 'En fast jobb',
       tekst: 'Mange sykepleiere i Spania går fra kontrakt til kontrakt. I Norge får de en fast stilling og kan planlegge livet.',
-      bilde: { src: `${M}gwk-no-to-pa-vakt-1080.webp`, width: 1080, height: 810, alt: 'To sykepleiere fra Global Working på vakt i Norge', pos: '50% 35%' },
+      bilde: { src: `${M}gwk-no-sykehjem-flagg-1080.webp`, width: 1080, height: 1440, alt: 'To sykepleiere fra Global Working på et norsk sykehjem med det norske flagget', pos: '50% 50%' },
     },
     {
       tittel: 'Tid til pasientene',
       tekst: 'De ønsker en hverdag der det er tid til god pleie, og ikke bare til å rekke over flest mulig pasienter.',
-      bilde: { src: `${M}gwk-no-vakt-smil-1080.webp`, width: 1080, height: 1440, alt: 'Smilende sykepleier på vakt på et norsk sykehjem', pos: '50% 18%' },
+      bilde: { src: `${M}gwk-no-medisinrom-smil-1080.webp`, width: 1080, height: 810, alt: 'Sykepleier fra Global Working på medisinrommet på jobb i Norge', pos: '35% 40%' },
     },
     {
       tittel: 'Faglig utvikling',
@@ -78,14 +83,12 @@ export const HVORFOR = {
     {
       tittel: 'Natur og små samfunn',
       tekst: 'Mange søker seg bevisst til mindre steder med fjell, fjord og et lokalsamfunn der de blir kjent med folk.',
-      bilde: { src: `${M}gwk-syk-lofoten-420.webp`, width: 420, height: 560, alt: 'Sykepleier på fjelltur over en strand i Lofoten', pos: '50% 62%' },
-      sted: 'Lofoten',
+      bilde: { src: `${M}gwk-no-utsikt-1080.webp`, width: 1080, height: 810, alt: 'Sykepleier på et utsiktspunkt over en fjord i Norge', pos: '60% 45%' },
     },
     {
       tittel: 'Et nytt liv – på norsk',
       tekst: 'De lærer språket før de reiser og fortsetter å lære etter at de har begynt. Målet er å bli en del av kommunen.',
-      bilde: { src: `${M}gwk-syk-fjellsjo-525.webp`, width: 525, height: 700, alt: 'Sykepleier ved en grønn fjellsjø', pos: '50% 58%' },
-      sted: 'Oppstryn, Vestland',
+      bilde: { src: `${M}gwk-no-vinter-fjell-1080.webp`, width: 1080, height: 810, alt: 'Sykepleier på vintertur foran et snødekt fjell i Norge', pos: '50% 18%' },
     },
   ],
 }
@@ -131,7 +134,7 @@ export const VEIEN = {
       ],
     },
     {
-      bilde: { src: `${M}gwk-kandidat-videopresentasjon-700.webp`, width: 700, height: 524, alt: 'Kandidat spiller inn videopresentasjon til Talentportalen', pos: '62% 45%', posSmal: '72% 45%' },
+      bilde: { src: `${M}gwk-no-to-pa-vakt-1080.webp`, width: 1080, height: 810, alt: 'To sykepleiere fra Global Working på vakt i Norge', pos: '50% 20%', posSmal: '45% 30%' },
       tittel: 'Kommunen velger',
       tekst: [
         { t: 'CV-er og videopresentasjoner i ' },
@@ -140,7 +143,7 @@ export const VEIEN = {
       ],
     },
     {
-      bilde: { src: `${M}gwk-no-sykehjem-flagg-1080.webp`, width: 1080, height: 1440, alt: 'To sykepleiere fra Global Working på et norsk sykehjem med det norske flagget', pos: '50% 45%' },
+      bilde: { src: `${M}gwk-no-garderobe-1080.webp`, width: 1080, height: 1440, alt: 'Sykepleier i uniform i garderoben før vakt', pos: '50% 30%' },
       tittel: 'Oppstart og oppfølging',
       tekst: 'Egen koordinator, norsktalende rådgiver og jevnlige møter med sykepleieren og kommunen.',
     },

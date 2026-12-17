@@ -79,19 +79,22 @@ export const TITTEL = {
 
 // Miniaturas extraídas del diseño (public/assets/media), por slug.
 export const MINIATYR = {
-  'spania-og-sykepleiere': { src: '/assets/media/gwk-art-spania-og-sykepleiere-640.webp', width: 640, height: 336 },
+  // Fotos reales de sykepleiere de Global Working en Noruega en lugar de las de
+  // banco o hechas con IA (pasillo sin caras, manos con estetoscopio, enfermera
+  // de IA). `pos`: encuadre en la tarjeta apaisada, para no cortar caras.
+  'spania-og-sykepleiere': { src: '/assets/media/gwk-no-korridor-to-640.webp', srcSet: '/assets/media/gwk-no-korridor-to-640.webp 640w, /assets/media/gwk-no-korridor-to-1080.webp 1080w', width: 640, height: 853, pos: '50% 30%' },
   // Tarjeta grande (~550 px): la misma foto del artículo con variantes hasta 1200.
   'vaga': { src: '/assets/media/nyhet-vaga-1200.webp', srcSet: '/assets/media/nyhet-vaga-640.webp 640w, /assets/media/nyhet-vaga-1024.webp 1024w, /assets/media/nyhet-vaga-1200.webp 1200w', width: 1200, height: 798 },
   'pablo-intervju': { src: '/assets/media/gwk-art-pablo-intervju-640.webp', width: 640, height: 336 },
   'rekrutteringspartner': { src: '/assets/media/gwk-art-rekrutteringspartner-760.webp', width: 760, height: 570 },
   'praktisk-norsk': { src: '/assets/media/gwk-art-praktisk-norsk-640.webp', width: 640, height: 336 },
-  'hvordan-lykkes': { src: '/assets/media/gwk-art-hvordan-lykkes-640.webp', width: 640, height: 336 },
+  'hvordan-lykkes': { src: '/assets/media/gwk-no-sykehjem-flagg-640.webp', srcSet: '/assets/media/gwk-no-sykehjem-flagg-640.webp 640w, /assets/media/gwk-no-sykehjem-flagg-1080.webp 1080w', width: 640, height: 853, pos: '50% 38%' },
   // La miniatura del diseño era la foto hecha con IA (enfermera y residente en silla de ruedas): ahora, tres sykepleiere reales en el trabajo.
   'sor-fron-intervju': { src: '/assets/media/gwk-syk-tre-pa-jobb-525.webp', width: 525, height: 700 },
-  'sommervikarer': { src: '/assets/media/gwk-art-sommervikarer-570.webp', width: 570, height: 760 },
+  'sommervikarer': { src: '/assets/media/gwk-no-bil-uniform-640.webp', srcSet: '/assets/media/gwk-no-bil-uniform-640.webp 640w, /assets/media/gwk-no-bil-uniform-1080.webp 1080w', width: 640, height: 853, pos: '50% 22%' },
   'evaluere-norsk-spraak': { src: '/assets/media/gwk-art-evaluere-norsk-spraak-760.webp', width: 760, height: 506 },
   'kandidatportal-lansert': { src: '/assets/media/gwk-art-kandidatportal-lansert-760.webp', width: 760, height: 389 },
-  'innkjopsgrense-juli-2026': { src: '/assets/media/gwk-art-innkjopsgrense-juli-2026-640.webp', width: 640, height: 360 },
+  'innkjopsgrense-juli-2026': { src: '/assets/media/gwk-no-medisinrom-tommel-640.webp', srcSet: '/assets/media/gwk-no-medisinrom-tommel-640.webp 640w, /assets/media/gwk-no-medisinrom-tommel-1080.webp 1080w', width: 640, height: 481, pos: '50% 40%' },
 }
 
 // Sin miniatura propia ni coverImage: el banner de las subpáginas.
