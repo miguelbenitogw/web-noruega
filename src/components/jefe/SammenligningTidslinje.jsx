@@ -2,11 +2,13 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { slug } from '../../lib/clickTracking'
 
 /**
- * Comparación vikar / fast de /vikar-eller-fast-sykepleier en ESCRITORIO:
- * línea del tiempo con tres momentos. Idea: «el fijo se queda, el vikar se
+ * Comparación vikar / fast de /vikar-eller-fast-sykepleier: línea del
+ * tiempo con tres momentos, en escritorio y en móvil. Idea: «el fijo se queda, el vikar se
  * va», contada en el tiempo. Cada momento enseña sus filas: vikar a la
  * izquierda, fijo en el panel navy. Estilos: src/styles/jefe-vikar.css.
- * En móvil la página pinta la tabla de siempre (SmlBytte).
+ * Móvil (src/styles/movil-v4-sider.css): mismo marcado; el deslizador se
+ * oculta y los tres botones hacen de pasos táctiles sobre una línea; las
+ * filas se apilan (vikar en gris, fijo en navy).
  *
  * - Los nombres de los momentos son palabras que ya usa la página; el reparto
  *   de filas es editorial y solo usa los textos de SAMMENLIGNING.rader.
