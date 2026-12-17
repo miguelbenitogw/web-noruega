@@ -79,7 +79,7 @@ export default function RammeHero({
                 style={foto.objectPosition ? { objectPosition: foto.objectPosition } : undefined}
                 fetchPriority={prioritet ? 'high' : undefined}
               />
-              {fotoEkstra.map((f) => (
+              {fotoEkstra.map((f, i) => (
                 <img
                   key={f.src}
                   className="foto ekstra"
@@ -89,7 +89,7 @@ export default function RammeHero({
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  style={f.objectPosition ? { objectPosition: f.objectPosition } : undefined}
+                  style={{ objectPosition: f.objectPosition, animationDelay: `${4 + i * 6}s`, animationDuration: `${(fotoEkstra.length + 1) * 6}s` }}
                 />
               ))}
             </div>
