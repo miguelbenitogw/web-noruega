@@ -25,10 +25,10 @@
 .gwk.gwk.p-sub.p-b2.p-syk #hvorfor{padding-bottom:24px}
 
 /* «Slik forbereder vi» — idea: antes de la primera guardia hay un camino de
-   7 pasos. Patrón: línea de tiempo vertical numerada (antes, dos carruseles
-   separados por el panel del idioma: el mismo proceso partido en dos y los
-   pasos 4–7 escondidos a la derecha). Cada paso: la foto como nodo redondo
-   de la línea, el número encima, y el texto al lado. */
+   7 pasos. Patrón: línea de tiempo vertical numerada, de corrido del 1 al 7
+   en una sola lista (el panel del idioma va después, en su propia sección).
+   Cada paso: la foto como nodo redondo de la línea, el número encima, y el
+   texto al lado. */
 .gwk.gwk.p-sub.p-b2.p-syk .stegrute{display:block;overflow:visible;margin:0;padding:0;scroll-snap-type:none}
 .gwk.gwk.p-sub.p-b2.p-syk .stegrute>li{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 16px;align-items:start;padding:0 0 28px;flex:none;background:none}
 .gwk.gwk.p-sub.p-b2.p-syk .stegrute>li:last-child{padding-bottom:0}
@@ -48,10 +48,11 @@
 .gwk.gwk.p-sub.p-b2.p-syk .vei .stegrute .st p a{color:var(--lysbla);text-decoration:underline;text-underline-offset:3px}
 .gwk.gwk.p-sub.p-b2.p-syk .vei .stegrute .st p a:hover{color:#fff}
 
-/* Panel del idioma — idea: B1+/B2 es un nivel concreto de la escala. Patrón:
-   la escala A1–C2 (barra vertical) manda; las dos listas, plegadas; la nota
-   y las fuentes, tras «Mer om språknivået». */
-.gwk.gwk.p-sub.p-b2.p-syk .sprak-panel{gap:18px;padding:24px 20px}
+/* «Hva betyr B1+/B2» (#b1) — idea: B1+/B2 es un nivel concreto de la escala.
+   Sección propia en blanco entre el navy de los pasos y el de Kontakt.
+   Patrón: la escala A1–C2 (filas de dos líneas) manda; las dos listas,
+   plegadas; la nota y las fuentes, tras «Mer om språknivået». */
+.gwk.gwk.p-sub.p-b2.p-syk .sprak-panel{gap:18px}
 .gwk.gwk.p-sub.p-b2.p-syk .sprak-panel .mv-lesmer{gap:8px}
 .gwk.gwk.p-sub.p-b2.p-syk .sprak-panel .mv-lesmer-inn{gap:12px;padding-bottom:4px}
 .gwk.gwk.p-sub.p-b2.p-syk .sprak-panel .mv-lesmer-knapp{margin-top:-8px}
