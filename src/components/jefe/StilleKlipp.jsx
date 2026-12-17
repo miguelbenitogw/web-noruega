@@ -1,5 +1,7 @@
 import { useStilleKlipp } from './useStilleKlipp'
 import '../../styles/stille-klipp.css'
+// Modificador .gv-frem (patrón A del sistema de vídeo: tamaño y pie)
+import '../../styles/video-system.css'
 
 /**
  * Clip propio que se reproduce SOLO, EN SILENCIO y EN BUCLE mientras está en
@@ -18,8 +20,17 @@ import '../../styles/stille-klipp.css'
  *     (convención de src/lib/clickTracking.js), solo al ACTIVAR el sonido.
  *   - La pista .vtt va sin `default` (los subtítulos ya están en la imagen).
  *
- * El estado vive en useStilleKlipp.js. Se usa en /sykepleierne, banda «Hør
- * dem selv» (#hor-selv). Estilos: src/styles/stille-klipp.css (clases sk-*).
+ * El estado vive en useStilleKlipp.js. Estilos: src/styles/stille-klipp.css
+ * (clases sk-*). Es el patrón A («destacado») del sistema de vídeo
+ * (src/styles/video-system.css): /sykepleierne #hor-selv, /om-oss,
+ * /vikar-eller-fast-sykepleier y /spansk-i-alicante/helsenorsk.
+ *
+ * Opcional:
+ *   - `lydFil`: clip que suena al pulsar el botón (por defecto `fil`); en
+ *     /om-oss el bucle mudo es el arranque y con sonido va la película entera.
+ *   - `pause`: botón «Pause»/«Spill av» para parar el bucle (WCAG 2.2.2,
+ *     movimiento de más de 5 s); no sale con movimiento reducido.
+ *   - `etikett`: rótulo del botón de sonido; `mork`: sobre navy.
  */
 
 function Hoyttaler({ av }) {
@@ -61,6 +72,7 @@ function KlippVideo({ fil, videoRef, lyd, veksle, posisjon, className = '' }) {
 
 /** Botón de sonido. Mide video_play solo al activar el sonido. */
 function LydKnapp({ fil, lyd, veksle, className = '', etikett = 'Hør med lyd', av = 'Slå av lyden' }) {
+  // `fil` es el clip que suena (lydFil si lo hay): es el que se mide.
   return (
     <button
       type="button"
@@ -78,14 +90,26 @@ function LydKnapp({ fil, lyd, veksle, className = '', etikett = 'Hør med lyd', 
 }
 
 /** Marco vertical: vídeo + botón de sonido debajo, fuera de la imagen. */
-export default function StilleKlipp({ fil, posisjon, className = '', children }) {
-  const { videoRef, lyd, veksle } = useStilleKlipp()
+export default function StilleKlipp({ fil, lydFil, etikett, pause = false, mork = false, posisjon, className = '', children }) {
+  const lydKlipp = lydFil || fil
+  const { videoRef, lyd, veksle, pauset, vekslePause, auto } = useStilleKlipp({ lydSrc: lydFil ? lydFil.mp4 : undefined })
+  const lydKnapp = <LydKnapp fil={lydKlipp} lyd={lyd} veksle={veksle} etikett={etikett} />
   return (
-    <figure className={`sk ${className}`.trim()}>
+    <figure className={['sk', mork ? 'sk-mork' : '', className].filter(Boolean).join(' ')}>
       <div className="sk-ramme">
         <KlippVideo fil={fil} videoRef={videoRef} lyd={lyd} veksle={veksle} posisjon={posisjon} />
       </div>
-      <LydKnapp fil={fil} lyd={lyd} veksle={veksle} />
+      {pause ? (
+        <div className="sk-knapper">
+          {lydKnapp}
+          {auto && !lyd ? (
+            <button type="button" className="sk-pause" onClick={vekslePause}>
+              {pauset ? 'Spill av' : 'Pause'}
+              <span className="sr-only">{pauset ? ' klippet uten lyd' : ' klippet'}</span>
+            </button>
+          ) : null}
+        </div>
+      ) : lydKnapp}
       {children ? <figcaption className="sk-tekst">{children}</figcaption> : null}
     </figure>
   )

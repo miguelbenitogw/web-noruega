@@ -5,7 +5,7 @@ import { IMAGES, img, srcSet } from '../assets/images'
 import { trackEvent } from '../lib/analytics'
 import useContent from '../hooks/useContent'
 import BodyParagraph from '../components/ui/BodyParagraph'
-import VideoFremhevet from '../components/video/VideoFremhevet'
+import StilleKlipp from '../components/jefe/StilleKlipp'
 import VideoKort from '../components/video/VideoKort'
 import { LesMer } from '../components/jefe/Mobil'
 import { KLIPP, YT } from '../data/jefe/videoklipp'
@@ -66,11 +66,13 @@ export default function HelsenorskPage() {
               >
                 {page.introTitle}
               </h2>
-              {/* Clip propio de la clase (sistema de vídeo, patrón A «destacado»):
+              {/* Clip propio de la clase (sistema de vídeo, patrón A «destacado», StilleKlipp):
                   es la prueba visual de toda la página, por eso va grande y
                   en bucle sin sonido mientras se ve (subtítulos quemados). */}
               <div className="mt-8 lg:mt-10">
-                <VideoFremhevet fil={KLIPP.helsenorskKlassen} />
+                <StilleKlipp className="gv-frem" fil={KLIPP.helsenorskKlassen} pause>
+                  <span className="gv-frem-tittel">{KLIPP.helsenorskKlassen.tekst}<span className="gv-frem-tid">{KLIPP.helsenorskKlassen.varighet}</span></span>
+                </StilleKlipp>
               </div>
             </div>
             <div className="gw-stack lg:col-span-7 lg:col-start-6 gw-measure">

@@ -7,7 +7,7 @@ import { IMAGES, img, srcSet } from '../assets/images'
 import useContent from '../hooks/useContent'
 import { OM_OSS } from '../data/jefe/om-oss'
 import { FILM, KLIPP } from '../data/jefe/videoklipp'
-import VideoFremhevet from '../components/video/VideoFremhevet'
+import StilleKlipp from '../components/jefe/StilleKlipp'
 import VideoKort from '../components/video/VideoKort'
 import '../styles/jefe-sider.css'
 
@@ -167,13 +167,15 @@ export default function OmOssPage() {
               er», 0:24, mismo metraje) y «Se hele filmen med lyd» pone la
               película entera (2:26) desde el principio. Al lado, el clip del
               fundador como tarjeta (patrón B). */}
-          <VideoFremhevet
-            className="video-side om-frem"
-            fil={FILM}
-            forhandsvisning={KLIPP.hvemViEr}
-            tekst={OM_OSS.videoTittel}
-            lydEtikett="Se hele filmen med lyd"
-          />
+          <StilleKlipp
+            className="gv-frem video-side om-frem"
+            fil={KLIPP.hvemViEr}
+            lydFil={FILM}
+            etikett="Se hele filmen med lyd"
+            pause
+          >
+            <span className="gv-frem-tittel">{OM_OSS.videoTittel}<span className="gv-frem-tid">{FILM.varighet}</span></span>
+          </StilleKlipp>
           <VideoKort className="video-side om-kort gv-rad-mobil" fil={KLIPP.grunnleggeren} />
         </div>
       </section>

@@ -5,7 +5,7 @@ import { Tekst } from '../components/jefe/Tekst'
 import { EnSetning, LesMer, setningerFra } from '../components/jefe/Mobil'
 import useErMobil from '../hooks/useErMobil'
 import HeroPunkter from '../components/jefe/HeroPunkter'
-import VideoFremhevet from '../components/video/VideoFremhevet'
+import StilleKlipp from '../components/jefe/StilleKlipp'
 import { KLIPP } from '../data/jefe/videoklipp'
 import {
   HERO, GEVINSTER, BEHOV, SAMMENLIGNING, KONTINUITET, KOSTNAD, DISTRIKT, OPPFOLGING, SPORSMAL,
@@ -118,8 +118,10 @@ function Behov() {
             )}
           </div>
           {/* «Ikke et vikarbyrå» dicho por nosotros: el mensaje de la sección.
-              Sistema de vídeo, patrón A (bucle sin sonido, subtítulos quemados). */}
-          <VideoFremhevet className="behov-frem" fil={KLIPP.ikkeVikarbyra} mork={mobil} />
+              Sistema de vídeo, patrón A (StilleKlipp: bucle sin sonido, subtítulos quemados). */}
+          <StilleKlipp className="gv-frem behov-frem" fil={KLIPP.ikkeVikarbyra} pause mork={mobil}>
+            <span className="gv-frem-tittel">{KLIPP.ikkeVikarbyra.tekst}<span className="gv-frem-tid">{KLIPP.ikkeVikarbyra.varighet}</span></span>
+          </StilleKlipp>
           <div className="behov-kort gw">
             <h3>{BEHOV.kortTittel}</h3>
             <ul>

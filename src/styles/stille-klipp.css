@@ -17,4 +17,13 @@
 
 .sk .sk-tekst{display:flex;flex-direction:column;gap:2px}
 
+/* Opcionales: fila de botones con «Pause» (prop `pause`) y variante sobre navy (`mork`) */
+.sk .sk-knapper{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.sk-pause{min-height:44px;padding:0 2px;border:0;background:none;color:var(--navy, #062A6A);font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:500;font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
+.sk-pause:focus-visible{outline:2px solid var(--bla, #215CA5);outline-offset:2px;border-radius:2px}
+.sk.sk-mork .sk-lyd{border-color:rgba(255,255,255,.7);background:transparent;color:#fff}
+@media (hover:hover){.sk.sk-mork .sk-lyd:hover{background:#fff;color:var(--navy, #062A6A)}}
+.sk.sk-mork .sk-pause{color:#fff}
+.sk.sk-mork :is(.sk-lyd, .sk-pause):focus-visible{outline-color:var(--fokus, #9EC0E8)}
+
 @media (prefers-reduced-motion:reduce){.sk-lyd{transition:none}}

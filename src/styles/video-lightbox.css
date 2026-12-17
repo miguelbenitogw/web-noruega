@@ -7,7 +7,9 @@
    .vl-mork: rótulos claros para colocarla sobre una banda oscura.
    ========================================================================== */
 
-.vl{flex:none;width:clamp(180px, 16vw, 208px)}
+/* max-width: nunca más ancha que su columna (en /sykepleierne #b1 la columna
+   mide clamp(150px,14vw,196px) y la miniatura sobresalía ~12 px a 1440). */
+.vl{flex:none;width:clamp(180px, 16vw, 208px);max-width:100%}
 .vl .vl-knapp{display:flex;flex-direction:column;gap:12px;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit}
 .vl .vl-bilde{position:relative;display:block;aspect-ratio:9/16;border-radius:var(--radius-md, 12px);overflow:hidden;background:var(--navy, #062A6A);box-shadow:var(--shadow-card, 0 1px 2px rgba(6,42,106,.06), 0 1px 1px rgba(6,42,106,.04))}
 .vl .vl-bilde img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s var(--ease, cubic-bezier(.16,1,.3,1))}
