@@ -27,7 +27,7 @@ export function LesMer({ children, etikett = MOBIL.lesMer }) {
   if (!mobil) return children
   return (
     <div className="mv-lesmer">
-      <button type="button" className="mv-lesmer-knapp" aria-expanded={apen} aria-controls={id} onClick={() => setApen((a) => !a)}>
+      <button type="button" className="mv-lesmer-knapp" aria-expanded={apen} aria-controls={id} onClick={() => setApen((a) => !a)} data-track="les_mer_open" data-track-when="open">
         {apen ? MOBIL.visMindre : etikett}
         <Chevron />
       </button>
@@ -56,7 +56,7 @@ export function Fold({ tittel, tag = 'h3', className, id: tittelId, apen: start 
   return (
     <>
       <Tag id={tittelId} className={`mv-fold-tittel ${className || ''}`.trim()}>
-        <button type="button" aria-expanded={apen} aria-controls={id} onClick={() => setApen((a) => !a)}>
+        <button type="button" aria-expanded={apen} aria-controls={id} onClick={() => setApen((a) => !a)} data-track="les_mer_open" data-track-when="open" data-track-label={typeof tittel === 'string' ? tittel : undefined}>
           <span>{tittel}</span>
           <Chevron />
         </button>
@@ -81,12 +81,12 @@ export function SmlBytte({ children, gw, vikar, vis, antall }) {
   return (
     <div className={klasser} id={id}>
       <div className="mv-seg" role="group" aria-label={MOBIL.sammenlign}>
-        <button type="button" aria-pressed={!visVikar} onClick={() => setVisVikar(false)}>{gw}</button>
-        <button type="button" aria-pressed={visVikar} onClick={() => setVisVikar(true)}>{vikar}</button>
+        <button type="button" aria-pressed={!visVikar} onClick={() => setVisVikar(false)} data-track="compare_toggle" data-track-when="open" data-track-choice="fast">{gw}</button>
+        <button type="button" aria-pressed={visVikar} onClick={() => setVisVikar(true)} data-track="compare_toggle" data-track-when="open" data-track-choice="vikar">{vikar}</button>
       </div>
       {children}
       {kort ? (
-        <button type="button" className="mv-lesmer-knapp" aria-expanded={alle} aria-controls={id} onClick={() => setAlle((a) => !a)}>
+        <button type="button" className="mv-lesmer-knapp" aria-expanded={alle} aria-controls={id} onClick={() => setAlle((a) => !a)} data-track="vis_alle_click" data-track-when="open">
           {alle ? MOBIL.visFaerre : MOBIL.visAlle(antall)}
           <Chevron />
         </button>
@@ -122,7 +122,7 @@ export function VisAlle({ vis, antall, aktiv = true, as: Tag = 'div', className,
         {children}
       </Tag>
       {kort ? (
-        <button type="button" className="mv-lesmer-knapp mv-visalle" aria-expanded="false" aria-controls={id} onClick={apne}>
+        <button type="button" className="mv-lesmer-knapp mv-visalle" aria-expanded="false" aria-controls={id} onClick={apne} data-track="vis_alle_click">
           {MOBIL.visAlleKort}
           <Chevron />
         </button>
