@@ -38,6 +38,7 @@ function Hero() {
   return (
     <RammeHero
       foto={HERO.foto}
+      fotoEkstra={HERO.fotoEkstra}
       merke={HERO.merke}
       fotoKunMobil
       bakgrunn={HERO.bilde}

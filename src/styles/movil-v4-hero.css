@@ -40,6 +40,11 @@
 .gwk.gwk.p-home .sp-hero.hero-ramme .hero-foto{display:block;order:-1;flex:1 0 auto;position:relative;width:100%;max-width:none;min-height:clamp(260px, 42svh, 420px)}
 .gwk.gwk.p-home .sp-hero.hero-ramme .hero-foto .ramme{position:absolute;inset:0;height:auto;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
 .gwk.gwk.p-home .sp-hero.hero-ramme .hero-foto .ramme img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+/* Fotos que se alternan (fotoEkstra): encima de la principal, con fundido.
+   Ciclo de 12 s por foto extra; quietas si el usuario pide menos movimiento. */
+.gwk.gwk.p-home .sp-hero.hero-ramme .hero-foto .ramme img.ekstra{position:absolute;inset:0;opacity:0;animation:mv-hero-bytt 12s ease-in-out 4s infinite}
+@keyframes mv-hero-bytt{0%,8%{opacity:0}16%,58%{opacity:1}66%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.gwk.gwk.p-home .sp-hero.hero-ramme .hero-foto .ramme img.ekstra{animation:none}}
 .gwk.gwk.p-home .sp-hero.hero-ramme .hero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,42,106,0) 0%,rgba(6,42,106,0) calc(100% - 230px),rgba(6,42,106,.72) calc(100% - 110px),#062A6A calc(100% - 20px))}
 .gwk.gwk.p-home .sp-hero.hero-ramme .merke{display:none}
 .gwk.gwk.p-home .sp-hero.hero-ramme .sp-hero-tekst{flex:none;position:relative;z-index:1;margin-top:-96px;padding:0 20px 18px;gap:12px}
