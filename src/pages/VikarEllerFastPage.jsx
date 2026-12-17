@@ -7,6 +7,9 @@ import {
   HERO, GEVINSTER, BEHOV, SAMMENLIGNING, KONTINUITET, KOSTNAD, DISTRIKT, OPPFOLGING, SPORSMAL,
 } from '../data/jefe/vikar-eller-fast'
 import '../styles/movil-v4-sider.css'
+// TEMPORAL — vista previa de variantes (?tabell=, ?kostnad=, ?distrikt=). Borrar al elegir.
+import useVariant from '../hooks/useVariant'
+import { SammenligningVariant, KostnadVariant, DistriktVariant } from '../components/jefe/VikarVarianter'
 
 /**
  * /vikar-eller-fast-sykepleier: design/jefe/vikar-eller-fast-sykepleier.html,
@@ -105,6 +108,8 @@ function Behov() {
 }
 
 function Sammenligning() {
+  const v = useVariant('tabell', 3) // TEMPORAL
+  if (v) return <SammenligningVariant v={v} data={SAMMENLIGNING} />
   return (
     <section className="full sammenligning">
       <div className="wrap">
@@ -172,7 +177,9 @@ function Kontinuitet() {
 }
 
 function Kostnad() {
+  const v = useVariant('kostnad', 2) // TEMPORAL
   const f = KOSTNAD.faktum
+  if (v) return <KostnadVariant v={v} data={KOSTNAD} />
   return (
     <section className="tema tema-speil" id={KOSTNAD.id} style={kortBg}>
       <div className="wrap">
@@ -196,6 +203,8 @@ function Kostnad() {
 }
 
 function Distrikt() {
+  const v = useVariant('distrikt', 2) // TEMPORAL
+  if (v) return <DistriktVariant v={v} data={DISTRIKT} />
   return (
     <section className="tema">
       <div className="wrap">

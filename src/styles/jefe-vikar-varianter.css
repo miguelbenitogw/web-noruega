@@ -1,0 +1,114 @@
+/*
+ * TEMPORAL — SOLO VISTA PREVIA. Borrar cuando se elija una opción.
+ * Variantes de escritorio de /vikar-eller-fast-sykepleier (?tabell=, ?kostnad=, ?distrikt=).
+ * Componentes: src/components/jefe/VikarVarianter.jsx. En móvil no se pintan.
+ */
+
+/* ============ Comparación: piezas comunes ============ */
+.gwk.p-vik .vv-sml .vv-omrade{display:block;font-family:"Poppins",sans-serif;font-weight:600;font-size:12.5px;line-height:1.3;letter-spacing:.02em}
+
+/* ---- 1 · Tarjetas enfrentadas ---- */
+.gwk.p-vik .vv-duell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:repeat(12,auto);margin-top:12px}
+.gwk.p-vik .vv-duell-bg{grid-row:1 / -1}
+.gwk.p-vik .vv-duell-bg.vikar{grid-column:1;background:#fff;border:1px solid var(--linje);border-right:0;border-radius:20px 0 0 20px;margin:32px 0}
+.gwk.p-vik .vv-duell-bg.gw{grid-column:2;background:var(--navy);border-radius:20px;box-shadow:var(--shadow-float);border-top:4px solid var(--oransje);position:relative;z-index:0}
+.gwk.p-vik .vv-duell-rad{display:contents}
+.gwk.p-vik .vv-duell > :not(.vv-duell-bg),.gwk.p-vik .vv-duell-rad > div{position:relative;z-index:1}
+.gwk.p-vik .vv-duell-hode{grid-row:1;font-family:"Poppins",sans-serif;font-weight:600}
+.gwk.p-vik .vv-duell-hode.vikar{grid-column:1;padding:56px 40px 16px 32px;font-size:16px;color:var(--meta)}
+.gwk.p-vik .vv-duell-hode.gw{grid-column:2;padding:36px 40px 18px;font-size:21px;line-height:1.25;color:#fff}
+.gwk.p-vik .vv-duell-rad .vikar{grid-column:1;padding:14px 40px 14px 32px;border-top:1px solid var(--linje)}
+.gwk.p-vik .vv-duell-rad .gw{grid-column:2;padding:14px 40px;border-top:1px solid rgba(255,255,255,.14)}
+.gwk.p-vik .vv-duell-rad .vikar .vv-omrade{color:#8A94A6}
+.gwk.p-vik .vv-duell-rad .gw .vv-omrade{color:var(--lysbla)}
+.gwk.p-vik .vv-duell-rad p{margin:2px 0 0;line-height:1.45}
+.gwk.p-vik .vv-duell-rad .vikar p{font-size:14.5px;color:var(--meta)}
+.gwk.p-vik .vv-duell-rad .gw p{font-size:16.5px;color:#fff;font-weight:500}
+.gwk.p-vik .vv-duell-rad:last-child .vikar{padding-bottom:50px}
+.gwk.p-vik .vv-duell-rad:last-child .gw{padding-bottom:32px}
+
+/* ---- 2 · Veredicto por fila ---- */
+.gwk.p-vik .vv-dom{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px;counter-reset:dom}
+.gwk.p-vik .vv-dom li{padding:22px 0 24px;border-top:2px solid var(--navy);display:flex;flex-direction:column}
+.gwk.p-vik .vv-dom li:nth-child(n+3){border-top:1px solid var(--linje-sterk)}
+.gwk.p-vik .vv-dom .vv-omrade{color:var(--bla)}
+.gwk.p-vik .vv-dom h3{margin:6px 0 4px;font-size:22px;line-height:1.2;letter-spacing:-.01em;color:var(--navy)}
+.gwk.p-vik .vv-dom .vv-gw{margin:0 0 10px;font-size:16px;line-height:1.5;color:#22355E;max-width:52ch}
+.gwk.p-vik .vv-dom .vv-vikar{margin:4px 0 0;padding-top:10px;border-top:1px dashed var(--linje-sterk);font-size:14px;line-height:1.45;color:var(--meta);max-width:56ch}
+.gwk.p-vik .vv-dom .vv-vikar span{font-family:"Poppins",sans-serif;font-weight:600;font-size:12.5px;color:#8A94A6;margin-right:4px}
+.gwk.p-vik .vv-dom{border-top:3px solid var(--oransje);padding-top:0}
+.gwk.p-vik .vv-dom li:nth-child(-n+2){border-top:0}
+
+/* ---- 3 · Espejo con eje central ---- */
+.gwk.p-vik .vv-speil{margin-top:8px}
+.gwk.p-vik .vv-speil-hode,.gwk.p-vik .vv-speil-rad{display:grid;grid-template-columns:minmax(0,1fr) 170px minmax(0,1.12fr)}
+.gwk.p-vik .vv-speil-hode .vikar{text-align:right;padding:28px 32px 18px 0;align-self:end}
+.gwk.p-vik .vv-speil-hode .gw{background:var(--navy);border-radius:20px 20px 0 0;border-top:4px solid var(--oransje);padding:28px 36px 18px}
+.gwk.p-vik .vv-speil-hode b{display:block;font-family:"Poppins",sans-serif;font-weight:600}
+.gwk.p-vik .vv-speil-hode .vikar b{font-size:16px;color:var(--meta)}
+.gwk.p-vik .vv-speil-hode .gw b{font-size:20px;line-height:1.25;color:#fff}
+.gwk.p-vik .vv-speil-hode span{display:block;font-size:14px;margin-top:2px}
+.gwk.p-vik .vv-speil-hode .vikar span{color:#8A94A6}
+.gwk.p-vik .vv-speil-hode .gw span{color:var(--lysbla)}
+.gwk.p-vik .vv-speil-hode .akse,.gwk.p-vik .vv-speil-rad dt{background:linear-gradient(var(--linje-sterk),var(--linje-sterk)) center / 1px 100% no-repeat}
+.gwk.p-vik .vv-speil dl{margin:0}
+.gwk.p-vik .vv-speil-rad dd{margin:0;padding:16px 0}
+.gwk.p-vik .vv-speil-rad dd.vikar{font-size:15px;line-height:1.45;color:var(--meta);display:flex;align-items:center;justify-content:flex-end;text-align:right;padding-right:32px;border-top:1px solid var(--linje)}
+.gwk.p-vik .vv-speil-rad dd.gw{background:var(--navy);padding-left:36px;padding-right:36px;border-top:1px solid rgba(255,255,255,.14)}
+.gwk.p-vik .vv-speil-rad:last-child dd.gw{border-radius:0 0 20px 20px;padding-bottom:26px}
+.gwk.p-vik .vv-speil-rad dt{display:flex;align-items:center;justify-content:center;text-align:center}
+.gwk.p-vik .vv-speil-rad dt{font-family:"Poppins",sans-serif;font-weight:600;font-size:13.5px;line-height:1.25;color:var(--navy)}
+.gwk.p-vik .vv-speil-rad dt::before{content:none}
+.gwk.p-vik .vv-speil-rad dt{padding:0 10px}
+.gwk.p-vik .vv-speil-rad dt > *{background:var(--kort)}
+.gwk.p-vik .vv-speil-rad dd b{display:block;font-family:"Poppins",sans-serif;line-height:1.3}
+.gwk.p-vik .vv-speil-rad dd.vikar b{font-weight:500;font-size:15.5px;color:#4E5A6E}
+.gwk.p-vik .vv-speil-rad dd.gw b{font-weight:600;font-size:17.5px;color:#fff}
+.gwk.p-vik .vv-speil-rad dd span{display:block;margin-top:3px;font-size:14px;line-height:1.45}
+.gwk.p-vik .vv-speil-rad dd.vikar span{color:var(--meta)}
+.gwk.p-vik .vv-speil-rad dd.gw span{color:rgba(255,255,255,.8)}
+
+/* ============ Coste: la cifra manda ============ */
+.gwk.p-vik .vv-kost{background:var(--kort)}
+.gwk.p-vik .vv-kost-tall{margin:0}
+.gwk.p-vik .vv-kost-tall b{display:block;font-family:"Poppins",sans-serif;font-weight:700;line-height:.9;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gwk.p-vik .vv-kost-tall figcaption{font-family:"Poppins",sans-serif;font-weight:500;line-height:1.4}
+.gwk.p-vik .vv-kost-tall small{display:block;margin-top:12px;font-family:"Voces",sans-serif;font-weight:400;font-size:13px}
+
+/* 1 · Cifra gigante a todo el ancho, texto debajo */
+.gwk.p-vik .vv-kost-1 .vv-kost-tall{display:grid;grid-template-columns:auto minmax(0,380px);column-gap:48px;align-items:end;padding-bottom:36px;border-bottom:1px solid var(--linje-sterk)}
+.gwk.p-vik .vv-kost-1 .vv-kost-tall b{font-size:clamp(110px,12vw,184px);color:var(--navy)}
+.gwk.p-vik .vv-kost-1 .vv-kost-tall b span{font-size:.3em;letter-spacing:-.01em;font-weight:600;color:var(--bla)}
+.gwk.p-vik .vv-kost-1 .vv-kost-tall figcaption{font-size:20px;color:var(--navy);padding-bottom:10px;border-left:3px solid var(--oransje);padding-left:20px}
+.gwk.p-vik .vv-kost-1 .vv-kost-tall small{color:var(--meta)}
+.gwk.p-vik .vv-kost-1 .vv-kost-tekst{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--gap-kol);padding-top:40px}
+.gwk.p-vik .vv-kost-1 .vv-kost-tekst h2{margin:0}
+.gwk.p-vik .vv-kost-1 .vv-kost-tekst p{margin:0 0 14px;max-width:62ch}
+
+/* 2 · Panel navy dominante a sangre, texto secundario a la derecha */
+.gwk.p-vik .vv-kost-2{padding:0;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);min-height:560px}
+.gwk.p-vik .vv-kost-2 .vv-kost-panel{background:var(--navy);display:flex;align-items:center;padding:var(--section-y) 64px var(--section-y) max(28px, calc((100vw - 1180px) / 2 + 28px))}
+.gwk.p-vik .vv-kost-2 .vv-kost-tall b{font-size:clamp(110px,11vw,172px);color:#fff}
+.gwk.p-vik .vv-kost-2 .vv-kost-tall b::before{content:"";display:block;width:56px;height:4px;background:var(--oransje);margin-bottom:36px}
+.gwk.p-vik .vv-kost-2 .vv-kost-tall b span{display:block;font-size:.26em;letter-spacing:0;font-weight:600;color:var(--lysbla);margin-top:14px}
+.gwk.p-vik .vv-kost-2 .vv-kost-tall figcaption{margin-top:28px;font-size:21px;color:#fff;max-width:520px}
+.gwk.p-vik .vv-kost-2 .vv-kost-tall small{color:rgba(255,255,255,.72)}
+.gwk.p-vik .vv-kost-2 .vv-kost-tekst{align-self:center;padding:var(--section-y) max(28px, calc((100vw - 1180px) / 2 + 28px)) var(--section-y) 56px}
+.gwk.p-vik .vv-kost-2 .vv-kost-tekst h2{font-size:28px;line-height:1.2;margin:0 0 16px}
+.gwk.p-vik .vv-kost-2 .vv-kost-tekst p{margin:0 0 12px;font-size:15.5px}
+
+/* ============ Distrito: fotos con personas ============ */
+.gwk.p-vik .vv-dist .tema-tekst p{margin:0}
+.gwk.p-vik .vv-kommuner{list-style:none;margin:4px 0 6px;padding:0}
+/* 1 · Foto única vertical; municipios en una línea tipográfica con separadores */
+.gwk.p-vik .vv-dist-1 .vv-kommuner{display:flex;flex-wrap:wrap;gap:4px 0;font-family:"Poppins",sans-serif;font-weight:600;font-size:18px;color:var(--navy)}
+.gwk.p-vik .vv-dist-1 .vv-kommuner li:not(:last-child)::after{content:"·";color:var(--lysbla);margin:0 12px;font-weight:700}
+.gwk.p-vik .vv-dist-bilde{flex:0 0 400px;aspect-ratio:4/5;border-radius:var(--radius-md);overflow:hidden}
+.gwk.p-vik .vv-dist-bilde img,.gwk.p-vik .vv-dist-mosaikk img{width:100%;height:100%;object-fit:cover;display:block}
+/* 2 · Mosaico de tres fotos; municipios en rejilla de 4 con filete */
+.gwk.p-vik .vv-dist-2 .vv-kommuner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px;max-width:620px}
+.gwk.p-vik .vv-dist-2 .vv-kommuner li{padding:10px 0;border-top:1px solid var(--linje-sterk);font-family:"Poppins",sans-serif;font-weight:600;font-size:16px;color:var(--navy)}
+.gwk.p-vik .vv-dist-mosaikk{flex:0 0 500px;display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:540px}
+.gwk.p-vik .vv-dist-mosaikk img{border-radius:var(--radius-md)}
+.gwk.p-vik .vv-dist-mosaikk .a{grid-row:1 / 3}
+.gwk.p-vik .vv-sml :is(p, dd, dd b, dd span, h3){text-wrap:pretty}
