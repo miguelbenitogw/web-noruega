@@ -131,6 +131,34 @@
       ]
     }
     </script>
+    <!-- Navegación fluida entre páginas (cada enlace es una carga completa):
+         1) View Transitions entre documentos: el navegador funde la página vieja
+            con la nueva en vez de pasar por blanco (Chrome/Edge 126+, Safari 18.2+).
+            Va aquí, en línea, porque la regla tiene que estar en las DOS páginas
+            antes de que cargue el CSS del bundle.
+         2) Speculation Rules: al pasar el ratón (o el dedo) por un enlace interno
+            el navegador prepara la página siguiente, así que al hacer clic ya
+            está pintada. Los anclas (#) y los ficheros no se preparan.
+            Analytics no cuenta una página preparada hasta que se ve de verdad
+            (document.prerendering en App.jsx). -->
+    <style>
+      @view-transition { navigation: auto; }
+      ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
+      @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+    </style>
+    <script type="speculationrules">
+      {
+        "prerender": [{
+          "where": { "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/*\\?*" } },
+            { "not": { "href_matches": "/*.*" } },
+            { "not": { "selector_matches": "[target=_blank], [download], [rel~=nofollow]" } }
+          ] },
+          "eagerness": "moderate"
+        }]
+      }
+    </script>
     <!-- Analytics is initialized from app code only after cookie consent -->
   </head>
   <body style="background-color:#F8FAFC;margin:0">
@@ -147,12 +175,15 @@
 
            React lo borra al montar: createRoot() limpia el contenedor. -->
       <!--PRERENDER-->
-      <div id="gw-loader" style="position:fixed;inset:0;background:#F8FAFC;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;">
-        <img src="/favicon.svg" alt="" width="56" height="56" style="margin-bottom:24px;opacity:0.85;" />
-        <div style="width:36px;height:36px;border:3px solid #DBEAFE;border-top-color:#1E73BE;border-radius:50%;animation:gw-spin 0.8s linear infinite;"></div>
-        <style>@keyframes gw-spin{to{transform:rotate(360deg)}}</style>
+      <div id="gw-loader" style="position:fixed;inset:0;background:#F8FAFC;z-index:9999;">
+        <!-- Se parece a la página (banda navy de la cabecera sobre fondo claro):
+             si se llega a ver, no hay salto de blanco a navy. El spinner solo
+             aparece si la carga tarda más de 0,8 s. -->
+        <div style="height:70px;background:#062A6A;"></div>
+        <div style="position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border:3px solid #DBEAFE;border-top-color:#1E73BE;border-radius:50%;opacity:0;animation:gw-spin .8s linear infinite,gw-vis .2s .8s forwards;"></div>
+        <style>@keyframes gw-spin{to{transform:rotate(360deg)}}@keyframes gw-vis{to{opacity:1}}@media (max-width:767px){#gw-loader>div:first-child{height:64px}}</style>
       </div>
     </div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" blocking="render" src="/src/main.jsx"></script>
   </body>
 </html>
