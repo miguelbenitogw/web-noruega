@@ -2,6 +2,7 @@ import JefeLayout from '../components/jefe/JefeLayout'
 import { Tekst } from '../components/jefe/Tekst'
 import { Fold, LesMer } from '../components/jefe/Mobil'
 import VideoLightbox from '../components/jefe/VideoLightbox'
+import VideoPar from '../components/video/VideoPar'
 import RammeHero from '../components/jefe/RammeHero'
 import { KLIPP } from '../data/jefe/videoklipp'
 import '../styles/jefe-sykepleierne.css'
@@ -130,9 +131,6 @@ function Steg({ s, nr }) {
         {s.merkelapp && <span className="merkelapp">{s.merkelapp}</span>}
         <h3>{s.tittel}</h3>
         <p><Tekst deler={s.tekst} /></p>
-        {s.klipp ? (
-          <VideoLightbox variant="kompakt" fil={s.klipp} tittel={s.klipp.tittel} etikett="Se klipp" tekst={s.klipp.tekst} />
-        ) : null}
       </div>
     </li>
   )
@@ -140,6 +138,11 @@ function Steg({ s, nr }) {
 
 // Los 7 pasos en una sola lista: el proceso se lee de corrido. El nivel de
 // noruego va después, como bloque propio (Sprak).
+// Los clips de los pasos (`klipp` en VEIEN.steg: Helsenorsk y Norsk arbeidsliv)
+// ya no van como miniatura diminuta dentro de cada paso: se juntan debajo de
+// la ruta como pareja (sistema de vídeo, patrón C). La ruta es navy en móvil.
+const VEI_KLIPP = VEIEN.steg.filter((s) => s.klipp).map((s) => s.klipp)
+
 function Veien() {
   return (
     <section className="vei" id={VEIEN.id}>
@@ -148,6 +151,9 @@ function Veien() {
         <ol className="stegrute">
           {VEIEN.steg.map((s, i) => <Steg key={s.tittel} s={s} nr={i + 1} />)}
         </ol>
+        {VEI_KLIPP.length ? (
+          <VideoPar className="vei-klipp gv-par-panel" tittel="Se hvordan de lærer" klipp={VEI_KLIPP} mork morkNar="mobil" />
+        ) : null}
       </div>
     </section>
   )

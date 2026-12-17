@@ -5,7 +5,7 @@ import { Tekst } from '../components/jefe/Tekst'
 import { EnSetning, LesMer, setningerFra } from '../components/jefe/Mobil'
 import useErMobil from '../hooks/useErMobil'
 import HeroPunkter from '../components/jefe/HeroPunkter'
-import VideoLightbox from '../components/jefe/VideoLightbox'
+import VideoFremhevet from '../components/video/VideoFremhevet'
 import { KLIPP } from '../data/jefe/videoklipp'
 import {
   HERO, GEVINSTER, BEHOV, SAMMENLIGNING, KONTINUITET, KOSTNAD, DISTRIKT, OPPFOLGING, SPORSMAL,
@@ -99,7 +99,7 @@ function Behov() {
   return (
     <section className="behov">
       <div className="wrap">
-        <div className="rutenett" style={{ alignItems: 'center' }}>
+        <div className="rutenett behov-med-video" style={{ alignItems: 'center' }}>
           <div className="hode">
             <p className="kicker">{BEHOV.kicker}</p>
             <h2>{BEHOV.tittel}</h2>
@@ -116,8 +116,10 @@ function Behov() {
                 <span className="kun-skrivebord">{' '}{setningerFra(HERO.ingress, 2)}</span>
               </p>
             )}
-            <VideoLightbox variant="kompakt" className="behov-klipp" fil={KLIPP.ikkeVikarbyra} tittel={KLIPP.ikkeVikarbyra.tittel} etikett="Se klipp" tekst={KLIPP.ikkeVikarbyra.tekst} />
           </div>
+          {/* «Ikke et vikarbyrå» dicho por nosotros: el mensaje de la sección.
+              Sistema de vídeo, patrón A (bucle sin sonido, subtítulos quemados). */}
+          <VideoFremhevet className="behov-frem" fil={KLIPP.ikkeVikarbyra} mork={mobil} />
           <div className="behov-kort gw">
             <h3>{BEHOV.kortTittel}</h3>
             <ul>

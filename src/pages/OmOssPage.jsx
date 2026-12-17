@@ -7,7 +7,8 @@ import { IMAGES, img, srcSet } from '../assets/images'
 import useContent from '../hooks/useContent'
 import { OM_OSS } from '../data/jefe/om-oss'
 import { FILM, KLIPP } from '../data/jefe/videoklipp'
-import VideoLightbox from '../components/jefe/VideoLightbox'
+import VideoFremhevet from '../components/video/VideoFremhevet'
+import VideoKort from '../components/video/VideoKort'
 import '../styles/jefe-sider.css'
 
 /**
@@ -161,15 +162,19 @@ export default function OmOssPage() {
               {team.videoHeading || OM_OSS.videoTittel}
             </h2>
           </div>
-          {/* «Bli med rundt» entera, ahora servida desde nuestro dominio (antes,
-              el mismo vídeo como Short de YouTube), y el clip del fundador. */}
-          <VideoLightbox
-            className="video-side"
+          {/* Sistema de vídeo: «Bli med rundt» es el vídeo de la sección
+              (patrón A). El bucle sin sonido es su arranque (el clip «Hvem vi
+              er», 0:24, mismo metraje) y «Se hele filmen med lyd» pone la
+              película entera (2:26) desde el principio. Al lado, el clip del
+              fundador como tarjeta (patrón B). */}
+          <VideoFremhevet
+            className="video-side om-frem"
             fil={FILM}
-            tittel={team.videoHeading || FILM.tittel}
+            forhandsvisning={KLIPP.hvemViEr}
             tekst={OM_OSS.videoTittel}
+            lydEtikett="Se hele filmen med lyd"
           />
-          <VideoLightbox className="video-side" fil={KLIPP.grunnleggeren} tittel={KLIPP.grunnleggeren.tittel} tekst={KLIPP.grunnleggeren.tekst} />
+          <VideoKort className="video-side om-kort gv-rad-mobil" fil={KLIPP.grunnleggeren} />
         </div>
       </section>
 

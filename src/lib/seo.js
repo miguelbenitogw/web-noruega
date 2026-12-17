@@ -62,7 +62,7 @@ const EXTRAS = {
     timeRequired: 'PT650H',
     courseMode: 'blended',
     audienceType: 'Sykepleiere og helsefagarbeidere',
-    // El mismo Short que /sykepleierne (HelsenorskPage lo enseña con VideoLightbox).
+    // El mismo Short que /sykepleierne (HelsenorskPage lo enseña con VideoKort, fachada).
     video: SYK_SPRAK.video,
   },
   '/om-oss': { faq: 'published' },
