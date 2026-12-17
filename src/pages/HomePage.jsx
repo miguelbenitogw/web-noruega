@@ -173,6 +173,14 @@ function Kart() {
             <i style={{ width: 24, height: 24 }} />
             {KART.forklaring}
           </p>
+          <figure className="kart-folk">
+            <div className="kart-folk-bilder">
+              {KART.folk.bilder.map((b) => (
+                <img key={b.src} src={b.src} srcSet={b.srcSet} sizes="(min-width: 768px) 280px, 50vw" width={b.width} height={b.height} alt={b.alt} loading="lazy" decoding="async" style={{ objectPosition: b.pos }} />
+              ))}
+            </div>
+            <figcaption>{KART.folk.tekst}</figcaption>
+          </figure>
         </div>
         <figure className="kart-figur">
           <svg className="kart-svg" viewBox="-85 -10 615 677" role="img" aria-labelledby="kart-tittel kart-desc" xmlns="http://www.w3.org/2000/svg">
