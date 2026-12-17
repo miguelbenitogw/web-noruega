@@ -156,7 +156,7 @@ export default function RekrutteringPage() {
 
                   <TextLink
                     href={`/nyheter/${article.slug}`}
-                    onClick={() => trackEvent('news_open', { slug: article.slug, location: 'rekruttering' })}
+                    onClick={() => trackEvent('news_card_click', { slug: article.slug, location: 'rekruttering' })}
                     className="mt-6"
                   >
                     {nyheter.readMoreLabel}
