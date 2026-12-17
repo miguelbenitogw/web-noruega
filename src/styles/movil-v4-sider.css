@@ -71,12 +71,31 @@
 .gwk.gwk.p-sub.p-vik .tall.gevinster li{padding:16px 0;border-bottom:1px solid var(--linje);font-size:var(--fs-body);line-height:1.5;color:var(--gra)}
 .gwk.gwk.p-sub.p-vik .tall.gevinster strong{display:block;margin-bottom:4px;font-size:var(--fs-h3);font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--navy)}
 
-/* Behov — idea: venimos cuando la plaza tiene que cubrirse a largo plazo.
-   Patrón: la lista de criterios en navy a sangre, que cierra la sección (sin
-   el aire de debajo: antes 103 px bajo su último texto y 159 hasta la
-   sección siguiente). */
-.gwk.gwk.p-sub.p-vik section.behov{padding-bottom:0}
-.gwk.gwk.p-sub.p-vik .behov-kort.gw{padding-block:28px}
+/* Behov — idea: venimos cuando la plaza tiene que cubrirse a largo plazo;
+   si es así, escríbenos. Patrón: un solo bloque navy (kicker, título, una
+   frase a la vista y el resto tras «Les mer» pegado a ella) que termina en
+   la lista de comprobación: tres criterios con una marca de trazo propia en
+   azul claro, sin filetes de menú. Antes: ~150 px de blanco tras Gevinster,
+   texto gris de cuatro líneas en blanco y luego una banda navy aparte con
+   los criterios como renglones sueltos. */
+.gwk.gwk.p-sub.p-vik .tall.gevinster{padding-bottom:0}
+.gwk.gwk.p-sub.p-vik .tall.gevinster li:last-child{border-bottom:0}
+.gwk.gwk.p-sub.p-vik section.behov{margin-top:24px;padding-block:40px;background:var(--navy);scroll-margin-top:72px}
+.gwk.gwk.p-sub.p-vik .behov .rutenett{gap:28px}
+.gwk.gwk.p-sub.p-vik .behov .hode{gap:12px}
+.gwk.gwk.p-sub.p-vik .behov .hode .kicker{color:var(--lysbla)}
+.gwk.gwk.p-sub.p-vik .behov .hode h2{color:#fff}
+.gwk.gwk.p-sub.p-vik .behov .hode p{margin:0;color:rgba(255,255,255,.86)}
+.gwk.gwk.p-sub.p-vik .behov .hode > p:not(.kicker){font-size:var(--fs-lead);line-height:1.45;color:#fff}
+.gwk.gwk.p-sub.p-vik .behov .mv-lesmer{gap:4px;margin-top:-6px}
+.gwk.gwk.p-sub.p-vik .behov .mv-lesmer-knapp{color:var(--lysbla)}
+.gwk.gwk.p-sub.p-vik .behov .mv-lesmer-knapp:focus-visible{outline-color:var(--fokus)}
+.gwk.gwk.p-sub.p-vik .behov-kort.gw{margin:0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.18);border-radius:0;background:none;gap:14px}
+.gwk.gwk.p-sub.p-vik .behov-kort.gw h3{font-size:var(--fs-small);font-weight:600;letter-spacing:.01em;color:var(--lysbla)}
+.gwk.gwk.p-sub.p-vik .behov-kort ul{gap:14px;border-top:0}
+.gwk.gwk.p-sub.p-vik .behov-kort li{position:relative;display:block;padding:0 0 0 34px;border:0;font-family:"Voces","Voces Fallback",sans-serif;font-weight:400;font-size:var(--fs-body);line-height:1.45;color:#fff}
+/* La marca: un trazo de visto dibujado con dos bordes, sin caja. */
+.gwk.gwk.p-sub.p-vik .behov-kort li::before{content:"";position:absolute;left:4px;top:.18em;width:8px;height:14px;border:solid var(--lysbla);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
 
 /* Sammenligning — idea: la diferencia contada como una conversación
    (SammenligningChat.jsx; el escritorio sigue con la línea del tiempo).
@@ -118,16 +137,24 @@
 }
 
 /* Kontinuitet y Kostnad — idea: una cifra que duele (17 de 100 guardias sin
-   cubrir; 121 000 kr cada baja). Patrón (el de escritorio, en vertical): el
-   título, y debajo un panel a sangre donde la cifra manda, gigante; el
-   razonamiento tras «Les mer». Kontinuitet en claro, Kostnad en navy (su
-   filete naranja es el único de la pantalla). Antes: la cifra a 31 px en una
-   tarjeta pequeña. */
+   cubrir; 121 000 kr cada baja). Patrón: cada sección es UN bloque de un
+   solo fondo (Kontinuitet en blanco, Kostnad en navy, a sangre): título,
+   cifra gigante, su frase, la fuente y el «Les mer» pegado debajo, con el
+   razonamiento dentro. El filete naranja de Kostnad es el único de la
+   pantalla. Antes: título en una franja, la cifra en un panel de otro color
+   y el «Les mer» suelto en otra franja (blanco/claro/blanco/claro/navy). */
+.gwk.gwk.p-sub.p-vik section.tall-panel{padding-block:40px;scroll-margin-top:72px}
+.gwk.gwk.p-sub.p-vik section.tall-panel.tall-panel-lys{background:#fff}
+.gwk.gwk.p-sub.p-vik.p-vik section.tall-panel.tema-speil{background:var(--navy)!important}
 .gwk.gwk.p-sub.p-vik .tall-panel .wrap{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:20px}
 .gwk.gwk.p-sub.p-vik .tall-panel .tema-tekst{display:contents}
-.gwk.gwk.p-sub.p-vik .tall-panel .tema-side{order:1;flex:none;max-width:none;width:auto;margin:4px -20px 0;padding:32px 20px 28px;background:#E3ECF8}
-.gwk.gwk.p-sub.p-vik .tall-panel .mv-lesmer{order:2}
-.gwk.gwk.p-sub.p-vik .tall-panel.tema-speil .tema-side{background:var(--navy)}
+.gwk.gwk.p-sub.p-vik .tall-panel .tema-side{order:1;flex:none;max-width:none;width:auto;margin:0;padding:0;background:none}
+.gwk.gwk.p-sub.p-vik .tall-panel .mv-lesmer{order:2;margin-top:-8px}
+.gwk.gwk.p-sub.p-vik .tall-panel.tema-speil h2{color:#fff}
+.gwk.gwk.p-sub.p-vik .tall-panel.tema-speil .mv-lesmer-knapp{color:var(--lysbla)}
+.gwk.gwk.p-sub.p-vik .tall-panel.tema-speil .mv-lesmer-knapp:focus-visible{outline-color:var(--fokus)}
+.gwk.gwk.p-sub.p-vik .tall-panel.tema-speil .mv-lesmer-inn p{color:rgba(255,255,255,.86)}
+.gwk.gwk.p-sub.p-vik .tall-panel.tema-speil .mv-lesmer-inn strong{color:#fff}
 .gwk.gwk.p-sub.p-vik.p-vik .tall-panel .faktum{margin:0;padding:0;border:0;border-radius:0;background:none;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:500;font-size:var(--fs-lead);line-height:1.45;color:var(--navy)}
 .gwk.gwk.p-sub.p-vik.p-vik .tall-panel .faktum b{display:block;margin:0 0 18px;font-weight:700;letter-spacing:normal;color:var(--navy);text-wrap:nowrap}
 .gwk.gwk.p-sub.p-vik .tall-panel .faktum b::before{content:"";display:block;width:40px;height:4px;margin-bottom:22px;background:var(--navy)}
