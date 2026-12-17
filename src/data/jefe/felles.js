@@ -67,7 +67,7 @@ export const BUNN = {
 export const KONTAKT = {
   kicker: 'Kontakt',
   tittel: 'Mangler kommunen sykepleiere?',
-  tekst: 'Fortell oss om behovet. Vi sender gjerne et kundecase fra en kommune som ligner på deres.',
+  tekst: 'Bestill et uforpliktende møte for å utforske internasjonal rekruttering til din kommune. Vi hører på deres behov, og sammen finner vi en tilpasset løsning.',
   knapper: [
     { href: 'mailto:kontakt@globalworking.no?subject=Sykepleiere%20til%20kommunen', label: 'Send oss en e-post', stil: 'oransje' },
     { href: 'tel:+4740898448', label: 'Ring +47 408 98 448', stil: 'linje' },

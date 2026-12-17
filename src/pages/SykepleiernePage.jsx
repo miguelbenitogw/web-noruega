@@ -84,7 +84,7 @@ function Hode({ d }) {
 
 // Tamaño de cada pieza del mosaico, en el orden de HVORFOR.grunner.
 // La rejilla y los tamaños de letra viven en src/styles/jefe-sykepleierne.css.
-const BIT = ['bit-xl', 'bit-l', '', 'bit-l', '', '']
+const BIT = ['bit-xl', 'bit-l', '', 'bit-l', '']
 
 function Hvorfor() {
   return (
