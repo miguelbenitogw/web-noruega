@@ -64,19 +64,25 @@ export const BIDRAG = {
     'Samtidig finnes det utdannede sykepleiere i Spania og Frankrike som ønsker å jobbe fast i Norge. For mange av dem handler det ikke bare om lønn, men om en fast stilling, faglig utvikling og muligheten til å bygge et stabilt liv her.',
   ],
   avslutning: 'Spania og Frankrike kan være den kanalen – når kandidatene er grundig utvalgt, opplært og forberedt på fast ansettelse.',
+  // `oppdelt`: la misma cifra de `tall`, partida para que el número mande
+  // (for + tall + etter, unidos con espacio, dan exactamente `tall`). Es solo
+  // para la maqueta: el HTML estático (prerender) sigue leyendo `tall` entero.
   fakta: [
     {
       tall: '81 % av kommunene',
+      oppdelt: { tall: '81 %', etter: 'av kommunene' },
       tekst: 'sier at det er ganske eller svært vanskelig å rekruttere sykepleiere.',
       kilde: [{ t: 'Kilde: ' }, { a: 'KS Arbeidsgivermonitor 2025', href: 'https://www.altinget.no/helse/artikkel/kommunene-sliter-litt-mindre-med-aa-skaffe-leger-og-sykepleiere' }],
     },
     {
       tall: 'Nesten 17 av 100 vakter',
+      oppdelt: { for: 'Nesten', tall: '17 av 100', etter: 'vakter' },
       tekst: 'som var planlagt for sykepleiere i kommunene, ble ikke dekket av en sykepleier i 2025.',
       kilde: [{ t: 'Kilde: ' }, { a: 'NSF, Planlagt og faktisk bemanning 2025', href: 'https://nyvev.nsf.no/sites/default/files/2025-06/planlagt_og_faktisk_bemanning_resultater_2025.pdf' }],
     },
     {
       tall: '121 000 kroner',
+      oppdelt: { tall: '121 000', etter: 'kroner' },
       tekst: 'koster det i snitt når en sykepleier slutter – 181 000 kroner medregnet vakanse.',
       kilde: [{ t: 'Kilde: Oslo Economics for KS' }],
     },
