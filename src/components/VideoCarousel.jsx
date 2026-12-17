@@ -183,7 +183,7 @@ export default function VideoCarousel() {
   const navigate = useCallback((dir) => setActiveIndex((cur) => (cur === null ? cur : (cur + dir + n) % n)), [n])
 
   const handlePlay = (index) => {
-    trackEvent('video_play', { location: 'home_videos', id: items[index]?.id, provider })
+    trackEvent('video_play', { location: 'home_videos', video_id: items[index]?.id, provider })
     setActiveIndex(index)
   }
 

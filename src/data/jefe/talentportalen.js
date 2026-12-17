@@ -17,7 +17,7 @@ export const HERO = {
   ingressUthevet: 'Tilgangen er gratis for alle kommuner.',
   knapper: [
     { href: PORTAL_URL, label: 'Logg inn på portalen', stil: 'oransje' },
-    { href: '#kontakt', label: 'Be om tilgang', stil: 'linje' },
+    { href: '#kontakt', label: 'Be om tilgang', stil: 'linje', track: 'portal_access_click', cta: 'be_om_tilgang' },
   ],
   foto: {
     src: '/assets/media/gwk-kandidat-videopresentasjon-700.webp',
@@ -100,7 +100,7 @@ export const FORDELER = {
   gratis: 'Tilgangen er gratis for alle kommuner.',
   knapper: [
     { href: PORTAL_URL, label: 'Logg inn på portalen', stil: 'oransje' },
-    { href: '#kontakt', label: 'Be om tilgang', stil: 'navy' },
+    { href: '#kontakt', label: 'Be om tilgang', stil: 'navy', track: 'portal_access_click', cta: 'be_om_tilgang' },
   ],
   bilde: {
     src: '/assets/media/gwk-tp-kandidatprofil-1500.webp',

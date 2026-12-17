@@ -106,7 +106,7 @@ function Behov() {
 
 function Sammenligning() {
   return (
-    <section className="full sammenligning">
+    <section className="full sammenligning" data-track-view="sammenligning">
       <div className="wrap">
         <div className="sml-intro">
           <h2>{SAMMENLIGNING.tittel}</h2>

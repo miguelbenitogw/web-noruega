@@ -10,7 +10,7 @@ import logoFarge from '../../assets/logo-horizontal.webp'
 export default function JefeKontakt({ innhold = KONTAKT }) {
   const k = { ...KONTAKT, ...innhold }
   return (
-    <section className="kontakt" id="kontakt">
+    <section className="kontakt" id="kontakt" data-track-view="kontakt">
       <div className="wrap">
         <div className="kontakt-tekst">
           <p className="kicker">{k.kicker}</p>
@@ -18,7 +18,7 @@ export default function JefeKontakt({ innhold = KONTAKT }) {
           <p>{k.tekst}</p>
           <div className="knapper">
             {k.knapper.map((b) => (
-              <a key={b.href} className={`knapp knapp-${b.stil}`} href={b.href}>{b.label}</a>
+              <a key={b.href} className={`knapp knapp-${b.stil}`} href={b.href} data-track={b.track} data-track-cta={b.cta}>{b.label}</a>
             ))}
           </div>
         </div>
@@ -33,7 +33,7 @@ export default function JefeKontakt({ innhold = KONTAKT }) {
 /** Tarjeta de visita 85 × 55 mm: logo, teléfono y e-post, y el pie legal. */
 function Visittkort({ v = VISITTKORT }) {
   return (
-    <address className="visittkort">
+    <address className="visittkort" data-track-location="visittkort">
       <img className="vk-logo" src={logoFarge} width="1000" height="262" alt={v.logoAlt} loading="lazy" decoding="async" />
       <div className="vk-kanaler">
         <a className="vk-tel" href={v.telefon.href}>

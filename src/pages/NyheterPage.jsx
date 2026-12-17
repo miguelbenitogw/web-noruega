@@ -109,6 +109,9 @@ export default function NyheterPage() {
                 data-kat={kat}
                 aria-pressed={valgt === kat}
                 onClick={() => velg(kat)}
+                data-track="news_filter"
+                data-track-when="open"
+                data-track-filter={kat}
               >
                 {kat}
               </button>

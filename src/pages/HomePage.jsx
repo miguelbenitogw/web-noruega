@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import JefeLayout from '../components/jefe/JefeLayout'
 import MedieLogo from '../components/jefe/MedieLogo'
+import { medieSporing } from '../lib/clickTracking'
 import { KnappPil, Lenkepil, Hake, Strek } from '../components/jefe/Ikoner'
 import { Tekst } from '../components/jefe/Tekst'
 import { LesMer } from '../components/jefe/Mobil'
@@ -155,7 +156,7 @@ function Kart() {
   const klasse = fase === 'vent' ? ' kart-vent' : fase === 'spill' ? ' kart-spill' : ''
 
   return (
-    <section className={`kart${klasse}`} id="kart" ref={ref}>
+    <section className={`kart${klasse}`} id="kart" ref={ref} data-track-view="kart">
       <div className="wrap">
         <div className="kart-tekst">
           <h2>{KART.tittel}</h2>
@@ -199,7 +200,7 @@ function Kart() {
 function VikarEllerFast() {
   const v = VIKAR_ELLER_FAST
   return (
-    <section className="sammenligning" id="vikar-eller-fast">
+    <section className="sammenligning" id="vikar-eller-fast" data-track-view="vikar_eller_fast">
       <div className="wrap sml-wrap">
         <div className="sml-intro">
           <h2>{v.tittel}</h2>
@@ -299,7 +300,7 @@ function Sporsmal() {
                 style={{ '--spm-vt': `spm-flis-${i}` }}
               >
                 <h3 className="spm-h">
-                  <button type="button" className="spm-knapp" aria-expanded={erApen} aria-controls={svarId} onClick={() => veksle(i)}>
+                  <button type="button" className="spm-knapp" aria-expanded={erApen} aria-controls={svarId} onClick={() => veksle(i)} data-track="faq_open" data-track-when="open" data-track-question={k.tittel}>
                     <img
                       className="spm-foto"
                       src={k.bilde.src}
@@ -361,9 +362,9 @@ function Media() {
                 </span>
                 {` · ${s.dato}`}
               </p>
-              <h3><a href={s.href} target="_blank" rel="noopener">{s.tittel}</a></h3>
+              <h3><a href={s.href} target="_blank" rel="noopener" {...medieSporing(s)}>{s.tittel}</a></h3>
               <p>{s.tekst}</p>
-              <Lenkepil href={s.href} target="_blank" rel="noopener">{s.lenketekst}</Lenkepil>
+              <Lenkepil href={s.href} target="_blank" rel="noopener" {...medieSporing(s)}>{s.lenketekst}</Lenkepil>
             </article>
           ))}
         </div>

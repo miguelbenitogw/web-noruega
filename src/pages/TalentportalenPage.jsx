@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import JefeLayout from '../components/jefe/JefeLayout'
+import { trackEvent } from '../lib/analytics'
 import {
   HERO, TALL, TUR, FUNKSJONER, SLIK, FORDELER, KONTAKT_TAL,
 } from '../data/jefe/talentportalen'
@@ -50,7 +51,7 @@ function Knapper({ liste }) {
   return (
     <div className="knapper">
       {liste.map((b) => (
-        <a key={b.label} className={`knapp knapp-${b.stil}`} href={b.href}>{b.label}</a>
+        <a key={b.label} className={`knapp knapp-${b.stil}`} href={b.href} data-track={b.track} data-track-cta={b.cta}>{b.label}</a>
       ))}
     </div>
   )
@@ -180,6 +181,36 @@ function Tur() {
     }
   }, [apen])
 
+  // Medición del recorrido (la omvisning avisa por postMessage, ver su <script>):
+  // tour_progress una vez por capítulo y tour_complete al llegar al último, solo
+  // del recorrido que el visitante abrió en grande (la pequeña corre sola en
+  // bucle y no dice nada de su interés). El «Be om tilgang» de dentro cuenta
+  // venga de cualquiera de las dos.
+  const storRef = useRef(null)
+  const setteKapitler = useRef(new Set())
+  useEffect(() => {
+    if (apen) setteKapitler.current = new Set() // cada apertura cuenta de nuevo
+  }, [apen])
+  useEffect(() => {
+    const vedMelding = (e) => {
+      if (e.origin !== window.location.origin || !e.data || typeof e.data !== 'object') return
+      if (e.data.type === 'gw-tur:cta') {
+        trackEvent('portal_access_click', { location: 'omvisning', cta: 'be_om_tilgang' })
+        return
+      }
+      // storRef solo existe con el modal abierto: la pequeña no cuenta.
+      if (e.data.type !== 'gw-tur:kapittel' || !storRef.current || e.source !== storRef.current.contentWindow) return
+      const { nr, total, navn } = e.data
+      const sett = setteKapitler.current
+      if (!Number.isInteger(nr) || sett.has(nr)) return
+      sett.add(nr)
+      trackEvent('tour_progress', { chapter: nr, chapter_name: String(navn || '').slice(0, 60), location: 'omvisning' })
+      if (nr === total) trackEvent('tour_complete', { location: 'omvisning' })
+    }
+    window.addEventListener('message', vedMelding)
+    return () => window.removeEventListener('message', vedMelding)
+  }, [])
+
   const lukkDialog = useCallback(() => dialogRef.current?.close(), [])
   // `close` llega del botón, de Escape (cancel → close) y del clic en el fondo.
   const vedLukk = () => {
@@ -224,7 +255,7 @@ function Tur() {
   }
 
   return (
-    <section className="tur" id="omvisning">
+    <section className="tur" id="omvisning" data-track-view="omvisning">
       {/* Dos columnas en escritorio (omvisning a la izquierda, texto a la
           derecha); en móvil, primero el texto y debajo la omvisning. El orden
           del DOM es el de móvil: el marco se adelanta con `order` en escritorio. */}
@@ -242,6 +273,7 @@ function Tur() {
               className="knapp knapp-oransje"
               aria-haspopup="dialog"
               onClick={() => setApen(true)}
+              data-track="tour_start"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
               {TUR.knapp}
@@ -285,7 +317,7 @@ function Tur() {
             </button>
           </div>
           <div className="tur-stor">
-            {apen ? <iframe src={TUR.href} title={TUR.tittel} allow="fullscreen" onLoad={vedStorLastet} /> : null}
+            {apen ? <iframe ref={storRef} src={TUR.href} title={TUR.tittel} allow="fullscreen" onLoad={vedStorLastet} /> : null}
           </div>
         </div>
       </dialog>

@@ -1,5 +1,6 @@
 import MedieLogo from './MedieLogo'
 import { UtPil } from './Ikoner'
+import { medieSporing } from '../../lib/clickTracking'
 
 /**
  * Tarjeta de prensa de /nyheter (filtro «I media»): medio, etiqueta de pago o
@@ -25,13 +26,13 @@ export default function MedieKort({ sak, nyFane }) {
         {` · ${sak.dato}`}
       </p>
       <h3>
-        <a href={sak.href} target="_blank" rel="noopener">
+        <a href={sak.href} target="_blank" rel="noopener" {...medieSporing(sak)}>
           {sak.tittel}
           <span className="sr-only">{` ${nyFane}`}</span>
         </a>
       </h3>
       <p>{sak.tekst}</p>
-      <a className="lenkepil" href={sak.href} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
+      <a className="lenkepil" href={sak.href} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true" {...medieSporing(sak)}>
         {sak.lenketekst}
         <UtPil />
       </a>
