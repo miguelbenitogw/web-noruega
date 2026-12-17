@@ -1,0 +1,92 @@
+/* ==========================================================================
+   /vikar-eller-fast-sykepleier — piezas propias de ESCRITORIO (≥ 768 px).
+   Se importa desde src/pages/VikarEllerFastPage.jsx. En móvil manda
+   movil-v4-sider.css: aquí todo va dentro de @media (min-width:768px),
+   salvo .faktum-hvit, que es el fondo de la tarjeta de Kostnad en móvil.
+   ========================================================================== */
+/* ---------- /vikar-eller-fast-sykepleier: la cifra manda (Kontinuitet y Kostnad) ----------
+   Idea: una cifra que duele (17 de 100 guardias sin enfermera; 121 000 kr cada
+   baja). Patrón en escritorio: panel a sangre (7/12) con la cifra gigante y el
+   texto al lado, secundario. Kontinuitet: panel claro a la derecha;
+   Kostnad: panel navy a la izquierda (el único naranja de la pantalla es su
+   filete). En móvil manda movil-v4-sider.css, aquí no se toca nada. */
+.gwk.gwk.p-sub.p-vik .faktum-hvit{background:#fff}
+@media (min-width:768px){
+  .gwk.p-sub.p-vik section.tall-panel{padding:0;--kant:max(var(--gutter), calc((100vw - 1180px) / 2 + 28px))}
+  .gwk.p-sub.p-vik .tall-panel .wrap{max-width:none;padding:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"tekst panel";gap:0;align-items:stretch}
+  .gwk.p-sub.p-vik .tall-panel.tema-speil .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"panel tekst"}
+  .gwk.p-sub.p-vik .tall-panel .tema-tekst{grid-area:tekst;align-self:center;padding:var(--section-y) 56px var(--section-y) var(--kant)}
+  .gwk.p-sub.p-vik .tall-panel.tema-speil .tema-tekst{padding:var(--section-y) var(--kant) var(--section-y) 56px}
+  .gwk.p-sub.p-vik .tall-panel .tema-tekst p{font-size:15.5px}
+  .gwk.p-sub.p-vik .tall-panel .tema-side{grid-area:panel;max-width:none;display:flex;flex-direction:column;justify-content:center;padding:var(--section-y) var(--kant) var(--section-y) 72px;background:#E3ECF8;min-height:520px}
+  .gwk.p-sub.p-vik .tall-panel.tema-speil .tema-side{padding:var(--section-y) 64px var(--section-y) var(--kant);background:var(--navy)}
+  .gwk.p-sub.p-vik .tall-panel .faktum{background:none;border-radius:0;padding:0;font-family:"Poppins",sans-serif;font-weight:500;font-size:21px;line-height:1.4;color:var(--navy);max-width:560px}
+  .gwk.p-sub.p-vik .tall-panel .faktum b{margin:0 0 28px;font-weight:700;line-height:.9;letter-spacing:-.045em;color:var(--navy);font-variant-numeric:tabular-nums}
+  .gwk.p-sub.p-vik .tall-panel .faktum b::before{content:"";display:block;width:56px;height:4px;background:var(--navy);margin-bottom:32px}
+  .gwk.p-sub.p-vik .tall-panel .tall-for,.gwk.p-sub.p-vik .tall-panel .tall-etter{display:block;font-size:30px;font-weight:600;letter-spacing:-.01em;line-height:1.2;color:var(--bla)}
+  .gwk.p-sub.p-vik .tall-panel .tall-for{margin-bottom:8px}
+  .gwk.p-sub.p-vik .tall-panel .tall-etter{margin-top:14px}
+  .gwk.p-sub.p-vik .tall-panel .tall-stor{display:block;font-size:clamp(96px,10.5vw,164px);white-space:nowrap}
+  .gwk.p-sub.p-vik .tall-panel .faktum small{margin-top:14px;font-family:"Voces",sans-serif;font-weight:400;font-size:13px;color:var(--meta)}
+  .gwk.p-sub.p-vik .tall-panel .faktum small a{color:inherit}
+  /* Kostnad: navy, cifra en blanco */
+  .gwk.p-sub.p-vik .tall-panel.tema-speil .faktum{color:#fff}
+  .gwk.p-sub.p-vik .tall-panel.tema-speil .faktum b{color:#fff}
+  .gwk.p-sub.p-vik .tall-panel.tema-speil .faktum b::before{background:var(--oransje)}
+  .gwk.p-sub.p-vik .tall-panel.tema-speil :is(.tall-for,.tall-etter){color:var(--lysbla)}
+  .gwk.p-sub.p-vik .tall-panel.tema-speil .faktum small{color:rgba(255,255,255,.72)}
+}
+
+/* ---------- Comparación: línea del tiempo (SammenligningTidslinje.jsx) ----------
+   Idea: el fijo se queda, el vikar se va. Patrón: deslizador de tres momentos
+   y, debajo, vikar en gris a la izquierda y fijo en un panel navy (filete
+   naranja: el único de la pantalla). */
+@media (min-width:768px){
+  .gwk.p-vik .sml-tid{display:flex;flex-direction:column;gap:32px}
+  .gwk.p-vik .sml-tid-styring{max-width:880px;width:100%}
+  .gwk.p-vik .sml-tid-styring input[type="range"]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:6px;margin:14px 0;border-radius:3px;cursor:pointer;
+    background:linear-gradient(var(--navy),var(--navy)) 0 0 / calc(var(--steg) * 50%) 100% no-repeat,var(--linje-sterk);transition:background-size .7s var(--ease)}
+  .gwk.p-vik .sml-tid-styring input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--navy);border:5px solid #fff;box-shadow:0 0 0 1px var(--navy),0 4px 10px rgba(6,42,106,.3);cursor:grab}
+  .gwk.p-vik .sml-tid-styring input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--navy);border:5px solid #fff;box-shadow:0 0 0 1px var(--navy)}
+  .gwk.p-vik .sml-tid-styring input[type="range"]:focus-visible,.gwk.p-vik .sml-tid-punkter button:focus-visible{outline:3px solid var(--fokus);outline-offset:4px}
+  .gwk.p-vik .sml-tid-punkter{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+  .gwk.p-vik .sml-tid-punkter li:nth-child(2){text-align:center}
+  .gwk.p-vik .sml-tid-punkter li:nth-child(3){text-align:right}
+  .gwk.p-vik .sml-tid-punkter button{background:none;border:0;padding:6px 0;cursor:pointer;font-family:"Poppins",sans-serif;font-weight:600;font-size:16px;color:#8A94A6;transition:color .4s}
+  .gwk.p-vik .sml-tid-punkter li.naadd button{color:var(--bla)}
+  .gwk.p-vik .sml-tid-punkter button[aria-pressed="true"]{color:var(--navy);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+  .gwk.p-vik .sml-tid-baner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  .gwk.p-vik .sml-tid-hode{font-family:"Poppins",sans-serif;font-weight:600}
+  .gwk.p-vik .sml-tid-hode.vikar{align-self:end;padding:0 36px 14px 0;font-size:16px;color:var(--meta)}
+  .gwk.p-vik .sml-tid-hode.gw{padding:24px 36px 16px;font-size:19px;color:#fff;background:var(--navy);border-radius:18px 18px 0 0;border-top:4px solid var(--oransje)}
+  .gwk.p-vik .sml-tid-stabel{grid-column:1 / -1;display:grid;background:linear-gradient(90deg,transparent calc(100% / 2.15),var(--navy) 0);border-radius:0 0 18px 0}
+  .gwk.p-vik .sml-tid-steg{grid-area:1 / 1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-content:start;padding-bottom:20px;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+  .gwk.p-vik .sml-tid-steg.aktiv{opacity:1;visibility:visible}
+  .gwk.p-vik .sml-tid-rad{display:contents}
+  .gwk.p-vik .sml-tid-rad > div{padding:18px 36px 18px 0;transition:transform .7s var(--ease)}
+  .gwk.p-vik .sml-tid-rad .vikar{border-top:1px solid var(--linje-sterk);transform:translateX(-24px)}
+  .gwk.p-vik .sml-tid-rad .gw{padding-left:36px;border-top:1px solid rgba(255,255,255,.14);transform:translateX(24px)}
+  .gwk.p-vik .sml-tid-steg.aktiv .sml-tid-rad > div{transform:none}
+  .gwk.p-vik .sml-tid-omrade{display:block;font-family:"Poppins",sans-serif;font-weight:600;font-size:13px;line-height:1.3;letter-spacing:.01em}
+  .gwk.p-vik .sml-tid-rad p{margin:4px 0 0;line-height:1.45;text-wrap:pretty}
+  .gwk.p-vik .sml-tid-rad .vikar .sml-tid-omrade{color:#8A94A6}
+  .gwk.p-vik .sml-tid-rad .vikar p{font-size:16px;color:var(--meta)}
+  .gwk.p-vik .sml-tid-rad .gw .sml-tid-omrade{color:var(--lysbla)}
+  .gwk.p-vik .sml-tid-rad .gw p{font-size:17px;font-weight:500;color:#fff}
+}
+@media (min-width:768px) and (prefers-reduced-motion:reduce){
+  .gwk.p-vik .sml-tid *{transition:none!important}
+}
+
+/* ---------- Distrikt: vive y trabaja en el municipio ----------
+   Dos fotos reales solapadas (sykehjem con la bandera + uniforme en la nieve)
+   y los municipios como una línea de texto separada por puntos, sin cajas. */
+@media (min-width:768px){
+  .gwk.p-vik .distrikt-desk .tema-tekst p{margin:0}
+  .gwk.p-vik .distrikt-kommuner{list-style:none;margin:4px 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:4px 0;font-family:"Poppins",sans-serif;font-weight:600;font-size:16px;color:var(--navy)}
+  .gwk.p-vik .distrikt-kommuner li:not(:last-child)::after{content:"·";color:var(--lysbla);margin:0 9px;font-weight:700}
+  .gwk.p-vik .distrikt-fotos{flex:0 0 500px;position:relative;height:580px}
+  .gwk.p-vik .distrikt-fotos img{display:block;position:absolute;object-fit:cover;border-radius:var(--radius-md)}
+  .gwk.p-vik .distrikt-fotos img:first-child{left:0;top:0;width:320px;height:430px}
+  .gwk.p-vik .distrikt-fotos img:last-child{right:0;bottom:0;width:240px;height:300px;outline:8px solid #fff}
+}

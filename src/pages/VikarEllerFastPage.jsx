@@ -6,12 +6,10 @@ import { EnSetning, LesMer, SmlBytte } from '../components/jefe/Mobil'
 import {
   HERO, GEVINSTER, BEHOV, SAMMENLIGNING, KONTINUITET, KOSTNAD, DISTRIKT, OPPFOLGING, SPORSMAL,
 } from '../data/jefe/vikar-eller-fast'
+import SammenligningTidslinje from '../components/jefe/SammenligningTidslinje'
+import useErSkrivebord from '../hooks/useErSkrivebord'
 import '../styles/movil-v4-sider.css'
-// TEMPORAL — vista previa de variantes (?tabell=, ?kostnad=, ?distrikt=). Borrar al elegir.
-import useVariant from '../hooks/useVariant'
-const TABELL = ['a', 'b', 'c']
-const DISTRIKT_V = ['1', '2']
-import { SammenligningVariant, DistriktVariant } from '../components/jefe/VikarVarianter'
+import '../styles/jefe-vikar.css'
 
 /**
  * /vikar-eller-fast-sykepleier: design/jefe/vikar-eller-fast-sykepleier.html,
@@ -22,10 +20,15 @@ import { SammenligningVariant, DistriktVariant } from '../components/jefe/VikarV
  * bloques texto + imagen se rompe: Kostnad va en espejo (tema-speil) y
  * Oppfølging con la foto como banda ancha encima (tema-band).
  *
- * Kontinuitet y Kostnad (escritorio): la cifra manda. Panel a sangre con la
- * cifra gigante (.tall-panel, estilos al final de jefe.css): claro en
- * Kontinuitet, navy en Kostnad, en lados opuestos para que no se junten dos
- * bloques oscuros. En móvil no cambia nada.
+ * Escritorio (≥ 768 px, estilos en src/styles/jefe-vikar.css; en móvil no
+ * cambia nada):
+ * - Comparación: línea del tiempo con deslizador (SammenligningTidslinje).
+ *   En móvil, la tabla de siempre con SmlBytte.
+ * - Kontinuitet y Kostnad: la cifra manda. Panel a sangre con la cifra
+ *   gigante (.tall-panel): claro en Kontinuitet, navy en Kostnad, en lados
+ *   opuestos para que no se junten dos bloques oscuros.
+ * - Distrikt: dos fotos reales solapadas (trabajo y vida en el municipio) y
+ *   los municipios en una línea con puntos. En móvil, la foto de siempre.
  */
 
 const HERO_KNAPP = KONTAKT.knapper[0]
@@ -115,8 +118,16 @@ function Behov() {
 }
 
 function Sammenligning() {
-  const v = useVariant('tabell', TABELL) // TEMPORAL
-  if (v) return <SammenligningVariant v={v} data={SAMMENLIGNING} />
+  const skrivebord = useErSkrivebord()
+  if (skrivebord) {
+    return (
+      <section className="full sammenligning" data-track-view="sammenligning">
+        <div className="wrap">
+          <SammenligningTidslinje data={SAMMENLIGNING} />
+        </div>
+      </section>
+    )
+  }
   return (
     <section className="full sammenligning" data-track-view="sammenligning">
       <div className="wrap">
@@ -161,15 +172,19 @@ function Sammenligning() {
 }
 
 /**
- * La cifra del .faktum en trozos (antes / cifra / después). El texto que se
- * lee es el mismo que f.tall; en escritorio el panel (.tall-panel) agranda
- * solo la cifra, en móvil los trozos van seguidos como siempre.
+ * La cifra del .faktum en trozos: «Nesten 17 av 100 vakter» → «Nesten» /
+ * «17 av 100» / «vakter»; «121 000 kroner» → «121 000» / «kroner». Se lee el
+ * mismo texto que f.tall; en escritorio el panel (.tall-panel) agranda solo la
+ * cifra, en móvil los trozos van seguidos como siempre.
  */
-function Tall({ deler: [for_, tall, etter] }) {
+function Tall({ tekst }) {
+  const m = tekst.match(/^(\D*?)\s*(\d[\d\s]*(?:av\s+\d+)?)\s*(\D*)$/)
+  if (!m) return <b>{tekst}</b>
+  const [, for_, tall, etter] = m
   return (
     <b>
       {for_ ? <span className="tall-for">{for_} </span> : null}
-      <span className="tall-stor">{tall}</span>
+      <span className="tall-stor">{tall.trim()}</span>
       {etter ? <span className="tall-etter"> {etter}</span> : null}
     </b>
   )
@@ -188,7 +203,7 @@ function Kontinuitet() {
         </div>
         <div className="tema-side">
           <div className="faktum">
-            <Tall deler={f.deler} />
+            <Tall tekst={f.tall} />
             {f.tekst}
             <small><Tekst deler={f.kilde} /></small>
           </div>
@@ -212,7 +227,7 @@ function Kostnad() {
         </div>
         <div className="tema-side">
           <div className="faktum faktum-hvit">
-            <Tall deler={f.deler} />
+            <Tall tekst={f.tall} />
             {f.tekst}
             <small>{f.kilde}</small>
           </div>
@@ -223,8 +238,39 @@ function Kostnad() {
 }
 
 function Distrikt() {
-  const v = useVariant('distrikt', DISTRIKT_V) // TEMPORAL
-  if (v) return <DistriktVariant v={v} data={DISTRIKT} />
+  const skrivebord = useErSkrivebord()
+  if (skrivebord) {
+    return (
+      <section className="tema distrikt-desk">
+        <div className="wrap">
+          <div className="tema-tekst">
+            <h2>{DISTRIKT.tittel}</h2>
+            {DISTRIKT.avsnitt.map((a) => <p key={a}>{a}</p>)}
+            <ul className="distrikt-kommuner">
+              {DISTRIKT.kommuner.map((k) => <li key={k}>{k}</li>)}
+            </ul>
+            <Lenkepil href={DISTRIKT.lenke.href}>{DISTRIKT.lenke.label}</Lenkepil>
+          </div>
+          <div className="distrikt-fotos">
+            {DISTRIKT.foto.map((b) => (
+              <img
+                key={b.src}
+                className="foto"
+                src={b.src}
+                srcSet={b.srcSet}
+                sizes={b.sizes}
+                width={b.width}
+                height={b.height}
+                alt={b.alt}
+                loading="lazy"
+                style={{ objectPosition: b.objectPosition }}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
   return (
     <section className="tema">
       <div className="wrap">
