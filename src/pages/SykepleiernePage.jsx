@@ -1,7 +1,6 @@
 import JefeLayout from '../components/jefe/JefeLayout'
 import { Tekst } from '../components/jefe/Tekst'
 import { Fold, LesMer } from '../components/jefe/Mobil'
-import { useState } from 'react'
 import VideoLightbox from '../components/jefe/VideoLightbox'
 import StilleKlipp from '../components/jefe/StilleKlipp'
 import RammeHero from '../components/jefe/RammeHero'
@@ -9,19 +8,21 @@ import { KLIPP } from '../data/jefe/videoklipp'
 import '../styles/jefe-sykepleierne.css'
 import '../styles/movil-v4-sider.css'
 import {
-  HERO, TALL, HVORFOR, VEIEN, SPRAK, KONTAKT_SYK, NORSK_KLIPP, LAERER_POSTER,
+  HERO, TALL, HOR_SELV, HVORFOR, VEIEN, SPRAK, KONTAKT_SYK,
 } from '../data/jefe/sykepleierne'
 
 /**
- * /sykepleierne en cinco bloques:
+ * /sykepleierne en seis bloques:
  *   1. Hero con las cuatro cifras en una fila al pie (RammeHero, el mismo que
  *      la portada).
- *   2. «De kommer for å bli» (#hvorfor): el mosaico.
- *   3. «Slik forbereder vi sykepleierne» (#veien): los 7 pasos seguidos, de
+ *   2. «Hør dem selv» (#hor-selv): el clip «Hvordan er norsken?» en silencio
+ *      y en bucle, con una cita del enfermero y el enlace a #b1.
+ *   3. «De kommer for å bli» (#hvorfor): el mosaico.
+ *   4. «Slik forbereder vi sykepleierne» (#veien): los 7 pasos seguidos, de
  *      Utvelgelse a Oppstart og oppfølging, en una sola lista.
- *   4. «Hva betyr B1+/B2 i praksis?» (#b1): bloque propio justo debajo, con
+ *   5. «Hva betyr B1+/B2 i praksis?» (#b1): bloque propio justo debajo, con
  *      fondo blanco: barra A1–C2, listas, vídeo y fuentes.
- *   5. Un solo cierre: el bloque «Kontakt» común con la variante KONTAKT_SYK
+ *   6. Un solo cierre: el bloque «Kontakt» común con la variante KONTAKT_SYK
  *      (contacto + Talentportalen).
  * Los textos viven en src/data/jefe/sykepleierne.js; los estilos propios, en
  * src/styles/jefe-sykepleierne.css (ámbito .p-syk).
@@ -45,33 +46,27 @@ function Foto({ b }) {
   )
 }
 
-// TEMPORAL — propuestas para el clip «Hvordan er norsken?» (KLIPP.hvordanErNorsken),
-// solo con ?norsk=1|2|3 en la URL (sin parámetro, la página queda como está):
-//   1 = el clip en el marco del hero, 2 = banda «Hør dem selv» tras el hero,
-//   3 = la pareja profesora + enfermero, del mismo tamaño, en #b1.
-// Al elegir una: dejarla fija, borrar este lector y las otras dos ramas.
-const norskForslag = () => {
-  if (typeof window === 'undefined') return 0
-  const n = Number(new URLSearchParams(window.location.search).get('norsk'))
-  return [1, 2, 3].includes(n) ? n : 0
-}
-
 export default function SykepleiernePage() {
-  const [norsk] = useState(norskForslag)
   return (
-    <JefeLayout scope={`p-sub p-b2 p-syk${norsk ? ` norsk-${norsk}` : ''}`} aktiv="/sykepleierne" kontakt={KONTAKT_SYK}>
-      <Hero norsk={norsk} />
-      {norsk === 2 ? <HorSelv /> : null}
+    <JefeLayout scope="p-sub p-b2 p-syk" aktiv="/sykepleierne" kontakt={KONTAKT_SYK}>
+      <Hero />
+      <HorSelv />
       <Hvorfor />
       <Veien />
-      <Sprak norsk={norsk} />
+      <Sprak />
     </JefeLayout>
   )
 }
 
-// TEMPORAL (?norsk=2): banda propia con el clip grande en vertical y la cita.
+/**
+ * «Hør dem selv» (#hor-selv), justo después del hero: el clip «Hvordan er
+ * norsken?» grande, en vertical, en silencio y en bucle mientras se ve
+ * (StilleKlipp: lleva los subtítulos quemados, se entiende sin sonido; el
+ * botón «Hør med lyd» lo pone con sonido). Al lado, una cita del propio clip y
+ * el enlace a #b1. En móvil: título, clip casi a todo el ancho y la cita.
+ */
 function HorSelv() {
-  const d = NORSK_KLIPP.seksjon
+  const d = HOR_SELV
   return (
     <section className="hor-selv" id={d.id} aria-labelledby="hor-selv-tittel">
       <div className="wrap hs-grid">
@@ -95,7 +90,7 @@ function HorSelv() {
   )
 }
 
-function Hero({ norsk }) {
+function Hero() {
   return (
     <RammeHero
       bakgrunn={HERO.bilde}
@@ -107,8 +102,7 @@ function Hero({ norsk }) {
         <a key={k.href} className={`knapp ${k.klasse}`} href={k.href}>{k.label}</a>
       ))}
       foto={HERO.foto}
-      merke={norsk === 1 ? NORSK_KLIPP.hero : HERO.merke}
-      klipp={norsk === 1 ? KLIPP.hvordanErNorsken : undefined}
+      merke={HERO.merke}
       tall={TALL}
       skjerm
     />
@@ -202,9 +196,8 @@ function Veien() {
  * listas cortas, el vídeo (VideoLightbox: miniatura que abre un modal) y las
  * fuentes en pequeño.
  */
-function Sprak({ norsk }) {
+function Sprak() {
   const v = SPRAK.video
-  const par = NORSK_KLIPP.par
   return (
     <section className="sprak" id={SPRAK.id}>
       <div className="wrap sprak-panel">
@@ -212,20 +205,6 @@ function Sprak({ norsk }) {
           <h2>{SPRAK.tittel}</h2>
           <p><Tekst deler={SPRAK.ingress} /></p>
         </div>
-        {/* TEMPORAL (?norsk=3): los dos vídeos del mismo tamaño, lado a lado. */}
-        {norsk === 3 ? (
-          <div className="sp-par" role="group" aria-labelledby="sp-par-tittel">
-            <h3 id="sp-par-tittel">{par.tittel}</h3>
-            <p className="sp-par-ingress">{par.ingress}</p>
-            <div className="sp-par-rad">
-              <VideoLightbox className="vl-stor" id={v.id} tittel={v.title} bilde={LAERER_POSTER} etikett={par.laerer.etikett} tekst={par.laerer.tekst} />
-              <StilleKlipp fil={KLIPP.hvordanErNorsken} className="sk-par">
-                <span className="vl-etikett">{par.sykepleier.etikett}</span>
-                <span className="vl-tittel">{par.sykepleier.tekst}</span>
-              </StilleKlipp>
-            </div>
-          </div>
-        ) : null}
         <ol className="skala-bar" aria-label={SPRAK.skalaLabel}>
           {SPRAK.skala.map((n) => (
             <li key={n.nivaa} className={n.her ? 'her' : undefined}>
@@ -247,14 +226,9 @@ function Sprak({ norsk }) {
             </Fold>
           </div>
         </div>
-        {norsk === 3 ? null : (
-          <div className="sp-video">
-            {/* TEMPORAL: con ?norsk=1|2, póster local (sin pedir nada a i.ytimg.com). */}
-            <VideoLightbox id={v.id} tittel={v.title} etikett={v.etikett} tekst={v.tekst} bilde={norsk ? LAERER_POSTER : undefined} />
-            {/* TEMPORAL: con ?norsk=1|2 el clip sale de aquí (va en el hero o en su banda). */}
-            {norsk ? null : <VideoLightbox variant="kompakt" fil={KLIPP.hvordanErNorsken} tittel={KLIPP.hvordanErNorsken.tittel} etikett="Se klipp" tekst={KLIPP.hvordanErNorsken.tekst} />}
-          </div>
-        )}
+        <div className="sp-video">
+          <VideoLightbox id={v.id} tittel={v.title} etikett={v.etikett} tekst={v.tekst} bilde={v.bilde} />
+        </div>
         {/* En móvil, la nota y las fuentes se pliegan tras «Mer om språknivået»;
             en escritorio LesMer devuelve los dos párrafos tal cual. */}
         <LesMer etikett={SPRAK.lesMer}>

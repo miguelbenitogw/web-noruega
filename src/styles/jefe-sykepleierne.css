@@ -151,13 +151,10 @@
   .gwk.p-sub.p-b2.p-syk .sp-video .vl-tekst{flex:1 1 auto;min-width:0}
 }
 
-/* Clips de vídeo propios: el de «Hvordan er norsken?» bajo el Short del panel
-   B1+/B2, y los de los pasos Helsenorsk y Norsk arbeidsliv al pie de su texto. */
+/* Clips de vídeo propios de los pasos Helsenorsk y Norsk arbeidsliv, al pie
+   de su texto («Hvordan er norsken?» tiene su banda propia, #hor-selv). */
 .gwk.p-sub.p-b2.p-syk .sp-video{display:flex;flex-direction:column;gap:16px}
 .gwk.p-sub.p-b2.p-syk .stegrute .st .vl-kompakt{margin-top:14px}
-@media (max-width:767px){
-  .gwk.p-sub.p-b2.p-syk .sp-video .vl-kompakt .vl-bilde{flex:0 0 64px;width:64px}
-}
 /* En móvil la ruta (#veien) va sobre navy: rótulos claros, como .vl-mork. */
 @media (max-width:767px){
   .gwk.p-sub.p-b2.p-syk .vei .stegrute .st .vl-etikett{color:var(--lysbla, #9EC0E8)}
@@ -165,44 +162,10 @@
   .gwk.p-sub.p-b2.p-syk .vei .stegrute .st .vl-knapp:focus-visible .vl-bilde{outline-color:var(--fokus, #9EC0E8)}
 }
 
-/* ==========================================================================
-   TEMPORAL — propuestas para el clip «Hvordan er norsken?» (?norsk=1|2|3,
-   SykepleiernePage.jsx). Al elegir una, borrar las otras dos y la clase
-   .norsk-N del ámbito. El clip va en silencio y en bucle (StilleKlipp.jsx).
-   ========================================================================== */
-
-/* ---------- 1. El clip en el marco del hero (.hero-klipp) ---------- */
-.gwk.p-syk .sp-hero.hero-klipp .hero-foto .ramme .sk-video{width:100%;height:100%;object-fit:cover}
-@media (min-width:768px){
-  /* El marco algo más estrecho y la tarjeta DEBAJO (no encima): sobre el
-     vídeo taparía la cara o los subtítulos. Mismo alto total que con la foto
-     a 650–1080 px de alto (medido). */
-  .gwk.gwk.gwk.p-syk .sp-hero.hero-skjerm.hero-klipp .hero-foto{width:calc(var(--hero-skjerm-ramme) * .86);max-width:calc(var(--hero-skjerm-ramme) * .86)}
-  .gwk.gwk.p-syk .sp-hero.hero-klipp .merke.merke-klipp{position:relative;left:-28px;bottom:auto;width:calc(100% + 28px);margin-top:14px;flex-direction:column;align-items:flex-start;gap:10px;padding:14px 16px}
-  .gwk.gwk.p-syk .sp-hero.hero-klipp .merke-klipp b{font-size:15px}
-  .gwk.gwk.p-syk .sp-hero.hero-klipp .merke-klipp .sk-lyd{min-height:40px;padding:0 14px}
-}
-/* Portátiles bajos (≤ 720 px de alto, p. ej. 1280 × 650): tarjeta sin la
-   segunda línea y marco algo menor, para que las cifras sigan entrando. */
-@media (min-width:768px) and (max-height:720px){
-  .gwk.gwk.gwk.p-syk .sp-hero.hero-skjerm.hero-klipp .hero-foto{width:calc(var(--hero-skjerm-ramme) * .8);max-width:calc(var(--hero-skjerm-ramme) * .8)}
-  .gwk.gwk.p-syk .sp-hero.hero-klipp .merke-klipp .merke-tekst{display:none}
-  .gwk.gwk.p-syk .sp-hero.hero-klipp .merke.merke-klipp{margin-top:10px;gap:8px;padding:12px 14px}
-}
-@media (max-width:767px){
-  /* Banda a sangre más alta que la de la foto (la tarjeta blanca pisa sus
-     últimos 64 px): con el encuadre pegado abajo (50% 100%) se ven la cara y
-     los subtítulos quemados por encima de la tarjeta; el botón, arriba a la
-     derecha. El H1 y el CTA siguen en la primera pantalla a 390 × 844. */
-  .gwk.gwk.p-sub.p-syk.norsk-1{--mv-foto-h:min(56svh, 470px)}
-  .gwk.gwk.p-sub.p-syk .sp-hero.hero-klipp .hero-foto{position:relative}
-  .gwk.gwk.p-sub.p-syk .sp-hero.hero-klipp .hero-foto .sk-video{object-position:50% 100% !important}
-  .gwk.gwk.p-sub.p-syk .sp-hero.hero-klipp .merke.merke-klipp{display:block;position:absolute;left:auto;right:12px;top:12px;bottom:auto;padding:0;background:none;box-shadow:none}
-  .gwk.gwk.p-sub.p-syk .sp-hero.hero-klipp .merke-klipp > span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .gwk.gwk.p-sub.p-syk .sp-hero.hero-klipp .merke-klipp .sk-lyd{min-height:44px;padding:0 14px;border-color:rgba(255,255,255,.55);background:rgba(3,16,42,.72);color:#fff;font-size:14px}
-}
-
-/* ---------- 2. Banda «Hør dem selv» tras el hero (.hor-selv) ---------- */
+/* ---------- 2. «Hør dem selv» (#hor-selv): el clip tras el hero ----------
+   El clip «Hvordan er norsken?» en vertical (StilleKlipp, src/styles/
+   stille-klipp.css), en un marco navy sobrio; al lado la cita y el enlace a
+   #b1. Fondo gris claro entre el hero navy y el mosaico. */
 .gwk.p-sub.p-b2.p-syk .hor-selv{background:var(--kort)}
 .gwk.p-sub.p-b2.p-syk .hs-grid{display:grid;grid-template-columns:auto minmax(0,560px);justify-content:center;align-items:center;gap:clamp(40px, 6vw, 96px)}
 .gwk.p-sub.p-b2.p-syk .hs-klipp{width:auto}
@@ -228,39 +191,10 @@
   .gwk.p-sub.p-b2.p-syk .hs-klipp .sk-ramme{height:auto;width:100%;aspect-ratio:5/6;border-width:4px;border-radius:20px}
   .gwk.p-sub.p-b2.p-syk .hs-klipp .sk-video{object-position:50% 85%}
   .gwk.p-sub.p-b2.p-syk .hs-klipp .sk-lyd{position:absolute;top:14px;right:14px;z-index:1;border-color:rgba(255,255,255,.55);background:rgba(3,16,42,.72);color:#fff}
+  .gwk.p-sub.p-b2.p-syk .hs-klipp .sk-lyd:focus-visible{outline-color:var(--fokus, #9EC0E8)}
   .gwk.p-sub.p-b2.p-syk .hs-ingress{display:none}
   .gwk.p-sub.p-b2.p-syk .hs-sitat{margin:0}
   .gwk.p-sub.p-b2.p-syk .hs-sitat p{font-size:19px;line-height:1.35}
   .gwk.p-sub.p-b2.p-syk .hs-sitat footer{margin-top:6px}
   .gwk.p-sub.p-b2.p-syk .hs-lenke{margin:0;font-size:var(--fs-small)}
-}
-
-/* ---------- 3. La pareja en #b1 (.sp-par): profesora + enfermero ---------- */
-.gwk.p-sub.p-b2.p-syk .sp-par{display:flex;flex-direction:column;gap:10px}
-.gwk.p-sub.p-b2.p-syk .sp-par h3{margin:0;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:var(--fs-h3);line-height:1.25;color:var(--navy)}
-.gwk.p-sub.p-b2.p-syk .sp-par-ingress{margin:0;font-size:var(--fs-small);line-height:1.5;color:var(--gra)}
-.gwk.p-sub.p-b2.p-syk .sp-par-rad{display:grid;grid-template-columns:repeat(2,clamp(240px, 21vw, 300px));gap:24px;margin-top:8px}
-.gwk.p-sub.p-b2.p-syk .sp-par-rad .vl.vl-stor{width:auto}
-.gwk.p-sub.p-b2.p-syk .sp-par-rad .vl-stor .vl-knapp{flex-direction:column;align-items:stretch;gap:12px}
-.gwk.p-sub.p-b2.p-syk .sp-par-rad .vl-stor .vl-bilde{flex:none;width:100%;border-radius:var(--radius-lg, 16px)}
-.gwk.p-sub.p-b2.p-syk .sp-par-rad .vl-stor .vl-spill{width:60px;height:60px;margin:-30px 0 0 -30px}
-.gwk.p-sub.p-b2.p-syk .sp-par-rad .sk-par{width:auto;align-items:stretch}
-.gwk.p-sub.p-b2.p-syk .sp-par-rad .sk-par .sk-tekst{padding:0}
-.gwk.p-sub.p-b2.p-syk .sp-par-rad .sk-par .vl-etikett{font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:var(--fs-label, 12px);letter-spacing:.02em;color:var(--bla)}
-.gwk.p-sub.p-b2.p-syk .sp-par-rad .sk-par .vl-tittel{font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:500;font-size:var(--fs-small, 14px);line-height:1.35;color:var(--navy)}
-.gwk.p-sub.p-b2.p-syk .sp-par-rad .sk-par .sk-lyd{position:absolute;top:10px;right:10px;z-index:1;min-height:40px;padding:0 12px;border-color:rgba(255,255,255,.55);background:rgba(3,16,42,.72);color:#fff;font-size:13px}
-@media (min-width:768px){
-  /* Texto y listas a la izquierda, la pareja a la derecha; la barra A1–C2,
-     la nota y las fuentes debajo, a todo el ancho. */
-  .gwk.p-sub.p-b2.p-syk.norsk-3 .sprak-panel{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;grid-template-areas:"hode par" "lister par" "tom par" "skala skala" "merknad merknad" "kilde kilde";align-items:start}
-  .gwk.p-sub.p-b2.p-syk.norsk-3 .sp-par{grid-area:par}
-  .gwk.p-sub.p-b2.p-syk.norsk-3 .sp-lister{grid-template-columns:minmax(0,1fr);gap:20px}
-}
-@media (max-width:767px){
-  /* Dos columnas: se ve a la primera que son dos vídeos. */
-  .gwk.p-sub.p-b2.p-syk .sp-par-rad{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .gwk.p-sub.p-b2.p-syk .sp-par-rad .vl-stor .vl-spill{width:48px;height:48px;margin:-24px 0 0 -24px}
-  .gwk.p-sub.p-b2.p-syk .sp-par-rad .vl-stor .vl-tittel,
-  .gwk.p-sub.p-b2.p-syk .sp-par-rad .sk-par .vl-tittel{font-size:var(--fs-small)}
-  .gwk.p-sub.p-b2.p-syk .sp-par-rad .sk-par .sk-lyd{top:8px;right:8px;min-height:40px;padding:0 10px;font-size:12.5px;gap:6px}
 }

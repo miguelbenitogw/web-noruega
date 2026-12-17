@@ -48,6 +48,23 @@ export const TALL = {
   ],
 }
 
+// «Hør dem selv» (#hor-selv): banda justo después del hero con el clip
+// «Hvordan er norsken?» (KLIPP.hvordanErNorsken) en silencio y en bucle
+// (StilleKlipp). La cita es literal del .vtt del clip
+// (public/assets/media/video/gwk-klipp-hvordan-er-norsken.nb.vtt, 5,2–14,5 s)
+// y la entradilla reutiliza su primera frase («Mange kommuner lurer på
+// hvordan språknivået er»).
+export const HOR_SELV = {
+  id: 'hor-selv',
+  kicker: 'Hvordan er norsken?',
+  tittel: 'Hør dem selv',
+  ingress: 'Mange kommuner lurer på hvordan språknivået er. Her svarer en av sykepleierne våre – på norsk.',
+  sitat: 'I begynnelsen var det veldig vanskelig, fordi det er et helt nytt språk, men nå trives jeg godt.',
+  sitatFra: 'Sykepleier hos Global Working, i klippet',
+  lenkeFor: 'Sykepleierne våre når B1+/B2 før de reiser.',
+  lenke: { tekst: 'Hva betyr B1+/B2 i praksis?', href: '#b1' },
+}
+
 // «De kommer for å bli»: mosaico editorial. Cada pieza lleva su foto de fondo
 // (`bilde`), el encuadre (`pos`) y, si la foto tiene lugar o momento, un pie
 // corto (`sted`). Todas son fotos reales que las sykepleierne han compartido
@@ -209,48 +226,18 @@ export const SPRAK = {
   lesMer: 'Mer om språknivået',
   merknad: 'Språket blir raskt enda bedre i jobb – jo lenger de blir, jo bedre norsk og jo mer integrert. Det er arbeidsgiveren som vurderer hva som er forsvarlig, og kommunen kan selv intervjue sykepleierne og høre språket før de ansetter.',
   // Short vertical de YouTube: miniatura junto a `merknad` y lightbox al hacer clic.
+  // `bilde`: póster local (el mismo de /spansk-i-alicante/helsenorsk), así no
+  // se pide nada a i.ytimg.com antes del clic.
   video: {
     id: '4eaBePOnJYI',
+    bilde: {
+      src: `${M}gwk-video-helsenorsk-poster-540.webp`,
+      srcSet: `${M}gwk-video-helsenorsk-poster-360.webp 360w, ${M}gwk-video-helsenorsk-poster-540.webp 540w`,
+    },
     title: 'Hvordan lærer en spansk sykepleier norsk godt nok til å jobbe?',
     etikett: 'Se video',
     tekst: 'Læreren vår forteller',
   },
-}
-
-// TEMPORAL (propuestas para el clip «Hvordan er norsken?», ?norsk=1|2|3 en la
-// vista previa): textos nuevos de cada propuesta. Al elegir una, se queda solo
-// su parte y se borra el resto. La cita sale literal del .vtt del clip
-// (public/assets/media/video/gwk-klipp-hvordan-er-norsken.nb.vtt, 5,2–14,5 s);
-// la entradilla de la 2 reutiliza su primera frase («Mange kommuner lurer på
-// hvordan språknivået er»).
-export const NORSK_KLIPP = {
-  // 1: tarjeta del hero sobre el vídeo.
-  hero: { tittel: 'Hør selv: hvordan er norsken?', tekst: 'En av sykepleierne våre svarer på norsk' },
-  // 2: banda propia justo después del hero.
-  seksjon: {
-    id: 'hor-selv',
-    kicker: 'Hvordan er norsken?',
-    tittel: 'Hør dem selv',
-    ingress: 'Mange kommuner lurer på hvordan språknivået er. Her svarer en av sykepleierne våre – på norsk.',
-    sitat: 'I begynnelsen var det veldig vanskelig, fordi det er et helt nytt språk, men nå trives jeg godt.',
-    sitatFra: 'Sykepleier hos Global Working, i klippet',
-    lenkeFor: 'Sykepleierne våre når B1+/B2 før de reiser.',
-    lenke: { tekst: 'Hva betyr B1+/B2 i praksis?', href: '#b1' },
-  },
-  // 3: la pareja en #b1, los dos vídeos del mismo tamaño.
-  par: {
-    tittel: 'Læreren forklarer – sykepleieren viser det',
-    ingress: 'Læreren forteller hvordan sykepleierne lærer norsk. Så svarer en av sykepleierne selv – på norsk.',
-    laerer: { etikett: 'Læreren forklarer', tekst: 'Slik lærer sykepleierne norsk' },
-    sykepleier: { etikett: 'Sykepleieren viser det', tekst: '«Hvordan går det med norsken?»' },
-  },
-}
-
-// Póster local del Short de la profesora (el mismo que usa /spansk-i-alicante/helsenorsk):
-// en la propuesta 3 evita pedir la miniatura a i.ytimg.com hasta el clic.
-export const LAERER_POSTER = {
-  src: `${M}gwk-video-helsenorsk-poster-540.webp`,
-  srcSet: `${M}gwk-video-helsenorsk-poster-360.webp 360w, ${M}gwk-video-helsenorsk-poster-540.webp 540w`,
 }
 
 // Cierre único de la página: el bloque «Kontakt» común con el texto que antes

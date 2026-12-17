@@ -1,6 +1,4 @@
 import HeroPunkter from './HeroPunkter'
-import { KlippVideo, LydKnapp } from './StilleKlipp'
-import { useStilleKlipp } from './useStilleKlipp'
 
 /**
  * Hero «con marco» compartido por la portada y /sykepleierne:
@@ -31,10 +29,6 @@ import { useStilleKlipp } from './useStilleKlipp'
  *   La fila del pie la pinta HeroPunkter.
  *   fotoKunMobil: la foto enmarcada solo se ve en móvil; en escritorio el hero
  *   va como sin foto (.ramme-skjult).
- *   klipp     TEMPORAL (?norsk=1 en /sykepleierne): un KLIPP de videoklipp.js
- *             que sustituye a la foto dentro del mismo marco, en silencio y en
- *             bucle (StilleKlipp.jsx); la tarjeta (`merke`) lleva el botón de
- *             sonido. Clase .hero-klipp (stille-klipp.css).
  *   Sin `foto`: no hay marco; el fondo es la foto y en móvil se ve
  *   arriba como banda. Clase .uten-foto (jefe.css §7.13).
  *
@@ -45,11 +39,10 @@ import { useStilleKlipp } from './useStilleKlipp'
  * tarjeta blanca la pisa con el H1, la frase y los botones.
  */
 export default function RammeHero({
-  bakgrunn, kicker, tittel, tittelUthevet, ingress, ingressUthevet, knapper, foto, merke, tall, prioritet = false, fotoKunMobil = false, fotoEkstra = [], skjerm = false, klipp,
+  bakgrunn, kicker, tittel, tittelUthevet, ingress, ingressUthevet, knapper, foto, merke, tall, prioritet = false, fotoKunMobil = false, fotoEkstra = [], skjerm = false,
 }) {
-  const { videoRef, lyd, veksle } = useStilleKlipp()
   return (
-    <section className={['sp-hero hero-ramme', foto ? '' : 'uten-foto', fotoKunMobil ? 'ramme-skjult' : '', skjerm ? 'hero-skjerm' : '', klipp ? 'hero-klipp' : ''].filter(Boolean).join(' ')}>
+    <section className={['sp-hero hero-ramme', foto ? '' : 'uten-foto', fotoKunMobil ? 'ramme-skjult' : '', skjerm ? 'hero-skjerm' : ''].filter(Boolean).join(' ')}>
       <div className="bg">
         <img
           className="foto"
@@ -80,7 +73,6 @@ export default function RammeHero({
         {foto ? (
           <div className="hero-foto">
             <div className="ramme">
-              {klipp ? <KlippVideo fil={klipp} videoRef={videoRef} lyd={lyd} veksle={veksle} posisjon="50% 85%" /> : (
               <img
                 className="foto"
                 src={foto.src}
@@ -92,7 +84,6 @@ export default function RammeHero({
                 style={foto.objectPosition ? { objectPosition: foto.objectPosition } : undefined}
                 fetchPriority={prioritet ? 'high' : undefined}
               />
-              )}
               {fotoEkstra.map((f, i) => (
                 <img
                   key={f.src}
@@ -107,15 +98,6 @@ export default function RammeHero({
                 />
               ))}
             </div>
-            {klipp ? (
-              <div className="merke merke-klipp">
-                <span>
-                  <b>{merke.tittel}</b>
-                  <span className="merke-tekst">{merke.tekst}</span>
-                </span>
-                <LydKnapp fil={klipp} lyd={lyd} veksle={veksle} />
-              </div>
-            ) : (
             <div className="merke">
               <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
                 <circle cx="17" cy="17" r="17" fill="#DB532E" />
@@ -126,7 +108,6 @@ export default function RammeHero({
                 {merke.tekst}
               </span>
             </div>
-            )}
           </div>
         ) : null}
       </div>

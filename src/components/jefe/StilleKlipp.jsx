@@ -18,9 +18,8 @@ import '../../styles/stille-klipp.css'
  *     (convención de src/lib/clickTracking.js), solo al ACTIVAR el sonido.
  *   - La pista .vtt va sin `default` (los subtítulos ya están en la imagen).
  *
- * Uso: useStilleKlipp() (useStilleKlipp.js) da el estado; <KlippVideo> pinta el <video> y
- * <LydKnapp> el botón, para poder colocar el botón fuera del marco (en la
- * tarjeta del hero). <StilleKlipp> es el marco completo con el botón dentro.
+ * El estado vive en useStilleKlipp.js. Se usa en /sykepleierne, banda «Hør
+ * dem selv» (#hor-selv). Estilos: src/styles/stille-klipp.css (clases sk-*).
  */
 
 function Hoyttaler({ av }) {
@@ -36,7 +35,7 @@ function Hoyttaler({ av }) {
 
 /** El <video> en silencio. `posisjon`: object-position (p. ej. '50% 85%' para
  *  que un marco más ancho que 9:16 conserve cara y subtítulos). */
-export function KlippVideo({ fil, videoRef, lyd, veksle, posisjon, className = '' }) {
+function KlippVideo({ fil, videoRef, lyd, veksle, posisjon, className = '' }) {
   return (
     <video
       ref={videoRef}
@@ -61,7 +60,7 @@ export function KlippVideo({ fil, videoRef, lyd, veksle, posisjon, className = '
 }
 
 /** Botón de sonido. Mide video_play solo al activar el sonido. */
-export function LydKnapp({ fil, lyd, veksle, className = '', etikett = 'Hør med lyd', av = 'Slå av lyden' }) {
+function LydKnapp({ fil, lyd, veksle, className = '', etikett = 'Hør med lyd', av = 'Slå av lyden' }) {
   return (
     <button
       type="button"
@@ -78,7 +77,7 @@ export function LydKnapp({ fil, lyd, veksle, className = '', etikett = 'Hør med
   )
 }
 
-/** Marco vertical completo: vídeo + botón de sonido abajo, fuera de la imagen. */
+/** Marco vertical: vídeo + botón de sonido debajo, fuera de la imagen. */
 export default function StilleKlipp({ fil, posisjon, className = '', children }) {
   const { videoRef, lyd, veksle } = useStilleKlipp()
   return (

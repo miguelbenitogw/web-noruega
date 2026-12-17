@@ -3,8 +3,6 @@
    silencio y en bucle + botón «Hør med lyd».
    .sk          figure: marco + botón (+ pie opcional)
    .sk-ramme    marco 9:16, sobrio (sin bisel de móvil dibujado)
-   .sk-inne     el botón va dentro del marco, arriba a la derecha (sobre el
-                techo del plano: no tapa la cara ni los subtítulos de abajo)
    Los tokens de .gwk llevan valor de respaldo.
    ========================================================================== */
 
@@ -16,11 +14,6 @@
 .sk-lyd svg{flex:none}
 @media (hover:hover){.sk-lyd:hover{background:var(--navy, #062A6A);color:#fff}}
 .sk-lyd:focus-visible{outline:2px solid var(--bla, #215CA5);outline-offset:3px}
-
-/* Botón dentro del marco: fondo oscuro translúcido sobre el vídeo */
-.sk.sk-inne .sk-lyd{position:absolute;top:10px;right:10px;z-index:1;min-height:40px;padding:0 12px;border-color:rgba(255,255,255,.55);background:rgba(3,16,42,.72);color:#fff;font-size:13px}
-@media (hover:hover){.sk.sk-inne .sk-lyd:hover{background:#fff;color:var(--navy, #062A6A)}}
-.sk.sk-inne .sk-lyd:focus-visible{outline-color:var(--fokus, #9EC0E8)}
 
 .sk .sk-tekst{display:flex;flex-direction:column;gap:2px}
 
