@@ -75,6 +75,8 @@ export const KONTINUITET = {
   ],
   faktum: {
     tall: 'Nesten 17 av 100 vakter',
+    // La misma cifra en tres trozos para el panel de escritorio (antes / cifra / después).
+    deler: ['Nesten', '17 av 100', 'vakter'],
     tekst: 'som var planlagt for sykepleiere i kommunene, ble ikke dekket av en sykepleier i 2025.',
     kilde: [
       'Kilde: ',
@@ -93,6 +95,9 @@ export const KOSTNAD = {
   uthevet: 'Hvis en sykepleier ikke trives eller slutter i starten, skaffer vi en ny uten ekstra kostnad.',
   faktum: {
     tall: '121 000 kroner',
+    // 121 000 kr sin vacante y 181 000 kr con vacante: las dos son del informe
+    // (estimación central de Oslo Economics para KS), no es una errata.
+    deler: ['', '121 000', 'kroner'],
     tekst: 'koster det i snitt når en sykepleier slutter – 181 000 kroner medregnet vakanse.',
     kilde: 'Kilde: Oslo Economics for KS',
   },

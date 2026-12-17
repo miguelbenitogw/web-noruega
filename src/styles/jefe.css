@@ -977,3 +977,36 @@
 /* Versión corta de cada cifra (`kort`): solo la enseña el hero móvil de la
    portada (src/styles/movil-v4-hero.css). */
 .gwk .sp-tall .tall-kort{display:none}
+
+/* ---------- /vikar-eller-fast-sykepleier: la cifra manda (Kontinuitet y Kostnad) ----------
+   Idea: una cifra que duele (17 de 100 guardias sin enfermera; 121 000 kr cada
+   baja). Patrón en escritorio: panel a sangre (7/12) con la cifra gigante y el
+   texto al lado, secundario. Kontinuitet: panel claro a la derecha;
+   Kostnad: panel navy a la izquierda (el único naranja de la pantalla es su
+   filete). En móvil manda movil-v4-sider.css, aquí no se toca nada. */
+.gwk.p-vik .faktum-hvit{background:#fff}
+@media (min-width:768px){
+  .gwk.p-sub.p-vik section.tall-panel{padding:0;--kant:max(var(--gutter), calc((100vw - 1180px) / 2 + 28px))}
+  .gwk.p-sub.p-vik .tall-panel .wrap{max-width:none;padding:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"tekst panel";gap:0;align-items:stretch}
+  .gwk.p-sub.p-vik .tall-panel.tema-speil .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"panel tekst"}
+  .gwk.p-sub.p-vik .tall-panel .tema-tekst{grid-area:tekst;align-self:center;padding:var(--section-y) 56px var(--section-y) var(--kant)}
+  .gwk.p-sub.p-vik .tall-panel.tema-speil .tema-tekst{padding:var(--section-y) var(--kant) var(--section-y) 56px}
+  .gwk.p-sub.p-vik .tall-panel .tema-tekst p{font-size:15.5px}
+  .gwk.p-sub.p-vik .tall-panel .tema-side{grid-area:panel;max-width:none;display:flex;flex-direction:column;justify-content:center;padding:var(--section-y) var(--kant) var(--section-y) 72px;background:#E3ECF8;min-height:520px}
+  .gwk.p-sub.p-vik .tall-panel.tema-speil .tema-side{padding:var(--section-y) 64px var(--section-y) var(--kant);background:var(--navy)}
+  .gwk.p-sub.p-vik .tall-panel .faktum{background:none;border-radius:0;padding:0;font-family:"Poppins",sans-serif;font-weight:500;font-size:21px;line-height:1.4;color:var(--navy);max-width:560px}
+  .gwk.p-sub.p-vik .tall-panel .faktum b{margin:0 0 28px;font-weight:700;line-height:.9;letter-spacing:-.045em;color:var(--navy);font-variant-numeric:tabular-nums}
+  .gwk.p-sub.p-vik .tall-panel .faktum b::before{content:"";display:block;width:56px;height:4px;background:var(--navy);margin-bottom:32px}
+  .gwk.p-sub.p-vik .tall-panel .tall-for,.gwk.p-sub.p-vik .tall-panel .tall-etter{display:block;font-size:30px;font-weight:600;letter-spacing:-.01em;line-height:1.2;color:var(--bla)}
+  .gwk.p-sub.p-vik .tall-panel .tall-for{margin-bottom:8px}
+  .gwk.p-sub.p-vik .tall-panel .tall-etter{margin-top:14px}
+  .gwk.p-sub.p-vik .tall-panel .tall-stor{display:block;font-size:clamp(96px,10.5vw,164px);white-space:nowrap}
+  .gwk.p-sub.p-vik .tall-panel .faktum small{margin-top:14px;font-family:"Voces",sans-serif;font-weight:400;font-size:13px;color:var(--meta)}
+  .gwk.p-sub.p-vik .tall-panel .faktum small a{color:inherit}
+  /* Kostnad: navy, cifra en blanco */
+  .gwk.p-sub.p-vik .tall-panel.tema-speil .faktum{color:#fff}
+  .gwk.p-sub.p-vik .tall-panel.tema-speil .faktum b{color:#fff}
+  .gwk.p-sub.p-vik .tall-panel.tema-speil .faktum b::before{background:var(--oransje)}
+  .gwk.p-sub.p-vik .tall-panel.tema-speil :is(.tall-for,.tall-etter){color:var(--lysbla)}
+  .gwk.p-sub.p-vik .tall-panel.tema-speil .faktum small{color:rgba(255,255,255,.72)}
+}

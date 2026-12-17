@@ -9,7 +9,9 @@ import {
 import '../styles/movil-v4-sider.css'
 // TEMPORAL — vista previa de variantes (?tabell=, ?kostnad=, ?distrikt=). Borrar al elegir.
 import useVariant from '../hooks/useVariant'
-import { SammenligningVariant, KostnadVariant, DistriktVariant } from '../components/jefe/VikarVarianter'
+const TABELL = ['a', 'b', 'c']
+const DISTRIKT_V = ['1', '2']
+import { SammenligningVariant, DistriktVariant } from '../components/jefe/VikarVarianter'
 
 /**
  * /vikar-eller-fast-sykepleier: design/jefe/vikar-eller-fast-sykepleier.html,
@@ -19,6 +21,11 @@ import { SammenligningVariant, KostnadVariant, DistriktVariant } from '../compon
  * el mismo del bloque de contacto, sin texto nuevo) y la serie de cuatro
  * bloques texto + imagen se rompe: Kostnad va en espejo (tema-speil) y
  * Oppfølging con la foto como banda ancha encima (tema-band).
+ *
+ * Kontinuitet y Kostnad (escritorio): la cifra manda. Panel a sangre con la
+ * cifra gigante (.tall-panel, estilos al final de jefe.css): claro en
+ * Kontinuitet, navy en Kostnad, en lados opuestos para que no se junten dos
+ * bloques oscuros. En móvil no cambia nada.
  */
 
 const HERO_KNAPP = KONTAKT.knapper[0]
@@ -108,7 +115,7 @@ function Behov() {
 }
 
 function Sammenligning() {
-  const v = useVariant('tabell', 3) // TEMPORAL
+  const v = useVariant('tabell', TABELL) // TEMPORAL
   if (v) return <SammenligningVariant v={v} data={SAMMENLIGNING} />
   return (
     <section className="full sammenligning">
@@ -153,10 +160,25 @@ function Sammenligning() {
   )
 }
 
+/**
+ * La cifra del .faktum en trozos (antes / cifra / después). El texto que se
+ * lee es el mismo que f.tall; en escritorio el panel (.tall-panel) agranda
+ * solo la cifra, en móvil los trozos van seguidos como siempre.
+ */
+function Tall({ deler: [for_, tall, etter] }) {
+  return (
+    <b>
+      {for_ ? <span className="tall-for">{for_} </span> : null}
+      <span className="tall-stor">{tall}</span>
+      {etter ? <span className="tall-etter"> {etter}</span> : null}
+    </b>
+  )
+}
+
 function Kontinuitet() {
   const f = KONTINUITET.faktum
   return (
-    <section className="tema">
+    <section className="tema tall-panel tall-panel-lys">
       <div className="wrap">
         <div className="tema-tekst">
           <h2>{KONTINUITET.tittel}</h2>
@@ -166,7 +188,7 @@ function Kontinuitet() {
         </div>
         <div className="tema-side">
           <div className="faktum">
-            <b>{f.tall}</b>
+            <Tall deler={f.deler} />
             {f.tekst}
             <small><Tekst deler={f.kilde} /></small>
           </div>
@@ -177,11 +199,9 @@ function Kontinuitet() {
 }
 
 function Kostnad() {
-  const v = useVariant('kostnad', 2) // TEMPORAL
   const f = KOSTNAD.faktum
-  if (v) return <KostnadVariant v={v} data={KOSTNAD} />
   return (
-    <section className="tema tema-speil" id={KOSTNAD.id} style={kortBg}>
+    <section className="tema tema-speil tall-panel" id={KOSTNAD.id} style={kortBg}>
       <div className="wrap">
         <div className="tema-tekst">
           <h2>{KOSTNAD.tittel}</h2>
@@ -191,8 +211,8 @@ function Kostnad() {
           </LesMer>
         </div>
         <div className="tema-side">
-          <div className="faktum" style={{ background: '#fff' }}>
-            <b>{f.tall}</b>
+          <div className="faktum faktum-hvit">
+            <Tall deler={f.deler} />
             {f.tekst}
             <small>{f.kilde}</small>
           </div>
@@ -203,7 +223,7 @@ function Kostnad() {
 }
 
 function Distrikt() {
-  const v = useVariant('distrikt', 2) // TEMPORAL
+  const v = useVariant('distrikt', DISTRIKT_V) // TEMPORAL
   if (v) return <DistriktVariant v={v} data={DISTRIKT} />
   return (
     <section className="tema">
