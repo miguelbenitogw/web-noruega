@@ -74,6 +74,7 @@ const LOCAL_VARIANTS = {
   // Fotos de Nextcloud (24-11-2026), masters en src/assets/nextcloud/.
   'nc-helsenorsk-clase': [640, 1024, 1440, 1920, 2560],
   'gwk-norsklaerer-skriver': [640, 1080],
+  'gwk-no-lab-ampulle': [640, 1080],
   'nc-silje-pizarra': [640, 1024, 1440],
   'nc-spansk-clase-bandera': [640, 1024, 1440, 1920],
   'nc-equipo-completo': [640, 1024, 1440, 1920],
@@ -218,6 +219,7 @@ export const IMAGES = {
   // componentes pasan por img()/srcSet() y suben hasta el tope.
   helsenorskClase:          variantUrl('nc-helsenorsk-clase', 1920),
   norsklaererSkriver:       variantUrl('gwk-norsklaerer-skriver', 1080),
+  labAmpulle:               variantUrl('gwk-no-lab-ampulle', 1080),
   siljePizarra:             variantUrl('nc-silje-pizarra', 1024),
   spanskClaseBandera:       variantUrl('nc-spansk-clase-bandera', 1440),
   equipoCompleto:           variantUrl('nc-equipo-completo', 1440),

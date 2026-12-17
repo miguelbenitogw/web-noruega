@@ -126,7 +126,7 @@ export default function HelsenorskPage() {
               <img
                 src={img(page.situasjonerImageUrl || IMAGES.helseHealthTeam, 1400)}
                 alt={page.situasjonerImageAlt || 'Simulering av helsesituasjoner'}
-                className="w-full h-[300px] lg:h-[520px] object-cover object-[28%_50%] rounded-panel"
+                className="w-full h-[300px] lg:h-[520px] object-cover object-[60%_28%] rounded-panel"
                 loading="lazy"
                 decoding="async"
               />

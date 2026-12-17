@@ -19,12 +19,16 @@ export const HERO = {
     { href: PORTAL_URL, label: 'Logg inn på portalen', stil: 'oransje' },
     { href: '#kontakt', label: 'Be om tilgang', stil: 'linje' },
   ],
+  // Antes gwk-kandidat-videopresentasjon (hecha con IA): ahora una sykepleier
+  // real de Global Working en su trabajo en Noruega.
   foto: {
-    src: '/assets/media/gwk-kandidat-videopresentasjon-700.webp',
-    width: 700,
-    height: 524,
-    alt: 'Kandidat spiller inn videopresentasjon til Talentportalen',
-    objectPosition: '62% 45%',
+    src: '/assets/media/gwk-no-vakt-smil-1080.webp',
+    srcSet: '/assets/media/gwk-no-vakt-smil-640.webp 640w, /assets/media/gwk-no-vakt-smil-1080.webp 1080w',
+    sizes: '(min-width: 1024px) 320px, 100vw',
+    width: 1080,
+    height: 1440,
+    alt: 'Smilende sykepleier fra Global Working på jobb i Norge',
+    objectPosition: '50% 25%',
   },
   merkeTittel: 'CV og video',
   merkeTekst: 'Se kandidaten før intervjuet',
