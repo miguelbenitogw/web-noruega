@@ -1,13 +1,12 @@
 import JefeLayout from '../components/jefe/JefeLayout'
-import { Hake, Strek, Lenkepil } from '../components/jefe/Ikoner'
+import { Hake, Lenkepil } from '../components/jefe/Ikoner'
 import { KONTAKT } from '../data/jefe/felles'
 import { Tekst } from '../components/jefe/Tekst'
-import { EnSetning, LesMer, SmlBytte } from '../components/jefe/Mobil'
+import { EnSetning, LesMer } from '../components/jefe/Mobil'
 import {
   HERO, GEVINSTER, BEHOV, SAMMENLIGNING, KONTINUITET, KOSTNAD, DISTRIKT, OPPFOLGING, SPORSMAL,
 } from '../data/jefe/vikar-eller-fast'
 import SammenligningTidslinje from '../components/jefe/SammenligningTidslinje'
-import useErSkrivebord from '../hooks/useErSkrivebord'
 import '../styles/movil-v4-sider.css'
 import '../styles/jefe-vikar.css'
 
@@ -20,15 +19,15 @@ import '../styles/jefe-vikar.css'
  * bloques texto + imagen se rompe: Kostnad va en espejo (tema-speil) y
  * Oppfølging con la foto como banda ancha encima (tema-band).
  *
- * Escritorio (≥ 768 px, estilos en src/styles/jefe-vikar.css; en móvil no
- * cambia nada):
- * - Comparación: línea del tiempo con deslizador (SammenligningTidslinje).
- *   En móvil, la tabla de siempre con SmlBytte.
+ * Escritorio y móvil comparten piezas (estilos: escritorio en
+ * src/styles/jefe-vikar.css, móvil en src/styles/movil-v4-sider.css):
+ * - Comparación: línea del tiempo de tres momentos (SammenligningTidslinje).
+ *   En escritorio, deslizador; en móvil, los tres momentos como pasos
+ *   táctiles y las filas apiladas (vikar en gris, fijo en navy).
  * - Kontinuitet y Kostnad: la cifra manda. Panel a sangre con la cifra
- *   gigante (.tall-panel): claro en Kontinuitet, navy en Kostnad, en lados
- *   opuestos para que no se junten dos bloques oscuros.
- * - Distrikt: dos fotos reales solapadas (trabajo y vida en el municipio) y
- *   los municipios en una línea con puntos. En móvil, la foto de siempre.
+ *   gigante (.tall-panel): claro en Kontinuitet, navy en Kostnad.
+ * - Distrikt: dos fotos reales (trabajo y vida en el municipio) y los
+ *   municipios en una línea con puntos.
  */
 
 const HERO_KNAPP = KONTAKT.knapper[0]
@@ -118,54 +117,10 @@ function Behov() {
 }
 
 function Sammenligning() {
-  const skrivebord = useErSkrivebord()
-  if (skrivebord) {
-    return (
-      <section className="full sammenligning" data-track-view="sammenligning">
-        <div className="wrap">
-          <SammenligningTidslinje data={SAMMENLIGNING} />
-        </div>
-      </section>
-    )
-  }
   return (
     <section className="full sammenligning" data-track-view="sammenligning">
       <div className="wrap">
-        <div className="sml-intro">
-          <h2>{SAMMENLIGNING.tittel}</h2>
-        </div>
-        <SmlBytte gw={SAMMENLIGNING.etikettGw} vikar={SAMMENLIGNING.etikettVikar} vis={5} antall={SAMMENLIGNING.rader.length}>
-        <div className="sml-boks">
-          <table className="sml">
-            <thead>
-              <tr>
-                <th scope="col"><span className="sr-only">{SAMMENLIGNING.kolOmrade}</span></th>
-                <th scope="col">{SAMMENLIGNING.kolVikar}</th>
-                <th scope="col" className="gw-kol">{SAMMENLIGNING.kolGw}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {SAMMENLIGNING.rader.map((r) => (
-                <tr key={r.omrade}>
-                  <th scope="row">{r.omrade}</th>
-                  <td className="vikar-kol" data-label={SAMMENLIGNING.etikettVikar}>
-                    <div>
-                      <Strek style={hakeStil} />
-                      <span>{r.vikar}</span>
-                    </div>
-                  </td>
-                  <td className="gw-kol" data-label={SAMMENLIGNING.etikettGw}>
-                    <div>
-                      <Hake style={hakeStil} />
-                      <span>{r.gw}</span>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        </SmlBytte>
+        <SammenligningTidslinje data={SAMMENLIGNING} />
       </div>
     </section>
   )
@@ -174,8 +129,8 @@ function Sammenligning() {
 /**
  * La cifra del .faktum en trozos: «Nesten 17 av 100 vakter» → «Nesten» /
  * «17 av 100» / «vakter»; «121 000 kroner» → «121 000» / «kroner». Se lee el
- * mismo texto que f.tall; en escritorio el panel (.tall-panel) agranda solo la
- * cifra, en móvil los trozos van seguidos como siempre.
+ * mismo texto que f.tall; el panel (.tall-panel) agranda solo la cifra, en
+ * escritorio y en móvil.
  */
 function Tall({ tekst }) {
   const m = tekst.match(/^(\D*?)\s*(\d[\d\s]*(?:av\s+\d+)?)\s*(\D*)$/)
@@ -238,54 +193,32 @@ function Kostnad() {
 }
 
 function Distrikt() {
-  const skrivebord = useErSkrivebord()
-  if (skrivebord) {
-    return (
-      <section className="tema distrikt-desk">
-        <div className="wrap">
-          <div className="tema-tekst">
-            <h2>{DISTRIKT.tittel}</h2>
-            {DISTRIKT.avsnitt.map((a) => <p key={a}>{a}</p>)}
-            <ul className="distrikt-kommuner">
-              {DISTRIKT.kommuner.map((k) => <li key={k}>{k}</li>)}
-            </ul>
-            <Lenkepil href={DISTRIKT.lenke.href}>{DISTRIKT.lenke.label}</Lenkepil>
-          </div>
-          <div className="distrikt-fotos">
-            {DISTRIKT.foto.map((b) => (
-              <img
-                key={b.src}
-                className="foto"
-                src={b.src}
-                srcSet={b.srcSet}
-                sizes={b.sizes}
-                width={b.width}
-                height={b.height}
-                alt={b.alt}
-                loading="lazy"
-                style={{ objectPosition: b.objectPosition }}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-    )
-  }
   return (
-    <section className="tema">
+    <section className="tema distrikt-desk">
       <div className="wrap">
         <div className="tema-tekst">
           <h2>{DISTRIKT.tittel}</h2>
-          <LesMer>
-            {DISTRIKT.avsnitt.map((a) => <p key={a}>{a}</p>)}
-          </LesMer>
-          <div className="eksempler">
-            {DISTRIKT.kommuner.map((k) => <span key={k}>{k}</span>)}
-          </div>
+          {DISTRIKT.avsnitt.map((a) => <p key={a}>{a}</p>)}
+          <ul className="distrikt-kommuner">
+            {DISTRIKT.kommuner.map((k) => <li key={k}>{k}</li>)}
+          </ul>
           <Lenkepil href={DISTRIKT.lenke.href}>{DISTRIKT.lenke.label}</Lenkepil>
         </div>
-        <div className="tema-bilde">
-          <img className="foto" src={DISTRIKT.bilde.src} width={1200} height={630} alt={DISTRIKT.bilde.alt} loading="lazy" />
+        <div className="distrikt-fotos">
+          {DISTRIKT.foto.map((b) => (
+            <img
+              key={b.src}
+              className="foto"
+              src={b.src}
+              srcSet={b.srcSet}
+              sizes={b.sizes}
+              width={b.width}
+              height={b.height}
+              alt={b.alt}
+              loading="lazy"
+              style={{ objectPosition: b.objectPosition }}
+            />
+          ))}
         </div>
       </div>
     </section>
