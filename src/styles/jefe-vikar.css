@@ -20,14 +20,14 @@
   .gwk.p-sub.p-vik .tall-panel .tema-tekst p{font-size:15.5px}
   .gwk.p-sub.p-vik .tall-panel .tema-side{grid-area:panel;max-width:none;display:flex;flex-direction:column;justify-content:center;padding:var(--section-y) var(--kant) var(--section-y) 72px;background:#E3ECF8;min-height:520px}
   .gwk.p-sub.p-vik .tall-panel.tema-speil .tema-side{padding:var(--section-y) 64px var(--section-y) var(--kant);background:var(--navy)}
-  .gwk.p-sub.p-vik .tall-panel .faktum{background:none;border-radius:0;padding:0;font-family:"Poppins",sans-serif;font-weight:500;font-size:21px;line-height:1.4;color:var(--navy);max-width:560px}
+  .gwk.p-sub.p-vik .tall-panel .faktum{background:none;border-radius:0;padding:0;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:500;font-size:21px;line-height:1.4;color:var(--navy);max-width:560px}
   .gwk.p-sub.p-vik .tall-panel .faktum b{margin:0 0 28px;font-weight:700;line-height:.9;letter-spacing:-.045em;color:var(--navy);font-variant-numeric:tabular-nums}
   .gwk.p-sub.p-vik .tall-panel .faktum b::before{content:"";display:block;width:56px;height:4px;background:var(--navy);margin-bottom:32px}
   .gwk.p-sub.p-vik .tall-panel .tall-for,.gwk.p-sub.p-vik .tall-panel .tall-etter{display:block;font-size:30px;font-weight:600;letter-spacing:-.01em;line-height:1.2;color:var(--bla)}
   .gwk.p-sub.p-vik .tall-panel .tall-for{margin-bottom:8px}
   .gwk.p-sub.p-vik .tall-panel .tall-etter{margin-top:14px}
   .gwk.p-sub.p-vik .tall-panel .tall-stor{display:block;font-size:clamp(96px,10.5vw,164px);white-space:nowrap}
-  .gwk.p-sub.p-vik .tall-panel .faktum small{margin-top:14px;font-family:"Voces",sans-serif;font-weight:400;font-size:13px;color:var(--meta)}
+  .gwk.p-sub.p-vik .tall-panel .faktum small{margin-top:14px;font-family:"Voces","Voces Fallback",sans-serif;font-weight:400;font-size:13px;color:var(--meta)}
   .gwk.p-sub.p-vik .tall-panel .faktum small a{color:inherit}
   /* Kostnad: navy, cifra en blanco */
   .gwk.p-sub.p-vik .tall-panel.tema-speil .faktum{color:#fff}
@@ -52,11 +52,11 @@
   .gwk.p-vik .sml-tid-punkter{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
   .gwk.p-vik .sml-tid-punkter li:nth-child(2){text-align:center}
   .gwk.p-vik .sml-tid-punkter li:nth-child(3){text-align:right}
-  .gwk.p-vik .sml-tid-punkter button{background:none;border:0;padding:6px 0;cursor:pointer;font-family:"Poppins",sans-serif;font-weight:600;font-size:16px;color:#8A94A6;transition:color .4s}
+  .gwk.p-vik .sml-tid-punkter button{background:none;border:0;padding:6px 0;cursor:pointer;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:16px;color:#8A94A6;transition:color .4s}
   .gwk.p-vik .sml-tid-punkter li.naadd button{color:var(--bla)}
   .gwk.p-vik .sml-tid-punkter button[aria-pressed="true"]{color:var(--navy);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
   .gwk.p-vik .sml-tid-baner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
-  .gwk.p-vik .sml-tid-hode{font-family:"Poppins",sans-serif;font-weight:600}
+  .gwk.p-vik .sml-tid-hode{font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600}
   .gwk.p-vik .sml-tid-hode.vikar{align-self:end;padding:0 36px 14px 0;font-size:16px;color:var(--meta)}
   .gwk.p-vik .sml-tid-hode.gw{padding:24px 36px 16px;font-size:19px;color:#fff;background:var(--navy);border-radius:18px 18px 0 0;border-top:4px solid var(--oransje)}
   .gwk.p-vik .sml-tid-stabel{grid-column:1 / -1;display:grid;background:linear-gradient(90deg,transparent calc(100% / 2.15),var(--navy) 0);border-radius:0 0 18px 0}
@@ -67,7 +67,7 @@
   .gwk.p-vik .sml-tid-rad .vikar{border-top:1px solid var(--linje-sterk);transform:translateX(-24px)}
   .gwk.p-vik .sml-tid-rad .gw{padding-left:36px;border-top:1px solid rgba(255,255,255,.14);transform:translateX(24px)}
   .gwk.p-vik .sml-tid-steg.aktiv .sml-tid-rad > div{transform:none}
-  .gwk.p-vik .sml-tid-omrade{display:block;font-family:"Poppins",sans-serif;font-weight:600;font-size:13px;line-height:1.3;letter-spacing:.01em}
+  .gwk.p-vik .sml-tid-omrade{display:block;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:13px;line-height:1.3;letter-spacing:.01em}
   .gwk.p-vik .sml-tid-rad p{margin:4px 0 0;line-height:1.45;text-wrap:pretty}
   .gwk.p-vik .sml-tid-rad .vikar .sml-tid-omrade{color:#8A94A6}
   .gwk.p-vik .sml-tid-rad .vikar p{font-size:16px;color:var(--meta)}
@@ -105,7 +105,7 @@
    y los municipios como una línea de texto separada por puntos, sin cajas. */
 @media (min-width:768px){
   .gwk.p-vik .distrikt-desk .tema-tekst p{margin:0}
-  .gwk.p-vik .distrikt-kommuner{list-style:none;margin:4px 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:4px 0;font-family:"Poppins",sans-serif;font-weight:600;font-size:16px;color:var(--navy)}
+  .gwk.p-vik .distrikt-kommuner{list-style:none;margin:4px 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:4px 0;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:16px;color:var(--navy)}
   .gwk.p-vik .distrikt-kommuner li:not(:last-child)::after{content:"·";color:var(--lysbla);margin:0 9px;font-weight:700}
   /* Las dos fotos caben enteras en la sección y en la pantalla: el conjunto
      mide como mucho 100svh − cabecera − aire (560 px como mucho), el solape

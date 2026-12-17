@@ -19,13 +19,13 @@
 .gwk.p-b2 .bit{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;flex:0 0 min(82%, 340px);min-height:440px;scroll-snap-align:start;border-radius:var(--radius-md);background:var(--navy)}
 .gwk.p-b2 .bit > img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;max-width:none;object-fit:cover;display:block}
 .gwk.p-b2 .bit-tekst{display:flex;flex-direction:column;gap:8px;padding:64px 20px 20px;background:linear-gradient(to top, rgba(6,42,106,.94) 0, rgba(6,42,106,.88) calc(100% - 64px), rgba(6,42,106,0) 100%)}
-.gwk.p-sub.p-b2 .mosaikk .bit h3{margin:0;font-family:"Poppins",sans-serif;font-weight:600;font-size:clamp(22px, 1rem + .6vw, 26px);line-height:1.12;letter-spacing:-.015em;color:#fff;text-wrap:balance}
+.gwk.p-sub.p-b2 .mosaikk .bit h3{margin:0;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:clamp(22px, 1rem + .6vw, 26px);line-height:1.12;letter-spacing:-.015em;color:#fff;text-wrap:balance}
 .gwk.p-sub.p-b2 .mosaikk .bit-l h3{font-size:clamp(24px, 1rem + 1vw, 30px)}
 .gwk.p-sub.p-b2 .mosaikk .bit-xl h3{font-size:clamp(30px, 1rem + 1.9vw, 44px);letter-spacing:-.02em}
 .gwk.p-b2 .bit p{margin:0;font-size:var(--fs-small);line-height:1.5;color:rgba(255,255,255,.9);max-width:46ch;text-wrap:pretty}
 .gwk.p-b2 .bit-xl p{font-size:var(--fs-body)}
 /* Pie de lugar (lo que antes era la fila de fotos): etiqueta sobria arriba */
-.gwk.p-b2 .bit-sted{position:absolute;top:12px;left:12px;padding:4px 8px;border-radius:4px;background:rgba(6,42,106,.9);color:#fff;font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-label);line-height:1.3}
+.gwk.p-b2 .bit-sted{position:absolute;top:12px;left:12px;padding:4px 8px;border-radius:4px;background:rgba(6,42,106,.9);color:#fff;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:500;font-size:var(--fs-label);line-height:1.3}
 
 @media (min-width:640px){
   .gwk.p-b2 .mosaikk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0;overflow:visible}
@@ -78,20 +78,20 @@
    vídeo a la derecha; las fuentes debajo de todo. */
 .gwk.p-sub.p-b2.p-syk .sprak-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:clamp(20px, 2.5vw + 8px, 40px);border-radius:var(--radius-lg);background:#fff;box-shadow:var(--shadow-card);scroll-margin-top:calc(var(--nav-h) + 16px)}
 .gwk.p-sub.p-b2.p-syk .sp-hode{display:flex;flex-direction:column;gap:8px}
-.gwk.p-sub.p-b2.p-syk .sp-hode h3{margin:0;font-family:"Poppins",sans-serif;font-weight:600;font-size:clamp(22px, 1rem + .8vw, 28px);line-height:1.15;letter-spacing:-.01em;color:var(--navy)}
+.gwk.p-sub.p-b2.p-syk .sp-hode h3{margin:0;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:clamp(22px, 1rem + .8vw, 28px);line-height:1.15;letter-spacing:-.01em;color:var(--navy)}
 .gwk.p-sub.p-b2.p-syk .sp-hode p{margin:0;font-size:var(--fs-body);line-height:1.55;color:var(--gra);max-width:var(--text-max)}
 .gwk.p-sub.p-b2.p-syk .sp-hode b{color:var(--navy);font-weight:600}
 
 /* Escala A1–C2: barra fina hecha con el filete superior de cada nivel. */
 .gwk.p-sub.p-b2.p-syk .skala-bar{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr) repeat(2,minmax(0,1fr));gap:4px}
-.gwk.p-sub.p-b2.p-syk .skala-bar li{display:flex;flex-direction:column;gap:1px;padding-top:10px;border-top:6px solid #DCE6F5;font-family:"Poppins",sans-serif;font-size:var(--fs-label);line-height:1.35;color:var(--gra)}
+.gwk.p-sub.p-b2.p-syk .skala-bar li{display:flex;flex-direction:column;gap:1px;padding-top:10px;border-top:6px solid #DCE6F5;font-family:"Poppins","Poppins Fallback",sans-serif;font-size:var(--fs-label);line-height:1.35;color:var(--gra)}
 .gwk.p-sub.p-b2.p-syk .skala-bar b{font-size:var(--fs-small);font-weight:600;color:var(--navy)}
 .gwk.p-sub.p-b2.p-syk .skala-bar .timer{color:var(--bla)}
 .gwk.p-sub.p-b2.p-syk .skala-bar .her{border-top-color:var(--oransje);color:var(--navy);font-weight:600}
 .gwk.p-sub.p-b2.p-syk .skala-bar .her .timer{color:var(--navy)}
 
 /* Las dos listas: columnas cortas con un guion como marca. */
-.gwk.p-sub.p-b2.p-syk .sp-liste h3{margin:0 0 10px;font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-body);line-height:1.3;color:var(--navy)}
+.gwk.p-sub.p-b2.p-syk .sp-liste h3{margin:0 0 10px;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:var(--fs-body);line-height:1.3;color:var(--navy)}
 .gwk.p-sub.p-b2.p-syk .sp-liste ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .gwk.p-sub.p-b2.p-syk .sp-liste li{position:relative;padding-left:16px;font-size:var(--fs-small);line-height:1.45;color:var(--tekst)}
 .gwk.p-sub.p-b2.p-syk .sp-liste li::before{content:"";position:absolute;left:0;top:.68em;width:8px;height:2px;background:var(--navy)}

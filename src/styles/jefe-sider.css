@@ -17,9 +17,9 @@
 .gwk.p-om .faktum.adresse b{font-size:var(--fs-h3)}
 
 .gwk.p-om .tema-tekst blockquote.sitat{padding-left:18px;border-left:3px solid var(--oransje);display:flex;flex-direction:column;gap:8px}
-.gwk.p-om .tema-tekst blockquote.sitat p{font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-lead);line-height:1.5;color:var(--navy)}
+.gwk.p-om .tema-tekst blockquote.sitat p{font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:500;font-size:var(--fs-lead);line-height:1.5;color:var(--navy)}
 .gwk.p-om .sitat footer{font-size:var(--fs-small)}
-.gwk.p-om .tema-tekst .lenkepil{align-self:flex-start;font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-small);color:var(--navy)}
+.gwk.p-om .tema-tekst .lenkepil{align-self:flex-start;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:500;font-size:var(--fs-small);color:var(--navy)}
 
 .gwk.p-om .verdier-rad{flex-basis:100%;margin-top:12px}
 .gwk.p-om .verdier .kort{background:var(--kort)}
@@ -28,7 +28,7 @@
 .gwk.p-om .team-rutenett{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .gwk.p-om .team-rutenett li{display:flex;flex-direction:column;gap:4px}
 .gwk.p-om .team-rutenett img,.gwk.p-om .team-rutenett .initialer{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;display:block;margin-bottom:8px}
-.gwk.p-om .team-rutenett .initialer{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-stat)}
+.gwk.p-om .team-rutenett .initialer{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:var(--fs-stat)}
 .gwk.p-om .team-rutenett h3{font-size:var(--fs-h3)}
 .gwk.p-om .team-rutenett p{font-size:var(--fs-small)}
 
