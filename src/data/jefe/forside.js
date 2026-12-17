@@ -26,6 +26,8 @@ export const HERO = {
   // Se alternan con `foto` en el hero móvil para que se vea personal trabajando.
   fotoEkstra: [
     { src: '/assets/media/gwk-syk-autoriserte-avdeling-900.webp', width: 900, height: 675, objectPosition: '42% 50%' },
+    { src: '/assets/media/livet-helse-1024.webp', width: 1024, height: 768, objectPosition: '45% 50%' },
+    { src: '/assets/media/gwk-syk-medisinrom-525.webp', width: 525, height: 700, objectPosition: '50% 40%' },
   ],
   merke: { tittel: 'Fast ansatt', tekst: 'Kommunen ansetter dem i fast stilling' },
   kicker: 'For helse- og omsorgstjenestene i kommunen',
