@@ -3,6 +3,7 @@ import './index.css'
 import { JefeRamme } from './components/jefe/JefeLayout'
 import CookieConsent from './components/CookieConsent'
 import { initAnalytics, trackPageView } from './lib/analytics'
+import { installInteractionTracking } from './lib/clickTracking'
 import { setDefaultSEO, setNotFoundSEO, setSectionSEO } from './lib/seo'
 import { resolveRouteContext } from './lib/contentRuntime'
 
@@ -105,6 +106,10 @@ export default function App() {
     contar()
     return undefined
   }, [currentPath])
+
+  // Clics, formularios y secciones vistas: una sola escucha delegada para toda la
+  // web (lib/clickTracking.js). Sin consentimiento, trackEvent no manda nada.
+  useEffect(() => installInteractionTracking(), [])
 
   useEffect(() => {
     const onPopState = () => setCurrentPath(getCurrentPath())
