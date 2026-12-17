@@ -95,3 +95,22 @@ export const FILM = {
     srcSet: `${V}gwk-film-bli-med-rundt-poster-360.webp 360w, ${V}gwk-film-bli-med-rundt-poster-540.webp 540w`,
   },
 }
+
+/**
+ * Vídeos de YouTube que la web enseña con fachada (VideoKort con `youtube`):
+ * póster local en WebP (la miniatura de YouTube pesa ~110–380 KB y es una
+ * petición a terceros antes del clic) y youtube-nocookie.com solo al abrir.
+ * Sin duración: no la tenemos confirmada y no se inventa.
+ * Si algún día está el MP4 original, mejor servirlo como clip propio.
+ */
+export const YT = {
+  laereren: {
+    id: '4eaBePOnJYI',
+    tittel: 'Hvordan lærer en spansk sykepleier norsk godt nok til å jobbe?',
+    tekst: 'Læreren vår forteller',
+    poster: {
+      src: '/assets/media/gwk-video-helsenorsk-poster-540.webp',
+      srcSet: '/assets/media/gwk-video-helsenorsk-poster-360.webp 360w, /assets/media/gwk-video-helsenorsk-poster-540.webp 540w',
+    },
+  },
+}

@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Sistema de vídeo (src/components/video/*). Clases gv-*.
+
+   Cuatro patrones, de más a menos protagonismo:
+     A. StilleKlipp     «destacado» (src/components/jefe/StilleKlipp.jsx, con
+                        className="gv-frem" y `pause`): marco vertical grande, bucle SIN sonido
+        mientras se ve (solo clips con subtítulos quemados) y botón «Hør med
+        lyd». Uno por página como mucho.
+     B. VideoKort       «tarjeta»: póster + duración + título; abre el modal.
+        storrelse="rad": fila compacta dentro de una tarjeta o un paso.
+     C. VideoPar        «pareja/serie»: 2+ tarjetas en fila; carrusel con
+        scroll-snap en móvil.
+     D. VideoKort con `youtube`: fachada (póster local, nada de YouTube ni
+        cookies hasta el clic; youtube-nocookie.com en el modal).
+   Reglas: nunca autoplay con sonido; prefers-reduced-motion/ahorro de datos
+   = sin autoplay; preload="none"; pausa fuera de pantalla; sin naranja (el
+   naranja es del CTA de la pantalla); sin píldoras ni iconos en caja.
+
+   Sirve dentro y fuera de las páginas del jefe (/spansk-i-alicante/helsenorsk
+   no carga jefe.css): cada token lleva su valor de respaldo.
+   ========================================================================== */
+
+.gv-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- B. Tarjeta ---------- */
+.gv-kort{flex:none;width:clamp(200px, 17vw, 236px);max-width:100%}
+.gv-kort .gv-kort-knapp{display:flex;flex-direction:column;gap:14px;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.gv-plakat{position:relative;display:block;aspect-ratio:9/16;border-radius:var(--radius-md, 12px);overflow:hidden;background:var(--navy, #062A6A);box-shadow:var(--shadow-card, 0 1px 2px rgba(6,42,106,.06), 0 1px 1px rgba(6,42,106,.04))}
+.gv-kort .gv-plakat .gv-plakat-bilde.gv-plakat-bilde{display:block;width:100%;height:100%;max-width:none;margin:0;border-radius:0;aspect-ratio:auto;object-fit:cover;object-position:50% 50%;background:none;transition:transform .4s var(--ease, cubic-bezier(.16,1,.3,1))}
+/* Velo abajo: la duración se lee sobre cualquier fotograma */
+.gv-plakat::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(3,16,42,.62), rgba(3,16,42,0) 38%);pointer-events:none}
+.gv-plakat-spill{position:absolute;left:12px;bottom:10px;z-index:1;display:inline-flex;align-items:center;gap:7px;color:#fff;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:14px;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px rgba(3,16,42,.5)}
+.gv-plakat-spill svg{flex:none}
+.gv-kort-tekst{display:flex;flex-direction:column;gap:4px}
+.gv-etikett{font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:var(--fs-label, 12px);letter-spacing:.02em;line-height:1.3;color:var(--bla, #215CA5)}
+.gv-kort-tittel{font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:500;font-size:var(--fs-body, 16px);line-height:1.35;color:var(--navy, #062A6A)}
+.gv-kort-merk{font-family:"Poppins","Poppins Fallback",sans-serif;font-size:13px;line-height:1.4;color:var(--meta, #5F6B80)}
+@media (hover:hover){
+  .gv-kort .gv-kort-knapp:hover .gv-plakat .gv-plakat-bilde.gv-plakat-bilde{transform:scale(1.03)}
+  .gv-kort .gv-kort-knapp:hover .gv-kort-tittel{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+}
+.gv-kort .gv-kort-knapp:focus-visible{outline:none}
+.gv-kort .gv-kort-knapp:focus-visible .gv-plakat{outline:2px solid var(--bla, #215CA5);outline-offset:3px}
+
+/* Fila compacta: el vídeo es un extra dentro de otra tarjeta */
+.gv-kort.gv-rad{width:auto}
+.gv-rad .gv-kort-knapp{flex-direction:row;align-items:center;gap:14px}
+.gv-rad .gv-plakat{flex:0 0 72px;width:72px;border-radius:var(--radius-sm, 8px)}
+.gv-rad .gv-plakat-spill{left:7px;bottom:6px;gap:4px;font-size:11px}
+.gv-rad .gv-plakat-spill svg{width:10px;height:10px}
+.gv-rad .gv-kort-tekst{flex:1 1 auto;min-width:0}
+.gv-rad .gv-kort-tittel{font-size:var(--fs-small, 14px)}
+
+/* Tarjeta que en móvil pasa a fila (para no apilar dos marcos altos) */
+@media (max-width:767px){
+  .gv-kort.gv-rad-mobil{width:100%}
+  .gv-rad-mobil .gv-kort-knapp{flex-direction:row;align-items:center;gap:16px}
+  .gv-rad-mobil .gv-plakat{flex:0 0 96px;width:96px;border-radius:var(--radius-sm, 8px)}
+  .gv-rad-mobil .gv-plakat-spill{left:8px;bottom:7px;gap:5px;font-size:12px}
+  .gv-rad-mobil .gv-kort-tekst{flex:1 1 auto;min-width:0}
+}
+
+/* Sobre navy */
+.gv-mork .gv-etikett{color:var(--lysbla, #9EC0E8)}
+.gv-mork .gv-kort-tittel{color:#fff}
+.gv-mork .gv-kort-merk{color:rgba(255,255,255,.78)}
+.gv-mork .gv-kort-knapp:focus-visible .gv-plakat{outline-color:var(--fokus, #9EC0E8)}
+
+/* ---------- C. Pareja / serie ---------- */
+.gv-par.gv-par h3.gv-par-tittel.gv-par-tittel.gv-par-tittel{margin:0 0 18px;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:clamp(18px, 1rem + .4vw, 22px);line-height:1.25;color:var(--navy, #062A6A)}
+.gv-par .gv-par-liste{display:flex;gap:clamp(20px, 2.4vw, 32px);margin:0;padding:0;list-style:none}
+.gv-par .gv-par-liste > li{margin:0;padding:0}
+.gv-par .gv-par-liste .gv-kort{width:clamp(200px, 17vw, 236px)}
+.gv-par.gv-par-mork-alltid h3.gv-par-tittel.gv-par-tittel.gv-par-tittel{color:#fff}
+.gv-par-mork-alltid .gv-etikett{color:var(--lysbla, #9EC0E8)}
+.gv-par-mork-alltid .gv-kort-tittel{color:#fff}
+@media (max-width:767px){
+  /* Carrusel dentro de su caja: la tarjeta siguiente asoma (sin scroll de página) */
+  .gv-par .gv-par-liste{gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:10px}
+  .gv-par .gv-par-liste > li{flex:0 0 62%;scroll-snap-align:start}
+  .gv-par .gv-par-liste .gv-kort{width:100%}
+  .gv-par.gv-par-mork-mobil h3.gv-par-tittel.gv-par-tittel.gv-par-tittel{color:#fff}
+  .gv-par-mork-mobil .gv-etikett{color:var(--lysbla, #9EC0E8)}
+  .gv-par-mork-mobil .gv-kort-tittel{color:#fff}
+  .gv-par-mork-mobil .gv-kort-knapp:focus-visible .gv-plakat{outline-color:var(--fokus, #9EC0E8)}
+}
+
+/* ---------- A. Destacado: StilleKlipp (src/components/jefe/StilleKlipp.jsx,
+   estilos base en stille-klipp.css) con className="gv-frem" y `pause`.
+   Aquí solo el tamaño y el pie (título + duración encima de los botones). */
+.sk.gv-frem{width:clamp(220px, 21vw, 300px);max-width:100%;gap:14px}
+.sk.gv-frem .sk-ramme{box-shadow:var(--shadow-card-hover, 0 2px 6px rgba(6,42,106,.08), 0 14px 32px rgba(6,42,106,.12))}
+.sk.gv-frem .sk-tekst{order:1;margin-top:2px}
+.sk.gv-frem .sk-knapper{order:2}
+.gv-frem-tittel{font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:500;font-size:var(--fs-body, 16px);line-height:1.35;color:var(--navy, #062A6A)}
+.gv-frem-tid{margin-left:8px;font-weight:400;font-size:14px;color:var(--meta, #5F6B80);font-variant-numeric:tabular-nums}
+.sk.sk-mork .gv-frem-tittel{color:#fff}
+.sk.sk-mork .gv-frem-tid{color:rgba(255,255,255,.75)}
+@media (max-width:767px){
+  /* Alto acotado: el marco nunca pasa del 68 % de la pantalla */
+  .sk.gv-frem{width:min(72vw, 300px, calc(68svh * 9 / 16))}
+}
+
+/* .gv-par-panel: en escritorio, panel blanco con el título a la izquierda y
+   las tarjetas a la derecha (la pareja de la ruta de /sykepleierne). */
+@media (min-width:768px){
+  .gv-par.gv-par-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px 48px;padding:clamp(24px, 3vw, 40px);border-radius:var(--radius-lg, 16px);background:#fff;box-shadow:var(--shadow-card, 0 1px 2px rgba(6,42,106,.06), 0 1px 1px rgba(6,42,106,.04))}
+  .gv-par.gv-par-panel h3.gv-par-tittel.gv-par-tittel.gv-par-tittel{margin:0;max-width:14ch;font-size:var(--fs-h2, 30px);line-height:1.15}
+}
+
+/* Especificidad: las páginas del jefe pintan los h3 con reglas de hasta
+   (0,4,1) (.gwk:is(.p-home,.p-sub) :is(h3, .faktum.adresse b…)) y las imágenes
+   de algunas tarjetas (.gwk.p-kt .kt-folk img, 0,3,1). Por eso el título de la
+   pareja y las imágenes de póster repiten clase: ganan sin !important. */
+
+/* ---------- Modal (VideoDialog) ---------- */
+.gv-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:clamp(12px, 3vw, 32px);border:0;background:transparent;color:#fff;overflow:auto}
+.gv-dialog[open]{display:grid;place-items:center}
+.gv-dialog::backdrop{background:rgba(3,16,42,.88)}
+.gv-boks{display:flex;flex-direction:column;gap:12px;width:min(100%, calc((100svh - 120px) * 9 / 16), 440px)}
+.gv-topp{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.gv-dialog .gv-dialog-tittel{margin:0;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:500;font-size:var(--fs-small, 14px);line-height:1.35;color:#fff}
+.gv-lukk{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-6px;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:var(--radius-sm, 8px);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;transition:background-color .15s var(--ease, cubic-bezier(.16,1,.3,1))}
+.gv-lukk:hover{background:rgba(255,255,255,.2)}
+.gv-lukk:focus-visible{outline:2px solid var(--fokus, #9EC0E8);outline-offset:2px}
+.gv-spiller{position:relative;aspect-ratio:9/16;border-radius:var(--radius-md, 12px);overflow:hidden;background:#000}
+.gv-spiller iframe,.gv-spiller video{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#000;object-fit:contain}
+.gv-spiller video:focus-visible{outline:2px solid var(--fokus, #9EC0E8);outline-offset:-2px}
+
+@media (prefers-reduced-motion:reduce){
+  .gv-kort .gv-plakat .gv-plakat-bilde.gv-plakat-bilde,.gv-lukk{transition:none}
+  .gv-kort .gv-kort-knapp:hover .gv-plakat .gv-plakat-bilde.gv-plakat-bilde{transform:none}
+}

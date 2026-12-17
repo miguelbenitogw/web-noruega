@@ -5,9 +5,10 @@ import { IMAGES, img, srcSet } from '../assets/images'
 import { trackEvent } from '../lib/analytics'
 import useContent from '../hooks/useContent'
 import BodyParagraph from '../components/ui/BodyParagraph'
-import VideoLightbox from '../components/jefe/VideoLightbox'
+import StilleKlipp from '../components/jefe/StilleKlipp'
+import VideoKort from '../components/video/VideoKort'
 import { LesMer } from '../components/jefe/Mobil'
-import { KLIPP } from '../data/jefe/videoklipp'
+import { KLIPP, YT } from '../data/jefe/videoklipp'
 
 /**
  * HelsenorskPage — las 650 horas de noruego sanitario.
@@ -25,19 +26,6 @@ import { KLIPP } from '../data/jefe/videoklipp'
  * Móvil (≤767 px): cada bloque enseña su primer párrafo y pliega el resto
  * tras «Les mer» (LesMer: en escritorio devuelve los hijos tal cual).
  */
-
-
-// Short de YouTube con la profesora de noruego (el mismo que en /sykepleierne).
-const HELSENORSK_VIDEO = {
-  id: '4eaBePOnJYI',
-  tittel: 'Hvordan lærer en spansk sykepleier norsk godt nok til å jobbe?',
-  tekst: 'Læreren vår forteller',
-  // Miniatura local (la de YouTube pesa ~110 KB).
-  bilde: {
-    src: '/assets/media/gwk-video-helsenorsk-poster-540.webp',
-    srcSet: '/assets/media/gwk-video-helsenorsk-poster-360.webp 360w, /assets/media/gwk-video-helsenorsk-poster-540.webp 540w',
-  },
-}
 
 export default function HelsenorskPage() {
   const page = useContent('helsenorsk')
@@ -78,13 +66,14 @@ export default function HelsenorskPage() {
               >
                 {page.introTitle}
               </h2>
-              {/* Clip propio de la clase de helsenorsk, junto a la intro. */}
-              <VideoLightbox
-                className="mt-8"
-                fil={KLIPP.helsenorskKlassen}
-                tittel={KLIPP.helsenorskKlassen.tittel}
-                tekst={KLIPP.helsenorskKlassen.tekst}
-              />
+              {/* Clip propio de la clase (sistema de vídeo, patrón A «destacado», StilleKlipp):
+                  es la prueba visual de toda la página, por eso va grande y
+                  en bucle sin sonido mientras se ve (subtítulos quemados). */}
+              <div className="mt-8 lg:mt-10">
+                <StilleKlipp className="gv-frem" fil={KLIPP.helsenorskKlassen} pause>
+                  <span className="gv-frem-tittel">{KLIPP.helsenorskKlassen.tekst}<span className="gv-frem-tid">{KLIPP.helsenorskKlassen.varighet}</span></span>
+                </StilleKlipp>
+              </div>
             </div>
             <div className="gw-stack lg:col-span-7 lg:col-start-6 gw-measure">
               <BodyParagraph value={page.introP1} />
@@ -171,8 +160,9 @@ export default function HelsenorskPage() {
                 {page.undervisereTitle}
               </h2>
             </div>
-            {/* El Short de la profesora va al lado del texto (debajo en móvil):
-                miniatura con lightbox, nada de YouTube carga antes del clic. */}
+            {/* El Short de la profesora va al lado del texto (debajo en móvil).
+                Patrón D: fachada con póster local; YouTube (nocookie) solo
+                se carga al abrir el modal. */}
             <div className="lg:col-span-7 lg:col-start-6 flex flex-col sm:flex-row sm:items-start gap-10 lg:gap-12">
               <div className="gw-stack gw-measure min-w-0 sm:flex-1">
                 <BodyParagraph value={page.undervisereP1} tone="dark" />
@@ -180,13 +170,7 @@ export default function HelsenorskPage() {
                   <BodyParagraph value={page.undervisereP2} tone="dark" />
                 </LesMer>
               </div>
-              <VideoLightbox
-                className="vl-mork"
-                id={HELSENORSK_VIDEO.id}
-                tittel={HELSENORSK_VIDEO.tittel}
-                tekst={HELSENORSK_VIDEO.tekst}
-                bilde={HELSENORSK_VIDEO.bilde}
-              />
+              <VideoKort youtube={YT.laereren} etikett="Se video" mork className="sm:mt-1" />
             </div>
           </div>
         </div>

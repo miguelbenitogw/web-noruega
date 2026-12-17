@@ -118,11 +118,17 @@
   .gwk.p-vik .distrikt-fotos img:last-child{right:8px;bottom:8px;width:240px;height:calc(50% - 8px);outline:8px solid #fff}
 }
 
-/* Clip «Ikke et vikarbyrå» bajo la entradilla de «Når er vi riktig partner?» */
-.gwk.p-sub.p-vik .behov .hode .behov-klipp{margin-top:20px}
-/* En móvil «Når er vi riktig partner?» va sobre navy: rótulos claros. */
+/* Clip «Ikke et vikarbyrå» (StilleKlipp, patrón A del sistema de vídeo) en «Når er vi
+   riktig partner?»: en escritorio, tercera columna entre el texto y la
+   tarjeta navy; en móvil (sección navy, mork) entre los dos, centrado. */
+@media (min-width:1024px){
+  .gwk.p-sub.p-vik .behov .rutenett.behov-med-video{grid-template-columns:minmax(0,1.25fr) auto minmax(0,1fr);gap:clamp(32px, 3.5vw, 56px)}
+  .gwk.p-sub.p-vik .behov .sk.behov-frem{width:clamp(200px, 16vw, 236px)}
+}
+@media (min-width:768px) and (max-width:1023px){
+  .gwk.p-sub.p-vik .behov .rutenett.behov-med-video{grid-template-columns:minmax(0,1fr) auto}
+  .gwk.p-sub.p-vik .behov .behov-med-video .behov-kort{grid-column:1 / -1}
+}
 @media (max-width:767px){
-  .gwk.p-sub.p-vik .behov .behov-klipp .vl-etikett{color:var(--lysbla, #9EC0E8)}
-  .gwk.p-sub.p-vik .behov .behov-klipp .vl-tittel{color:#fff}
-  .gwk.p-sub.p-vik .behov .behov-klipp .vl-knapp:focus-visible .vl-bilde{outline-color:var(--fokus, #9EC0E8)}
+  .gwk.p-sub.p-vik .behov .sk.behov-frem{width:min(62vw, 250px, calc(60svh * 9 / 16));margin-inline:auto}
 }
