@@ -45,7 +45,7 @@ export default function KontaktPage() {
 
   return (
     <JefeLayout scope="p-sub p-kt" aktiv="/kontakt" kontakt={false}>
-      <section className="kt-hero" aria-labelledby="kontakt-hero-heading">
+      <section className="kt-hero hero-skjerm" aria-labelledby="kontakt-hero-heading">
         <div className="kt-foto">
           <img
             src={HERO.bilde.src}

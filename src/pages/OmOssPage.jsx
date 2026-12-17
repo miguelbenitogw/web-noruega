@@ -1,5 +1,6 @@
 import JefeLayout from '../components/jefe/JefeLayout'
 import { Lenkepil } from '../components/jefe/Ikoner'
+import HeroPunkter from '../components/jefe/HeroPunkter'
 import RikTekstJefe from '../components/RikTekstJefe'
 import { LesMer } from '../components/jefe/Mobil'
 import { IMAGES, img, srcSet } from '../assets/images'
@@ -51,7 +52,7 @@ export default function OmOssPage() {
         ],
       }}
     >
-      <section className="sidehero">
+      <section className="sidehero hero-skjerm">
         <div className="bg">
           <img className="foto" src={OM_OSS.bilde.src} srcSet={OM_OSS.bilde.srcSet} sizes="100vw" alt="" style={{ objectPosition: OM_OSS.bilde.objectPosition }} />
         </div>
@@ -59,10 +60,14 @@ export default function OmOssPage() {
           <h1 id="om-oss-hero-heading"><Tittel tekst={hero.h1} /></h1>
           <p className="ingress">{hero.description}</p>
         </div>
+        {(om.stats || []).length > 0 && (
+          <HeroPunkter label={om.heading} punkter={om.stats.map((s) => ({ tittel: s.value, tekst: s.label }))} kunSkrivebord />
+        )}
       </section>
 
+      {/* En móvil, la franja de siempre; en escritorio las cifras van al pie del hero */}
       {(om.stats || []).length > 0 && (
-        <section className="tall" aria-label={om.heading}>
+        <section className="tall kun-mobil" aria-label={om.heading}>
           <div className="wrap">
             <ul>
               {om.stats.map((s) => (

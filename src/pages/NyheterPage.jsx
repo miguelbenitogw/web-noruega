@@ -2,7 +2,7 @@ import '../styles/jefe-nyheter.css'
 import { useEffect, useState } from 'react'
 import JefeLayout from '../components/jefe/JefeLayout'
 import MedieKort from '../components/jefe/MedieKort'
-import { EnSetning, VisAlle } from '../components/jefe/Mobil'
+import { EnSetning, VisAlle, setningerFra } from '../components/jefe/Mobil'
 import { useNewsCollection } from '../hooks/useNews'
 import {
   HERO, FILTER, MEDIE, KORT, UTDRAG, TITTEL, MINIATYR, MINIATYR_RESERVE, MINIATYR_COVER,
@@ -77,7 +77,7 @@ export default function NyheterPage() {
 
   return (
     <JefeLayout scope="p-sub p-b2 p-art" aktiv="/nyheter">
-      <section className="sidehero">
+      <section className="sidehero hero-skjerm">
         <div className="bg">
           <img
             className="foto"
@@ -94,7 +94,7 @@ export default function NyheterPage() {
             {' '}
             <span>{HERO.tittelUthevet}</span>
           </h1>
-          <p className="ingress"><EnSetning tekst={HERO.ingress} /></p>
+          <p className="ingress"><EnSetning tekst={HERO.ingress} skrivebord={1} /></p>
         </div>
       </section>
 
@@ -155,6 +155,8 @@ export default function NyheterPage() {
           </VisAlle>
           <div className="medie-blokk" hidden={!visMedia}>
             <h2>{MEDIA.tittel}</h2>
+            {/* Escritorio: la segunda frase de la entradilla del hero vive aquí */}
+            <p className="medie-ingress kun-skrivebord">{setningerFra(HERO.ingress, 1)}</p>
             <div className="medie-rad">
               {MEDIA.saker.map((s) => (
                 <MedieKort key={s.href} sak={s} nyFane={MEDIE.nyFane} />
