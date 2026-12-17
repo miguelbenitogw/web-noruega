@@ -117,7 +117,7 @@ export const KART = {
 }
 
 export const VIKAR_ELLER_FAST = {
-  tittel: 'Vi rekrutterer kun faste sykepleiere',
+  tittel: 'Vi rekrutterer faste sykepleiere',
   tekst: 'Global Working er ikke et vikarbyrå. Sykepleierne vi rekrutterer, ansettes fast i kommunen. Slik skiller det seg fra å leie inn vikarer:',
   kolonner: { omrade: 'Område', vikar: 'Vikar via byrå', gw: 'Fast sykepleier via Global Working', gwKort: 'Fast via Global Working' },
   rader: [

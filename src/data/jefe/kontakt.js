@@ -49,7 +49,7 @@ export const STEG = {
 }
 
 export const BEVIS = {
-  tittel: VIKAR_ELLER_FAST.tittel,  // «Vi rekrutterer kun faste sykepleiere»
+  tittel: VIKAR_ELLER_FAST.tittel,  // «Vi rekrutterer faste sykepleiere»
   bilde: {
     src: `${M}gwk-syk-tre-pa-jobb-525.webp`,
     width: 525,

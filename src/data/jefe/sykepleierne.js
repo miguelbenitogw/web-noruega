@@ -55,8 +55,9 @@ export const TALL = {
 // rejilla en jefe-sykepleierne.css): verticales en las piezas altas,
 // horizontales en las anchas, y ninguna se amplía por encima de su resolución
 // real a DPR 2 (la de 1080 px cubre la pieza grande de ~555 px).
-// «Tid til pasientene» se quitó (dic. 2026): en Noruega se leía como crítica a la
-// carga de trabajo de las enfermeras noruegas. «Balanse i hverdagen» ocupa su sitio.
+// «Tid til pasientene» se sustituyó (dic. 2026, Miriam y Gro) por «Mer forsvarlig
+// pasientbelastning»: el mismo motivo sin que se lea como crítica a la carga de
+// trabajo de las enfermeras noruegas.
 export const HVORFOR = {
   id: 'hvorfor',
   tittel: 'De kommer for å bli – ikke for en sesong',
@@ -68,9 +69,9 @@ export const HVORFOR = {
       bilde: { src: `${M}gwk-no-sykehjem-flagg-1080.webp`, width: 1080, height: 1440, alt: 'To sykepleiere fra Global Working på et norsk sykehjem med det norske flagget', pos: '50% 50%' },
     },
     {
-      tittel: 'Balanse i hverdagen',
-      tekst: 'En forutsigbar turnus gir tid til familie, venner og fritid.',
-      bilde: { src: `${M}gwk-no-utsikt-1080.webp`, width: 1080, height: 810, alt: 'Sykepleier på et utsiktspunkt over en fjord i Norge', pos: '60% 45%' },
+      tittel: 'Mer forsvarlig pasientbelastning',
+      tekst: 'På akuttmottak har sykepleiere i Spania ansvar for opptil 150–200 pasienter hver per vakt.',
+      bilde: { src: `${M}gwk-no-medisinrom-smil-1080.webp`, width: 1080, height: 810, alt: 'Sykepleier fra Global Working på medisinrommet på jobb i Norge', pos: '50% 35%' },
     },
     {
       tittel: 'Faglig utvikling',
@@ -78,10 +79,15 @@ export const HVORFOR = {
       bilde: { src: `${M}gwk-no-undersokelse-1080.webp`, width: 1080, height: 1443, alt: 'Sykepleier fra Global Working på et undersøkelsesrom i Norge', pos: '50% 40%' },
     },
     {
-      tittel: 'Natur og små samfunn',
-      tekst: 'Mange søker seg bevisst til mindre steder med fjell, fjord og et lokalsamfunn der de blir kjent med folk.',
+      tittel: 'Balanse i hverdagen',
+      tekst: 'En forutsigbar turnus gir tid til familie, venner og fritid.',
       bilde: { src: `${M}gwk-syk-nordlys-675.webp`, width: 675, height: 900, alt: 'Sykepleiere fra Global Working under nordlyset', pos: '50% 45%' },
       sted: 'Nordlys med kollegene',
+    },
+    {
+      tittel: 'Natur og små samfunn',
+      tekst: 'Mange søker seg bevisst til mindre steder med fjell, fjord og et lokalsamfunn der de blir kjent med folk.',
+      bilde: { src: `${M}gwk-no-utsikt-1080.webp`, width: 1080, height: 810, alt: 'Sykepleier på et utsiktspunkt over en fjord i Norge', pos: '60% 45%' },
     },
     {
       tittel: 'Et nytt liv – på norsk',
