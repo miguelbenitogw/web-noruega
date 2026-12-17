@@ -67,18 +67,30 @@
 
 /* ---------- 1. Hero: es RammeHero, compartido con la portada (jefe.css §7.13) ---------- */
 
-/* ---------- 3. «Slik forbereder vi»: pasos 1–3, el idioma, pasos 4–7 ---------- */
+/* ---------- 3. «Slik forbereder vi»: los 7 pasos en una sola lista ---------- */
+/* Una rejilla para los siete, sin huecos: 3 + 2 + 2 en tableta (6 columnas)
+   y 3 + 4 en escritorio (12 columnas). Los tres primeros, con la foto más
+   apaisada para que las dos filas midan parecido. */
 @media (min-width:768px){
-  .gwk.p-sub.p-b2.p-syk .stegrute-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .gwk.p-sub.p-b2.p-syk .stegrute-3 .sb{aspect-ratio:2/1}
+  .gwk.p-sub.p-b2.p-syk .vei .stegrute{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .gwk.p-sub.p-b2.p-syk .vei .stegrute>li{grid-column:span 3}
+  .gwk.p-sub.p-b2.p-syk .vei .stegrute>li:nth-child(-n+3){grid-column:span 2}
+  .gwk.p-sub.p-b2.p-syk .vei .stegrute>li:nth-child(-n+3) .sb{aspect-ratio:2/1}
+}
+@media (min-width:1021px){
+  .gwk.p-sub.p-b2.p-syk .vei .stegrute{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .gwk.p-sub.p-b2.p-syk .vei .stegrute>li:nth-child(-n+3){grid-column:span 4}
 }
 
-/* Panel del idioma: tarjeta blanca dentro de la sección (gris en escritorio,
-   navy en móvil). Rejilla: texto, barra, listas y nota a la izquierda; el
-   vídeo a la derecha; las fuentes debajo de todo. */
-.gwk.p-sub.p-b2.p-syk .sprak-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:clamp(20px, 2.5vw + 8px, 40px);border-radius:var(--radius-lg);background:#fff;box-shadow:var(--shadow-card);scroll-margin-top:calc(var(--nav-h) + 16px)}
+/* ---------- 4. «Hva betyr B1+/B2 i praksis?» (#b1): bloque propio ---------- */
+/* Fondo blanco entre el gris (escritorio) o el navy (móvil) de los pasos y
+   el navy de Kontakt: el cambio de fondo separa, sin tarjeta. Rejilla: texto,
+   barra, listas y nota a la izquierda; el vídeo a la derecha; las fuentes
+   debajo de todo. scroll-margin: el ancla (#b1) no queda bajo la cabecera. */
+.gwk.p-sub.p-b2.p-syk .sprak{background:#fff;scroll-margin-top:var(--nav-h)}
+.gwk.p-sub.p-b2.p-syk .sprak-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .gwk.p-sub.p-b2.p-syk .sp-hode{display:flex;flex-direction:column;gap:8px}
-.gwk.p-sub.p-b2.p-syk .sp-hode h3{margin:0;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:clamp(22px, 1rem + .8vw, 28px);line-height:1.15;letter-spacing:-.01em;color:var(--navy)}
+.gwk.p-sub.p-b2.p-syk .sp-hode h2{margin:0}
 .gwk.p-sub.p-b2.p-syk .sp-hode p{margin:0;font-size:var(--fs-body);line-height:1.55;color:var(--gra);max-width:var(--text-max)}
 .gwk.p-sub.p-b2.p-syk .sp-hode b{color:var(--navy);font-weight:600}
 
@@ -114,11 +126,16 @@
 
 /* ---------- Móvil (≤ 767 px, como jefe-movil.css) ---------- */
 @media (max-width:767px){
-  /* Escala en vertical: el filete pasa a la izquierda y cada nivel es una fila. */
+  /* Escala en vertical: el filete pasa a la izquierda y cada nivel es una
+     fila de dos líneas: nivel y horas arriba, descripción debajo a todo el
+     ancho (en tres columnas, «Her er sykepleierne våre» partía en tres
+     líneas a 390 px). La fila B1+/B2, en fondo gris y filete naranja. */
   .gwk.p-sub.p-b2.p-syk .skala-bar{grid-template-columns:minmax(0,1fr);gap:3px}
-  .gwk.p-sub.p-b2.p-syk .skala-bar li{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:0 10px;align-items:baseline;padding:5px 0 5px 12px;border-top:0;border-left:4px solid #DCE6F5}
-  .gwk.p-sub.p-b2.p-syk .skala-bar .her{border-left-color:var(--oransje);background:var(--kort)}
-  .gwk.p-sub.p-b2.p-syk .skala-bar .timer{text-align:right}
+  .gwk.p-sub.p-b2.p-syk .skala-bar li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"niva timer" "beskr beskr";gap:0 12px;align-items:baseline;padding:6px 12px 6px 14px;border-top:0;border-left:4px solid #DCE6F5}
+  .gwk.p-sub.p-b2.p-syk .skala-bar b{grid-area:niva;font-size:var(--fs-body)}
+  .gwk.p-sub.p-b2.p-syk .skala-bar .beskr{grid-area:beskr}
+  .gwk.p-sub.p-b2.p-syk .skala-bar .timer{grid-area:timer;text-align:right}
+  .gwk.p-sub.p-b2.p-syk .skala-bar .her{padding-block:10px;border-left-color:var(--oransje);background:var(--kort)}
 
   /* Listas plegables (Fold) entre filetes, como el resto de la web en móvil. */
   .gwk.p-sub.p-b2.p-syk .sp-lister{border-top:1px solid var(--linje)}

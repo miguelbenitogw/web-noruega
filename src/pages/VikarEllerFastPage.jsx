@@ -3,6 +3,7 @@ import { Hake, Lenkepil } from '../components/jefe/Ikoner'
 import { KONTAKT } from '../data/jefe/felles'
 import { Tekst } from '../components/jefe/Tekst'
 import { EnSetning, LesMer, setningerFra } from '../components/jefe/Mobil'
+import useErMobil from '../hooks/useErMobil'
 import HeroPunkter from '../components/jefe/HeroPunkter'
 import {
   HERO, GEVINSTER, BEHOV, SAMMENLIGNING, KONTINUITET, KOSTNAD, DISTRIKT, OPPFOLGING, SPORSMAL,
@@ -92,6 +93,7 @@ function Gevinster() {
 }
 
 function Behov() {
+  const mobil = useErMobil()
   return (
     <section className="behov">
       <div className="wrap">
@@ -99,11 +101,19 @@ function Behov() {
           <div className="hode">
             <p className="kicker">{BEHOV.kicker}</p>
             <h2>{BEHOV.tittel}</h2>
-            <p>
-              {BEHOV.tekst}
-              {/* Escritorio: la última frase de la entradilla del hero vive aquí */}
-              <span className="kun-skrivebord">{' '}{setningerFra(HERO.ingress, 2)}</span>
-            </p>
+            {mobil ? (
+              <>
+                {/* Móvil: la primera frase a la vista; el resto tras «Les mer». */}
+                <p>{BEHOV.tekst.split(/(?<=[.!?])\s+/)[0]}</p>
+                <LesMer><p>{setningerFra(BEHOV.tekst, 1)}</p></LesMer>
+              </>
+            ) : (
+              <p>
+                {BEHOV.tekst}
+                {/* Escritorio: la última frase de la entradilla del hero vive aquí */}
+                <span className="kun-skrivebord">{' '}{setningerFra(HERO.ingress, 2)}</span>
+              </p>
+            )}
           </div>
           <div className="behov-kort gw">
             <h3>{BEHOV.kortTittel}</h3>
