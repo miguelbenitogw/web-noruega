@@ -37,8 +37,6 @@
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- LCP de la Home: la foto de fondo del hero la pinta React despues del
          bundle, asi que sin este preload el navegador la descubre tarde.
          Escritorio: HERO.bilde; movil: HERO.foto. Tienen que coincidir con HERO en src/data/jefe/forside.js (src,
@@ -66,19 +64,13 @@
       fetchpriority="high"
     />
     <!--HOME-PRELOAD-END-->
-    <!-- Fonts loaded async (non-render-blocking). Replaces the @import in index.css. -->
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Voces&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Voces&display=swap"
-      />
-    </noscript>
+    <!-- Fuentes autoalojadas (src/styles/fonter.css), nada de Google Fonts:
+         Google recibia la IP de cada visitante antes del consentimiento.
+         Preload solo de las dos del primer pantallazo: el h1 (Poppins 700) y el
+         texto (Voces 400). crossorigin es obligatorio en el preload de fuentes,
+         si no el navegador las baja dos veces. -->
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/poppins-v24-700-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/voces-v24-400-latin.woff2" crossorigin />
     <meta name="theme-color" content="#062A6A" />
 
     <!-- JSON-LD de reserva (solo en `vite dev`). En el build,
