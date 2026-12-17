@@ -89,7 +89,7 @@ export default function RammeHero({
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  style={{ objectPosition: f.objectPosition, animationDelay: `${4 + i * 6}s`, animationDuration: `${(fotoEkstra.length + 1) * 6}s` }}
+                  style={{ objectPosition: f.objectPosition, animationDelay: `${4 + i * 5.5}s`, animationDuration: `${(fotoEkstra.length + 1) * 5.5}s`, animationName: i === fotoEkstra.length - 1 ? 'mv-hero-bytt-siste' : undefined }}
                 />
               ))}
             </div>
