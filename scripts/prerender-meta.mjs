@@ -145,6 +145,8 @@ const JEFE_IKKE_TEKST = new Set([
   'href', 'src', 'srcSet', 'alt', 'ikon', 'bilde', 'foto', 'width', 'height', 'stil', 'klasse', 'c',
   'medie', 'objectPosition', 'video', 'url', 'id', 'label', 'svgTittel', 'svgBeskrivelse', 'kolonner',
   'chipsLabel', 'brodsmule', 'ny', 'r', 'cx', 'cy',
+  // La cifra partida (forside BIDRAG.fakta[].oppdelt) repite `tall`: no se lee dos veces.
+  'oppdelt',
 ])
 const isTekstDel = (p) => p && typeof p === 'object' && !Array.isArray(p)
   && ['t', 'a', 'b', 'i', 's', 'br'].some((k) => k in p)
