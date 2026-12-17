@@ -33,7 +33,7 @@
 .gwk.gwk.p-home .problem-fakta .faktum small{margin-top:auto;padding-top:6px}
 
 /* ---------- Kart: el mapa manda, las cifras encima ---------- */
-.gwk.gwk.p-home .kart .wrap{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"tittel" "tekst" "kart" "topp" "forklaring";gap:14px;align-items:start}
+.gwk.gwk.p-home .kart .wrap{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"tittel" "tekst" "kart" "topp" "forklaring" "folk";gap:14px;align-items:start}
 .gwk.gwk.p-home .kart-tekst{display:contents}
 .gwk.gwk.p-home .kart-tekst > h2{grid-area:tittel}
 .gwk.gwk.p-home .kart-tekst > p:first-of-type{grid-area:tekst}
@@ -44,6 +44,7 @@
 .gwk.gwk.p-home .kart-tall span{display:block;font-size:var(--fs-small);line-height:1.35;color:var(--tekst)}
 .gwk.gwk.p-home .kart-topp{grid-area:topp}
 .gwk.gwk.p-home .forklaring{grid-area:forklaring;font-size:var(--fs-small)}
+.gwk.gwk.p-home .kart-folk{grid-area:folk;margin-top:10px}
 
 /* ---------- Spørsmål: acordeón con miniatura ---------- */
 .gwk.gwk.p-home .sporsmal .wrap{gap:20px}

@@ -31,3 +31,14 @@
 @media (prefers-reduced-motion:reduce){
   .gwk.p-home :is(.kart-vent,.kart-spill) :is(.kart-punkt,.kart-lapp){opacity:1;animation:none;transform:none}
 }
+
+/* «Sykepleierne våre på jobb i Norge»: dos fotos reales bajo la leyenda, junto
+   a las cifras. Proporción 4:3 fija (sin CLS); en escritorio, ≤ 290 px de
+   ancho cada una, así que la de 640 px basta a DPR 2. Pie sobrio, sin naranja. */
+.gwk.p-home .kart-folk{margin:4px 0 0;display:flex;flex-direction:column;gap:8px}
+.gwk.p-home .kart-folk-bilder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gwk.p-home .kart-folk img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-md, 12px)}
+.gwk.p-home .kart-folk figcaption{font-size:13.5px;line-height:1.4;color:var(--tekst)}
+@media (min-width:768px){
+  .gwk.p-home .kart-folk{max-width:520px}
+}
