@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { Fragment, useEffect, useId, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import JefeLayout from '../components/jefe/JefeLayout'
 import MedieLogo from '../components/jefe/MedieLogo'
@@ -74,17 +74,151 @@ function Bidrag() {
             <p><strong>{BIDRAG.avslutning}</strong></p>
           </LesMer>
         </div>
-        <div className="problem-fakta">
-          {BIDRAG.fakta.map((f) => (
-            <div key={f.tall} className="faktum">
-              <b>{f.tall}</b>
-              {f.tekst}
-              <small><Tekst deler={f.kilde} /></small>
-            </div>
-          ))}
-        </div>
+        <BidragTall />
       </div>
     </section>
+  )
+}
+
+/*
+ * Las tres cifras de «Vårt bidrag», con la cifra como protagonista: el número
+ * (oppdelt.tall) en grande, el complemento («av kommunene») en medio, la frase
+ * a cuerpo y la fuente pequeña. Se lee igual que antes: «81 % av kommunene
+ * sier at…» (los trozos llevan sus espacios dentro).
+ *
+ * El tamaño del número se ajusta a su ancho: --em es el ancho estimado del
+ * número en em, y el CSS hace font-size:min(tope, 100cqi / --em), así «81 %»
+ * sale enorme y «121 000» cabe entero a 360 px sin salirse de la tarjeta.
+ *
+ * TEMPORAL — dos variantes para que el cliente elija, solo en la vista previa:
+ *   ?bidrag=a (o nada) → A: tarjetas navy en carrusel (en escritorio, un
+ *                        panel navy), cifra en blanco; el filete de arriba se
+ *                        enciende en la tarjeta que está a la vista.
+ *   ?bidrag=b          → B: cifras apiladas a todo el ancho, sin tarjeta; el
+ *                        número cuenta hacia arriba al aparecer (no con
+ *                        prefers-reduced-motion).
+ * Cuando el cliente elija, quitar la otra variante, bidragVariant() y las
+ * reglas .bt-a/.bt-b que sobren en jefe.css y movil-v4-forside.css.
+ */
+// TEMPORAL: selector de variante por la URL (?bidrag=a|b).
+const bidragVariant = () => {
+  if (typeof window === 'undefined') return 'a'
+  return new URLSearchParams(window.location.search).get('bidrag') === 'b' ? 'b' : 'a'
+}
+
+// «17 av 100» → [«17», « av » (pequeño), «100»]; «81 %» → [«81», « %» (pequeño)].
+const tallStykker = (tall) =>
+  tall.split(/(\s*%|\s+av\s+)/).filter(Boolean).map((t) => ({ t, liten: /%|av/.test(t) }))
+
+// Ancho aproximado en em de Poppins 700 con letter-spacing -.04em; lo pequeño va a .42em.
+const tallBredde = (stykker) =>
+  stykker.reduce((sum, { t, liten }) => sum + [...t].reduce((s, c) => {
+    const b = /\d/.test(c) ? 0.53 : /\s/.test(c) ? 0.2 : 0.58
+    return s + (liten ? b * 0.42 : b)
+  }, 0), 0)
+
+const formaterTall = (n, medMellomrom) =>
+  medMellomrom ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : String(n)
+
+// TEMPORAL (variante B): el primer número cuenta de 0 a su valor al entrar en pantalla.
+function TellOpp({ tekst, start }) {
+  const maal = Number.parseInt(tekst.replace(/\s/g, ''), 10)
+  const [vist, setVist] = useState(() => (kanAnimere() ? 0 : maal))
+  useEffect(() => {
+    if (!start || !kanAnimere()) return undefined
+    let raf
+    const t0 = performance.now()
+    const steg = (t) => {
+      const p = Math.min(1, (t - t0) / 1400)
+      setVist(Math.round(maal * (1 - (1 - p) ** 3)))
+      if (p < 1) raf = requestAnimationFrame(steg)
+    }
+    raf = requestAnimationFrame(steg)
+    return () => cancelAnimationFrame(raf)
+  }, [start, maal])
+  return (
+    <>
+      <span aria-hidden="true">{formaterTall(vist, /\s/.test(tekst))}</span>
+      <span className="sr-only">{tekst}</span>
+    </>
+  )
+}
+
+function Faktum({ f, variant, aktiv, synlig }) {
+  const d = f.oppdelt
+  // Si los trozos no reconstruyen la cifra exacta, se pinta la cifra entera (no inventar texto).
+  const ok = d && [d.for, d.tall, d.etter].filter(Boolean).join(' ') === f.tall
+  if (!ok) {
+    return (
+      <div className="faktum">
+        <b>{f.tall}</b>
+        {f.tekst}
+        <small><Tekst deler={f.kilde} /></small>
+      </div>
+    )
+  }
+  const stykker = tallStykker(d.tall)
+  const tellIndeks = variant === 'b' ? stykker.findIndex((s) => !s.liten && /\d/.test(s.t)) : -1
+  return (
+    <div className={`faktum${aktiv ? ' er-aktiv' : ''}`} style={{ '--em': tallBredde(stykker).toFixed(2) }}>
+      <b className="bt-linje">
+        {d.for ? <span className="bt-for">{d.for} </span> : null}
+        <span className="bt-stor">
+          {stykker.map((s, i) => (
+            s.liten
+              ? <span key={i} className="bt-liten">{s.t}</span>
+              : i === tellIndeks
+                ? <TellOpp key={i} tekst={s.t} start={synlig} />
+                : <Fragment key={i}>{s.t}</Fragment>
+          ))}
+        </span>
+        {d.etter ? <span className="bt-etter"> {d.etter}</span> : null}
+      </b>
+      <span className="bt-tekst"> {f.tekst}</span>
+      <small><Tekst deler={f.kilde} /></small>
+    </div>
+  )
+}
+
+function BidragTall() {
+  const [variant] = useState(bidragVariant)
+  const ref = useRef(null)
+  const [aktiv, setAktiv] = useState(0)
+  const [synlig, setSynlig] = useState(() => BIDRAG.fakta.map(() => false))
+
+  useEffect(() => {
+    const boks = ref.current
+    if (!boks || typeof IntersectionObserver === 'undefined') return undefined
+    const kort = [...boks.children]
+    if (variant === 'a') {
+      // A: la tarjeta que está a la vista en el carrusel lleva el filete encendido.
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setAktiv(kort.indexOf(e.target))
+        })
+      }, { root: boks, threshold: 0.6 })
+      kort.forEach((k) => io.observe(k))
+      return () => io.disconnect()
+    }
+    // B: cada cifra cuenta una sola vez, cuando entra en pantalla.
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return
+        const i = kort.indexOf(e.target)
+        io.unobserve(e.target)
+        setSynlig((s) => s.map((v, j) => v || j === i))
+      })
+    }, { threshold: 0.5 })
+    kort.forEach((k) => io.observe(k))
+    return () => io.disconnect()
+  }, [variant])
+
+  return (
+    <div ref={ref} className={`problem-fakta bt bt-${variant}`}>
+      {BIDRAG.fakta.map((f, i) => (
+        <Faktum key={f.tall} f={f} variant={variant} aktiv={variant === 'a' && i === aktiv} synlig={synlig[i]} />
+      ))}
+    </div>
   )
 }
 

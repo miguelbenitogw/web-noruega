@@ -32,6 +32,35 @@
 .gwk.gwk.p-home .problem-fakta .faktum b{margin:0;font-size:30px;line-height:1.08}
 .gwk.gwk.p-home .problem-fakta .faktum small{margin-top:auto;padding-top:6px}
 
+/* Cifras con el número protagonista (.bt, estructura en jefe.css). El número
+   llega a 26vw y se encoge si no cabe (100cqi / --em). TEMPORAL: .bt-a y
+   .bt-b son las dos variantes de ?bidrag=a|b. */
+.gwk.gwk.p-home .bt .faktum{gap:0;--bt-maks:26vw}
+.gwk.gwk.p-home .bt .faktum b.bt-linje{margin:0;font-size:inherit;line-height:inherit}
+.gwk.gwk.p-home .bt .bt-for{font-size:var(--fs-h3)}
+.gwk.gwk.p-home .bt .bt-etter{font-size:22px;margin-top:2px}
+.gwk.gwk.p-home .bt .bt-tekst{margin-top:14px;font-size:var(--fs-body);line-height:1.45}
+.gwk.gwk.p-home .bt .faktum small{margin-top:auto;padding-top:18px}
+
+/* A: tarjetas navy a sangre en carrusel; cifra en blanco. El filete de
+   arriba se enciende (blanco) en la tarjeta que está a la vista (.er-aktiv).
+   Sin naranja: en esta pantalla ya lo lleva el kicker «Vårt bidrag». */
+.gwk.gwk.p-home .bt-a .faktum{flex-basis:86%;padding:24px 22px 20px;background:var(--navy);color:#fff}
+.gwk.gwk.p-home .bt-a .faktum::before{content:"";display:block;flex:none;width:40px;height:4px;margin-bottom:22px;background:rgba(255,255,255,.35);transition:background-color .3s ease}
+.gwk.gwk.p-home .bt-a .faktum.er-aktiv::before{background:#fff}
+.gwk.gwk.p-home .bt-a .bt-for{color:var(--lysbla)}
+.gwk.gwk.p-home .bt-a :is(.bt-stor,.bt-etter){color:#fff}
+.gwk.gwk.p-home .bt-a .bt-tekst{color:rgba(255,255,255,.9)}
+.gwk.gwk.p-home .bt-a .faktum small,.gwk.gwk.p-home .bt-a .faktum small a{color:#C9D6EE}
+
+/* B: cifras apiladas a todo el ancho, sin tarjeta; cuentan al aparecer. */
+.gwk.gwk.p-home .problem-fakta.bt-b{flex-direction:column;gap:0;margin:10px 0 0;padding:0;overflow:visible;scroll-snap-type:none;border-top:2px solid var(--navy)}
+.gwk.gwk.p-home .bt-b .faktum{flex:none;padding:30px 0 28px;border-radius:0;background:none;border-bottom:1px solid var(--linje)}
+.gwk.gwk.p-home .bt-b .faktum:last-child{border-bottom:0}
+.gwk.gwk.p-home .bt-b .bt-for{color:var(--bla)}
+.gwk.gwk.p-home .bt-b :is(.bt-stor,.bt-etter){color:var(--navy)}
+.gwk.gwk.p-home .bt-b .bt-tekst{color:var(--tekst)}
+
 /* ---------- Kart: el mapa manda, las cifras encima ---------- */
 .gwk.gwk.p-home .kart .wrap{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"tittel" "tekst" "kart" "topp" "forklaring" "folk";gap:14px;align-items:start}
 .gwk.gwk.p-home .kart-tekst{display:contents}
@@ -93,4 +122,5 @@
 
 @media (max-width:767px) and (prefers-reduced-motion:reduce){
   .gwk.gwk.p-home .spm-knapp::after{transition:none}
+  .gwk.gwk.p-home .bt-a .faktum::before{transition:none}
 }

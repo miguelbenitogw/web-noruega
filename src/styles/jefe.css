@@ -1033,3 +1033,47 @@
 /* Versión corta de cada cifra (`kort`): solo la enseña el hero móvil de la
    portada (src/styles/movil-v4-hero.css). */
 .gwk .sp-tall .tall-kort{display:none}
+
+/* ==========================================================================
+   Portada · «Vårt bidrag»: las tres cifras con el número como protagonista
+   (HomePage.jsx, BidragTall). Estructura común a escritorio y móvil:
+     .bt-linje  → <b> con: .bt-for («Nesten») · .bt-stor (el número, enorme)
+                  · .bt-etter («av kommunene», tamaño medio)
+     .bt-tekst  → la frase, a cuerpo · small → la fuente.
+   El número se ajusta a su ancho: --em (ancho estimado en em, lo pone el JSX)
+   y font-size:min(--bt-maks, 100cqi / --em) → nunca se sale de su caja.
+   TEMPORAL: .bt-a (tarjetas navy) y .bt-b (cifras apiladas) son las dos
+   variantes de ?bidrag=a|b; al elegir, borrar las reglas de la que sobre.
+   ========================================================================== */
+.gwk.p-home .bt .faktum{container-type:inline-size;display:flex;flex-direction:column}
+.gwk.p-home .bt .bt-linje{display:block;margin:0;font-size:inherit;font-weight:inherit;color:inherit;letter-spacing:0}
+.gwk.p-home .bt :is(.bt-for,.bt-etter){display:block;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;line-height:1.15;letter-spacing:-.015em}
+.gwk.p-home .bt .bt-stor{display:block;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:700;font-size:min(var(--bt-maks,96px),calc(100cqi / var(--em,4)));line-height:.92;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums;margin:.06em 0 .1em}
+.gwk.p-home .bt .bt-liten{font-size:.42em;font-weight:600;letter-spacing:-.01em}
+.gwk.p-home .bt .bt-tekst{display:block}
+.gwk.p-home .bt small{display:block}
+
+@media (min-width:768px){
+  .gwk.p-home .problem-fakta.bt{gap:16px}
+  .gwk.p-home .bt .faktum{--bt-maks:92px;padding:30px 34px 26px;border-radius:var(--radius-lg)}
+  .gwk.p-home .bt .bt-for{font-size:var(--fs-h3)}
+  .gwk.p-home .bt .bt-etter{font-size:22px;margin-top:4px}
+  .gwk.p-home .bt .bt-tekst{margin-top:12px;font-size:var(--fs-body);line-height:1.5}
+  .gwk.p-home .bt small{margin-top:14px}
+
+  /* A: un panel navy con las tres cifras separadas por filetes claros. Sin
+     naranja: en esta pantalla ya lo llevan el kicker y la frase destacada. */
+  .gwk.p-home .problem-fakta.bt-a{gap:0;padding:6px 36px;border-radius:var(--radius-lg);background:var(--navy);color:#fff}
+  .gwk.p-home .bt-a .faktum{--bt-maks:84px;padding:26px 0 24px;border-radius:0;background:none;border-bottom:1px solid rgba(255,255,255,.18)}
+  .gwk.p-home .bt-a .faktum:last-child{border-bottom:0}
+  .gwk.p-home .bt-a .bt-for{color:var(--lysbla)}
+  .gwk.p-home .bt-a .bt-tekst{color:rgba(255,255,255,.88)}
+  .gwk.p-home .bt-a .faktum small,.gwk.p-home .bt-a .faktum small a{color:#C9D6EE}
+
+  /* B: sin tarjeta; filas a todo el ancho de la columna, separadas por filetes. */
+  .gwk.p-home .problem-fakta.bt-b{gap:0;border-top:2px solid var(--navy)}
+  .gwk.p-home .bt-b .faktum{background:none;border-radius:0;padding:28px 0 26px;border-bottom:1px solid var(--linje)}
+  .gwk.p-home .bt-b :is(.bt-stor,.bt-etter){color:var(--navy)}
+  .gwk.p-home .bt-b .bt-for{color:var(--bla)}
+  .gwk.p-home .bt-b .bt-tekst{color:var(--tekst)}
+}
