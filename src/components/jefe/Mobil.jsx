@@ -134,17 +134,33 @@ export function VisAlle({ vis, antall, aktiv = true, as: Tag = 'div', className,
 /**
  * Entradilla del hero con una sola frase en móvil: parte `tekst` en frases y
  * envuelve todas menos la `vis` (0 = la primera) en <span class="mv-skjul">,
- * que movil-v4-hero.css oculta por debajo de 768 px. En escritorio el texto
- * sale entero y seguido, igual que antes; el texto completo sigue en el DOM.
+ * que movil-v4-hero.css oculta por debajo de 768 px. El texto completo sigue
+ * en el DOM.
+ *
+ * Escritorio (opcional, heros de pantalla .hero-skjerm, jefe.css §7.14):
+ *   skrivebord  cuántas frases enseña el hero; las demás llevan .sk-skjul
+ *               (ocultas desde 768 px) y la página las pinta en su primera
+ *               sección (setningerFra).
+ *   uthev       índice de la frase que va destacada (.sk-uthevet, azul claro),
+ *               como la frase destacada de la portada.
+ * Sin estas props, en escritorio el texto sale entero y seguido, igual que antes.
  */
-export function EnSetning({ tekst, vis = 0 }) {
+export function EnSetning({ tekst, vis = 0, skrivebord, uthev }) {
   if (typeof tekst !== 'string') return tekst
   const setninger = tekst.split(/(?<=[.!?])\s+/)
   if (setninger.length < 2) return tekst
-  return setninger.map((s, i) => (
-    <Fragment key={i}>
-      {i > 0 ? ' ' : null}
-      {i === vis ? s : <span className="mv-skjul">{s}</span>}
-    </Fragment>
-  ))
+  return setninger.map((s, i) => {
+    const klasser = [i === vis ? '' : 'mv-skjul', skrivebord != null && i >= skrivebord ? 'sk-skjul' : '', i === uthev ? 'sk-uthevet' : ''].filter(Boolean).join(' ')
+    return (
+      <Fragment key={i}>
+        {i > 0 ? ' ' : null}
+        {klasser ? <span className={klasser}>{s}</span> : s}
+      </Fragment>
+    )
+  })
+}
+
+/** Las frases de `tekst` desde la `fra` (las que EnSetning oculta en escritorio con `skrivebord`). */
+export function setningerFra(tekst, fra) {
+  return String(tekst || '').split(/(?<=[.!?])\s+/).slice(fra).join(' ')
 }

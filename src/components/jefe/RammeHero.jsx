@@ -1,3 +1,5 @@
+import HeroPunkter from './HeroPunkter'
+
 /**
  * Hero «con marco» compartido por la portada y /sykepleierne:
  *   - a la izquierda, kicker (opcional), H1 en dos líneas (blanco + naranja),
@@ -22,6 +24,9 @@
  *   fotoEkstra [{ src, width, height, objectPosition? }]: fotos que se van
  *   alternando con `foto` en el hero móvil de la portada (fundido suave;
  *   quieto con prefers-reduced-motion). Decorativas: alt vacío.
+ *   skjerm    true en las subpáginas: hero de pantalla (.hero-skjerm, jefe.css
+ *             §7.14), la misma regla de alto y escala que la portada.
+ *   La fila del pie la pinta HeroPunkter.
  *   fotoKunMobil: la foto enmarcada solo se ve en móvil; en escritorio el hero
  *   va como sin foto (.ramme-skjult).
  *   Sin `foto`: no hay marco; el fondo es la foto y en móvil se ve
@@ -34,10 +39,10 @@
  * tarjeta blanca la pisa con el H1, la frase y los botones.
  */
 export default function RammeHero({
-  bakgrunn, kicker, tittel, tittelUthevet, ingress, ingressUthevet, knapper, foto, merke, tall, prioritet = false, fotoKunMobil = false, fotoEkstra = [],
+  bakgrunn, kicker, tittel, tittelUthevet, ingress, ingressUthevet, knapper, foto, merke, tall, prioritet = false, fotoKunMobil = false, fotoEkstra = [], skjerm = false,
 }) {
   return (
-    <section className={['sp-hero hero-ramme', foto ? '' : 'uten-foto', fotoKunMobil ? 'ramme-skjult' : ''].filter(Boolean).join(' ')}>
+    <section className={['sp-hero hero-ramme', foto ? '' : 'uten-foto', fotoKunMobil ? 'ramme-skjult' : '', skjerm ? 'hero-skjerm' : ''].filter(Boolean).join(' ')}>
       <div className="bg">
         <img
           className="foto"
@@ -106,18 +111,7 @@ export default function RammeHero({
           </div>
         ) : null}
       </div>
-      <div className="wrap sp-tall-wrap">
-        <ul className="sp-tall" aria-label={tall.label}>
-          {tall.punkter.map((p) => (
-            <li key={p.tittel}>
-              <strong>{p.tittel}</strong>
-              <span className="lang">{p.tekst}</span>
-              {p.kort ? <span className="tall-kort" aria-hidden="true">{p.kort}</span> : null}
-              {p.kilde ? <small>{p.kilde}</small> : null}
-            </li>
-          ))}
-        </ul>
-      </div>
+      <HeroPunkter label={tall.label} punkter={tall.punkter} />
     </section>
   )
 }

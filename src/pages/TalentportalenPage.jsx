@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import JefeLayout from '../components/jefe/JefeLayout'
+import HeroPunkter from '../components/jefe/HeroPunkter'
 import { trackEvent } from '../lib/analytics'
 import {
   HERO, TALL, TUR, FUNKSJONER, SLIK, FORDELER, KONTAKT_TAL,
@@ -59,7 +60,7 @@ function Knapper({ liste }) {
 
 function Hero() {
   return (
-    <section className="sp-hero">
+    <section className="sp-hero hero-skjerm">
       <div className="bg">
         <img className="foto" src={HERO.bilde.src} width={HERO.bilde.width} height={HERO.bilde.height} alt="" />
       </div>
@@ -100,13 +101,15 @@ function Hero() {
           </div>
         </div>
       </div>
+      <HeroPunkter label={TALL.label} punkter={TALL.punkter} kunSkrivebord />
     </section>
   )
 }
 
+// En móvil, la franja de siempre; en escritorio los mismos puntos van al pie del hero.
 function Tall() {
   return (
-    <section className="tall" aria-label={TALL.label}>
+    <section className="tall kun-mobil" aria-label={TALL.label}>
       <div className="wrap">
         <ul>
           {TALL.punkter.map((p) => (
