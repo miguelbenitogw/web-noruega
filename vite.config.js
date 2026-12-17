@@ -10,6 +10,17 @@ import { parseTourChapters } from './src/lib/talentTour.js'
 // docenas de frases. Este módulo virtual lo parsea en build y entrega solo los
 // capítulos ya extraídos. El prerender usa el mismo parser, así que la página
 // hidratada y el HTML estático leen exactamente lo mismo.
+// Vite reescribe la etiqueta del script de entrada y se come blocking="render".
+// Se lo devolvemos en el HTML final: el navegador no pinta hasta que main.jsx
+// ha cargado la página actual y la ha pintado (ver main.jsx).
+const renderBlokkering = () => ({
+  name: 'gw-render-blokkering',
+  transformIndexHtml: {
+    order: 'post',
+    handler: (html) => html.replace(/<script type="module" crossorigin src="(\/assets\/index-[^"]+\.js)"><\/script>/, '<script type="module" crossorigin blocking="render" src="$1"></script>'),
+  },
+})
+
 const TOUR_ID = 'virtual:talent-tour'
 const TOUR_FILE = path.resolve('public/tutorial-talent-portal/index.html')
 
@@ -32,7 +43,7 @@ const talentTour = () => ({
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), talentTour()],
+  plugins: [react(), talentTour(), renderBlokkering()],
   build: {
     rollupOptions: {
       output: {
