@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { Fragment, useEffect, useId, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import JefeLayout from '../components/jefe/JefeLayout'
 import MedieLogo from '../components/jefe/MedieLogo'
@@ -74,17 +74,89 @@ function Bidrag() {
             <p><strong>{BIDRAG.avslutning}</strong></p>
           </LesMer>
         </div>
-        <div className="problem-fakta">
-          {BIDRAG.fakta.map((f) => (
-            <div key={f.tall} className="faktum">
-              <b>{f.tall}</b>
-              {f.tekst}
-              <small><Tekst deler={f.kilde} /></small>
-            </div>
-          ))}
-        </div>
+        <BidragTall />
       </div>
     </section>
+  )
+}
+
+/*
+ * Las tres cifras de «Vårt bidrag», con la cifra como protagonista: tarjetas
+ * navy con el número (oppdelt.tall) en blanco y enorme, el complemento («av
+ * kommunene») en medio, la frase a cuerpo y la fuente pequeña. Se lee igual
+ * que antes: «81 % av kommunene sier at…» (los trozos llevan sus espacios).
+ *
+ * El tamaño del número se ajusta a su ancho: --em es el ancho estimado del
+ * número en em, y el CSS hace font-size:min(tope, 100cqi / --em), así «81 %»
+ * sale enorme y «121 000» cabe entero a 360 px sin salirse de la tarjeta.
+ * En móvil son un carrusel; la tarjeta que está a la vista enciende su filete.
+ */
+// «17 av 100» → [«17», « av » (pequeño), «100»]; «81 %» → [«81», « %» (pequeño)].
+const tallStykker = (tall) =>
+  tall.split(/(\s*%|\s+av\s+)/).filter(Boolean).map((t) => ({ t, liten: /%|av/.test(t) }))
+
+// Ancho aproximado en em de Poppins 700 con letter-spacing -.04em; lo pequeño va a .42em.
+const tallBredde = (stykker) =>
+  stykker.reduce((sum, { t, liten }) => sum + [...t].reduce((s, c) => {
+    const b = /\d/.test(c) ? 0.53 : /\s/.test(c) ? 0.2 : 0.58
+    return s + (liten ? b * 0.42 : b)
+  }, 0), 0)
+
+function Faktum({ f, aktiv }) {
+  const d = f.oppdelt
+  // Si los trozos no reconstruyen la cifra exacta, se pinta la cifra entera (no inventar texto).
+  const ok = d && [d.for, d.tall, d.etter].filter(Boolean).join(' ') === f.tall
+  if (!ok) {
+    return (
+      <div className="faktum">
+        <b>{f.tall}</b>
+        {f.tekst}
+        <small><Tekst deler={f.kilde} /></small>
+      </div>
+    )
+  }
+  const stykker = tallStykker(d.tall)
+  return (
+    <div className={`faktum${aktiv ? ' er-aktiv' : ''}`} style={{ '--em': tallBredde(stykker).toFixed(2) }}>
+      <b className="bt-linje">
+        {d.for ? <span className="bt-for">{d.for} </span> : null}
+        <span className="bt-stor">
+          {stykker.map((s, i) => (s.liten
+            ? <span key={i} className="bt-liten">{s.t}</span>
+            : <Fragment key={i}>{s.t}</Fragment>))}
+        </span>
+        {d.etter ? <span className="bt-etter"> {d.etter}</span> : null}
+      </b>
+      <span className="bt-tekst"> {f.tekst}</span>
+      <small><Tekst deler={f.kilde} /></small>
+    </div>
+  )
+}
+
+function BidragTall() {
+  const ref = useRef(null)
+  const [aktiv, setAktiv] = useState(0)
+
+  // Móvil: la tarjeta que está a la vista en el carrusel lleva el filete encendido.
+  useEffect(() => {
+    const boks = ref.current
+    if (!boks || typeof IntersectionObserver === 'undefined') return undefined
+    const kort = [...boks.children]
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) setAktiv(kort.indexOf(e.target))
+      })
+    }, { root: boks, threshold: 0.6 })
+    kort.forEach((k) => io.observe(k))
+    return () => io.disconnect()
+  }, [])
+
+  return (
+    <div ref={ref} className="problem-fakta bt">
+      {BIDRAG.fakta.map((f, i) => (
+        <Faktum key={f.tall} f={f} aktiv={i === aktiv} />
+      ))}
+    </div>
   )
 }
 
