@@ -57,17 +57,17 @@ export const HVORFOR = {
     {
       tittel: 'En fast jobb',
       tekst: 'Mange sykepleiere i Spania går fra kontrakt til kontrakt. I Norge får de en fast stilling og kan planlegge livet.',
-      bilde: { src: `${M}gwk-syk-glad-pa-vakt-800.webp`, width: 800, height: 600, alt: 'Glad sykepleier på vakt', pos: '55% 35%' },
+      bilde: { src: `${M}gwk-no-to-pa-vakt-1080.webp`, width: 1080, height: 810, alt: 'To sykepleiere fra Global Working på vakt i Norge', pos: '50% 35%' },
     },
     {
       tittel: 'Tid til pasientene',
       tekst: 'De ønsker en hverdag der det er tid til god pleie, og ikke bare til å rekke over flest mulig pasienter.',
-      bilde: { src: `${M}gwk-syk-tre-pa-jobb-525.webp`, width: 525, height: 700, alt: 'Tre sykepleiere fra Global Working sammen på jobb', pos: '50% 28%' },
+      bilde: { src: `${M}gwk-no-vakt-smil-1080.webp`, width: 1080, height: 1440, alt: 'Smilende sykepleier på vakt på et norsk sykehjem', pos: '50% 18%' },
     },
     {
       tittel: 'Faglig utvikling',
       tekst: 'Selvstendig ansvar, flat struktur og muligheter for videreutdanning er viktig for mange.',
-      bilde: { src: `${M}gwk-syk-medisinrom-525.webp`, width: 525, height: 700, alt: 'Sykepleier i uniform på medisinrommet', pos: '50% 72%' },
+      bilde: { src: `${M}gwk-no-undersokelse-1080.webp`, width: 1080, height: 1443, alt: 'Sykepleier fra Global Working på et undersøkelsesrom i Norge', pos: '50% 40%' },
     },
     {
       tittel: 'Balanse i hverdagen',
@@ -102,7 +102,7 @@ export const VEIEN = {
       tekst: 'Intervju om fagbakgrunn, erfaring og språkevne – og ikke minst motivasjonen for å jobbe som sykepleier i Norge. Ikke alle går videre.',
     },
     {
-      bilde: { src: `${M}gwk-syk-norsklaerer-900.webp`, width: 900, height: 599, alt: 'Norsklærer underviser hos Global Working', posSmal: '40% 50%' },
+      bilde: { src: `${M}gwk-norskkurs-klasse-1080.webp`, width: 1080, height: 719, alt: 'Norskkurs hos Global Working: læreren underviser klassen', posSmal: '60% 50%' },
       merkelapp: '650+ timer',
       tittel: 'Norskkurs',
       tekst: [
@@ -140,7 +140,7 @@ export const VEIEN = {
       ],
     },
     {
-      bilde: { src: `${M}gwk-syk-trehus-fjord-420.webp`, width: 420, height: 560, alt: 'Sykepleier fra Global Working foran tradisjonelle trehus og en fjord', pos: '50% 55%' },
+      bilde: { src: `${M}gwk-no-sykehjem-flagg-1080.webp`, width: 1080, height: 1440, alt: 'To sykepleiere fra Global Working på et norsk sykehjem med det norske flagget', pos: '50% 45%' },
       tittel: 'Oppstart og oppfølging',
       tekst: 'Egen koordinator, norsktalende rådgiver og jevnlige møter med sykepleieren og kommunen.',
     },

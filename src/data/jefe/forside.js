@@ -25,9 +25,11 @@ export const HERO = {
   },
   // Se alternan con `foto` en el hero móvil para que se vea personal trabajando.
   fotoEkstra: [
+    { src: '/assets/media/gwk-no-sykehjem-flagg-1080.webp', width: 1080, height: 1440, objectPosition: '50% 45%' },
     { src: '/assets/media/gwk-syk-autoriserte-avdeling-900.webp', width: 900, height: 675, objectPosition: '42% 50%' },
-    { src: '/assets/media/livet-helse-1024.webp', width: 1024, height: 768, objectPosition: '45% 50%' },
-    { src: '/assets/media/gwk-syk-medisinrom-525.webp', width: 525, height: 700, objectPosition: '50% 40%' },
+    { src: '/assets/media/gwk-no-korridor-to-1080.webp', width: 1080, height: 1440, objectPosition: '50% 35%' },
+    { src: '/assets/media/gwk-norskkurs-klasse-1080.webp', width: 1080, height: 719, objectPosition: '55% 50%' },
+    { src: '/assets/media/gwk-no-medisinrom-erfaren-640.webp', width: 640, height: 853, objectPosition: '50% 40%' },
   ],
   merke: { tittel: 'Fast ansatt', tekst: 'Kommunen ansetter dem i fast stilling' },
   kicker: 'For helse- og omsorgstjenestene i kommunen',

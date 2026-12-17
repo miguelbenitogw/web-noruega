@@ -203,7 +203,7 @@ export default function Nyheter() {
                 >
                   <a
                     href={`/nyheter/${article.slug}`}
-                    onClick={() => trackEvent('news_read_more_click', { slug: article.slug })}
+                    onClick={() => trackEvent('news_card_click', { slug: article.slug, location: 'nyheter' })}
                     className="grid gap-x-10 gap-y-3 py-7 transition-colors hover:bg-frost
                                sm:grid-cols-12 sm:px-5 sm:-mx-5"
                     aria-label={`${nyheter.readArticleLabel}: ${title}`}

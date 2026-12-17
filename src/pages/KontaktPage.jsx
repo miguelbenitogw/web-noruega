@@ -121,13 +121,13 @@ export default function KontaktPage() {
           <div className="kt-hode">
             <h2 id="kt-personer-heading">{mer.heading || c.heading}</h2>
             <p>{mer.description}</p>
-            <div className="kt-generell">
+            <div className="kt-generell" data-track-location="kontakt_generell">
               <h3>{KONTOR.oslo.navn}</h3>
               <a href={GENERELL.epost.href}>{GENERELL.epost.label}</a>
               <a href={GENERELL.telefon.href}>{GENERELL.telefon.label}</a>
             </div>
           </div>
-          <ul className="kt-folk">
+          <ul className="kt-folk" data-track-location="kontaktperson">
             {(kontakter || []).map((k) => {
               const foto = kontaktFoto(k)
               return (
@@ -194,7 +194,7 @@ export default function KontaktPage() {
               <div>
                 <h3>{c.officeTitle}</h3>
                 <RikTekstJefe value={c.officeAddress} />
-                <Lenkepil href={K.mapsHref} target="_blank" rel="noopener noreferrer">{c.mapsLabel}</Lenkepil>
+                <Lenkepil href={K.mapsHref} target="_blank" rel="noopener noreferrer" data-track="map_click" data-track-office="alicante">{c.mapsLabel}</Lenkepil>
               </div>
             </div>
           </div>
@@ -242,7 +242,7 @@ function Skjema({ c, form, errors, status, handleChange, handleSubmit, reset }) 
   const sender = status === 'sending'
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} noValidate aria-labelledby="kt-skjema-tittel" aria-busy={sender || undefined}>
+    <form ref={formRef} onSubmit={handleSubmit} data-track-form="kontakt" noValidate aria-labelledby="kt-skjema-tittel" aria-busy={sender || undefined}>
       <div className="kt-skjema-topp">
         <h2 id="kt-skjema-tittel">{c.formTitle}</h2>
         <p>{c.formSubtitle}</p>

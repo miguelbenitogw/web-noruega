@@ -175,14 +175,20 @@ export function setAnalyticsConsent(granted) {
   return true
 }
 
+/**
+ * Manda un evento a GA4. Devuelve `true` si se envió y `false` si no (sin
+ * consentimiento o sin ID configurado), para quien necesite reintentar luego.
+ * Convención: nombres y parámetros en snake_case; nada de datos personales.
+ */
 export function trackEvent(eventName, params = {}) {
-  if (!analyticsInitialized || !window.gtag || !isAnalyticsConfigured()) return
+  if (!analyticsInitialized || !window.gtag || !isAnalyticsConfigured()) return false
   const payload = {
     ...getDefaultEventContext(),
     ...params,
     ...(import.meta.env.DEV ? { debug_mode: true } : {}),
   }
   window.gtag('event', eventName, payload)
+  return true
 }
 
 export function trackPageView(path) {

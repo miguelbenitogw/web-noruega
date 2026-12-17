@@ -106,6 +106,8 @@ export default function VideoLightbox({ id, tittel, etikett = 'Se video', tekst,
         className="vl-knapp"
         aria-haspopup="dialog"
         onClick={() => setApen(true)}
+        data-track="video_play"
+        data-track-video-id={id}
       >
         <span className="vl-bilde">
           <img src={bilde?.src || miniatyr(id)} srcSet={bilde?.srcSet} sizes={bilde?.srcSet ? '(min-width: 768px) 280px, 200px' : undefined} width="720" height="1280" alt="" loading="lazy" decoding="async" />

@@ -1033,8 +1033,15 @@ const START = []; CHAPTERS.reduce((a, c, i) => (START[i] = a, a + c.dur), 0);
 let ci = 0, t = 0, fired = 0, tweens = [], playing = false, userPaused = false, onScreen = true, hostPaused = false, inst = false, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lastTs = 0;
 
+/* Avisa a la página que la incrusta (mismo origen) de cada capítulo: la usa
+   /talentportalen para medir hasta dónde llega el visitante. Sin padre, nada. */
+function notifyHost(msg) {
+  if (window.parent === window) return;
+  try { window.parent.postMessage(msg, location.origin); } catch (e) { /* sin padre accesible */ }
+}
 function enter(i, instant) {
   ci = (i + N) % N; chIdx = ci; t = 0; fired = 0; tweens = []; curCap = null;
+  notifyHost({type: 'gw-tur:kapittel', nr: ci + 1, total: N, navn: DICT.nb['ch' + (ci + 1)] || ''});
   unhl(); if (ci === 0) { cursor.classList.remove('on'); }
   $$('.scene').forEach(s => s.classList.toggle('on', s.dataset.scene === CHAPTERS[ci].scene));
   const prevInst = inst; if (instant) { inst = true; player.classList.add('inst'); }
@@ -1115,6 +1122,7 @@ if (deckEl) new ResizeObserver(() => {
 
 /* misc */
 $('#cta').href = CTA_URL; $('#cta').target = CTA_TARGET;
+$('#cta').addEventListener('click', () => notifyHost({type: 'gw-tur:cta'}));
 document.addEventListener('visibilitychange', () => { onScreen = !document.hidden; setPlaying(); });
 if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting && !document.hidden; setPlaying(); }, {threshold: .25}).observe(wrap);
 /* La página que la incrusta puede pausarla (p. ej. mientras la abre en grande en

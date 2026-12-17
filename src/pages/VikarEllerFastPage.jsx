@@ -118,7 +118,7 @@ function Sammenligning() {
   const v = useVariant('tabell', TABELL) // TEMPORAL
   if (v) return <SammenligningVariant v={v} data={SAMMENLIGNING} />
   return (
-    <section className="full sammenligning">
+    <section className="full sammenligning" data-track-view="sammenligning">
       <div className="wrap">
         <div className="sml-intro">
           <h2>{SAMMENLIGNING.tittel}</h2>
