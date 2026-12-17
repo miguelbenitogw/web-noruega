@@ -7,6 +7,7 @@
  */
 
 import { KONTAKT } from './felles.js'
+import { KLIPP } from './videoklipp.js'
 
 const M = '/assets/media/'
 const CAMBRIDGE = 'https://support.cambridgeenglish.org/hc/en-gb/articles/202838506-Guided-learning-hours'
@@ -114,12 +115,14 @@ export const VEIEN = {
       bilde: { src: `${M}gwk-syk-ovingsrom-helsenorsk-900.webp`, width: 900, height: 600, alt: 'Øvingsrom der sykepleierne øver på helsenorsk', posSmal: '4% 70%' },
       merkelapp: 'Fagspråk',
       tittel: 'Helsenorsk',
+      klipp: KLIPP.helsenorskKlassen,
       tekst: 'Rapport, ISBAR, NEWS2, legemidler, dokumentasjon og samtaler med pasienter og pårørende – øvd i vårt eget øvingsrom.',
     },
     {
       bilde: { src: `${M}gwk-syk-samtale-nordmenn-525.webp`, width: 525, height: 700, alt: 'Sykepleiere i samtale med nordmenn', pos: '50% 40%', posSmal: '70% 40%' },
       merkelapp: 'Kultur',
       tittel: 'Norsk arbeidsliv',
+      klipp: KLIPP.samtaleassistent,
       tekst: 'Flat struktur, medvirkning, tillit og direkte kommunikasjon. De møter også nordmenn og øver på hverdagssamtaler.',
     },
     {

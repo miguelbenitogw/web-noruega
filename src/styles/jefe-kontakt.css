@@ -256,3 +256,8 @@
   .gwk.p-kt .kt-spinner{animation:none}
   .gwk.p-kt .kt-spm summary::after{transition:none}
 }
+
+/* Clip de Gro dentro de su tarjeta: la miniatura no hereda el tamaño de la
+   foto de la persona (.kt-folk img). */
+.gwk.p-kt .kt-folk .kt-klipp{margin-top:12px}
+.gwk.p-kt .kt-folk .vl img{width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0;object-position:50% 50%;background:none}

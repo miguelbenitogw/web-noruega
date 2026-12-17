@@ -3,6 +3,7 @@ import { Tekst } from '../components/jefe/Tekst'
 import { Fold, LesMer } from '../components/jefe/Mobil'
 import VideoLightbox from '../components/jefe/VideoLightbox'
 import RammeHero from '../components/jefe/RammeHero'
+import { KLIPP } from '../data/jefe/videoklipp'
 import '../styles/jefe-sykepleierne.css'
 import '../styles/movil-v4-sider.css'
 import {
@@ -129,6 +130,9 @@ function Steg({ s, nr }) {
         {s.merkelapp && <span className="merkelapp">{s.merkelapp}</span>}
         <h3>{s.tittel}</h3>
         <p><Tekst deler={s.tekst} /></p>
+        {s.klipp ? (
+          <VideoLightbox variant="kompakt" fil={s.klipp} tittel={s.klipp.tittel} etikett="Se klipp" tekst={s.klipp.tekst} />
+        ) : null}
       </div>
     </li>
   )
@@ -188,6 +192,7 @@ function Sprak() {
         </div>
         <div className="sp-video">
           <VideoLightbox id={v.id} tittel={v.title} etikett={v.etikett} tekst={v.tekst} />
+          <VideoLightbox variant="kompakt" fil={KLIPP.hvordanErNorsken} tittel={KLIPP.hvordanErNorsken.tittel} etikett="Se klipp" tekst={KLIPP.hvordanErNorsken.tekst} />
         </div>
         {/* En móvil, la nota y las fuentes se pliegan tras «Mer om språknivået»;
             en escritorio LesMer devuelve los dos párrafos tal cual. */}

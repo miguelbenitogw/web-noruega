@@ -117,3 +117,12 @@
   .gwk.p-vik .distrikt-fotos img:first-child{left:0;top:0;width:320px;height:68%}
   .gwk.p-vik .distrikt-fotos img:last-child{right:8px;bottom:8px;width:240px;height:calc(50% - 8px);outline:8px solid #fff}
 }
+
+/* Clip «Ikke et vikarbyrå» bajo la entradilla de «Når er vi riktig partner?» */
+.gwk.p-sub.p-vik .behov .hode .behov-klipp{margin-top:20px}
+/* En móvil «Når er vi riktig partner?» va sobre navy: rótulos claros. */
+@media (max-width:767px){
+  .gwk.p-sub.p-vik .behov .behov-klipp .vl-etikett{color:var(--lysbla, #9EC0E8)}
+  .gwk.p-sub.p-vik .behov .behov-klipp .vl-tittel{color:#fff}
+  .gwk.p-sub.p-vik .behov .behov-klipp .vl-knapp:focus-visible .vl-bilde{outline-color:var(--fokus, #9EC0E8)}
+}

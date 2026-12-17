@@ -57,3 +57,25 @@
   .vl .vl-bilde img,.vl .vl-spill{transition:none}
   .vl .vl-knapp:hover .vl-bilde img{transform:none}
 }
+
+/* ---------- Vídeo propio (prop `fil`) ---------- */
+.vl .vl-ramme video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000;object-fit:contain}
+.vl .vl-ramme video:focus-visible{outline:2px solid var(--fokus, #9EC0E8);outline-offset:-2px}
+/* Duración en la esquina de la miniatura */
+.vl .vl-tid{position:absolute;right:6px;bottom:6px;z-index:1;padding:1px 6px;border-radius:4px;background:rgba(3,16,42,.72);color:#fff;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:500;font-size:11px;line-height:1.5;font-variant-numeric:tabular-nums}
+
+/* ---------- variant="kompakt": miniatura pequeña con el rótulo al lado ----------
+   Para tarjetas y pasos: no abre hueco, ocupa una fila. Igual en escritorio y móvil. */
+.vl.vl-kompakt{width:auto;max-width:100%}
+.vl.vl-kompakt .vl-knapp{flex-direction:row;align-items:center;gap:12px}
+.vl.vl-kompakt .vl-bilde{flex:0 0 56px;width:56px;border-radius:var(--radius-sm, 8px)}
+.vl.vl-kompakt .vl-spill{width:28px;height:28px;margin:-14px 0 0 -14px}
+.vl.vl-kompakt .vl-spill svg{width:14px;height:14px;margin-left:2px}
+.vl.vl-kompakt .vl-tid{right:3px;bottom:3px;padding:0 4px;font-size:10px}
+.vl.vl-kompakt .vl-tekst{flex:1 1 auto;min-width:0;gap:2px}
+.vl.vl-kompakt .vl-tittel{font-size:var(--fs-small, 14px)}
+@media (max-width:767px){
+  .vl.vl-kompakt{width:100%}
+  .vl.vl-kompakt .vl-bilde{flex:0 0 64px;width:64px}
+  .vl.vl-kompakt .vl-tittel{font-size:var(--fs-small, 14px)}
+}
