@@ -86,11 +86,11 @@ export default {
       },
       fontFamily: {
         // Display geométrico de marca
-        heading: ['Poppins', 'system-ui', 'sans-serif'],
+        heading: ['Poppins', 'Poppins Fallback', 'system-ui', 'sans-serif'],
         // Serif editorial para texto de lectura
-        body: ['Newsreader', 'Georgia', 'serif'],
+        body: ['Newsreader', 'Newsreader Fallback', 'Georgia', 'serif'],
         // Interfaz: botones, navegación, etiquetas, datos
-        ui: ['Poppins', 'system-ui', 'sans-serif'],
+        ui: ['Poppins', 'Poppins Fallback', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         // ── Escala de cuerpo e interfaz ───────────────────────────────────

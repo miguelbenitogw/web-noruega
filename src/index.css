@@ -1,5 +1,6 @@
-/* Fonts are loaded via <link> in index.html (non-render-blocking).
+/* Fuentes autoalojadas: @font-face en styles/fonter.css (nada de Google Fonts).
    Display: Poppins (marca). Texto: Newsreader (serif editorial). */
+@import './styles/fonter.css';
 
 @tailwind base;
 @tailwind components;

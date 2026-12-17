@@ -87,7 +87,7 @@
 .gwk.gwk.p-sub :is(.sidehero:has(> .bg), .sp-hero, .kt-hero) h1{color:var(--navy);font-size:var(--fs-h1-sub);line-height:1.04;max-width:none}
 .gwk.gwk.p-sub :is(.sidehero:has(> .bg), .sp-hero) h1 span{color:var(--oransje);display:inline}
 .gwk.gwk.p-sub :is(.sidehero:has(> .bg), .sp-hero, .kt-hero) .kicker{color:var(--bla)}
-.gwk.gwk.p-sub :is(.sidehero:has(> .bg) p.ingress, .kt-hero .kt-ingress){font-family:"Voces",sans-serif;font-size:var(--fs-lead);line-height:1.45;color:var(--gra);max-width:none}
+.gwk.gwk.p-sub :is(.sidehero:has(> .bg) p.ingress, .kt-hero .kt-ingress){font-family:"Voces","Voces Fallback",sans-serif;font-size:var(--fs-lead);line-height:1.45;color:var(--gra);max-width:none}
 .gwk.gwk.p-sub :is(.sidehero:has(> .bg), .sp-hero, .kt-hero) :is(.knapper,.kt-direkte){margin-top:4px}
 .gwk.gwk.p-sub :is(.sidehero:has(> .bg), .sp-hero, .kt-hero) .knapp{min-height:52px;padding-inline:12px;justify-content:center;text-align:center}
 .gwk.gwk.p-sub .kt-hero .knapp-linje{color:var(--navy);border-color:var(--navy);background:none}
@@ -125,7 +125,7 @@
 /* .sp-hero (sykepleierne, talentportalen): una frase, la destacada */
 .gwk.gwk.p-sub .sp-hero .ingress{font-size:0;line-height:0;max-width:none}
 .gwk.gwk.p-sub .sp-hero .ingress br{display:none}
-.gwk.gwk.p-sub .sp-hero .ingress span{font-family:"Voces",sans-serif;font-size:var(--fs-lead);font-weight:600;line-height:1.45;color:var(--navy)}
+.gwk.gwk.p-sub .sp-hero .ingress span{font-family:"Voces","Voces Fallback",sans-serif;font-size:var(--fs-lead);font-weight:600;line-height:1.45;color:var(--navy)}
 
 /* /sykepleierne: las cuatro cifras debajo de la tarjeta, en 2 × 2, sin filete */
 .gwk.gwk.p-sub .sp-hero.hero-ramme .sp-tall-wrap{padding:20px 20px 0}

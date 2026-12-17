@@ -8,7 +8,7 @@
 /* Cabecera: la sidehero del diseño, sin foto (es un documento). */
 .gwk.p-jur .jur-hero{background:var(--navy) linear-gradient(135deg,#062A6A 0%,#0B3A85 100%)}
 .gwk.p-jur .jur-hero h1{max-width:20ch}
-.gwk.p-jur .jur-oppdatert{color:var(--lysbla);font-family:"Poppins",sans-serif;font-size:var(--fs-small)}
+.gwk.p-jur .jur-oppdatert{color:var(--lysbla);font-family:"Poppins","Poppins Fallback",sans-serif;font-size:var(--fs-small)}
 
 /* Documento */
 .gwk.p-jur section.jur-dok{padding:var(--section-y) 0;background:#fff}
@@ -25,7 +25,7 @@
 /* Apartados numerados */
 .gwk.p-jur .jur-del{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 24px;padding:clamp(28px,3vw,40px) 0;border-top:1px solid var(--linje);scroll-margin-top:calc(var(--nav-h) + 16px)}
 .gwk.p-jur .jur-del:last-child{border-bottom:1px solid var(--linje)}
-.gwk.p-jur .jur-nr{font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-label);letter-spacing:1.75px;color:var(--bla);padding-top:6px}
+.gwk.p-jur .jur-nr{font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:var(--fs-label);letter-spacing:1.75px;color:var(--bla);padding-top:6px}
 .gwk.p-jur .jur-tekst{display:flex;flex-direction:column;gap:14px;min-width:0}
 .gwk.p-jur .jur-tekst h2{font-size:clamp(20px,1rem + .6vw,24px);line-height:1.25}
 .gwk.p-jur .jur-tekst p,.gwk.p-jur .jur-tekst li{max-width:var(--text-max);color:#3D4657;font-size:var(--fs-body);line-height:1.7}
@@ -38,9 +38,9 @@
 .gwk.p-jur .jur-tabell{overflow-x:auto;border:1px solid var(--linje);border-radius:var(--radius-md);margin-top:4px}
 .gwk.p-jur .jur-tabell:focus-visible{outline:2px solid var(--bla);outline-offset:3px}
 .gwk.p-jur .jur-tabell table{width:100%;border-collapse:collapse;font-size:var(--fs-small);line-height:1.5;min-width:640px}
-.gwk.p-jur .jur-tabell caption{text-align:left;padding:14px 16px 4px;font-family:"Poppins",sans-serif;font-weight:600;color:var(--navy);font-size:var(--fs-small)}
+.gwk.p-jur .jur-tabell caption{text-align:left;padding:14px 16px 4px;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;color:var(--navy);font-size:var(--fs-small)}
 .gwk.p-jur .jur-tabell th,.gwk.p-jur .jur-tabell td{text-align:left;vertical-align:top;padding:12px 16px;border-top:1px solid var(--linje);color:#3D4657}
-.gwk.p-jur .jur-tabell thead th{background:var(--gw-celle);font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-label);letter-spacing:.6px;text-transform:uppercase;color:var(--navy)}
+.gwk.p-jur .jur-tabell thead th{background:var(--gw-celle);font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:var(--fs-label);letter-spacing:.6px;text-transform:uppercase;color:var(--navy)}
 .gwk.p-jur .jur-tabell tbody th{font-weight:600;color:var(--navy)}
 .gwk.p-jur .jur-kode tbody th{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap}
 
@@ -87,7 +87,7 @@
   .gwk.p-jur .jur-tabell tr{display:block;border:1px solid var(--linje);border-radius:var(--radius-md);padding:12px 16px;margin-bottom:12px}
   .gwk.p-jur .jur-tabell th,.gwk.p-jur .jur-tabell td{display:block;border:0;padding:4px 0}
   .gwk.p-jur .jur-kode tbody th{white-space:normal;overflow-wrap:anywhere}
-  .gwk.p-jur .jur-tabell td::before{content:attr(data-label);display:block;font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-label);letter-spacing:.6px;text-transform:uppercase;color:var(--navy)}
+  .gwk.p-jur .jur-tabell td::before{content:attr(data-label);display:block;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:var(--fs-label);letter-spacing:.6px;text-transform:uppercase;color:var(--navy)}
 }
 
 /* 404 */
@@ -95,7 +95,7 @@
 .gwk.p-jur .ikke-funnet ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .gwk.p-jur .ikke-funnet li a{display:flex;flex-direction:column;gap:6px;height:100%;min-height:44px;padding:22px 24px;background:var(--kort);border-radius:var(--radius-lg);text-decoration:none;color:var(--navy);transition:background .2s var(--ease)}
 .gwk.p-jur .ikke-funnet li a:hover{background:#E6ECF7}
-.gwk.p-jur .ikke-funnet li b{font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-h3)}
+.gwk.p-jur .ikke-funnet li b{font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:var(--fs-h3)}
 .gwk.p-jur .ikke-funnet li span{font-size:var(--fs-small);color:#3D4657}
 .gwk.p-jur .ikke-funnet .jur-adresse{margin-top:28px;font-size:var(--fs-small);color:var(--gra)}
 @media (max-width:767px){

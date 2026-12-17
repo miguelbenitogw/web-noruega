@@ -820,8 +820,8 @@ const siteContent = {
         body: 'Forhåndsbildene av videoene hentes fra YouTube (i.ytimg.com). Selve videoen lastes først når du klikker på den, fra youtube-nocookie.com. Når videoen spilles av, kan YouTube lagre informasjon i nettleseren din (informasjonskapsler eller lokal lagring) etter Googles egne regler. Starter du ikke videoen, lastes ikke YouTube-spilleren.',
       },
       {
-        heading: 'Skrifttyper fra Google Fonts',
-        body: 'Skrifttypene på nettstedet hentes fra Google Fonts. Det setter ingen informasjonskapsler, men Google får IP-adressen din når skrifttypene lastes. Se [personvernerklæringen](/personvern).',
+        heading: 'Skrifttyper',
+        body: 'Skrifttypene på nettstedet lastes fra vår egen server. Det settes ingen informasjonskapsler, og ingen opplysninger sendes til tredjeparter.',
       },
       {
         heading: 'Slette informasjonskapsler i nettleseren',

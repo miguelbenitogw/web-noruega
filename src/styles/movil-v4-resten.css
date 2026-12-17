@@ -52,7 +52,7 @@
 .gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn .sep{display:none}
 .gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn .lema{font-size:var(--fs-label);line-height:1.3}
 .gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn-lenker{display:flex;gap:8px 24px}
-.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn-lenker a{font-family:"Poppins",sans-serif;font-weight:500;font-size:var(--fs-body);color:var(--navy)}
+.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn-lenker a{font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:500;font-size:var(--fs-body);color:var(--navy)}
 .gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn-copy{font-size:var(--fs-small);line-height:1.5;color:var(--gra)}
 .gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn-copy a{min-height:44px}
 .gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn .fotokreditt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;padding-top:8px;border-top:1px solid var(--linje);line-height:1.4}
@@ -156,12 +156,12 @@
 /* Piezas de Mobil.jsx (LesMer, Fold) fuera de .gwk: mismo aspecto que dentro. */
 :not(.gwk) > #main-content .mv-lesmer,:not(.gwk) > #main-content .mv-lesmer-inn{display:flex;flex-direction:column;gap:16px}
 :not(.gwk) > #main-content .mv-lesmer-inn[hidden]{display:none}
-:not(.gwk) > #main-content .mv-lesmer-knapp{all:unset;box-sizing:border-box;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;font-family:"Poppins",sans-serif;font-weight:500;font-size:16px;color:#215CA5}
+:not(.gwk) > #main-content .mv-lesmer-knapp{all:unset;box-sizing:border-box;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:500;font-size:16px;color:#215CA5}
 :not(.gwk) > #main-content .bg-navy-deep .mv-lesmer-knapp{color:#9EC0E8}
 :not(.gwk) > #main-content .mv-chev{flex:none;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
 :not(.gwk) > #main-content [aria-expanded="true"] > .mv-chev{transform:rotate(180deg)}
 :not(.gwk) > #main-content :is(.mv-lesmer-knapp, .mv-fold-tittel button):focus-visible{outline:2px solid #215CA5;outline-offset:3px;border-radius:2px}
-:not(.gwk) > #main-content .mv-fold-tittel button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;cursor:pointer;font-family:"Poppins",sans-serif;font-weight:600;font-size:16px;line-height:1.3;color:#062A6A}
+:not(.gwk) > #main-content .mv-fold-tittel button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;cursor:pointer;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:16px;line-height:1.3;color:#062A6A}
 :not(.gwk) > #main-content .mv-fold-inn[hidden]{display:none}
 
 /* ==========================================================================

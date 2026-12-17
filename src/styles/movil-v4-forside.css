@@ -73,9 +73,9 @@
 .gwk.gwk.p-home #vikar-eller-fast table.sml thead tr{padding:0;border:0}
 .gwk.gwk.p-home #vikar-eller-fast table.sml :is(th,td){display:block;width:auto;padding:0;border:0;background:none;text-align:left}
 .gwk.gwk.p-home #vikar-eller-fast table.sml thead th:first-child{display:none}
-.gwk.gwk.p-home #vikar-eller-fast table.sml thead th{padding:0 0 10px;border-bottom:3px solid #C9D3E3;border-radius:0;font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-small);line-height:1.3;letter-spacing:0;text-transform:none;color:var(--gra)}
+.gwk.gwk.p-home #vikar-eller-fast table.sml thead th{padding:0 0 10px;border-bottom:3px solid #C9D3E3;border-radius:0;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:var(--fs-small);line-height:1.3;letter-spacing:0;text-transform:none;color:var(--gra)}
 .gwk.gwk.p-home #vikar-eller-fast table.sml thead th.gw-kol{border-bottom-color:var(--navy);color:var(--navy)}
-.gwk.gwk.p-home #vikar-eller-fast table.sml tbody th{grid-column:1 / -1;font-family:"Poppins",sans-serif;font-weight:600;font-size:var(--fs-label);line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--meta)}
+.gwk.gwk.p-home #vikar-eller-fast table.sml tbody th{grid-column:1 / -1;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:var(--fs-label);line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--meta)}
 .gwk.gwk.p-home #vikar-eller-fast table.sml td{font-size:var(--fs-body);line-height:1.4}
 .gwk.gwk.p-home #vikar-eller-fast table.sml td::before,.gwk.gwk.p-home #vikar-eller-fast table.sml td svg{content:none;display:none}
 .gwk.gwk.p-home #vikar-eller-fast table.sml td.vikar-kol{color:var(--gra);font-weight:400}
