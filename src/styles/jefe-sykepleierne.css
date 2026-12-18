@@ -171,6 +171,13 @@
 /* El clip va en el móvil realista de StilleKlipp (.sk-mobil): aquí solo el
    ancho; el alto del móvil ≈ 1,96 × ancho, acotado por la pantalla. */
 .gwk.p-sub.p-b2.p-syk .hs-klipp{width:min(clamp(240px, 19vw, 280px), calc((100svh - 200px) / 1.96))}
+/* Desde tableta, el texto se centra con el MÓVIL, no con móvil + botones: los
+   botones salen del flujo debajo del móvil y la rejilla reserva su sitio. */
+@media (min-width:768px){
+  .gwk.p-sub.p-b2.p-syk .hs-klipp{position:relative}
+  .gwk.p-sub.p-b2.p-syk .hs-klipp .sk-knapper{position:absolute;top:100%;left:0;right:0;margin-top:14px}
+  .gwk.p-sub.p-b2.p-syk .hs-grid{padding-bottom:64px}
+}
 .gwk.p-sub.p-b2.p-syk .hs-tekst{display:flex;flex-direction:column;gap:14px}
 .gwk.p-sub.p-b2.p-syk .hs-tekst h2{margin:0}
 .gwk.p-sub.p-b2.p-syk .hs-ingress{margin:0;font-size:var(--fs-body);line-height:1.55;color:var(--gra)}

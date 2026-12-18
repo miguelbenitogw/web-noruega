@@ -139,8 +139,21 @@
   .gwk.p-sub.p-vik .behov .behov-med-video .behov-kort{grid-area:kort;align-self:stretch;justify-content:center}
   .gwk.p-sub.p-vik .behov .sk.behov-frem{width:220px}
 }
+/* Desde 1024: más ancho y menos alto. El texto ocupa más ancho, la tarjeta
+   navy ya no se estira y sus tres puntos van en tres columnas; el móvil baja
+   un poco para quedarse a la altura de la columna de texto. */
 @media (min-width:1024px){
-  .gwk.p-sub.p-vik .behov .sk.behov-frem{width:clamp(236px, 17vw, 256px)}
+  .gwk.p-sub.p-vik .behov .rutenett.behov-med-video{grid-template-columns:minmax(0,720px) auto;gap:24px clamp(40px, 5vw, 88px)}
+  .gwk.p-sub.p-vik .behov .behov-med-video .hode{max-width:none}
+  .gwk.p-sub.p-vik .behov .behov-med-video .hode p{max-width:64ch}
+  .gwk.p-sub.p-vik .behov .behov-med-video .behov-kort{align-self:start;padding:28px 32px}
+  .gwk.p-sub.p-vik .behov .behov-med-video .behov-kort ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px}
+  .gwk.p-sub.p-vik .behov .sk.behov-frem{width:clamp(180px, 13vw, 196px);position:relative}
+  /* El texto se centra con el móvil: pie y botones salen del flujo, debajo. */
+  .gwk.p-sub.p-vik .behov .rutenett.behov-med-video{grid-template-rows:auto auto;padding-bottom:110px}
+  .gwk.p-sub.p-vik .behov .behov-frem :is(.sk-knapper,.sk-tekst){position:absolute;left:-40px;right:-40px;text-align:center}
+  .gwk.p-sub.p-vik .behov .behov-frem .sk-tekst{top:calc(100% + 12px)}
+  .gwk.p-sub.p-vik .behov .behov-frem .sk-knapper{top:calc(100% + 64px);justify-content:center}
 }
 @media (max-width:767px){
   .gwk.p-sub.p-vik .behov .sk.behov-frem{width:min(62vw, 250px, calc(58svh / 1.96));margin-inline:auto}
