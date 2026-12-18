@@ -5,6 +5,7 @@ import VideoLightbox from '../components/jefe/VideoLightbox'
 import VideoPar from '../components/video/VideoPar'
 import StilleKlipp from '../components/jefe/StilleKlipp'
 import RammeHero from '../components/jefe/RammeHero'
+import { useLaereVariant, FraKlassen, Klasserommet, StegKlipp } from '../components/jefe/LaereVarianter'
 import { KLIPP } from '../data/jefe/videoklipp'
 import '../styles/jefe-sykepleierne.css'
 import '../styles/movil-v4-sider.css'
@@ -48,12 +49,15 @@ function Foto({ b }) {
 }
 
 export default function SykepleiernePage() {
+  // TEMPORAL: ?laere=a|b|c|d enseña las alternativas (LaereVarianter.jsx).
+  const laere = useLaereVariant()
   return (
-    <JefeLayout scope="p-sub p-b2 p-syk" aktiv="/sykepleierne" kontakt={KONTAKT_SYK}>
+    <JefeLayout scope={`p-sub p-b2 p-syk${laere ? ` laere-${laere}` : ''}`} aktiv="/sykepleierne" kontakt={KONTAKT_SYK}>
       <Hero />
-      <HorSelv />
+      {laere === 'c' ? <FraKlassen /> : <HorSelv />}
       <Hvorfor />
-      <Veien />
+      <Veien laere={laere} />
+      {laere === 'b' ? <Klasserommet /> : null}
       <Sprak />
     </JefeLayout>
   )
@@ -156,11 +160,12 @@ function Hvorfor() {
   )
 }
 
-function Steg({ s, nr }) {
+function Steg({ s, nr, klippISteg }) {
+  const klipp = klippISteg && s.klipp
   return (
-    <li>
-      <div className="sb">
-        <Foto b={s.bilde} />
+    <li className={klipp ? 'lv-steg-li' : undefined}>
+      <div className={klipp ? 'sb sb-klipp' : 'sb'}>
+        {klipp ? <StegKlipp fil={s.klipp} /> : <Foto b={s.bilde} />}
         <span className="nr">{nr}</span>
       </div>
       <div className="st">
@@ -179,15 +184,15 @@ function Steg({ s, nr }) {
 // la ruta como pareja (sistema de vídeo, patrón C). La ruta es navy en móvil.
 const VEI_KLIPP = VEIEN.steg.filter((s) => s.klipp).map((s) => s.klipp)
 
-function Veien() {
+function Veien({ laere }) {
   return (
     <section className="vei" id={VEIEN.id}>
       <div className="wrap stack">
         <Hode d={VEIEN} />
         <ol className="stegrute">
-          {VEIEN.steg.map((s, i) => <Steg key={s.tittel} s={s} nr={i + 1} />)}
+          {VEIEN.steg.map((s, i) => <Steg key={s.tittel} s={s} nr={i + 1} klippISteg={laere === 'a'} />)}
         </ol>
-        {VEI_KLIPP.length ? (
+        {VEI_KLIPP.length && !laere ? (
           <VideoPar className="vei-klipp gv-par-panel" tittel="Se hvordan de lærer" klipp={VEI_KLIPP} mork morkNar="mobil" />
         ) : null}
       </div>

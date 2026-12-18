@@ -65,6 +65,22 @@ export const HOR_SELV = {
   lenke: { tekst: 'Hva betyr B1+/B2 i praksis?', href: '#b1' },
 }
 
+// TEMPORAL (mockups ?laere=b|c, src/components/jefe/LaereVarianter.jsx):
+// textos de las alternativas a «Se hvordan de lærer». Las líneas bajo cada
+// clip son el `tekst` de KLIPP; las cifras de B salen de TALL.
+export const LAERE = {
+  b: {
+    kicker: 'Klasserommet',
+    tittel: 'Se hvordan de lærer',
+    ingress: 'Helsenorsk i klassen og samtaler med samtaleassistenten – to korte klipp fra språkskolen vår.',
+  },
+  c: {
+    kicker: 'Hvordan er norsken?',
+    tittel: 'Fra klasserommet til samtalen',
+    ingress: 'Tre korte klipp fra språkskolen vår: helsenorsk i klassen, samtaleassistenten og en sykepleier som svarer – på norsk.',
+  },
+}
+
 // «De kommer for å bli»: mosaico editorial. Cada pieza lleva su foto de fondo
 // (`bilde`), el encuadre (`pos`) y, si la foto tiene lugar o momento, un pie
 // corto (`sted`). Todas son fotos reales que las sykepleierne han compartido
