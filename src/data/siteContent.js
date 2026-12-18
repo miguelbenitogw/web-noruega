@@ -344,7 +344,7 @@ const siteContent = {
     heroTitle: 'Helsenorsk',
     heroSubtitle: 'Helsenorsk er yrkesrettet norsk for helsepersonell: fagterminologi og pasientkommunikasjon for jobb i norsk helsetjeneste. Helsenorsk inngår i opptil 650 timer norskopplæring på vår egen språkskole i Alicante, og undervises av sykepleiere som har jobbet i Norge.',
     heroImageUrl: IMAGES.norsklaererSkriver,
-    heroImageAlt: 'Helsenorsk undervisning i Alicante',
+    heroImageAlt: 'Norsklærer skriver norske ord på tavlen i en helsenorsk-time',
     introTitle: 'Helsenorsk: yrkesrettet norsk for arbeid i helsesektoren',
     introP1: 'Hos Global Working lærer kandidatene norsk med et tydelig mål: å kunne bruke språket trygt i arbeidshverdagen i norsk helsetjeneste.',
     introP2: 'Derfor er helsenorsk en sentral del av språkopplæringen vår. Her får sykepleiere, helsefagarbeidere og annet helsepersonell undervisning som er spesielt rettet mot de ulike situasjonene de vil møte i jobb i norske kommuner.',

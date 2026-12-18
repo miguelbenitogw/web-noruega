@@ -13,7 +13,9 @@ import * as jefeSykepleierne from '../src/data/jefe/sykepleierne.js'
 import * as jefeTalentportalen from '../src/data/jefe/talentportalen.js'
 import * as jefeNyheter from '../src/data/jefe/nyheter.js'
 import { KONTAKT as JEFE_KONTAKT } from '../src/data/jefe/felles.js'
-import { HERO as KONTAKT_HERO } from '../src/data/jefe/kontakt.js'
+import { KLIPP, FILM } from '../src/data/jefe/videoklipp.js'
+import * as jefeKontakt from '../src/data/jefe/kontakt.js'
+import { OM_OSS } from '../src/data/jefe/om-oss.js'
 // Los nodos JSON-LD salen del mismo módulo que usa src/lib/seo.js: una sola
 // fuente para el grafo que lee Google y el que pone el navegador.
 import {
@@ -32,6 +34,7 @@ import {
   faqFromVikar,
   buildContactNodes,
   buildVideoNode,
+  buildClipNode,
   buildBreadcrumbNode,
   buildWebPageNode as buildWebPageNodeShared,
   buildArticleNode,
@@ -74,6 +77,14 @@ const buildExtraNodes = (route, url) => {
     const video = buildVideoNode(url, { id: extras.video.id, name: extras.video.title })
     if (!video) throw new Error(`prerender: el vídeo ${extras.video.id} de ${url} no tiene uploadDate en siteContent.homeVideos.`)
     nodes.push(video)
+  }
+  // Clips propios (MP4 en public/assets/media/video): un VideoObject por clip.
+  if (extras.clips) {
+    for (const fil of extras.clips) {
+      const node = buildClipNode(url, fil)
+      if (!node) throw new Error(`prerender: el clip ${fil?.slug} de ${url} no tiene lastetOpp.`)
+      nodes.push(node)
+    }
   }
   return nodes.filter(Boolean)
 }
@@ -147,6 +158,11 @@ const JEFE_IKKE_TEKST = new Set([
   'chipsLabel', 'brodsmule', 'ny', 'r', 'cx', 'cy',
   // La cifra partida (forside BIDRAG.fakta[].oppdelt) repite `tall`: no se lee dos veces.
   'oppdelt',
+  // Datos de los clips de vídeo (videoklipp.js): ni el slug, ni la duración, ni la
+  // transcripción (esa va en el VideoObject del JSON-LD) son texto de la página.
+  'slug', 'varighet', 'lastetOpp', 'transkripsjon', 'poster',
+  // Número de paso («01», «02»): el <ol> ya lo numera.
+  'nr',
 ])
 const isTekstDel = (p) => p && typeof p === 'object' && !Array.isArray(p)
   && ['t', 'a', 'b', 'i', 's', 'br'].some((k) => k in p)
@@ -212,6 +228,82 @@ const omOssFounderHtml = () => {
     : `<p>${esc(signature)}</p>`
 }
 
+
+// /om-oss: lo que pinta OmOssPage, de las mismas claves de contenido (omOssComp,
+// omOssTeam, omOssOffices). Los miembros del equipo no van: nombres y fotos de
+// personas que la empresa aún tiene que confirmar para la web noruega.
+const omOssSections = () => {
+  const om = content.omOssComp || {}
+  const team = content.omOssTeam || {}
+  const off = content.omOssOffices || {}
+  const intervju = OM_OSS.intervjuLenke
+  return [
+    section(om.heading, [
+      richTextToHtml(om.p1),
+      richTextToHtml(om.p2),
+      omOssFounderHtml(),
+      `<p><a href="${esc(intervju.href)}">${esc(intervju.label)}</a></p>`,
+      listOf(om.stats, (st) => `${esc(st.value)}: ${esc(st.label)}`),
+      listOf(om.values, (v) => `<strong>${esc(v.title)}</strong>: ${esc(v.desc)}`),
+    ].join('')),
+    section(team.heading, [
+      team.description ? `<p>${esc(team.description)}</p>` : '',
+      team.videoHeading ? `<p>${esc(team.videoHeading)}</p>` : '',
+    ].join('')),
+    section(off.heading, [
+      richTextToHtml(off.description),
+      off.officeName ? `<p>${esc(off.officeName)}: ${esc(off.officeAddress)}</p>` : '',
+    ].join('')),
+  ].join('')
+}
+
+// /spansk-i-alicante/helsenorsk: todas las secciones de content.helsenorsk en el
+// orden en que las pinta HelsenorskPage. `...Title` abre una sección, `...P1…P4`
+// son sus párrafos, `...Items` su lista y `...ListIntro` la frase que la presenta.
+// Las claves de imagen, de botón y del hero (que ya salen como h1/descripción) se saltan.
+const helsenorskSections = () => {
+  const h = content.helsenorsk || {}
+  const out = []
+  let open = false
+  const close = () => { if (open) out.push('</section>'); open = false }
+  for (const [k, v] of Object.entries(h)) {
+    if (/^(hero|breadcrumb)/.test(k) || /(Image|Label|Button)/.test(k)) continue
+    if (k === 'heroSubtitle') continue
+    if (/Title$/.test(k) && typeof v === 'string') {
+      close()
+      out.push(`<section><h2>${esc(v)}</h2>`)
+      open = true
+    } else if (/P\d$|ListIntro$/.test(k) && typeof v === 'string') {
+      out.push(`<p>${esc(v)}</p>`)
+    } else if (/Items$/.test(k)) {
+      out.push(listOf(v, (i) => esc(i)))
+    }
+  }
+  close()
+  return `<p>${esc(h.heroSubtitle || '')}</p>` + out.join('')
+}
+
+// /kontakt: lo que pinta KontaktPage (src/data/jefe/kontakt.js + contacts y
+// kontaktComp de useContent). «Teamet bak» no va: nombres y fotos del equipo
+// pendientes de confirmar por la empresa (ver el PENDIENTE en kontakt.js).
+const kontaktSections = () => {
+  const { HERO, STEG, BEVIS, SPORSMAL, KONTOR, GENERELL } = jefeKontakt
+  const kc = content.kontaktComp || {}
+  const off = content.omOssOffices || {}
+  return [
+    jefeTilHtml({ ingress: HERO.ingress, knapper: HERO.knapper }, '', 1),
+    `<section>${jefeTilHtml(STEG, '', 0)}</section>`,
+    `<section>${jefeTilHtml(BEVIS, '', 0)}</section>`,
+    buildContactsBody(),
+    `<p>E-post: ${esc(GENERELL.epost.label)}. Telefon: ${esc(GENERELL.telefon.label)}.</p>`,
+    `<section>${jefeTilHtml(SPORSMAL, '', 0)}</section>`,
+    section(off.heading, [
+      `<p>Oslo: ${esc(KONTOR.oslo.navn)}, ${esc(KONTOR.oslo.adresse)}</p>`,
+      kc.officeTitle ? `<p>${esc(kc.officeTitle)}: ${esc(kc.officeAddress)}</p>` : '',
+    ].join('')),
+  ].join('')
+}
+
 // ── Portada ──────────────────────────────────────────────────────────────────
 // No está en ROUTES (sale de index.html). TIENEN que ser los de DEFAULT_SEO en
 // seo.js y los de index.html; check-seo-sync compara los tres.
@@ -259,6 +351,8 @@ const ROUTES = {
       audienceType: 'Norske kommuner',
       // Las cinco preguntas visibles de «Det kommunene spør om».
       faq: 'vikar',
+      // El clip «Global Working er ikke et vikarbyrå» (StilleKlipp en «behov»).
+      clips: [KLIPP.ikkeVikarbyra],
     },
   },
   '/sykepleierne': {
@@ -273,8 +367,9 @@ const ROUTES = {
     // Talentportalen dentro): se escribe una vez, como en /talentportalen.
     kontaktBody: jefeSykepleierne.KONTAKT_SYK,
     related: ['/vikar-eller-fast-sykepleier', '/talentportalen', 'news:autorisasjon-sykepleiere-eu', 'news:praktisk-norsk', 'news:evaluere-norsk-spraak'],
-    // El Short de la profesora de noruego (sección #b1, VideoLightbox).
-    extras: { video: jefeSykepleierne.SPRAK.video },
+    // El Short de la profesora de noruego (sección #b1, VideoLightbox) y los tres
+    // clips propios: «Hør dem selv» y los dos de «Klasserommet».
+    extras: { video: jefeSykepleierne.SPRAK.video, clips: [KLIPP.hvordanErNorsken, KLIPP.helsenorskKlassen, KLIPP.samtaleassistent] },
   },
   '/nyheter': {
     schemaType: 'CollectionPage',
@@ -328,8 +423,9 @@ const ROUTES = {
     breadcrumbName: 'Om oss',
     // Los porcentajes del equipo y la certificación salen de omOssComp en
     // publishedContent: es lo que pinta /om-oss después de JavaScript.
-    bodyExtra: '<h2>Hvem er Global Working?</h2><p>Global Working ble grunnlagt i 2014 og har hovedkontor og egen språkskole i Alicante, Spania, og kontor i Oslo. Vi er over 50 ansatte: 25 % av teamet er psykologer som jobber med seleksjon og oppfølging, og 50 % er språklærere. Prosessene våre er ISO 9001:2015-sertifisert av TÜV Nord for språkundervisning og internasjonal rekruttering.</p><p>Vi er et rekrutteringsselskap, ikke et vikarbyrå: virksomheten som ansetter kandidaten blir arbeidsgiver, og målet er faste, langvarige ansettelser.</p>',
-    sections: omOssFounderHtml,
+    // El cuerpo sale de omOssComp / omOssTeam / omOssOffices (omOssSections): es
+    // lo que pinta /om-oss después de JavaScript, con la cita del fundador.
+    sections: omOssSections,
     related: ['/vikar-eller-fast-sykepleier', '/sykepleierne', 'news:pablo-intervju'],
     // El <FAQ /> de esta página solo existe después de que corra React. Las seis
     // preguntas —incluida «Hva koster det å bruke Global Working?»— son
@@ -342,10 +438,9 @@ const ROUTES = {
     faqBody: true,
     // El h1 que pinta OmOssPage (omOssHero.h1), no el title.
     h1: content.omOssHero?.h1,
-    // El vídeo de esta página («Bli med rundt», MP4 propio; en YouTube es el
-    // Short KC5OgaAj_VM) no tiene fecha de subida confirmada: sin uploadDate
-    // no se declara como VideoObject.
-    extras: { faq: 'published' },
+    // «Bli med rundt»: el clip «Hvem vi er», el del fundador y la película
+    // entera, todos MP4 propios con fecha de subida (videoklipp.js).
+    extras: { faq: 'published', clips: [KLIPP.hvemViEr, KLIPP.grunnleggeren, FILM] },
   },
   '/kontakt': {
     schemaType: 'ContactPage',
@@ -356,10 +451,10 @@ const ROUTES = {
     keywords: 'kontakt Global Working, rekruttering kontakt, samarbeid Norge',
     breadcrumbName: 'Kontakt',
     // El h1 del hero rediseñado (src/data/jefe/kontakt.js), el mismo que pinta React.
-    h1: KONTAKT_HERO.tittel,
-    bodyExtra: '<h2>Ta kontakt med oss</h2><p>Har du spørsmål om rekruttering, samarbeid eller kandidatportalen? Vi svarer gjerne. E-post: kontakt@globalworking.no. Telefon: +47 408 98 448. Kontor: Oscars gate 27, 0352 Oslo, og Avenida de la Albufereta 44, Alicante, Spania.</p>',
-    // La lista de personas se genera de `contacts` (ver buildContactsBody).
-    contactsBody: true,
+    h1: jefeKontakt.HERO.tittel,
+    // Hero, «Hva skjer etter at dere tar kontakt», bevis, rådgivere, preguntas y
+    // oficinas: lo que pinta KontaktPage (kontaktSections).
+    sections: kontaktSections,
     extras: { kind: 'contacts' },
   },
   '/spansk-i-alicante': {
@@ -405,7 +500,8 @@ const ROUTES = {
     parent: { name: 'Spansk i Alicante', path: '/spansk-i-alicante' },
     // El h1 que pinta HelsenorskPage (helsenorsk.heroTitle), no el title.
     h1: content.helsenorsk?.heroTitle,
-    bodyExtra: '<h2>Helsenorsk: yrkesrettet norsk for helsesektoren</h2><p>Helsenorsk er et sentralt spor i Global Workings opplæringsprogram. Som en del av opptil 650 timer norskopplæring bygger sykepleiere og helsefagarbeidere opp et fagspråk knyttet til situasjoner de vil møte i norsk helsetjeneste. Programmet inkluderer simuleringer av realistiske arbeidssituasjoner, og undervises av spanske sykepleiere som selv har gått gjennom Global Working-programmet og jobbet i Norge.</p><p>Alle kandidatene må bestå B1-eksamen i norsk; målet settes ut fra rollen, ofte opp mot B2. Kommunen kan intervjue kandidatene og vurdere språket selv før ansettelse.</p>',
+    // El cuerpo sale de content.helsenorsk, en el orden de HelsenorskPage.
+    sections: helsenorskSections,
     related: ['/sykepleierne', '/vikar-eller-fast-sykepleier', 'news:praktisk-norsk', 'news:evaluere-norsk-spraak'],
     extras: {
       kind: 'course',
@@ -418,6 +514,7 @@ const ROUTES = {
       audienceType: 'Sykepleiere og helsefagarbeidere',
       // El mismo Short que /sykepleierne (HELSENORSK_VIDEO en HelsenorskPage).
       video: jefeSykepleierne.SPRAK.video,
+      clips: [KLIPP.helsenorskKlassen],
     },
   },
   '/personvern': {
@@ -914,6 +1011,12 @@ const LLMS_NEWS_MARKER = '<!--LLMS-NEWS-->'
 // «2500+» escrito a mano en llms.txt se queda viejo el día que cambie en
 // publishedContent, y ese archivo es justo el que leen los LLM.
 const LLMS_STATS_MARKER = '<!--LLMS-STATS-->'
+// B1+/B2, pasos de «Slik forbereder vi sykepleierne», comparación vikar/fast y
+// vídeos: salen de src/data/jefe/*.js, igual que lo que pinta la web.
+const LLMS_SPRAK_MARKER = '<!--LLMS-SPRAK-->'
+const LLMS_VEIEN_MARKER = '<!--LLMS-VEIEN-->'
+const LLMS_VIKAR_MARKER = '<!--LLMS-VIKAR-->'
+const LLMS_VIDEO_MARKER = '<!--LLMS-VIDEO-->'
 
 // El orden importa: quien paga es el responsable de personal de una kommune,
 // así que lo que contrata va arriba. Solo rutas indexables: mandar a un LLM a
@@ -932,9 +1035,69 @@ const LLMS_PAGE_ORDER = [
 /** Title sin la marca: «Sykepleierne: språknivå og autorisasjon | Global Working» → «Sykepleierne: …». */
 const utenMerke = (title) => String(title).replace(/\s+[|–]\s+Global Working( Norge)?$/, '')
 
+/** Trozos { t | b | i | s | a } de los datos del jefe → texto plano. */
+const llmsPlain = (v) => (Array.isArray(v)
+  ? v.map((p) => (typeof p === 'string' ? p : (p.t ?? p.b ?? p.i ?? p.s ?? p.a ?? ''))).join('')
+  : String(v ?? ''))
+
+/** B1+/B2: la escala A1–C2, lo que hacen desde el primer día y lo que tarda (SPRAK de sykepleierne.js). */
+const llmsSprak = () => {
+  const S = jefeSykepleierne.SPRAK
+  return [
+    llmsPlain(S.ingress),
+    ...S.skala.map((n) => `- ${n.nivaa} ${n.tekst}: ${n.timer}`),
+    llmsPlain(S.kilde),
+    `${S.klarer.tittel}: ${S.klarer.punkter.map((p) => p.replace(/\.$/, '')).join('; ')}.`,
+    `${S.tarTid.tittel}: ${S.tarTid.punkter.join('; ')}.`,
+    llmsPlain(S.merknad),
+  ].join('\n')
+}
+
+/** Los siete pasos de VEIEN (sykepleierne.js), en su orden. */
+const llmsVeien = () => jefeSykepleierne.VEIEN.steg
+  .map((s, i) => `${i + 1}. ${s.tittel}${s.merkelapp ? ` (${s.merkelapp})` : ''}: ${llmsPlain(s.tekst)}`)
+  .join('\n')
+
+/** Cifras de «Vårt bidrag» (forside.js), pregunta de coste/plazo y la tabla de /vikar-eller-fast-sykepleier. */
+const llmsVikar = () => {
+  const V = jefeVikar
+  const S = jefeForside
+  const fakta = S.BIDRAG.fakta.map((f) => `- ${f.tall} ${llmsPlain(f.tekst)} (${llmsPlain(f.kilde)})`)
+  const tabell = V.SAMMENLIGNING.rader.map((r) => `- ${r.omrade}. ${V.SAMMENLIGNING.kolVikar}: ${r.vikar}. ${V.SAMMENLIGNING.kolGw}: ${llmsPlain(r.gw)}.`)
+  return [
+    ...fakta,
+    `- ${V.KOSTNAD.avsnitt[0]}`,
+    `- ${V.OPPFOLGING.ingress.replace(/:$/, '.')} ${V.OPPFOLGING.punkter.join('; ')}.`,
+    `- ${V.KOSTNAD.uthevet}`,
+    '',
+    `${V.SAMMENLIGNING.tittel}:`,
+    ...tabell,
+    '',
+    ...V.SPORSMAL.punkter.map((p) => `- ${llmsPlain(p.sp)} ${llmsPlain(p.svar)}`),
+  ].join('\n')
+}
+
+/** Vídeos propios por clip, con las páginas donde salen (las rutas con extras.clips). */
+const llmsVideo = () => {
+  const porKlipp = new Map()
+  for (const [p, route] of Object.entries(ROUTES)) {
+    for (const fil of route.extras?.clips || []) {
+      if (route.robots) continue
+      if (!porKlipp.has(fil.slug)) porKlipp.set(fil.slug, { fil, sider: [] })
+      porKlipp.get(fil.slug).sider.push(`${SITE_URL}${p}`)
+    }
+  }
+  const linjer = [...porKlipp.values()].map(({ fil, sider }) => (
+    `- ${fil.tittel} (${fil.varighet}). Vises på ${sider.join(' og ')}. Video: ${SITE_URL}${fil.mp4} Undertekster (bokmål, WebVTT): ${SITE_URL}${fil.vtt}`
+  ))
+  const yt = jefeSykepleierne.SPRAK.video
+  linjer.push(`- ${yt.title}: YouTube Short https://www.youtube.com/shorts/${yt.id} (vises på ${SITE_URL}/sykepleierne og ${SITE_URL}/spansk-i-alicante/helsenorsk)`)
+  return linjer.join('\n')
+}
+
 const writeLlmsTxt = async (articles) => {
   const raw = await readFile(LLMS_SRC, 'utf8')
-  for (const marker of [LLMS_PAGES_MARKER, LLMS_NEWS_MARKER, LLMS_STATS_MARKER]) {
+  for (const marker of [LLMS_PAGES_MARKER, LLMS_NEWS_MARKER, LLMS_STATS_MARKER, LLMS_SPRAK_MARKER, LLMS_VEIEN_MARKER, LLMS_VIKAR_MARKER, LLMS_VIDEO_MARKER]) {
     if (!raw.includes(marker)) {
       throw new Error(
         `prerender: public/llms.txt no contiene ${marker}. Las listas de páginas y ` +
@@ -979,6 +1142,10 @@ const writeLlmsTxt = async (articles) => {
     .replace(LLMS_PAGES_MARKER, pages)
     .replace(LLMS_NEWS_MARKER, news)
     .replace(LLMS_STATS_MARKER, stats)
+    .replace(LLMS_SPRAK_MARKER, llmsSprak())
+    .replace(LLMS_VEIEN_MARKER, llmsVeien())
+    .replace(LLMS_VIKAR_MARKER, llmsVikar())
+    .replace(LLMS_VIDEO_MARKER, llmsVideo())
 
   await writeFile(LLMS_OUT, out, 'utf8')
   return { pages: LLMS_PAGE_ORDER.length + 1, news: articles.length }
@@ -1032,12 +1199,12 @@ const run = async () => {
     description: HOME_DESCRIPTION,
     breadcrumbs: null,
     extraContent: [
-      jefeTilHtml({ kicker: f.HERO.kicker, ingress: f.HERO.ingress, ingressUthevet: f.HERO.ingressUthevet, chips: f.HERO.chips }, '', 1),
+      jefeTilHtml({ kicker: f.HERO.kicker, ingress: f.HERO.ingress, ingressUthevet: f.HERO.ingressUthevet, knapper: [f.HERO.knappHoved], chips: f.HERO.chips }, '', 1),
       tallHtml,
       `<section>${jefeTilHtml(f.BIDRAG, '', 0)}</section>`,
       `<section>${jefeTilHtml(f.KART, '', 0)}${kommunerHtml}</section>`,
       `<section>${jefeTilHtml(f.SPORSMAL, '', 0)}</section>`,
-      `<section>${jefeTilHtml(f.VIKAR_ELLER_FAST, '', 0)}<ul>${f.VIKAR_ELLER_FAST.rader
+      `<section>${jefeTilHtml({ ...f.VIKAR_ELLER_FAST, rader: null }, '', 0)}<ul>${f.VIKAR_ELLER_FAST.rader
         .map((r) => `<li>${esc(r.omrade)}: ${esc(f.VIKAR_ELLER_FAST.kolonner.vikar)} – ${esc(r.vikar)}. ${esc(f.VIKAR_ELLER_FAST.kolonner.gw)} – ${esc(r.gw)}.</li>`)
         .join('')}</ul></section>`,
       `<section><h2>${esc(f.MEDIA.tittel)}</h2><p>${esc(f.MEDIA.tekst)}</p><ul>${f.MEDIA.saker
