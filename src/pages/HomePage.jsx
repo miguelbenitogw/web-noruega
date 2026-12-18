@@ -119,11 +119,13 @@ function Faktum({ f, aktiv }) {
   return (
     <div className={`faktum${aktiv ? ' er-aktiv' : ''}`} style={{ '--em': tallBredde(stykker).toFixed(2) }}>
       <b className="bt-linje">
-        {d.for ? <span className="bt-for">{d.for} </span> : null}
-        <span className="bt-stor">
-          {stykker.map((s, i) => (s.liten
-            ? <span key={i} className="bt-liten">{s.t}</span>
-            : <Fragment key={i}>{s.t}</Fragment>))}
+        <span className="bt-tall">
+          {d.for ? <span className="bt-for">{d.for} </span> : null}
+          <span className="bt-stor">
+            {stykker.map((s, i) => (s.liten
+              ? <span key={i} className="bt-liten">{s.t}</span>
+              : <Fragment key={i}>{s.t}</Fragment>))}
+          </span>
         </span>
         {d.etter ? <span className="bt-etter"> {d.etter}</span> : null}
       </b>

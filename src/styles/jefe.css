@@ -1062,4 +1062,14 @@
   .gwk.p-home .problem .wrap{flex-wrap:nowrap;align-items:center}
   .gwk.p-home .problem-tekst{flex:1 1 0;min-width:0}
   .gwk.p-home .problem-fakta.bt{flex:1.35 1 0;min-width:0}
+  /* Cada cifra en dos columnas: el número a la izquierda, ocupando todo el
+     alto de su fila, y a la derecha su explicación (complemento, frase y
+     fuente). La columna del número mide lo mismo en las tres filas. */
+  .gwk.p-home .bt .faktum{--bt-maks:112px;display:grid;grid-template-columns:44% minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:28px;align-items:center;padding:34px 0}
+  .gwk.p-home .bt .bt-linje{display:contents}
+  .gwk.p-home .bt .bt-tall{grid-column:1;grid-row:1 / span 3;align-self:center;display:flex;flex-direction:column}
+  .gwk.p-home .bt .bt-stor{font-size:min(var(--bt-maks),calc(44cqi / var(--em,4)));margin:0}
+  .gwk.p-home .bt .bt-etter{grid-column:2;grid-row:1;align-self:end;margin:0;font-size:var(--fs-h3)}
+  .gwk.p-home .bt .bt-tekst{grid-column:2;grid-row:2;margin-top:6px}
+  .gwk.p-home .bt .faktum small{grid-column:2;grid-row:3;align-self:start}
 }
