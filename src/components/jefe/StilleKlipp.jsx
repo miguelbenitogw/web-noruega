@@ -31,6 +31,14 @@ import '../../styles/video-system.css'
  *   - `pause`: botón «Pause»/«Spill av» para parar el bucle (WCAG 2.2.2,
  *     movimiento de más de 5 s); no sale con movimiento reducido.
  *   - `etikett`: rótulo del botón de sonido; `mork`: sobre navy.
+ *   - `mobil` (por defecto true): el clip va dentro de un móvil realista
+ *     dibujado en CSS (src/styles/stille-klipp.css, .sk-tlf): cuerpo de
+ *     titanio oscuro, Dynamic Island, botones laterales y barra de inicio.
+ *     Todo el dibujo es decorativo (aria-hidden); el <video> conserva su
+ *     aria-label y su pista .vtt. El vídeo 9:16 entra entero en la pantalla
+ *     (franja de estado arriba, barra de inicio abajo): no se recorta nada de
+ *     los subtítulos quemados. `mobil={false}`: el marco sobrio de antes.
+ *     El ancho del móvil lo da la <figure> (.sk) o, si se fija, .sk-tlf.
  */
 
 function Hoyttaler({ av }) {
@@ -70,6 +78,33 @@ function KlippVideo({ fil, videoRef, lyd, veksle, posisjon, className = '' }) {
   )
 }
 
+/** Iconos del botón «Pause»/«Spill av». */
+function PauseIkon({ pauset }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      {pauset
+        ? <path d="M4.5 2.8v10.4a.6.6 0 0 0 .9.5l8.2-5.2a.6.6 0 0 0 0-1L5.4 2.3a.6.6 0 0 0-.9.5z" />
+        : <path d="M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z" />}
+    </svg>
+  )
+}
+
+/** Móvil realista en CSS: solo dibujo (aria-hidden), el vídeo va dentro. */
+function Telefon({ children }) {
+  return (
+    <div className="sk-tlf">
+      <div className="sk-ramme">
+        <span className="sk-tlf-knapper" aria-hidden="true"><i /><i /><i /><i /></span>
+        <div className="sk-skjerm">
+          <span className="sk-tlf-status" aria-hidden="true"><span className="sk-tlf-oy" /></span>
+          {children}
+          <span className="sk-tlf-hjem" aria-hidden="true" />
+        </div>
+      </div>
+    </div>
+  )
+}
+
 /** Botón de sonido. Mide video_play solo al activar el sonido. */
 function LydKnapp({ fil, lyd, veksle, className = '', etikett = 'Hør med lyd', av = 'Slå av lyden' }) {
   // `fil` es el clip que suena (lydFil si lo hay): es el que se mide.
@@ -89,22 +124,22 @@ function LydKnapp({ fil, lyd, veksle, className = '', etikett = 'Hør med lyd', 
   )
 }
 
-/** Marco vertical: vídeo + botón de sonido debajo, fuera de la imagen. */
-export default function StilleKlipp({ fil, lydFil, etikett, pause = false, mork = false, posisjon, className = '', children }) {
+/** Marco vertical (móvil realista por defecto): vídeo + botones debajo, fuera de la imagen. */
+export default function StilleKlipp({ fil, lydFil, etikett, pause = false, mork = false, mobil = true, posisjon, className = '', children }) {
   const lydKlipp = lydFil || fil
   const { videoRef, lyd, veksle, pauset, vekslePause, auto } = useStilleKlipp({ lydSrc: lydFil ? lydFil.mp4 : undefined })
   const lydKnapp = <LydKnapp fil={lydKlipp} lyd={lyd} veksle={veksle} etikett={etikett} />
+  const video = <KlippVideo fil={fil} videoRef={videoRef} lyd={lyd} veksle={veksle} posisjon={posisjon} />
   return (
-    <figure className={['sk', mork ? 'sk-mork' : '', className].filter(Boolean).join(' ')}>
-      <div className="sk-ramme">
-        <KlippVideo fil={fil} videoRef={videoRef} lyd={lyd} veksle={veksle} posisjon={posisjon} />
-      </div>
+    <figure className={['sk', mobil ? 'sk-mobil' : '', mork ? 'sk-mork' : '', className].filter(Boolean).join(' ')}>
+      {mobil ? <Telefon>{video}</Telefon> : <div className="sk-ramme">{video}</div>}
       {pause ? (
         <div className="sk-knapper">
           {lydKnapp}
           {auto && !lyd ? (
             <button type="button" className="sk-pause" onClick={vekslePause}>
-              {pauset ? 'Spill av' : 'Pause'}
+              <PauseIkon pauset={pauset} />
+              <span>{pauset ? 'Spill av' : 'Pause'}</span>
               <span className="sr-only">{pauset ? ' klippet uten lyd' : ' klippet'}</span>
             </button>
           ) : null}

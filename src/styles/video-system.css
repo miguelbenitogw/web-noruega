@@ -3,7 +3,7 @@
 
    Cuatro patrones, de más a menos protagonismo:
      A. StilleKlipp     «destacado» (src/components/jefe/StilleKlipp.jsx, con
-                        className="gv-frem" y `pause`): marco vertical grande, bucle SIN sonido
+                        className="gv-frem" y `pause`): móvil realista en CSS (por defecto), bucle SIN sonido
         mientras se ve (solo clips con subtítulos quemados) y botón «Hør med
         lyd». Uno por página como mucho.
      B. VideoKort       «tarjeta»: póster + duración + título; abre el modal.
@@ -89,7 +89,7 @@
    estilos base en stille-klipp.css) con className="gv-frem" y `pause`.
    Aquí solo el tamaño y el pie (título + duración encima de los botones). */
 .sk.gv-frem{width:clamp(220px, 21vw, 300px);max-width:100%;gap:14px}
-.sk.gv-frem .sk-ramme{box-shadow:var(--shadow-card-hover, 0 2px 6px rgba(6,42,106,.08), 0 14px 32px rgba(6,42,106,.12))}
+.sk.gv-frem:not(.sk-mobil) .sk-ramme{box-shadow:var(--shadow-card-hover, 0 2px 6px rgba(6,42,106,.08), 0 14px 32px rgba(6,42,106,.12))}
 .sk.gv-frem .sk-tekst{order:1;margin-top:2px}
 .sk.gv-frem .sk-knapper{order:2}
 .gv-frem-tittel{font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:500;font-size:var(--fs-body, 16px);line-height:1.35;color:var(--navy, #062A6A)}
@@ -99,6 +99,8 @@
 @media (max-width:767px){
   /* Alto acotado: el marco nunca pasa del 68 % de la pantalla */
   .sk.gv-frem{width:min(72vw, 300px, calc(68svh * 9 / 16))}
+  /* Con el móvil realista (alto ≈ 1,96 × ancho): el móvil no pasa del 60 % */
+  .sk.gv-frem.sk-mobil{width:min(68vw, 280px, calc(60svh / 1.96))}
 }
 
 /* .gv-par-panel: en escritorio, panel blanco con el título a la izquierda y

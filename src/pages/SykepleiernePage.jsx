@@ -63,7 +63,7 @@ export default function SykepleiernePage() {
  * «Hør dem selv» (#hor-selv), justo después del hero: el clip «Hvordan er
  * norsken?» grande, en vertical, en silencio y en bucle mientras se ve
  * (StilleKlipp: lleva los subtítulos quemados, se entiende sin sonido; el
- * botón «Hør med lyd» lo pone con sonido). Al lado, una cita del propio clip y
+ * botón «Hør med lyd» lo pone con sonido; «Pause» para el bucle). Al lado, una cita del propio clip y
  * el enlace a #b1. En móvil: título, clip casi a todo el ancho y la cita.
  */
 function HorSelv() {
@@ -71,7 +71,7 @@ function HorSelv() {
   return (
     <section className="hor-selv" id={d.id} aria-labelledby="hor-selv-tittel">
       <div className="wrap hs-grid">
-        <StilleKlipp fil={KLIPP.hvordanErNorsken} className="hs-klipp" />
+        <StilleKlipp fil={KLIPP.hvordanErNorsken} className="hs-klipp" pause />
         <div className="hs-tekst">
           <p className="kicker">{d.kicker}</p>
           <h2 id="hor-selv-tittel">{d.tittel}</h2>
