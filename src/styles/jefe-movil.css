@@ -33,9 +33,9 @@
    selector de peso 0,5,0; aquí, con más peso, suben a cuerpo. */
 .gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.tall li, .gevinster li, .behov-kort li, .kort p, .grunn p, .tp-funk .grunn p, .stegrute .st p, .liste-kort li, .steg4 p, .bit p, .sp-liste li, .sp-merknad, ul.hake li, .trygghet li, .verdier .kort p, .kart-topp, .forklaring, .merknad){font-size:var(--fs-body);line-height:1.5}
 /* Peldaño small (14): fuentes, metadatos, tarjeta de visita, pie, escala y cifras. */
-.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.tall small, .faktum small, .vk-firma, .vk-adresse, .vk-adresse span, .vk-kontor2, .vk-fot, .bunn, .bunn a, .bunn .tekstknapp, .fotokreditt, .fotokreditt a, .skala-bar li, .skala-bar .timer, .skala-bar .beskr, .sp-kilde, .art-meta, .medie-meta, .trinn li){font-size:var(--fs-small);line-height:1.5}
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.tall small, .faktum small, .vk-firma, .vk-adresse, .vk-adresse span, .vk-kontor2, .vk-fot, .skala-bar li, .skala-bar .timer, .skala-bar .beskr, .sp-kilde, .art-meta, .medie-meta, .trinn li){font-size:var(--fs-small);line-height:1.5}
 /* Etiquetas (13, 600, mayúsculas donde ya lo eran). */
-.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.kicker, .tag, .status, .merkelapp, .stegrute .merkelapp, .spm-tag, .bek-tag, .niva, .medie-merke, .medie-navn, .bunn .lema, .bit-sted, thead th, .natur-rad figcaption, .vl-etikett){font-size:var(--fs-label);line-height:1.3}
+.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.kicker, .tag, .status, .merkelapp, .stegrute .merkelapp, .spm-tag, .bek-tag, .niva, .medie-merke, .medie-navn, .bit-sted, thead th, .natur-rad figcaption, .vl-etikett){font-size:var(--fs-label);line-height:1.3}
 .gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .trinn li::before{font-size:12px}
 /* h3: un solo tamaño (18); 20 solo en la pieza destacada. */
 .gwk.gwk.gwk.gwk:is(.p-home,.p-sub) :is(.mosaikk .bit h3, .mosaikk .bit-l h3, .stegrute .st h3, .mv-fold-tittel, .mv-fold-tittel button){font-size:var(--fs-h3);line-height:1.3}
@@ -332,11 +332,6 @@
 .gwk:is(.p-home,.p-sub) .visittkort-plass{flex:none;width:100%;padding:6px 0 4px}
 .gwk:is(.p-home,.p-sub) .visittkort{max-width:none;transform:rotate(-1deg)}
 
-/* ---------- Pie ---------- */
-.gwk:is(.p-home,.p-sub) .bunn{padding:24px 0 28px}
-.gwk:is(.p-home,.p-sub) .bunn .wrap{flex-direction:column;gap:6px}
-.gwk:is(.p-home,.p-sub) .bunn a,.gwk:is(.p-home,.p-sub) .bunn .tekstknapp{display:inline-flex;align-items:center;min-height:44px}
-.gwk:is(.p-home,.p-sub) .fotokreditt{line-height:1.6}
 
 /* ---------- Listas largas recortadas (VisAlle, Mobil.jsx) ---------- */
 .gwk:is(.p-home,.p-sub) .mv-avkortet[data-mv-vis="3"]>:nth-child(n+4),

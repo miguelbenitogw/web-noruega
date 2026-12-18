@@ -253,12 +253,7 @@
   .gwk:is(.p-home,.p-sub) .visittkort,.gwk:is(.p-home,.p-sub) .visittkort:hover{transform:none}
 }
 
-/* Bunn */
-.gwk:is(.p-home,.p-sub) .bunn{padding:28px 0;font-size:13.5px}
-.gwk:is(.p-home,.p-sub) .bunn .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-.gwk:is(.p-home,.p-sub) .bunn .lema{font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:12.5px;letter-spacing:1.75px;color:var(--navy)}
-.gwk:is(.p-home,.p-sub) .fotokreditt{flex-basis:100%;font-size:12px}
-.gwk:is(.p-home,.p-sub) .fotokreditt a{color:var(--gra)}
+/* Bunn: el pie vive en jefe-bunn.css (lo importa JefeFooter). */
 
 
 /* Kart */
@@ -578,9 +573,6 @@
 /* ==========================================================================
    6. Ajustes propios (no vienen del diseño)
    ========================================================================== */
-/* «Endre samtykke» en el pie: un botón que se ve como los enlaces de al lado. */
-.gwk .bunn .tekstknapp{background:none;border:0;padding:0;margin:0;font:inherit;color:var(--gra);text-decoration:underline;cursor:pointer}
-.gwk .bunn .tekstknapp:hover{color:var(--navy)}
 
 /* ==========================================================================
    7. Acabado (DESIGN.md + plan de acabado)
@@ -649,10 +641,10 @@
 .gwk:is(.p-home,.p-sub) :is(.hode p, .sml-intro p, .problem-tekst p, .kart-tekst > p, .tema-tekst p, .delt-tekst p, .kontakt-tekst p, .bek-kort p, .medie-kort > p:not(.medie-meta), .art-feat p, details p, summary, .knapp, .steg li, .case-tekst blockquote, .case-tekst a, .tp p, .kontakt-venstre .hode p, .felt input, .felt textarea, .merke b, .spm .spm-ingress){font-size:var(--fs-body)}
 .gwk:is(.p-home,.p-sub) .problem-tekst p.bidrag{font-size:var(--fs-h3)}
 /* small: 14 */
-.gwk:is(.p-home,.p-sub) :is(.meny a, .meny .knapp, .chip, .tall li, .faktum, .kart-tall span, .kart-topp, .forklaring, table.sml, table.sml thead th, table.sml tbody th, .bek-kort .lenkepil, .medie-kort .lenkepil, .medie-meta, .medie-kommune, .verktoy span, .eksempler span, .merke, .behov-kort li, .kort p, .grunn p, .tp-funk .grunn p, .stegrute .st p, .stegrute .cta-kort p, .stegrute .cta-kort .knapp, .liste-kort li, .merknad, .video p, .kortvideo figcaption, .steg-kort .t p, .steg4 p, .trinn li, .tur-lenke, .art-kort p, .art-meta, .les, .filter, .bunn, .sitat footer, .tema-tekst .lenkepil, .team-rutenett p, .person .rolle, .person a, .skjema-topp p, .felt label, .felt .feil, .varsel, .stegrute .sb .nr){font-size:var(--fs-small)}
+.gwk:is(.p-home,.p-sub) :is(.meny a, .meny .knapp, .chip, .tall li, .faktum, .kart-tall span, .kart-topp, .forklaring, table.sml, table.sml thead th, table.sml tbody th, .bek-kort .lenkepil, .medie-kort .lenkepil, .medie-meta, .medie-kommune, .verktoy span, .eksempler span, .merke, .behov-kort li, .kort p, .grunn p, .tp-funk .grunn p, .stegrute .st p, .stegrute .cta-kort p, .stegrute .cta-kort .knapp, .liste-kort li, .merknad, .video p, .kortvideo figcaption, .steg-kort .t p, .steg4 p, .trinn li, .tur-lenke, .art-kort p, .art-meta, .les, .filter, .sitat footer, .tema-tekst .lenkepil, .team-rutenett p, .person .rolle, .person a, .skjema-topp p, .felt label, .felt .feil, .varsel, .stegrute .sb .nr){font-size:var(--fs-small)}
 .gwk.p-art .art-meta{font-size:var(--fs-small) !important}
 /* label: 12 */
-.gwk:is(.p-home,.p-sub) :is(.kicker, .tall small, .faktum small, .bek-tag, .niva, .medie-merke, .medie-navn, .bunn .lema, .fotokreditt, thead th, .skala small, .skala .dobbel small, .skala .timer, .skala-kilde, .natur-rad figcaption, .merkelapp, .stegrute .merkelapp, .steg-kort .merkelapp, .status, .tag){font-size:var(--fs-label)}
+.gwk:is(.p-home,.p-sub) :is(.kicker, .tall small, .faktum small, .bek-tag, .niva, .medie-merke, .medie-navn, thead th, .skala small, .skala .dobbel small, .skala .timer, .skala-kilde, .natur-rad figcaption, .merkelapp, .stegrute .merkelapp, .steg-kort .merkelapp, .status, .tag){font-size:var(--fs-label)}
 .gwk.p-tal .trinn li::before,.gwk:is(.p-home,.p-sub) table.sml td::before{font-size:var(--fs-label)}
 .gwk:is(.p-home,.p-sub) :is(.skala b, .skala .dobbel b, .tidslinje .nr){font-size:var(--fs-h3)}
 .gwk:is(.p-home,.p-sub) .kicker{letter-spacing:.12em}
@@ -804,8 +796,6 @@
 .gwk.p-kontakt .person a{min-height:44px}
 .gwk.p-tal .tur-lenke{display:inline-flex;align-items:center;min-height:44px}
 .gwk:is(.p-home,.p-sub) .medie-kort h3 a{display:block;padding-block:4px;min-height:44px}
-.gwk:is(.p-home,.p-sub) .bunn a,.gwk .bunn .tekstknapp{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
-.gwk:is(.p-home,.p-sub) .bunn .wrap{row-gap:0;column-gap:24px}
 .gwk.p-b2 .stegrute .cta-kort .knapp{min-height:44px}
 
 /* ---------- 7.11 Foco visible y movimiento reducido ---------- */

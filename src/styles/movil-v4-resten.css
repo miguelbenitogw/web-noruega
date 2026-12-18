@@ -42,23 +42,7 @@
 .gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .vk-fot{gap:2px 12px;line-height:1.5}
 .gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .vk-kontor2{line-height:1.5}
 
-/* ==========================================================================
-   2. Pie — idea: «quién está detrás y dónde está lo legal». Patrón: bloques
-   apilados; los enlaces legales en una rejilla de 2 columnas de 44 px de alto
-   (antes, una tira de enlaces de 12 px pegados). Los « · » (span.sep) fuera.
-   ========================================================================== */
-.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn{padding:28px 0 32px}
-.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn .wrap{flex-direction:column;align-items:stretch;gap:12px}
-.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn .sep{display:none}
-.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn .lema{font-size:var(--fs-label);line-height:1.3}
-.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn-lenker{display:flex;gap:8px 24px}
-.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn-lenker a{font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:500;font-size:var(--fs-body);color:var(--navy)}
-.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn-copy{font-size:var(--fs-small);line-height:1.5;color:var(--gra)}
-.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn-copy a{min-height:44px}
-.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn .fotokreditt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;padding-top:8px;border-top:1px solid var(--linje);line-height:1.4}
-.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn .fotokreditt > span:not(.bunn-iso):not(.sep){display:flex}
-.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn .fotokreditt a,.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn .fotokreditt .tekstknapp{justify-content:flex-start;min-height:44px;text-align:left}
-.gwk.gwk.gwk.gwk.gwk:is(.p-home,.p-sub) .bunn .bunn-iso{grid-column:1 / -1;padding-top:8px;color:var(--gra)}
+/* 2. Pie: vive en jefe-bunn.css (escritorio y móvil). */
 
 /* Las listas recortadas con «Vis alle» (VisAlle) de las páginas de esta zona:
    el botón con su aire, no pegado a la última pieza. */

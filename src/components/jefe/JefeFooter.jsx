@@ -1,51 +1,100 @@
-import { BUNN } from '../../data/jefe/felles'
+import { BUNN, LOGO, VISITTKORT } from '../../data/jefe/felles'
 import { openConsentBanner } from '../../lib/analytics'
-// Móvil (≤767 px) del pie, del bloque «Kontakt» y de las páginas de RESTEN
-// (nyheter, artículos, om-oss, helsenorsk, legales, 404). El pie sale en
-// todas las páginas, así que la hoja llega a todas (y solo pesa en móvil).
+import logoFarge from '../../assets/logo-horizontal.webp'
+import '../../styles/jefe-bunn.css'
+// Móvil (≤767 px) del bloque «Kontakt» y de las páginas de RESTEN (nyheter,
+// artículos, om-oss, helsenorsk, legales, 404). El pie sale en todas las
+// páginas, así que la hoja llega a todas (y solo pesa en móvil).
 import '../../styles/movil-v4-resten.css'
 
 /**
- * Pie del diseño del jefe (.bunn).
+ * TEMPORAL — variante del pie para que el usuario elija: ?footer=b pinta el
+ * pie claro (#F1F4FA); sin parámetro (o ?footer=a), el navy profundo.
+ * Cuando se decida, quitar esto, la rama `.bunn-lys` del CSS y el logo en color.
+ */
+function variant() {
+  if (typeof window === 'undefined') return 'a'
+  return new URLSearchParams(window.location.search).get('footer') === 'b' ? 'b' : 'a'
+}
+
+/**
+ * Pie del diseño del jefe (footer.bunn; el seguimiento de clics lo reconoce
+ * por esa clase → nav_click con location «footer»).
  *
- * Lo del diseño: el lema y la línea de copyright (ahora con el nombre legal y
- * el org.nr.). Añadido: Om oss y Kontakt en medio y, en letra pequeña a todo
- * el ancho (la clase .fotokreditt del propio CSS del jefe), los enlaces
- * legales, «Endre samtykke» (reabre el aviso de cookies) y la ISO atribuida
- * a Global Working Recruitment S.L.
- *
- * Los « · » van en <span class="sep" aria-hidden>: en escritorio se ven igual;
- * en móvil se ocultan y los enlaces legales pasan a una rejilla de 2 columnas.
+ * Dos pisos:
+ *  1. Rejilla: marca (logo, lema y quiénes somos) · Sider · Kontakt · Kontorer.
+ *  2. Barra fina: © + org.nr. y la ISO como texto (sin sello TÜV) a la
+ *     izquierda; a la derecha los enlaces legales y «Endre samtykke», que
+ *     reabre el aviso de cookies.
+ * Separación con gap (nada de « · » sueltos); subrayado solo al pasar o enfocar.
+ * Datos: BUNN y VISITTKORT de felles.js (los mismos de la tarjeta de visita).
  */
 export default function JefeFooter() {
+  const lys = variant() === 'b'
+  const v = VISITTKORT
   return (
-    <footer className="bunn">
+    <footer className={`bunn${lys ? ' bunn-lys' : ''}`}>
       <div className="wrap">
-        <span className="lema">{BUNN.lema}</span>
-        <span className="bunn-lenker">
-          {BUNN.lenker.map((l, i) => (
-            <span key={l.href}>
-              {i > 0 ? <span className="sep" aria-hidden="true">{' · '}</span> : null}
-              <a href={l.href}>{l.label}</a>
-            </span>
-          ))}
-        </span>
-        <span className="bunn-copy">
-          {BUNN.copyright}
-          <a href={BUNN.nettsted.href}>{BUNN.nettsted.label}</a>
-        </span>
-        <span className="fotokreditt">
-          {BUNN.juridisk.map((l, i) => (
-            <span key={l.href}>
-              {i > 0 ? <span className="sep" aria-hidden="true">{' · '}</span> : null}
-              <a href={l.href}>{l.label}</a>
-            </span>
-          ))}
-          <span className="sep" aria-hidden="true">{' · '}</span>
-          <button type="button" className="tekstknapp" onClick={openConsentBanner}>{BUNN.samtykke}</button>
-          <span className="sep" aria-hidden="true">{' · '}</span>
-          <span className="bunn-iso">{BUNN.iso}</span>
-        </span>
+        <div className="bunn-rutenett">
+          <div className="bunn-merke">
+            <a className="bunn-logo" href="/" aria-label={LOGO.altUndersider}>
+              {lys
+                ? <img src={logoFarge} width="1000" height="262" alt="" loading="lazy" decoding="async" />
+                : <img src={LOGO.src} width={LOGO.width} height={LOGO.height} alt="" loading="lazy" decoding="async" />}
+            </a>
+            <p className="bunn-lema">{BUNN.lema}</p>
+            <p className="bunn-om">{BUNN.omOss}</p>
+          </div>
+
+          <nav className="bunn-kol bunn-sider" aria-label={BUNN.navSider}>
+            <h2 className="bunn-tittel">{BUNN.titler.sider}</h2>
+            <ul>
+              {BUNN.lenker.map((l) => (
+                <li key={l.href}><a href={l.href}>{l.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="bunn-kol">
+            <h2 className="bunn-tittel">{BUNN.titler.kontakt}</h2>
+            <ul>
+              <li><a className="bunn-tel" href={v.telefon.href}>{v.telefon.label}</a></li>
+              <li><a href={v.epost.href}>{v.epost.label}</a></li>
+            </ul>
+          </div>
+
+          <div className="bunn-kol">
+            <h2 className="bunn-tittel">{BUNN.titler.kontorer}</h2>
+            <address className="bunn-kontorer">
+              <p>
+                <strong>Oslo</strong>
+                {v.adresse.map((linje) => <span key={linje}>{linje}</span>)}
+              </p>
+              <p>
+                <strong>{v.kontor2.sted}</strong>
+                <span>{v.kontor2.adresse}</span>
+              </p>
+            </address>
+          </div>
+        </div>
+
+        <div className="bunn-bunnlinje">
+          <div className="bunn-firma">
+            <p>
+              <span>{BUNN.copyright}</span>
+              <span>{BUNN.orgnr}</span>
+            </p>
+            <p className="bunn-iso">{BUNN.iso}</p>
+          </div>
+          <nav className="bunn-juridisk" aria-label={BUNN.navJuridisk}>
+            <ul>
+              {BUNN.juridisk.map((l) => (
+                <li key={l.href}><a href={l.href}>{l.label}</a></li>
+              ))}
+              <li><button type="button" className="tekstknapp" onClick={openConsentBanner}>{BUNN.samtykke}</button></li>
+            </ul>
+          </nav>
+        </div>
       </div>
     </footer>
   )
