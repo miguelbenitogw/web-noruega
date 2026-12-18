@@ -101,13 +101,6 @@
   .sk.gv-frem{width:min(72vw, 300px, calc(68svh * 9 / 16))}
 }
 
-/* .gv-par-panel: en escritorio, panel blanco con el título a la izquierda y
-   las tarjetas a la derecha (la pareja de la ruta de /sykepleierne). */
-@media (min-width:768px){
-  .gv-par.gv-par-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px 48px;padding:clamp(24px, 3vw, 40px);border-radius:var(--radius-lg, 16px);background:#fff;box-shadow:var(--shadow-card, 0 1px 2px rgba(6,42,106,.06), 0 1px 1px rgba(6,42,106,.04))}
-  .gv-par.gv-par-panel h3.gv-par-tittel.gv-par-tittel.gv-par-tittel{margin:0;max-width:14ch;font-size:var(--fs-h2, 30px);line-height:1.15}
-}
-
 /* Especificidad: las páginas del jefe pintan los h3 con reglas de hasta
    (0,4,1) (.gwk:is(.p-home,.p-sub) :is(h3, .faktum.adresse b…)) y las imágenes
    de algunas tarjetas (.gwk.p-kt .kt-folk img, 0,3,1). Por eso el título de la
