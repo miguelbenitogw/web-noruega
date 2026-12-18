@@ -8,20 +8,10 @@ import '../../styles/jefe-bunn.css'
 import '../../styles/movil-v4-resten.css'
 
 /**
- * TEMPORAL — variante del pie para que el usuario elija: ?footer=b pinta el
- * pie claro (#F1F4FA); sin parámetro (o ?footer=a), el navy profundo.
- * Cuando se decida, quitar esto, la rama `.bunn-lys` del CSS y el logo en color.
- */
-function variant() {
-  if (typeof window === 'undefined') return 'a'
-  return new URLSearchParams(window.location.search).get('footer') === 'b' ? 'b' : 'a'
-}
-
-/**
  * Pie del diseño del jefe (footer.bunn; el seguimiento de clics lo reconoce
  * por esa clase → nav_click con location «footer»).
  *
- * Dos pisos:
+ * Pie claro (#F1F4FA) con el logo en color. Dos pisos:
  *  1. Rejilla: marca (logo, lema y quiénes somos) · Sider · Kontakt · Kontorer.
  *  2. Barra fina: © + org.nr. y la ISO como texto (sin sello TÜV) a la
  *     izquierda; a la derecha los enlaces legales y «Endre samtykke», que
@@ -30,17 +20,14 @@ function variant() {
  * Datos: BUNN y VISITTKORT de felles.js (los mismos de la tarjeta de visita).
  */
 export default function JefeFooter() {
-  const lys = variant() === 'b'
   const v = VISITTKORT
   return (
-    <footer className={`bunn${lys ? ' bunn-lys' : ''}`}>
+    <footer className="bunn">
       <div className="wrap">
         <div className="bunn-rutenett">
           <div className="bunn-merke">
             <a className="bunn-logo" href="/" aria-label={LOGO.altUndersider}>
-              {lys
-                ? <img src={logoFarge} width="1000" height="262" alt="" loading="lazy" decoding="async" />
-                : <img src={LOGO.src} width={LOGO.width} height={LOGO.height} alt="" loading="lazy" decoding="async" />}
+              <img src={logoFarge} width="1000" height="262" alt="" loading="lazy" decoding="async" />
             </a>
             <p className="bunn-lema">{BUNN.lema}</p>
             <p className="bunn-om">{BUNN.omOss}</p>

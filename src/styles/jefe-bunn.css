@@ -1,51 +1,38 @@
 /* ==========================================================================
    Pie (footer.bunn) — escritorio y móvil. Lo importa JefeFooter.jsx.
 
-   Dos pisos sobre navy profundo:
+   Dos pisos sobre fondo claro (#F1F4FA, el --kort del sistema):
      1. Rejilla: marca · Sider · Kontakt · Kontorer (4 columnas ≥1024 px;
         marca arriba y 3 columnas en tableta; apilado en móvil).
      2. Barra fina: © + org.nr. + ISO (texto) | enlaces legales + «Endre
         samtykke».
 
-   ¿Por qué navy MÁS OSCURO que el bloque «Kontakt» (#062A6A)? Casi todas las
-   páginas acaban en ese bloque navy: un pie blanco cortaba en seco y uno del
-   mismo navy se fundía con él. Un tono más hondo (#03183D) + un filo claro
-   arriba lo lee como «suelo» de la página, y en las páginas sin bloque de
-   contacto (legales, artículos de legado) cierra igual de bien sobre blanco.
-   Sin naranja: el naranja de esa pantalla ya es el botón del bloque Kontakt.
+   Casi todas las páginas acaban en el bloque «Kontakt» navy: el pie claro
+   cierra con contraste franco. Donde la página acaba en blanco (legales,
+   artículos de legado, 404) el tono #F1F4FA + un filo #CBD7EA arriba lo
+   separan del contenido. Sin naranja salvo el arco del logo.
 
    Ámbito .gwk:is(.p-home,.p-sub) .bunn (0,3,0)+: gana a las reglas genéricas
    de h2/ul/p/a de jefe.css (máx. 0,3,1) sin !important.
    ========================================================================== */
 
 .gwk:is(.p-home,.p-sub) .bunn{
-  --b-bg:#03183D;
-  --b-tekst:rgba(255,255,255,.74);    /* ≈ 9:1 sobre el fondo */
-  --b-dempet:rgba(255,255,255,.62);   /* ≈ 7:1 */
-  --b-lenke:rgba(255,255,255,.88);
-  --b-hover:#fff;
-  --b-tittel:var(--lysbla, #9EC0E8);  /* ≈ 9:1 */
-  --b-linje:rgba(255,255,255,.12);
-  --b-fokus:var(--fokus, #9EC0E8);
+  --b-bg:var(--kort, #F1F4FA);
+  --b-tekst:#55606F;                  /* ≈ 6:1 sobre #F1F4FA */
+  --b-dempet:#5F6875;                 /* ≈ 5.3:1 */
+  --b-lenke:var(--navy, #062A6A);     /* ≈ 13:1 */
+  --b-hover:var(--bla, #215CA5);
+  --b-tittel:var(--bla, #215CA5);     /* ≈ 5.6:1 */
+  --b-sterk:var(--navy, #062A6A);
+  --b-linje:var(--linje-sterk, #CBD7EA);
+  --b-fokus:var(--bla, #215CA5);
   background:var(--b-bg);
-  border-top:1px solid rgba(255,255,255,.08);
+  border-top:1px solid var(--b-linje);
   color:var(--b-tekst);
   font-family:"Voces","Voces Fallback",sans-serif;
   font-size:15px;
   line-height:1.55;
   padding:clamp(48px, 5vw + 16px, 80px) 0 0;
-}
-/* TEMPORAL (?footer=b): variante clara, para comparar. */
-.gwk:is(.p-home,.p-sub) .bunn.bunn-lys{
-  --b-bg:var(--kort, #F1F4FA);
-  --b-tekst:#55606F;                  /* ≈ 6:1 sobre #F1F4FA */
-  --b-dempet:#5F6875;
-  --b-lenke:var(--navy, #062A6A);
-  --b-hover:var(--bla, #215CA5);
-  --b-tittel:var(--bla, #215CA5);
-  --b-linje:var(--linje-sterk, #CBD7EA);
-  --b-fokus:var(--bla, #215CA5);
-  border-top-color:var(--linje-sterk, #CBD7EA);
 }
 
 /* Reinicios: listas, títulos, address y párrafos sin lo del navegador ni lo del jefe. */
@@ -73,8 +60,8 @@
 
 /* Marca. El logo trae el lema en letra diminuta debajo: se tapa con clip-path
    (todo lo que queda por debajo del 88 % del alto, salvo la franja derecha
-   del rabo de la «g») y el lema va en texto, legible. Vale para el logo
-   blanco (360×94) y el de color (1000×262): misma composición. */
+   del rabo de la «g») y el lema va en texto, legible. Logo en color
+   (src/assets/logo-horizontal.webp, 1000×262). */
 .gwk:is(.p-home,.p-sub) .bunn a.bunn-logo{display:block;width:188px;min-height:0}
 .gwk:is(.p-home,.p-sub) .bunn a.bunn-logo:focus-visible{outline-offset:6px}
 .gwk:is(.p-home,.p-sub) .bunn .bunn-logo img{display:block;width:100%;height:auto;max-width:none;clip-path:polygon(0 0,100% 0,100% 100%,91.5% 100%,91.5% 88%,0 88%)}
@@ -89,14 +76,13 @@
 .gwk:is(.p-home,.p-sub) .bunn .bunn-kol li{line-height:1.4}
 
 /* Contacto: teléfono algo más fuerte que el resto. */
-.gwk:is(.p-home,.p-sub) .bunn .bunn-tel{font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:17px;letter-spacing:-.005em;font-variant-numeric:tabular-nums;color:var(--b-hover)}
+.gwk:is(.p-home,.p-sub) .bunn .bunn-tel{font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:17px;letter-spacing:-.005em;font-variant-numeric:tabular-nums;color:var(--b-sterk)}
 .gwk:is(.p-home,.p-sub) .bunn .bunn-kol a[href^="mailto:"]{overflow-wrap:anywhere}
 
 /* Oficinas */
 .gwk:is(.p-home,.p-sub) .bunn .bunn-kontorer{display:flex;flex-direction:column;gap:16px}
 .gwk:is(.p-home,.p-sub) .bunn .bunn-kontorer p{display:flex;flex-direction:column;line-height:1.5}
-.gwk:is(.p-home,.p-sub) .bunn .bunn-kontorer strong{font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:14px;color:var(--b-hover)}
-.gwk:is(.p-home,.p-sub) .bunn.bunn-lys .bunn-kontorer strong{color:var(--navy)}
+.gwk:is(.p-home,.p-sub) .bunn .bunn-kontorer strong{font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:14px;color:var(--b-sterk)}
 
 /* ---------- Piso 2: barra fina ---------- */
 .gwk:is(.p-home,.p-sub) .bunn-bunnlinje{
