@@ -65,6 +65,18 @@ export const HOR_SELV = {
   lenke: { tekst: 'Hva betyr B1+/B2 i praksis?', href: '#b1' },
 }
 
+// «Klasserommet» (#klasserommet), justo debajo de la ruta: los clips de los
+// pasos Helsenorsk y Norsk arbeidsliv (`klipp` en VEIEN.steg) en dos móviles
+// y una franja con tres cifras de TALL. La línea bajo cada móvil es el
+// `tekst` del clip (videoklipp.js).
+export const KLASSEROMMET = {
+  id: 'klasserommet',
+  kicker: 'Klasserommet',
+  tittel: 'Se hvordan de lærer',
+  ingress: 'Helsenorsk i klassen og samtaler med samtaleassistenten – to korte klipp fra språkskolen vår.',
+  tall: ['650+ timer', 'B1+ / B2', 'Helsenorsk'],
+}
+
 // «De kommer for å bli»: mosaico editorial. Cada pieza lleva su foto de fondo
 // (`bilde`), el encuadre (`pos`) y, si la foto tiene lugar o momento, un pie
 // corto (`sted`). Todas son fotos reales que las sykepleierne han compartido

@@ -2,9 +2,9 @@ import JefeLayout from '../components/jefe/JefeLayout'
 import { Tekst } from '../components/jefe/Tekst'
 import { Fold, LesMer } from '../components/jefe/Mobil'
 import VideoLightbox from '../components/jefe/VideoLightbox'
-import VideoPar from '../components/video/VideoPar'
 import StilleKlipp from '../components/jefe/StilleKlipp'
 import RammeHero from '../components/jefe/RammeHero'
+import Klasserommet from '../components/jefe/Klasserommet'
 import { KLIPP } from '../data/jefe/videoklipp'
 import '../styles/jefe-sykepleierne.css'
 import '../styles/movil-v4-sider.css'
@@ -21,6 +21,8 @@ import {
  *   3. «De kommer for å bli» (#hvorfor): el mosaico.
  *   4. «Slik forbereder vi sykepleierne» (#veien): los 7 pasos seguidos, de
  *      Utvelgelse a Oppstart og oppfølging, en una sola lista.
+ *   4b. «Klasserommet» (#klasserommet): los clips de dos de esos pasos en
+ *      dos móviles centrados y la franja 650+ timer · B1+/B2 · Helsenorsk.
  *   5. «Hva betyr B1+/B2 i praksis?» (#b1): bloque propio justo debajo, con
  *      fondo blanco: barra A1–C2, listas, vídeo y fuentes.
  *   6. Un solo cierre: el bloque «Kontakt» común con la variante KONTAKT_SYK
@@ -54,6 +56,7 @@ export default function SykepleiernePage() {
       <HorSelv />
       <Hvorfor />
       <Veien />
+      <Klasserommet />
       <Sprak />
     </JefeLayout>
   )
@@ -172,13 +175,9 @@ function Steg({ s, nr }) {
   )
 }
 
-// Los 7 pasos en una sola lista: el proceso se lee de corrido. El nivel de
-// noruego va después, como bloque propio (Sprak).
-// Los clips de los pasos (`klipp` en VEIEN.steg: Helsenorsk y Norsk arbeidsliv)
-// ya no van como miniatura diminuta dentro de cada paso: se juntan debajo de
-// la ruta como pareja (sistema de vídeo, patrón C). La ruta es navy en móvil.
-const VEI_KLIPP = VEIEN.steg.filter((s) => s.klipp).map((s) => s.klipp)
-
+// Los 7 pasos en una sola lista: el proceso se lee de corrido. Los clips de
+// Helsenorsk y Norsk arbeidsliv (`klipp` en VEIEN.steg) van justo debajo, en
+// su sección propia «Klasserommet». El nivel de noruego va después (Sprak).
 function Veien() {
   return (
     <section className="vei" id={VEIEN.id}>
@@ -187,9 +186,6 @@ function Veien() {
         <ol className="stegrute">
           {VEIEN.steg.map((s, i) => <Steg key={s.tittel} s={s} nr={i + 1} />)}
         </ol>
-        {VEI_KLIPP.length ? (
-          <VideoPar className="vei-klipp gv-par-panel" tittel="Se hvordan de lærer" klipp={VEI_KLIPP} mork morkNar="mobil" />
-        ) : null}
       </div>
     </section>
   )
