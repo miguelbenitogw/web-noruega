@@ -2,7 +2,9 @@
    StilleKlipp (src/components/jefe/StilleKlipp.jsx): clip propio vertical en
    silencio y en bucle + botón «Hør med lyd».
    .sk          figure: marco + botón (+ pie opcional)
-   .sk-ramme    marco 9:16, sobrio (sin bisel de móvil dibujado)
+   .sk-ramme    con `mobil={false}`: marco 9:16 sobrio
+   .sk-mobil    (por defecto) móvil realista: .sk-tlf > .sk-ramme (cuerpo) >
+                .sk-skjerm (pantalla) — ver el bloque «Móvil realista» abajo
    Los tokens de .gwk llevan valor de respaldo.
    ========================================================================== */
 
@@ -19,11 +21,65 @@
 
 /* Opcionales: fila de botones con «Pause» (prop `pause`) y variante sobre navy (`mork`) */
 .sk .sk-knapper{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
-.sk-pause{min-height:44px;padding:0 2px;border:0;background:none;color:var(--navy, #062A6A);font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:500;font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
-.sk-pause:focus-visible{outline:2px solid var(--bla, #215CA5);outline-offset:2px;border-radius:2px}
+.sk .sk-knapper{gap:8px 6px}
+/* «Pause»: botón secundario (icono + texto, sin borde) junto a «Hør med lyd» */
+.sk-pause{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid transparent;border-radius:var(--radius-sm, 8px);background:none;color:var(--navy, #062A6A);font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer;transition:background-color .15s var(--ease, cubic-bezier(.16,1,.3,1))}
+.sk-pause svg{flex:none}
+@media (hover:hover){.sk-pause:hover{background:rgba(6,42,106,.07)}}
+.sk-pause:focus-visible{outline:2px solid var(--bla, #215CA5);outline-offset:3px}
 .sk.sk-mork .sk-lyd{border-color:rgba(255,255,255,.7);background:transparent;color:#fff}
 @media (hover:hover){.sk.sk-mork .sk-lyd:hover{background:#fff;color:var(--navy, #062A6A)}}
 .sk.sk-mork .sk-pause{color:#fff}
+@media (hover:hover){.sk.sk-mork .sk-pause:hover{background:rgba(255,255,255,.12)}}
 .sk.sk-mork :is(.sk-lyd, .sk-pause):focus-visible{outline-color:var(--fokus, #9EC0E8)}
 
-@media (prefers-reduced-motion:reduce){.sk-lyd{transition:none}}
+/* ==========================================================================
+   Móvil realista (.sk-mobil, por defecto). Solo CSS, sin imágenes.
+   Todas las medidas del dibujo van en cqw: .sk-tlf es el contenedor, así que
+   1cqw = 1 % del ancho del móvil y el dibujo escala igual a cualquier tamaño.
+     .sk-tlf        contenedor; su ancho = ancho del móvil (100 % de .sk)
+     .sk-ramme      cuerpo: canto de titanio oscuro con brillo, esquinas
+                    redondeadas, sombra suave en capas
+     .sk-tlf-knapper botones laterales (acción, volumen ±, encendido)
+     .sk-skjerm     pantalla: bisel negro de cristal; dentro, franja de estado
+                    con la Dynamic Island, el vídeo 9:16 entero y la barra de
+                    inicio. Reflejo diagonal muy sutil encima (::after).
+   Alto total del móvil ≈ 1,96 × su ancho.
+   ========================================================================== */
+.sk.sk-mobil{align-items:center;width:clamp(220px, 20vw, 280px);max-width:100%}
+.sk-mobil .sk-tlf{container-type:inline-size;width:100%;padding-inline:1.2%}
+.sk.sk-mobil .sk-ramme{position:relative;width:auto;aspect-ratio:auto;overflow:visible;padding:1.5cqw;border-radius:16cqw;
+  background:linear-gradient(155deg, #6b6e74 0%, #34363a 9%, #1d1e21 34%, #26282b 62%, #3b3d42 86%, #6a6d73 100%);
+  box-shadow:
+    inset 0 0 0 .3cqw rgba(255,255,255,.14),
+    inset .6cqw .6cqw .9cqw rgba(255,255,255,.10),
+    inset -.6cqw -.6cqw 1cqw rgba(0,0,0,.45),
+    0 1px 2px rgba(3,16,42,.16),
+    0 10px 22px -8px rgba(3,16,42,.30),
+    0 30px 56px -22px rgba(3,16,42,.38)}
+.sk-tlf-knapper i{position:absolute;width:1.3cqw;border-radius:.7cqw;background:linear-gradient(90deg, #1e1f22, #74777d 45%, #3a3c40 70%, #1e1f22)}
+.sk-tlf-knapper i:nth-child(-n+3){left:-1cqw}
+.sk-tlf-knapper i:nth-child(1){top:17.5%;height:5.5%}
+.sk-tlf-knapper i:nth-child(2){top:26%;height:9.5%}
+.sk-tlf-knapper i:nth-child(3){top:37.5%;height:9.5%}
+.sk-tlf-knapper i:nth-child(4){right:-1cqw;top:29%;height:15%}
+.sk-skjerm{position:relative;display:flex;flex-direction:column;overflow:hidden;border:3.2cqw solid #060607;border-radius:14.5cqw;background:#000;isolation:isolate;box-shadow:0 0 0 .25cqw #2c2e32}
+.sk-skjerm::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;background:linear-gradient(117deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.04) 24%, rgba(255,255,255,0) 38%)}
+.sk-tlf-status{position:relative;flex:none;height:13cqw;background:#0d0e10}
+.sk-tlf-oy{position:absolute;top:2.6cqw;left:50%;width:30cqw;height:8.6cqw;transform:translateX(-50%);border-radius:999px;background:#000;box-shadow:inset 0 0 0 .2cqw rgba(255,255,255,.05)}
+.sk-tlf-oy::after{content:"";position:absolute;top:50%;right:2.6cqw;width:3.6cqw;height:3.6cqw;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%, #3a4a6b 0 18%, #10131b 45%, #050608 70%)}
+.sk.sk-mobil .sk-video{position:relative;z-index:1;flex:none;width:100%;height:auto;aspect-ratio:9/16;border-radius:0;background:#000}
+.sk-tlf-hjem{position:relative;flex:none;height:9cqw;background:#0d0e10}
+.sk-tlf-hjem::before{content:"";position:absolute;left:50%;top:50%;width:34cqw;height:1.3cqw;transform:translate(-50%, -50%);border-radius:999px;background:rgba(255,255,255,.82)}
+/* Sobre navy: un filo claro para que el canto no se funda con el fondo */
+.sk.sk-mork.sk-mobil .sk-ramme{box-shadow:
+    inset 0 0 0 .3cqw rgba(255,255,255,.2),
+    inset .6cqw .6cqw .9cqw rgba(255,255,255,.12),
+    inset -.6cqw -.6cqw 1cqw rgba(0,0,0,.45),
+    0 0 0 1px rgba(255,255,255,.10),
+    0 18px 40px -12px rgba(0,0,0,.55)}
+/* Botones y pie, centrados bajo el móvil */
+.sk.sk-mobil .sk-knapper{justify-content:center;width:100%}
+.sk.sk-mobil .sk-tekst{align-items:center;width:100%;text-align:center}
+
+@media (prefers-reduced-motion:reduce){.sk-lyd,.sk-pause{transition:none}}

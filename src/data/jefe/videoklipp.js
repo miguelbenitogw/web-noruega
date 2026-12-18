@@ -66,6 +66,16 @@ export const KLIPP = {
     fra: 88.97,
     til: 109.33,
   }),
+  // Solo la respuesta de Gro (el clip «gro» desde 7,3 s, sin la pregunta ni
+  // la entrevistadora): es el bucle mudo de /kontakt, donde el pie dice
+  // «Møt Gro». Sin audio; «Hør med lyd» pone el clip «gro» entero (lydFil).
+  groSvar: klipp('gro-svar', {
+    tittel: 'Gro, markedsrådgiver i Global Working, om det beste med jobben',
+    tekst: 'Gro om det beste med jobben',
+    varighet: '0:13',
+    fra: 96.27,
+    til: 109.33,
+  }),
   ikkeVikarbyra: klipp('ikke-vikarbyra', {
     tittel: 'Global Working er ikke et vikarbyrå',
     tekst: 'Ikke et vikarbyrå – slik forbereder vi',
