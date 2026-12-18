@@ -36,6 +36,12 @@
   .gwk.p-sub.p-vik .tall-panel.tema-speil :is(.tall-for,.tall-etter){color:var(--lysbla)}
   .gwk.p-sub.p-vik .tall-panel.tema-speil .faktum small{color:rgba(255,255,255,.72)}
 }
+/* Tableta (768–1023): la cifra («17 av 100», sin cortes) a 96 px no cabía en
+   la columna 7/12 y daba scroll horizontal; aquí escala con el ancho. */
+@media (min-width:768px) and (max-width:1023px){
+  .gwk.p-sub.p-vik .tall-panel .tall-stor{font-size:clamp(72px, 10.5vw, 96px)}
+}
+
 
 /* ---------- Comparación: línea del tiempo (SammenligningTidslinje.jsx) ----------
    Idea: el fijo se queda, el vikar se va. Patrón: deslizador de tres momentos
@@ -118,17 +124,24 @@
   .gwk.p-vik .distrikt-fotos img:last-child{right:8px;bottom:8px;width:240px;height:calc(50% - 8px);outline:8px solid #fff}
 }
 
-/* Clip «Ikke et vikarbyrå» (StilleKlipp, patrón A del sistema de vídeo) en «Når er vi
-   riktig partner?»: en escritorio, tercera columna entre el texto y la
-   tarjeta navy; en móvil (sección navy, mork) entre los dos, centrado. */
-@media (min-width:1024px){
-  .gwk.p-sub.p-vik .behov .rutenett.behov-med-video{grid-template-columns:minmax(0,1.25fr) auto minmax(0,1fr);gap:clamp(32px, 3.5vw, 56px)}
-  .gwk.p-sub.p-vik .behov .sk.behov-frem{width:clamp(200px, 16vw, 236px)}
+/* Clip «Ikke et vikarbyrå» (StilleKlipp, patrón A del sistema de vídeo, en el
+   móvil realista) en «Når er vi riktig partner?». Desde tableta, dos columnas
+   de alto parecido: a la izquierda kicker + título + texto y, debajo, la
+   tarjeta navy «Ta kontakt med oss når»; a la derecha el móvil, centrado en
+   vertical. El ancho del móvil (alto ≈ 1,96 × ancho + pie y botones ≈ 120 px)
+   y la tarjeta navy estira lo que falte (contenido centrado): las dos
+   columnas miden lo mismo.
+   En móvil (sección navy, mork) entre el texto y la tarjeta, centrado. */
+@media (min-width:768px){
+  .gwk.p-sub.p-vik .behov .rutenett.behov-med-video{grid-template-columns:minmax(0,440px) auto;grid-template-rows:auto 1fr;grid-template-areas:"hode klipp" "kort klipp";justify-content:center;align-content:center;gap:28px clamp(40px, 6vw, 112px)}
+  .gwk.p-sub.p-vik .behov .behov-med-video .hode{grid-area:hode;align-self:end}
+  .gwk.p-sub.p-vik .behov .behov-med-video .sk.behov-frem{grid-area:klipp;align-self:center}
+  .gwk.p-sub.p-vik .behov .behov-med-video .behov-kort{grid-area:kort;align-self:stretch;justify-content:center}
+  .gwk.p-sub.p-vik .behov .sk.behov-frem{width:220px}
 }
-@media (min-width:768px) and (max-width:1023px){
-  .gwk.p-sub.p-vik .behov .rutenett.behov-med-video{grid-template-columns:minmax(0,1fr) auto}
-  .gwk.p-sub.p-vik .behov .behov-med-video .behov-kort{grid-column:1 / -1}
+@media (min-width:1024px){
+  .gwk.p-sub.p-vik .behov .sk.behov-frem{width:clamp(236px, 17vw, 256px)}
 }
 @media (max-width:767px){
-  .gwk.p-sub.p-vik .behov .sk.behov-frem{width:min(62vw, 250px, calc(60svh * 9 / 16));margin-inline:auto}
+  .gwk.p-sub.p-vik .behov .sk.behov-frem{width:min(62vw, 250px, calc(58svh / 1.96));margin-inline:auto}
 }
