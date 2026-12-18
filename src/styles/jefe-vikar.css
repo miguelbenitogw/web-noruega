@@ -36,6 +36,12 @@
   .gwk.p-sub.p-vik .tall-panel.tema-speil :is(.tall-for,.tall-etter){color:var(--lysbla)}
   .gwk.p-sub.p-vik .tall-panel.tema-speil .faktum small{color:rgba(255,255,255,.72)}
 }
+/* Tableta (768–1023): la cifra («17 av 100», sin cortes) a 96 px no cabía en
+   la columna 7/12 y daba scroll horizontal; aquí escala con el ancho. */
+@media (min-width:768px) and (max-width:1023px){
+  .gwk.p-sub.p-vik .tall-panel .tall-stor{font-size:clamp(72px, 10.5vw, 96px)}
+}
+
 
 /* ---------- Comparación: línea del tiempo (SammenligningTidslinje.jsx) ----------
    Idea: el fijo se queda, el vikar se va. Patrón: deslizador de tres momentos
