@@ -10,8 +10,6 @@ import useKontaktSkjema, { isEmailConfigured } from '../hooks/useKontaktSkjema'
 import { KONTAKT_SIDE as K } from '../data/jefe/om-oss'
 import { HERO, STEG, BEVIS, KONTOR, SPORSMAL, GENERELL, TEAM } from '../data/jefe/kontakt'
 import { VisAlle } from '../components/jefe/Mobil'
-import StilleKlipp from '../components/jefe/StilleKlipp'
-import { KLIPP } from '../data/jefe/videoklipp'
 import '../styles/jefe-kontakt.css'
 
 /**
@@ -149,18 +147,6 @@ export default function KontaktPage() {
               )
             })}
           </ul>
-          {/* Gro sale en el vídeo de la empresa: su clip en el móvil realista
-              (StilleKlipp, bucle sin sonido con subtítulos quemados, «Hør med
-              lyd» y «Pause»). El bucle es solo su respuesta (KLIPP.groSvar,
-              póster con ella centrada); con sonido va el clip entero (0:20). En escritorio llena el hueco bajo el bloque de
-              la izquierda (móvil + pie al lado); en móvil va tras las tarjetas,
-              justo después de la de Gro. */}
-          {(kontakter || []).some((k) => String(k.name || '').toLowerCase().includes('gro')) ? (
-            <StilleKlipp className="kt-gro" fil={KLIPP.groSvar} lydFil={KLIPP.gro} pause>
-              <span className="gv-frem-tittel">Møt Gro<span className="gv-frem-tid">{KLIPP.gro.varighet}</span></span>
-              <span className="kt-gro-tekst">{KLIPP.gro.tekst}</span>
-            </StilleKlipp>
-          ) : null}
         </div>
       </section>
 

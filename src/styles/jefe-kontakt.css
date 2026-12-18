@@ -257,22 +257,4 @@
   .gwk.p-kt .kt-spm summary::after{transition:none}
 }
 
-/* Clip de Gro (StilleKlipp en el móvil realista, .sk-mobil): móvil a la
-   izquierda y, al lado, el pie («Møt Gro», duración, de qué habla) con los
-   botones debajo. En escritorio ocupa el hueco bajo el bloque de la
-   izquierda; en móvil va tras las tarjetas. */
-.gwk.p-kt .sk.kt-gro{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"tlf tekst" "tlf knapper";align-content:center;align-items:center;gap:12px 24px;width:100%}
-.gwk.p-kt .sk.kt-gro .sk-tlf{grid-area:tlf;width:clamp(140px, 38vw, 190px)}
-.gwk.p-kt .sk.kt-gro .sk-tekst{grid-area:tekst;align-self:end;align-items:flex-start;gap:4px;text-align:left}
-.gwk.p-kt .sk.kt-gro .sk-knapper{grid-area:knapper;align-self:start;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px}
-.gwk.p-kt .sk.kt-gro .sk-pause{margin-left:-14px}
-.gwk.p-kt .kt-gro-tekst{font-size:var(--fs-small);line-height:1.45;color:var(--meta)}
-@media (min-width:1024px){
-  .gwk.p-kt .kt-personer .wrap{grid-template-areas:"hode folk" "gro folk";grid-template-rows:auto 1fr}
-  .gwk.p-kt .kt-personer .kt-hode{grid-area:hode}
-  .gwk.p-kt .kt-personer .kt-folk{grid-area:folk}
-  .gwk.p-kt .sk.kt-gro{grid-area:gro;align-self:start;justify-content:start}
-}
-@media (max-width:767px){
-  .gwk.p-kt .sk.kt-gro{margin-top:-8px}
-}
+
