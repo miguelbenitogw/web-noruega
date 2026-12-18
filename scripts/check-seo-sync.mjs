@@ -21,6 +21,7 @@
  * las usa ningún buscador desde hace más de una década.
  */
 import { readFile } from 'node:fs/promises'
+import { KLIPP, FILM } from '../src/data/jefe/videoklipp.js'
 
 const ROJO = '[31m'
 const VERDE = '[32m'
@@ -122,6 +123,25 @@ const aMedir = [['/', { title: tHome, description: dHome }], ...Object.entries(d
 for (const [ruta, { title, description }] of aMedir) {
   if (title && title.length > MAX_T) fallos.push(`${ruta} · title de ${title.length} caracteres (máx. ${MAX_T}): ${title}`)
   if (description && description.length > MAX_D) fallos.push(`${ruta} · description de ${description.length} caracteres (máx. ${MAX_D})`)
+}
+
+// ── Vídeos propios: transcripción del JSON-LD contra el .vtt ───────────────
+// El VideoObject lleva `transcript` (src/data/jefe/videoTranskripsjon.js). Sale
+// del .vtt de cada clip; si alguien corrige un subtítulo y no regenera la
+// transcripción, el JSON-LD diría otra cosa que el vídeo. Misma regla que el
+// generador: el texto de cada cue, unido con un espacio.
+const vttTekst = (raw) => raw
+  .split('\n\n')
+  .filter((b) => b.includes('-->'))
+  .map((b) => b.split('\n').filter((l) => !l.includes('-->')).join(' ').trim())
+  .join(' ')
+  .replace(/\s+/g, ' ')
+for (const fil of [...Object.values(KLIPP), FILM]) {
+  const vtt = (await leer(`public${fil.vtt}`)).replace(/^\uFEFF/, '')
+  if (!fil.lastetOpp) fallos.push(`vídeo ${fil.slug}: sin lastetOpp (uploadDate del VideoObject)`)
+  if (fil.transkripsjon !== vttTekst(vtt)) {
+    fallos.push(`vídeo ${fil.slug}: la transcripción de videoTranskripsjon.js no coincide con ${fil.vtt}; regenerarla`)
+  }
 }
 
 // ── Veredicto ──────────────────────────────────────────────────────────────

@@ -2,6 +2,7 @@ import publishedContent from '../data/publishedContent.js'
 import { SPORSMAL as FORSIDE_SPORSMAL } from '../data/jefe/forside.js'
 import { SPORSMAL as VIKAR_SPORSMAL } from '../data/jefe/vikar-eller-fast.js'
 import { SPRAK as SYK_SPRAK } from '../data/jefe/sykepleierne.js'
+import { KLIPP, FILM } from '../data/jefe/videoklipp.js'
 import {
   SITE_URL,
   DEFAULT_IMAGE,
@@ -15,6 +16,7 @@ import {
   faqFromVikar,
   buildContactNodes,
   buildVideoNode,
+  buildClipNode,
   buildBreadcrumbNode,
   buildWebPageNode,
   buildArticleNode,
@@ -45,8 +47,12 @@ const EXTRAS = {
     summary: 'Vi velger ut, lærer opp og følger opp sykepleiere fra Spania og Frankrike som kommunen ansetter i fast stilling – ikke vikarer.',
     audienceType: 'Norske kommuner',
     faq: 'vikar',
+    // El clip «Global Working er ikke et vikarbyrå» (StilleKlipp en «behov»).
+    clips: [KLIPP.ikkeVikarbyra],
   },
-  '/sykepleierne': { video: SYK_SPRAK.video },
+  // El Short de la profesora (#b1) y los tres clips propios: «Hør dem selv»
+  // y los dos de «Klasserommet».
+  '/sykepleierne': { video: SYK_SPRAK.video, clips: [KLIPP.hvordanErNorsken, KLIPP.helsenorskKlassen, KLIPP.samtaleassistent] },
   '/talentportalen': {
     kind: 'service',
     name: 'Talentportalen',
@@ -64,8 +70,10 @@ const EXTRAS = {
     audienceType: 'Sykepleiere og helsefagarbeidere',
     // El mismo Short que /sykepleierne (HelsenorskPage lo enseña con VideoKort, fachada).
     video: SYK_SPRAK.video,
+    clips: [KLIPP.helsenorskKlassen],
   },
-  '/om-oss': { faq: 'published' },
+  // «Bli med rundt»: el clip «Hvem vi er», el del fundador y la película entera.
+  '/om-oss': { faq: 'published', clips: [KLIPP.hvemViEr, KLIPP.grunnleggeren, FILM] },
   '/kontakt': { kind: 'contacts' },
 }
 
@@ -83,6 +91,7 @@ const buildExtraNodes = (pathname, url) => {
   if (extras.kind === 'contacts') nodes.push(...buildContactNodes(url, publishedContent?.contacts))
   if (extras.faq) nodes.push(buildFaqNode(url, FAQ_SOURCES[extras.faq]()))
   if (extras.video) nodes.push(buildVideoNode(url, { id: extras.video.id, name: extras.video.title }))
+  if (extras.clips) nodes.push(...extras.clips.map((fil) => buildClipNode(url, fil)))
   return nodes.filter(Boolean)
 }
 

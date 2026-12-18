@@ -287,8 +287,8 @@ export const buildContactNodes = (url, people) => (Array.isArray(people) ? peopl
 // ── Vídeos ──────────────────────────────────────────────────────────────────
 // YouTube Shorts que la web enseña con VideoLightbox. Solo los que tienen fecha
 // de subida conocida (siteContent.homeVideos): Google exige `uploadDate`, y una
-// fecha inventada es peor que no declarar el vídeo. El de /om-oss
-// (KC5OgaAj_VM) no tiene fecha confirmada y por eso no se declara.
+// fecha inventada es peor que no declarar el vídeo. El Short KC5OgaAj_VM ya no se
+// enseña en ninguna página (/om-oss usa clips propios: ver buildClipNode).
 const videoMeta = (id) => (siteContent?.homeVideos?.items || []).find((v) => v && v.id === id) || null
 
 /**
@@ -308,6 +308,38 @@ export const buildVideoNode = (url, { id, name }) => {
     embedUrl: `https://www.youtube-nocookie.com/embed/${id}`,
     url: `https://www.youtube.com/shorts/${id}`,
     inLanguage: 'nb-NO',
+    publisher: ORG_REF,
+  }
+}
+
+/** «0:24» → «PT0M24S»; «2:26» → «PT2M26S». Null si no tiene la forma m:ss. */
+const isoVarighet = (v) => {
+  const m = /^(\d+):(\d{2})$/.exec(String(v || ''))
+  return m ? `PT${Number(m[1])}M${Number(m[2])}S` : null
+}
+
+/**
+ * VideoObject de un clip PROPIO (MP4 en public/assets/media/video, datos en
+ * src/data/jefe/videoklipp.js: KLIPP y FILM). Todo sale de esos datos: título,
+ * duración, póster, MP4, fecha de subida y la transcripción del .vtt. Sin
+ * `lastetOpp` no se declara (Google exige uploadDate y no se inventa).
+ */
+export const buildClipNode = (url, fil) => {
+  if (!fil || !fil.lastetOpp || !fil.mp4) return null
+  const abs = (p) => `${SITE_URL}${p}`
+  const duration = isoVarighet(fil.varighet)
+  return {
+    '@type': 'VideoObject',
+    '@id': `${url}#video-${fil.slug}`,
+    name: fil.tittel,
+    description: fil.tittel,
+    uploadDate: fil.lastetOpp,
+    thumbnailUrl: [abs(fil.poster.src)],
+    contentUrl: abs(fil.mp4),
+    encodingFormat: 'video/mp4',
+    ...(duration ? { duration } : {}),
+    inLanguage: 'nb',
+    ...(fil.transkripsjon ? { transcript: fil.transkripsjon } : {}),
     publisher: ORG_REF,
   }
 }

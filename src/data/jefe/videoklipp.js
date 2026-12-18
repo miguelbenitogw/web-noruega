@@ -13,7 +13,15 @@
  * `fra`/`til`: tramo en el vídeo original (segundos), para rehacer los cortes.
  * Lo usa VideoLightbox con la prop `fil`.
  */
+import { TRANSKRIPSJON } from './videoTranskripsjon.js'
+
 const V = '/assets/media/video/'
+
+// Fecha de subida para el VideoObject (JSON-LD): la del commit que añadió los
+// MP4 al repo (ff061d1, 2026-12-17; git log --diff-filter=A). El clip gro-svar
+// entró un día después (a6d7deb, 2026-12-18) y no se enseña en ninguna página.
+const LASTET_OPP = '2026-12-17'
+const LASTET_OPP_GRO_SVAR = '2026-12-18'
 
 const klipp = (slug, { tittel, tekst, varighet, fra, til }) => ({
   slug,
@@ -22,6 +30,8 @@ const klipp = (slug, { tittel, tekst, varighet, fra, til }) => ({
   varighet,
   fra,
   til,
+  lastetOpp: slug === 'gro-svar' ? LASTET_OPP_GRO_SVAR : LASTET_OPP,
+  transkripsjon: TRANSKRIPSJON[slug],
   mp4: `${V}gwk-klipp-${slug}-720.mp4`,
   vtt: `${V}gwk-klipp-${slug}.nb.vtt`,
   poster: {
@@ -98,6 +108,8 @@ export const FILM = {
   tittel: 'Bli med rundt hos Global Working (hele filmen)',
   tekst: 'Bli med rundt hos oss – hele filmen',
   varighet: '2:26',
+  lastetOpp: LASTET_OPP,
+  transkripsjon: TRANSKRIPSJON['film-bli-med-rundt'],
   mp4: `${V}gwk-film-bli-med-rundt-720.mp4`,
   vtt: `${V}gwk-film-bli-med-rundt.nb.vtt`,
   poster: {
