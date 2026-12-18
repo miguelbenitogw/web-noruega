@@ -471,7 +471,8 @@ const parseFrontmatter = (input) => {
 const escapeHtml = (str) => str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 // ── Navigation links for body skeleton ──────────────────────────────
-// El menú y el pie del diseño del jefe (src/data/jefe/felles.js). Las páginas
+// El menú y el pie del diseño del jefe (src/data/jefe/felles.js). Los enlaces
+// del menú que el pie repite en su columna «Sider» ya van en la <nav> de arriba. Las páginas
 // ocultas (Spansk i Alicante salvo helsenorsk, /vr-rekrutteringsmodell) no van aquí.
 const NAV_LINKS = [
   { href: '/', label: 'Forside' },
@@ -534,7 +535,7 @@ const buildBodySkeleton = ({ h1, description, breadcrumbs, extraContent }) => {
     : ''
   const footer = FOOTER_LINKS.map(l => `<a href="${l.href}">${l.label}</a>`).join(' ')
 
-  return `<header><a href="/" aria-label="Global Working Norge – hjem">Global Working Norge</a><nav aria-label="Hovedmeny">${nav}</nav></header><main id="main-content">${crumbs}<h1>${h1}</h1><p>${description}</p>${extraContent || ''}</main><footer><p>© ${new Date().getFullYear()} Global Working Norway AS · Org.nr. 918 941 851</p><p>ISO 9001:2015-sertifisert: Global Working Recruitment S.L.</p><p>E-post: kontakt@globalworking.no | Telefon: +47 408 98 448</p><nav aria-label="Bunntekst">${footer}</nav></footer>`
+  return `<header><a href="/" aria-label="Global Working Norge – hjem">Global Working Norge</a><nav aria-label="Hovedmeny">${nav}</nav></header><main id="main-content">${crumbs}<h1>${h1}</h1><p>${description}</p>${extraContent || ''}</main><footer><p>© ${new Date().getFullYear()} Global Working Norway AS · Org.nr. 918 941 851</p><p>ISO 9001:2015-sertifisert: Global Working Recruitment S.L.</p><p>E-post: kontakt@globalworking.no | Telefon: +47 408 98 448</p><p>Oscars gate 27, 0352 Oslo · Kontor i Alicante: Avenida de la Albufereta 44</p><nav aria-label="Bunntekst">${footer}</nav></footer>`
 }
 
 const buildWebPageNode = (route, url, breadcrumbs, extraNodes) => buildWebPageNodeShared({
