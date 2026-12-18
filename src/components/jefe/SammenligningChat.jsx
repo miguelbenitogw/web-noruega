@@ -24,8 +24,8 @@ import { MOMENTER } from './sammenligningMomenter'
  *   todo de golpe.
  * - Medición: data-track="compare_moment" en cada pestaña (clickTracking.js).
  */
-const MAKS_TOTAL = 2800 // ms para el chat más largo
-const STEG = 380 // ms entre burbujas como mucho
+const MAKS_TOTAL = 7000 // ms para el chat más largo
+const STEG = 800 // ms entre burbujas como mucho
 const SKRIV = 0.55 // parte de cada paso con el «…» a la vista
 const TODAS = Number.POSITIVE_INFINITY
 
