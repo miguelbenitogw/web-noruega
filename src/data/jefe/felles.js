@@ -41,15 +41,20 @@ export const MENY_KONTAKT = { href: '/kontakt', label: 'Kontakt' }
 
 export const BUNN = {
   lema: 'WORK ABROAD · LIVE ABROAD',
+  // Primera frase de la meta descripción de la portada (index.html): quiénes somos.
+  omOss: 'Global Working rekrutterer faste sykepleiere fra Spania og Frankrike med norsk, helsenorsk og autorisasjon.',
   // Nombre legal y org.nr. de la empresa noruega (Brønnøysundregistrene).
-  copyright: '© Global Working Norway AS · Org.nr. 918 941 851 · ',
-  nettsted: { href: '/', label: 'globalworking.no' },
-  // Añadidos al pie del diseño: las dos páginas institucionales…
+  copyright: '© Global Working Norway AS',
+  orgnr: 'Org.nr. 918 941 851',
+  // Títulos de las columnas del pie.
+  titler: { sider: 'Sider', kontakt: 'Kontakt', kontorer: 'Kontorer' },
+  // Columna «Sider»: el menú de las subpáginas más las dos páginas institucionales.
   lenker: [
+    ...MENY_UNDERSIDER,
     { href: '/om-oss', label: 'Om oss' },
     { href: '/kontakt', label: 'Kontakt' },
   ],
-  // …y, en letra pequeña, lo legal que necesita una web con formulario y cookies.
+  // Barra inferior: lo legal que necesita una web con formulario y cookies.
   juridisk: [
     { href: '/personvern', label: 'Personvern' },
     { href: '/cookies', label: 'Informasjonskapsler' },
@@ -61,6 +66,9 @@ export const BUNN = {
   samtykke: 'Endre samtykke',
   // La certificación es de la sociedad española, no de «Global Working» en general.
   iso: 'ISO 9001:2015-sertifisert: Global Working Recruitment S.L.',
+  // aria-label de las dos navegaciones del pie.
+  navSider: 'Bunntekst',
+  navJuridisk: 'Juridisk',
 }
 
 /** Bloque «Kontakt» del final de cada página (id="kontakt"). */

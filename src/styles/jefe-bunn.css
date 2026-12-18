@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Pie (footer.bunn) — escritorio y móvil. Lo importa JefeFooter.jsx.
+
+   Dos pisos sobre fondo claro (#F1F4FA, el --kort del sistema):
+     1. Rejilla: marca · Sider · Kontakt · Kontorer (4 columnas ≥1024 px;
+        marca arriba y 3 columnas en tableta; apilado en móvil).
+     2. Barra fina: © + org.nr. + ISO (texto) | enlaces legales + «Endre
+        samtykke».
+
+   Casi todas las páginas acaban en el bloque «Kontakt» navy: el pie claro
+   cierra con contraste franco. Donde la página acaba en blanco (legales,
+   artículos de legado, 404) el tono #F1F4FA + un filo #CBD7EA arriba lo
+   separan del contenido. Sin naranja salvo el arco del logo.
+
+   Ámbito .gwk:is(.p-home,.p-sub) .bunn (0,3,0)+: gana a las reglas genéricas
+   de h2/ul/p/a de jefe.css (máx. 0,3,1) sin !important.
+   ========================================================================== */
+
+.gwk:is(.p-home,.p-sub) .bunn{
+  --b-bg:var(--kort, #F1F4FA);
+  --b-tekst:#55606F;                  /* ≈ 6:1 sobre #F1F4FA */
+  --b-dempet:#5F6875;                 /* ≈ 5.3:1 */
+  --b-lenke:var(--navy, #062A6A);     /* ≈ 13:1 */
+  --b-hover:var(--bla, #215CA5);
+  --b-tittel:var(--bla, #215CA5);     /* ≈ 5.6:1 */
+  --b-sterk:var(--navy, #062A6A);
+  --b-linje:var(--linje-sterk, #CBD7EA);
+  --b-fokus:var(--bla, #215CA5);
+  background:var(--b-bg);
+  border-top:1px solid var(--b-linje);
+  color:var(--b-tekst);
+  font-family:"Voces","Voces Fallback",sans-serif;
+  font-size:15px;
+  line-height:1.55;
+  padding:clamp(48px, 5vw + 16px, 80px) 0 0;
+}
+
+/* Reinicios: listas, títulos, address y párrafos sin lo del navegador ni lo del jefe. */
+.gwk:is(.p-home,.p-sub) .bunn :is(ul,p,h2,address){margin:0;padding:0}
+.gwk:is(.p-home,.p-sub) .bunn ul{list-style:none}
+.gwk:is(.p-home,.p-sub) .bunn address{font-style:normal}
+
+/* Enlaces y el botón «Endre samtykke»: sin subrayado fijo; al pasar o enfocar, sí. */
+.gwk:is(.p-home,.p-sub) .bunn :is(a,.tekstknapp){
+  display:inline-flex;align-items:center;min-height:32px;
+  color:var(--b-lenke);text-decoration:none;text-underline-offset:4px;text-decoration-thickness:1px;
+  transition:color .15s ease;
+}
+.gwk:is(.p-home,.p-sub) .bunn .tekstknapp{background:none;border:0;padding:0;margin:0;font:inherit;text-align:left;cursor:pointer}
+.gwk:is(.p-home,.p-sub) .bunn :is(a,.tekstknapp):hover{color:var(--b-hover);text-decoration:underline}
+.gwk:is(.p-home,.p-sub) .bunn :is(a,.tekstknapp):focus-visible{color:var(--b-hover);text-decoration:underline;outline:2px solid var(--b-fokus);outline-offset:3px;border-radius:2px}
+
+/* ---------- Piso 1: rejilla ---------- */
+.gwk:is(.p-home,.p-sub) .bunn-rutenett{
+  display:grid;
+  grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));
+  gap:40px clamp(28px, 3.5vw, 64px);
+  padding-bottom:clamp(40px, 4vw + 8px, 64px);
+}
+
+/* Marca. El logo trae el lema en letra diminuta debajo: se tapa con clip-path
+   (todo lo que queda por debajo del 88 % del alto, salvo la franja derecha
+   del rabo de la «g») y el lema va en texto, legible. Logo en color
+   (src/assets/logo-horizontal.webp, 1000×262). */
+.gwk:is(.p-home,.p-sub) .bunn a.bunn-logo{display:block;width:188px;min-height:0}
+.gwk:is(.p-home,.p-sub) .bunn a.bunn-logo:focus-visible{outline-offset:6px}
+.gwk:is(.p-home,.p-sub) .bunn .bunn-logo img{display:block;width:100%;height:auto;max-width:none;clip-path:polygon(0 0,100% 0,100% 100%,91.5% 100%,91.5% 88%,0 88%)}
+.gwk:is(.p-home,.p-sub) .bunn .bunn-lema{margin-top:4px;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:11.5px;line-height:1.3;letter-spacing:.2em;color:var(--b-tittel)}
+.gwk:is(.p-home,.p-sub) .bunn .bunn-om{margin-top:20px;max-width:36ch;color:var(--b-tekst);text-wrap:pretty}
+
+/* Títulos de columna */
+.gwk:is(.p-home,.p-sub) .bunn .bunn-tittel{
+  margin-bottom:14px;font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;
+  font-size:12px;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:var(--b-tittel);text-wrap:wrap;
+}
+.gwk:is(.p-home,.p-sub) .bunn .bunn-kol li{line-height:1.4}
+
+/* Contacto: teléfono algo más fuerte que el resto. */
+.gwk:is(.p-home,.p-sub) .bunn .bunn-tel{font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:17px;letter-spacing:-.005em;font-variant-numeric:tabular-nums;color:var(--b-sterk)}
+.gwk:is(.p-home,.p-sub) .bunn .bunn-kol a[href^="mailto:"]{overflow-wrap:anywhere}
+
+/* Oficinas */
+.gwk:is(.p-home,.p-sub) .bunn .bunn-kontorer{display:flex;flex-direction:column;gap:16px}
+.gwk:is(.p-home,.p-sub) .bunn .bunn-kontorer p{display:flex;flex-direction:column;line-height:1.5}
+.gwk:is(.p-home,.p-sub) .bunn .bunn-kontorer strong{font-family:"Poppins","Poppins Fallback",sans-serif;font-weight:600;font-size:14px;color:var(--b-sterk)}
+
+/* ---------- Piso 2: barra fina ---------- */
+.gwk:is(.p-home,.p-sub) .bunn-bunnlinje{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px 48px;
+  padding:20px 0 28px;border-top:1px solid var(--b-linje);
+  font-size:13px;line-height:1.5;color:var(--b-dempet);
+}
+.gwk:is(.p-home,.p-sub) .bunn .bunn-firma p:first-child{display:flex;flex-wrap:wrap;column-gap:16px}
+.gwk:is(.p-home,.p-sub) .bunn .bunn-firma span{font-variant-numeric:tabular-nums}
+.gwk:is(.p-home,.p-sub) .bunn .bunn-iso{margin-top:2px}
+.gwk:is(.p-home,.p-sub) .bunn .bunn-juridisk ul{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 24px}
+.gwk:is(.p-home,.p-sub) .bunn .bunn-juridisk :is(a,.tekstknapp){min-height:24px;color:var(--b-dempet)}
+.gwk:is(.p-home,.p-sub) .bunn .bunn-juridisk :is(a,.tekstknapp):hover{color:var(--b-hover)}
+
+/* ---------- Tableta: marca arriba, tres columnas debajo ---------- */
+@media (max-width:1023px){
+  .gwk:is(.p-home,.p-sub) .bunn-rutenett{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px}
+  .gwk:is(.p-home,.p-sub) .bunn-merke{grid-column:1 / -1}
+  .gwk:is(.p-home,.p-sub) .bunn .bunn-om{max-width:56ch}
+  .gwk:is(.p-home,.p-sub) .bunn-bunnlinje{flex-direction:column}
+  .gwk:is(.p-home,.p-sub) .bunn .bunn-juridisk ul{justify-content:flex-start}
+  /* Tableta táctil: los legales también a 44 px de alto. */
+  .gwk:is(.p-home,.p-sub) .bunn .bunn-juridisk :is(a,.tekstknapp){min-height:44px}
+  .gwk:is(.p-home,.p-sub) .bunn-bunnlinje{gap:4px;padding-bottom:16px}
+}
+
+/* ---------- Móvil: apilado; zonas táctiles de 44 px ---------- */
+@media (max-width:767px){
+  .gwk:is(.p-home,.p-sub) .bunn{padding-top:44px;font-size:16px}
+  .gwk:is(.p-home,.p-sub) .bunn-rutenett{grid-template-columns:minmax(0,1fr);gap:32px;padding-bottom:32px}
+  .gwk:is(.p-home,.p-sub) .bunn a.bunn-logo{width:168px;min-height:0}
+  .gwk:is(.p-home,.p-sub) .bunn .bunn-om{margin-top:16px}
+  .gwk:is(.p-home,.p-sub) .bunn .bunn-tittel{margin-bottom:6px}
+  .gwk:is(.p-home,.p-sub) .bunn :is(a,.tekstknapp){min-height:44px}
+  .gwk:is(.p-home,.p-sub) .bunn .bunn-sider ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  .gwk:is(.p-home,.p-sub) .bunn .bunn-kontorer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .gwk:is(.p-home,.p-sub) .bunn-bunnlinje{gap:16px;padding:12px 0 calc(28px + env(safe-area-inset-bottom, 0px));font-size:14px}
+  /* Primero lo legal (rejilla 2 × 3), al final el © y la ISO. */
+  .gwk:is(.p-home,.p-sub) .bunn .bunn-juridisk{order:-1;width:100%}
+  .gwk:is(.p-home,.p-sub) .bunn .bunn-juridisk ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+  .gwk:is(.p-home,.p-sub) .bunn .bunn-juridisk :is(a,.tekstknapp){min-height:44px;width:100%}
+  .gwk:is(.p-home,.p-sub) .bunn .bunn-firma{padding-top:16px;border-top:1px solid var(--b-linje);width:100%}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .gwk:is(.p-home,.p-sub) .bunn :is(a,.tekstknapp){transition:none}
+}
