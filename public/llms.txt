@@ -22,6 +22,30 @@ Tallene slik de står på forsiden (egne tall, sesongen 2025–26 der det står)
 
 Nei. Global Working er et rekrutteringsselskap. Virksomheten som ansetter kandidaten blir arbeidsgiver, og Global Working har ikke arbeidsgiveransvar. Arbeidsgiveren kan intervjue så mange kandidater den ønsker uten å forplikte seg til ansettelse. Målet er faste, langvarige ansettelser – ikke innleie av vikarer.
 
+## Språknivå: hva betyr B1+/B2?
+
+Slik står det på https://globalworking.no/sykepleierne#b1 (nivåene følger CEFR slik de brukes i Norskprøven; timetallene er veiledende).
+
+<!--LLMS-SPRAK-->
+
+## Slik forbereder vi sykepleierne
+
+Før en sykepleier møter på første vakt i kommunen har hun eller han vært gjennom et løp med språk, fag og kultur, i klasserom og øvingsrom på språkskolen i Alicante (egne lærere, klasser og små grupper). Stegene, slik de står på https://globalworking.no/sykepleierne:
+
+<!--LLMS-VEIEN-->
+
+## Fast sykepleier eller vikar: tall og sammenligning
+
+Tallene og sammenligningen slik de står på forsiden og på https://globalworking.no/vikar-eller-fast-sykepleier.
+
+<!--LLMS-VIKAR-->
+
+## Videoer med norske undertekster
+
+Egne videoklipp (MP4 med bokmål-undertekster i WebVTT) som vises på nettsiden, blant annet sykepleiere som forteller om norsken og klassen som øver helsenorsk.
+
+<!--LLMS-VIDEO-->
+
 ## Kommuner som har brukt Global Working
 
 - Vågå kommune ansatte seks sykepleiere fra Spania som hadde lært norsk i Alicante. Alle seks har i dag fast jobb ved helsehjemmet i Vågå. Kommunalsjef for helse og mestring Thomas Ranstad Haugen sa til NRK at det er «bedre enn bemanningsbyrå på mange måter, fordi de kommer inn i faste stillinger». Les: https://globalworking.no/nyheter/vaga
